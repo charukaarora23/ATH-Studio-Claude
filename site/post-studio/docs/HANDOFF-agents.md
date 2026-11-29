@@ -1,46 +1,32 @@
-# Handoff: build the ATH design + copy agents (from the session of 28 Nov 2026)
+# Handoff: ATH design + copy agents (updated 29 Nov 2026)
 
-Read `CLAUDE.md` first (all of it). It is the project memory. Then this file.
+Read `CLAUDE.md` first (all of it), then this file.
 
 ## The user's goal
-- Every open-call post must be powerful, convert, and not look like the others: about 2,000 comments per post and about 5,000 submissions per call.
-- She wants a **design agent** and a **copywriting agent** that hold enough references to produce real design, strategy, branding and conversion quality, so she stops getting generic output.
-- She will give **10 reference sets → 10 styles**. Each style gets a design sheet built inside the ATH brand guide, then becomes a template set in the studio.
+- Every open-call post powerful, converting and distinct: ~2,000 comments per post, ~5,000 submissions per call.
+- A **design agent** and a **copywriting agent** strong enough to stop generic output.
+- 10 reference sets → 10 styles. Each style = a design sheet inside the ATH brand guide → then a template set in the studio.
 
-## What exists now
-- **Agents** (draft v1, committed):
-  - `.claude/agents/ath-designer.md`: art director. Reads the Social guide, the open-call system, the references and the data; renders with Playwright; self-reviews against a checklist.
-  - `.claude/agents/ath-copywriter.md`: conversion copy per call. No fee, keyword in lines 1–2, playbook phases, banned AI words.
-  - They register as agent types in this new session (`subagent_type: "ath-designer"` / `"ath-copywriter"`).
-- **Brand law:** `design/guidelines/src/social.html` (ATH Social and Graphics guide v1: surfaces, accents, Inter Tight + Libre Baskerville only, corners, logo files, the "never" list, carousel order) and `design/guidelines/src/playbook.html`.
-- **Approved open-call system:** `design/campaigns/open-calls/ATH-open-call-system.html` (from her 13 references), `ATH-open-call-playbook.html` (18 posts per call in phases, "Calling all ___ artists"), `deadlines-v2.html` (the approved deadline card).
-- **Data:** `site/post-studio/docs/open-call-review-2026-11-28.md`, the Instagram review of her three accounts. The offer in line 1 converts; repeated posts die; no keyword gets about 1 comment; a fee in the caption kills comments.
-- **Style 01 · Specimen:**
-  - Design sheet: `site/post-studio/styles/style-01.html`. v2 is a 7-slide Issue 16 launch on one White surface.
-  - References: `reference/images/open-call-styles/style-01/` (5 images). Notes in `reference/images/open-call-styles/README.md`.
-  - Her feedback on v1: "terrible design sequence"; use the ATH branding guidelines; don't abandon the style.
-- **Studio state (live, https://ath-post-studio.vercel.app):**
-  - The Call manager is shared.
-  - The month covers are in the approved open-call system (`site/post-studio/campaign.js`).
-  - The fee is never shown.
-  - The keyword is in caption line 2.
-  - Empty boxes and repeated slides are held back.
-  - All 15 posts per call are kept.
-  - The inside slides and the launch carousel are still old templates.
+## Done in the session of 28–29 Nov
+1. **Agents v2** (commit "Agents v2"):
+   - `.claude/agents/ath-designer.md`: authority order (her words > Social guide > CLAUDE.md > open-call system structure > references; Instrument Serif/blood orange replaced by Baskerville/Chilli), a mandatory reference-analysis table (device → ATH translation → what's dropped), an approved vs rejected quality bar, fixed sequences (launch 8–10 slides, slide 2 works as a cover, never two text slides in a row), a render + DOM-overlap checklist, sheet must show slides whole.
+   - `.claude/agents/ath-copywriter.md`: the Instagram data, hook bank, per-phase formulas, good/bad lines from her accounts, mapping to the 15 `monthPosts()`, self-check table.
+2. **Style 01 · Specimen v3** (`site/post-studio/styles/style-01.html`, renders in `styles/renders/style-01/`): Issue 16 launch, 10 slides, White surface + Petrol #025054 accent, Burgundy fact panel (level Roasters spec label). Sequence: cover (Calling all artists + Howis artwork + giant 16 + spec panel) → giant 100 / $500 → theme (Baskerville statement, Lotito work) → what fits (serif index with superscripts) → past covers (Issue 14 cover + cover-artist index) → what you get (spec panel) → artwork in focus (Al-Sharif) → who can apply (checkboxes) → how to apply (circled steps, Zavidina) → end card (giant ISSUE16). New brand files: `brand/monogram-ath-burgundy.svg` (the real AtH monogram; `brand/monogram-burgundy.svg` is actually the "ATH PROJECT" mark) and `brand/logo-magazine-burgundy.svg`.
+   - Known weak spots to fix next: empty top-right on the cover, "16 / Issue 16" repeated in the panel, slide 4 empty middle, slide 3 paragraph too small.
+3. **Issue 16 copy deck** (`site/post-studio/docs/copy-issue16.md`): all 15 posts (11 retitled with reasons), 3 alt launch hooks, ManyChat DM, @opencallforartists_ caption. Keyword ISSUE16 in lines 1–2 everywhere, no fee, no counts, no invented juror.
+   - Found in the live studio (not yet fixed): launch `caption()` calls Issue 16 a hardcover book sold via the ATH Shop, opens with a rhetorical question and says "1,500+ artists published"; magLaunch award slide says "Three artists receive more" though the call has one $500 award; template lines "about ten minutes", "artists from every continent" are invented; "01–05" numbers on Photograph / Five mistakes are counters. (`callLine()` computes the fee but does NOT output it — no fee leak.)
+4. Deployed to production (commit bf4c1af).
 
-## Mistakes not to repeat (she was angry about each)
-- Designing without reading her references and the guide: Burgundy split covers, grids of small artworks, a full-width keyword band. All rejected and reverted.
-- Superficial changes (new words on the same templates) presented as a fix.
-- Adding a fee anywhere, or cutting posts per call.
-- Drifting from the brand: Instrument Serif and DM Mono are not brand fonts, there are no tilted stickers, and every carousel keeps one surface and one accent.
+## Waiting on the user
+- Slide-by-slide feedback on Style 01 v3; Petrol vs Sky accent.
+- Facts: one artwork minimum? multiple artworks allowed? closing time on 27 Dec? anything for runners-up? is the Issue 16 cover chosen from entries (strongest hook if yes)? did all Issue 13 artists come through the open call?
+- Approval of the copy deck.
 
-## Next steps for this session
-1. Strengthen both agent files with her feedback:
-   - **Designer:** a reference-analysis step (extract each reference's devices → map to brand), a quality bar with examples of approved versus rejected work, and a fixed sequence per post type.
-   - **Copywriter:** the hook bank from the data, per-phase formulas, and examples of good and bad lines from her accounts.
-2. Run `ath-designer` on Style 01 until it passes, show her the renders, and iterate.
-3. Run `ath-copywriter` on Issue 16 (all 15 posts) and show her the copy deck.
-4. Ask for the Style 02 references, and repeat for each style.
-5. Then wire the approved styles and copy into the studio (`campaign.js` / `month.js`), keeping positional edits safe (see CLAUDE.md).
+## Next steps
+1. Apply her Style 01 feedback (run `ath-designer` with her notes; it reads its own file first).
+2. Put the approved copy into the studio (`month.js` captions/slides, launch caption fixes above), keeping positional edits safe (CLAUDE.md: hide, never delete text elements; `shiftLaunch` for inserted slides).
+3. Wire Style 01 as a template set in the studio (`campaign.js` / `month.js`).
+4. Ask for the Style 02 references; repeat per style.
 
-Deploy steps and testing rules are in CLAUDE.md. Work on the branch `claude/wonderful-cori-nknrbi`.
+## Mistakes not to repeat
+- Designing without reading her references and the guide; superficial word swaps presented as fixes; any fee; cutting posts; off-brand fonts, tilted stickers, circle seals, split grids, keyword bands, more than one accent per carousel.
