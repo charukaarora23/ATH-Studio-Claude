@@ -471,15 +471,15 @@ function magLaunch(){
   const hm = hdl.match(/^(.*?)\s+(for artists)$/i) || [null, hdl, ''];
   S.push({bg:'#0d0b0c', html:`
     <div data-slot="imgCover" data-nolabel class="a img" style="inset:0;background-image:url(${state.images.imgCover || ''});background-size:cover;background-position:center 30%"></div>
-    <div class="a" style="left:0;right:0;top:0;height:920px;background:linear-gradient(180deg,rgba(13,11,12,.82) 0%,rgba(13,11,12,.74) 58%,rgba(13,11,12,.3) 84%,rgba(13,11,12,0) 100%)"></div>
-    <div class="a" style="left:0;right:0;bottom:0;height:220px;background:linear-gradient(180deg,rgba(13,11,12,0),rgba(13,11,12,.7))"></div>
-    <p class="a" style="left:72px;top:64px;font-size:20px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;white-space:nowrap;color:${W}">${mag}</p>
+    <div class="a" style="left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(13,11,12,.55) 0%,rgba(13,11,12,.38) 50%,rgba(13,11,12,.12) 80%,rgba(13,11,12,0) 100%)"></div>
+    <div class="a" style="left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(13,11,12,0),rgba(13,11,12,.45))"></div>
+    <p class="a" style="left:72px;top:64px;font-size:20px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${W}">${mag}</p>
     <img class="a" src="brand/monogram-white.svg" alt="" style="right:72px;top:52px;width:78px;height:44px">
-    <p class="a" style="left:64px;top:124px;font-size:212px;font-weight:600;letter-spacing:-.04em;line-height:.9;color:${W};white-space:nowrap">${esc(hm[1])}</p>
-    <p class="a" style="left:72px;top:318px;font-family:'IS',serif;font-style:italic;font-size:124px;letter-spacing:-.005em;line-height:1;color:${PK};white-space:nowrap">${esc(hm[2])}</p>
+    <p class="a" style="left:64px;top:124px;font-size:212px;font-weight:600;letter-spacing:-.04em;line-height:.9;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${W};white-space:nowrap">${esc(hm[1])}</p>
+    <p class="a" style="left:72px;top:318px;font-family:'IS',serif;font-style:italic;font-size:124px;letter-spacing:-.005em;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${PK};white-space:nowrap">${esc(hm[2])}</p>
     <div class="a" style="left:72px;width:460px;top:478px;height:1px;background:rgba(255,255,255,.45)"></div>
-    <p class="a" style="left:72px;top:504px;font-size:64px;font-weight:600;letter-spacing:-.025em;line-height:1;color:${W}">${issue}</p>
-    <p class="a" style="left:72px;top:584px;font-size:34px;font-weight:500;letter-spacing:-.01em;line-height:1.2;color:${PK}">The ${esc(label)}</p>
+    <p class="a" style="left:72px;top:504px;font-size:64px;font-weight:600;letter-spacing:-.025em;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${W}">${issue}</p>
+    <p class="a" style="left:72px;top:584px;font-size:34px;font-weight:500;letter-spacing:-.01em;line-height:1.2;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${PK}">The ${esc(label)}</p>
     ${ft(W)}`});
 
   // 2 the number
