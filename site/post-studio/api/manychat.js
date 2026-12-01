@@ -103,17 +103,36 @@ async function answerComment(b, dry) {
     link: utm(e.url, hit.k, e.campaign), link_text: pick(LIB.linktext[topic]) + '\n\n' + SIGN, email_ask: LIB.emailask[topic]};
 }
 
+// Flodesk segments for Instagram DM sign-ups (created once with ?setup=segments; found by name at run time).
+const SEG = {newsletter: 'IG DM · Newsletter', opencall: 'IG DM · Open calls', book: 'IG DM · Books & magazine', collector: 'IG DM · Collectors'};
+const SEG_FOR = {opencall: ['newsletter', 'opencall'], book: ['newsletter', 'book'], collector: ['newsletter', 'collector'], read: ['newsletter'], fund: ['newsletter'], newsletter: ['newsletter']};
+let SEGIDS = null;
+async function fd(path, body) {
+  const key = process.env.FLODESK_API_KEY; if (!key) return {status: 0, body: null};
+  try { const r = await fetch('https://api.flodesk.com/v1/' + path, {method: body ? 'POST' : 'GET', headers: {Authorization: 'Basic ' + Buffer.from(key + ':').toString('base64'), 'Content-Type': 'application/json', 'User-Agent': 'ath-post-studio'}, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(10000)});
+    return {status: r.status, body: await r.json().catch(() => null)}; } catch (e) { return {status: 0, body: null}; }
+}
+async function segIds(refresh) {
+  if (SEGIDS && !refresh) return SEGIDS; const want = new Set(Object.values(SEG)), found = {};
+  for (let page = 1; page <= 10; page++) { const r = await fd('segments?per_page=100&page=' + page); const d = (r.body && r.body.data) || [];
+    for (const x of d) if (want.has(x.name)) found[x.name] = x.id; if (d.length < 100) break; }
+  SEGIDS = found; return found;
+}
+async function setupSegments() {
+  const have = await segIds(true), out = [];
+  for (const name of Object.values(SEG)) { if (have[name]) { out.push({segment: name, status: 'already there', id: have[name]}); continue; }
+    const r = await fd('segments', {name, color: '#6A0620'}); out.push({segment: name, status: r.status < 300 ? 'created' : 'failed (' + r.status + ')', id: r.body && r.body.id, detail: r.status >= 300 ? r.body : undefined}); }
+  SEGIDS = null; return {segments: out};
+}
+
 async function answerEmail(b) {
   const email = String(b.email || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return {ok: 'no', thanks: 'That does not look like an email address. Could you send it again?'};
-  const key = process.env.FLODESK_API_KEY; let ok = false;
-  if (key) {
-    const seg = String(process.env.FLODESK_SEGMENT_IG_DM || '').split(',').filter(Boolean);
-    try { const r = await fetch('https://api.flodesk.com/v1/subscribers', {method: 'POST', headers: {Authorization: 'Basic ' + Buffer.from(key + ':').toString('base64'), 'Content-Type': 'application/json', 'User-Agent': 'ath-post-studio'},
-      body: JSON.stringify({email, ...(seg.length ? {segment_ids: seg} : {}), custom_fields: {source: 'instagram-dm', keyword: norm(b.keyword)}}), signal: AbortSignal.timeout(8000)}); ok = r.ok; } catch {}
-  }
+  const reg = await registry(), e = reg[norm(b.keyword)], topic = (e && e.topic) || 'newsletter';
+  const ids = await segIds(), seg = (SEG_FOR[topic] || ['newsletter']).map(k => ids[SEG[k]]).filter(Boolean);
+  const r = await fd('subscribers', {email, ...(seg.length ? {segment_ids: seg} : {})});
   await tag(b.contact_id, 'email:captured');
-  return {ok: ok ? 'yes' : 'no', thanks: pick(LIB.thanks)};
+  return {ok: r.status && r.status < 300 ? 'yes' : 'no', thanks: pick(LIB.thanks)};
 }
 
 // One-time: the custom fields the master flow maps the answer into (skips the ones that exist).
@@ -130,6 +149,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   try {
     if (req.method === 'GET' && req.query.setup === 'fields') return res.status(200).json(await setupFields());
+    if (req.method === 'GET' && req.query.setup === 'segments') return res.status(200).json(await setupSegments());
     if (req.method === 'GET') { if (!req.query.test) return res.status(200).json({ready: true, keywords: Object.keys(await registry())});
       return res.status(200).json(await answerComment({comment: req.query.test, first_name: 'Test'}, true)); }
     const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
