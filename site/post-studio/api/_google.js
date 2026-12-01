@@ -3,7 +3,8 @@ import crypto from 'node:crypto';
 const CACHE = {};
 export async function googleToken(scope){
   if (CACHE[scope] && CACHE[scope].exp > Date.now() + 60000) return CACHE[scope].token;
-  const raw = process.env.GOOGLE_SERVICE_ACCOUNT; if (!raw) throw new Error('GOOGLE_SERVICE_ACCOUNT is not set in Vercel');
+  // Analytics may use its own robot (GA_SERVICE_ACCOUNT, made in a project the owner controls); everything else uses the books robot.
+  const raw = (scope === GA_SCOPE && process.env.GA_SERVICE_ACCOUNT) || process.env.GOOGLE_SERVICE_ACCOUNT; if (!raw) throw new Error('GOOGLE_SERVICE_ACCOUNT is not set in Vercel');
   let sa; try { sa = JSON.parse(raw); } catch {
     const pick = k => { const m = raw.match(new RegExp('"' + k + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"')); return m ? JSON.parse('"' + m[1] + '"') : ''; };
     sa = {client_email: pick('client_email'), private_key: pick('private_key'), token_uri: pick('token_uri')}; }
