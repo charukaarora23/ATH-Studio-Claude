@@ -120,8 +120,9 @@ async function segIds(refresh) {
 }
 async function setupSegments() {
   const have = await segIds(true), out = [];
+  const any = await fd('segments?per_page=5&page=1'); const color = ((any.body && any.body.data) || []).map(x => x.color).find(Boolean);
   for (const name of Object.values(SEG)) { if (have[name]) { out.push({segment: name, status: 'already there', id: have[name]}); continue; }
-    const r = await fd('segments', {name}); out.push({segment: name, status: r.status < 300 ? 'created' : 'failed (' + r.status + ')', id: r.body && r.body.id, detail: r.status >= 300 ? r.body : undefined}); }
+    const r = await fd('segments', {name, ...(color ? {color} : {})}); out.push({segment: name, status: r.status < 300 ? 'created' : 'failed (' + r.status + ')', id: r.body && r.body.id, detail: r.status >= 300 ? r.body : undefined}); }
   SEGIDS = null; return {segments: out};
 }
 
