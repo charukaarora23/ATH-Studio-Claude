@@ -9,6 +9,7 @@ async function post(path, body, key) {
 }
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.query.run === 'cleanup-2026-12-01b') { const key = process.env.MANYCHAT_API_KEY; const steps = []; for (const [n, v] of [['SALE_NAME', 'No sale running'], ['SALE_DISCOUNT', '0'], ['SALE_IMAGE_URL', 'https://shop.artstoheartsproject.com']]) steps.push(await post('setBotFieldByName', { field_name: n, field_value: v }, key)); return res.status(200).json({ ran: new Date().toISOString(), steps }); }
   if (req.query.run !== 'cleanup-2026-12-01') return res.status(400).json({ error: 'fixed one-off action; pass the run id' });
   const key = process.env.MANYCHAT_API_KEY; if (!key) return res.status(200).json({ error: 'MANYCHAT_API_KEY not set' });
   const steps = [];
