@@ -306,7 +306,7 @@ const DEFAULTS = {
   benefits:'Published in the book | Your work in print\nCertificate of Recognition | For your CV and grant applications\nSold worldwide | Amazon · Barnes & Noble · ATH Shop\nThe book’s campaign | 190K+ followers · 100K+ email subscribers\nIntroductions | To collectors, galleries and curators',
   prize:'$500', prizeExtra:'a 4-page feature, a trophy and an Artsy listing', runners:'A 2-page feature and a trophy.',
   jury:'', results:'', pub:'', fee:'', rights:'', multiArt:'', storyWork:'', storyAfter:'', ctaMode:'comment', commentFrom:'2026-12-08', elig:'No degree, gallery or exhibition history needed. Individual artists, 18+, worldwide.',
-  credit:'', themeCredit:'', themeIntro:'', themeArts:'', poolCredits:'', artists:'', coverArtists:'',
+  credit:'', themeCredit:'', themeIntro:'', themeArts:'', awardCredit:'', endCredit:'', poolCredits:'', artists:'', coverArtists:'',
   editionLabel:'Edition 16', seriesNoun:'editions', style:'gallery',
   theme:'Garden', themeWork:'garden work', themeLine:'flowers, plants, landscapes, people and nature, abstract or imagined growth',
   juryLooks:'Originality, a considered reading of the garden theme, and the quality of the work.',
@@ -351,7 +351,8 @@ const PRESETS = {
   },
   'Arts to Hearts Magazine Issue 16': {
     style:'magazine', series:'Arts to Hearts Magazine', edition:'16', editionLabel:'4th anniversary issue', name:'Issue 16', keyword:'ISSUE16', link:'https://apply.artstoheartsproject.com/open-call/arts-to-hearts-magazine-issue-16', deadline:'2026-12-27', selected:'100',
-    headline:'Call for artists', coverLine:'Arts to Hearts Magazine, Issue 16. 100 artists, one $500 award.', colour:'#E8432B',
+    headline:'Open call for artists', coverLine:'Arts to Hearts Magazine, Issue 16. 100 artists, one $500 award.', colour:'#1E4FA3', magV4:1,
+    awardCredit:'She Was Almost Made of Light | Nayirie Keuteklian', endCredit:'Me and Geoff at Remington Hot Springs | Marshall Sharpe',
     books:'35+', featured:'10K+', editions:'15', published:'1,500+', since:'2022', seriesNoun:'issues',
     shelf:'Issue 1, Issue 2, Issue 3, Issue 4, Issue 5, Issue 6, Issue 7, Issue 8, Issue 9, Issue 10, Issue 11, Issue 12, Issue 13, Issue 14, Issue 15',
     quote:'There is no single way to begin again.',
@@ -372,7 +373,7 @@ const PRESETS = {
     credit:'Fiercely Fragile by Margarita Howis @margarita.howis', themeCredit:'Bloom, Anyway by Debbee Lotito @debbeelotito',
     artists:'Nancy Boisvert | A Quiet Companion · @nancyboisvert_artist\nMarjurye Furlan | Joy in Full Bloom · @marjuryefurlanart\nIsabella Al-Sharif | Carry Me · @art_by_isabella_alsharif\nAlyona Zavidina | Where We Sat · @zavidinaart\nSara Bailey | Crybaby · @sarabailey.artist\nZahra Amini | Waves Outside Home · @zahra.illustration\nJennifer Gulino | Person Kissing Cat · @jgulinostudio\nNat Prevo | Retreat · @natprevo\nTamara Rain Bell | The Miseducation of Mona · @tamarabell1969\nMei Chi Chen | Love Yourself · @yulinghui1111\nNupur Jain | Behind the Smile · @between.marks\nAlesia Kutsian | Trajectory of Disappearance · @pugmatik_art\nNahal Bahrman | Silent Revolution No 1 · @nahal_bahrman_art\nJesslyn Lettan | Dreamer · @jlynbeanart\nSherri Kruger-Kukowski | The Three Amigos · @windingrivermosaic\nRebecca Clark | Bee 17 (Prana) · @rebeccaclarkart\nMarion Grant | Texas Guinan Dancers · @mariongrantart\nMarialba Adames | Grace in the Withering · @drawn_to_us',
     coverArtists:'John Sloane | Issue 14\nTroy Brooks | Issue 13\nCelia Gallego | Issue 12\nRachel Deacon | Issue 11',
-    images:{imgCover:'art/issue16/art-howis.jpg', imgTheme:'art/issue16/art-lotito.jpg',
+    images:{imgCover:'art/issue16/m07.jpg', imgTheme:'art/issue16/art-lotito.jpg', mgAward:'art/issue16/m17.jpg', mgEnd:'art/issue16/m19.jpg',
       pa1:'art/issue16/art-boisvert.jpg', pa2:'art/issue16/art-furlan.jpg', pa3:'art/issue16/art-alsharif.jpg', pa4:'art/issue16/art-zavidina.jpg', pa5:'art/issue16/art-bailey.jpg', pa6:'art/issue16/art-amini.jpg',
       pa7:'art/issue16/pa07.jpg', pa8:'art/issue16/pa08.jpg', pa9:'art/issue16/pa09.jpg', pa10:'art/issue16/pa10.jpg', pa11:'art/issue16/pa11.jpg', pa12:'art/issue16/pa12.jpg', pa13:'art/issue16/pa13.jpg', pa14:'art/issue16/pa14.jpg', pa15:'art/issue16/pa15.jpg', pa16:'art/issue16/pa16.jpg', pa17:'art/issue16/pa17.jpg', pa18:'art/issue16/pa18.jpg',
       th1:'art/issue16/th1.jpg', th2:'art/issue16/th2.jpg', th3:'art/issue16/th3.jpg', th4:'art/issue16/th4.jpg',
@@ -383,7 +384,7 @@ const PRESETS = {
   'Arts to Hearts Magazine Issue 16 · Gallery': null,
   'New call (blank)': { series:'', edition:'', editionLabel:'', name:'', keyword:'', selected:'', coverLine:'', quote:'', submit:'', theme:'', themeWork:'work', themeLine:'', juryLooks:'', kinds:'', pastEds:'', jury:'', images:{} },
 };
-PRESETS['Arts to Hearts Magazine Issue 16 · Gallery'] = {...PRESETS['Arts to Hearts Magazine Issue 16'], style:'gallery', coverStyle:'anniv', noCredits:true, galTheme:1, headline:'Open call for artists',
+PRESETS['Arts to Hearts Magazine Issue 16 · Gallery'] = {...PRESETS['Arts to Hearts Magazine Issue 16'], colour:'#E8432B', headline:'Call for artists', images:{...PRESETS['Arts to Hearts Magazine Issue 16'].images, imgCover:'art/issue16/art-howis.jpg'}, style:'gallery', coverStyle:'anniv', noCredits:true, galTheme:1, headline:'Open call for artists',
   levels:'Emerging and established artists.', elig:'All genders, nationalities and backgrounds. No publication or gallery history needed. AI-generated work is not eligible.'};
 const IMGKEYS = ['imgCover','imgTheme','imgBooks','imgSpread'];
 const thumbOf = k => state.images[k] || '';
@@ -1655,6 +1656,7 @@ async function loadCall(n){ const p = PRESETS[n] || {}; let d = null; try { d = 
   if (typeof cmApply === 'function') cmApply(n);
   if (typeof cvMigrate === 'function') cvMigrate();   // campaign covers: old cover text edits cleared once   // the team's keyword, dates and hashtags (Call manager) win over this browser's draft
   if (d && state.coverStyle === 'anniv' && !d.galTheme && typeof shiftLaunch === 'function') { shiftLaunch(4); state.galTheme = 1; }   // the theme slide went in at slide 5: saved edits move with their slides
+  if (d && state.style === 'magazine' && !d.magV4) { ['texts', 'moves', 'pos', 'hidden', 'bgs'].forEach(k => { const o = state[k]; if (o) Object.keys(o).filter(x => /^(tx\||mv\||h\||bg\|)?Launch\|/.test(x)).forEach(x => delete o[x]); }); Object.keys(state.images || {}).filter(x => /^ov\|Launch\|/.test(x)).forEach(x => delete state.images[x]); if (/^#e8432b$/i.test(state.colour || '')) state.colour = p.colour; if (!state.images.imgCover || /art-howis/.test(state.images.imgCover)) state.images.imgCover = p.images.imgCover; ['mgAward', 'mgEnd'].forEach(k => { if (!state.images[k]) state.images[k] = p.images[k]; }); if (/^call for artists$/i.test(state.headline || '')) state.headline = p.headline; state.magV4 = 1; state.magSlides = 11; }   // the v4 launch replaced the orange one
   if (d && typeof magMigrate === 'function') { if (!d.magSlides) state.magSlides = 10; magMigrate(); Object.entries(p.images || {}).forEach(([k, v]) => { if (/^th\d$/.test(k) && !state.images[k]) state.images[k] = v; }); }   // calls saved before the theme slide: shift edits, add its artworks
   await restoreVideos(n); return !!d; }
 $('preset').onchange = async () => { restoring = true; const had = await loadCall($('preset').value); restoring = false; try { localStorage.setItem('athLastPreset', $('preset').value); } catch {}
