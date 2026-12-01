@@ -89,6 +89,8 @@ async function tag(contact, name) { if (!contact) return; let j = await mc('subs
 const INTEREST = {opencall: 'interest:applicant', book: 'interest:reader', read: 'interest:reader', fund: 'interest:artist', newsletter: 'interest:reader'};
 
 async function answerComment(b, dry) {
+  // ManyChat sometimes leaves a variable unfilled ("{{...}}" or empty): then read the person's last message ourselves.
+  if (!dry && b.contact_id && (!b.comment || /\{\{/.test(b.comment))) { const j = await mc('subscriber/getInfo?subscriber_id=' + encodeURIComponent(b.contact_id)); const d = j && j.data || {}; b.comment = d.last_input_text || d.last_text_input || ''; if (!b.first_name || /\{\{/.test(b.first_name)) b.first_name = d.first_name || ''; }
   const reg = await registry(); const hit = findKeyword(b.comment, reg);
   const first = String(b.first_name || '').trim().split(/\s+/)[0] || 'there';
   if (!hit) return {ok: 'no'};
