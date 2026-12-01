@@ -142,10 +142,44 @@ img.bk-cv{width:100%;object-fit:contain;background:#FAD2E1}.bk-a img{width:100%;
 .bk-covers{grid-column:1/-1;display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:#6A0620}.bk-covers .btn.on{background:#6A0620;color:#fff}
 .bk-role{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6A0620;font-weight:700;margin:0 0 4px}.bk-iv p{margin:4px 0}.bk-body h3{font-size:16px;margin:24px 0 4px}.bk-close{margin-top:16px}
 @media(max-width:640px){.bk-head{flex-direction:column}.bk-row{grid-template-columns:1fr}}
+
+/* Review tab (growth engine): its own full-width page */
+body[data-seg=review] .app{display:none}body:not([data-seg=review]) #review{display:none}
+#review{font-family:var(--sans,'Hanken Grotesk',sans-serif);color:#1C1310;background:#FBF7F5;min-height:calc(100vh - 56px)}
+.rv-wrap{max-width:1280px;margin:0 auto;padding:24px 24px 80px}.rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.rv-head h1{font-size:28px;margin:0 0 4px}.rv-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rv-ctl select,.rv-filters select,.rv-filters input,.rv-add input,.rv-add textarea,.rv-tags select,.rv-rule textarea{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #d9c9c4;border-radius:10px;background:#fff;color:#1C1310}
+.rv-btn{font-weight:600;font-size:14px;font-family:inherit;padding:9px 16px;border-radius:999px;border:0;background:#6A0620;color:#fff;cursor:pointer}.rv-btn:disabled{opacity:.55;cursor:default}
+.rv-link{font:inherit;font-size:14px;background:none;border:0;color:#6A0620;text-decoration:underline;cursor:pointer;padding:4px}
+.rv-muted{color:#6b5a55}.rv-small{font-size:13px}.rv-err{color:#9b1c1c}.rv-status{min-height:20px;margin:6px 0 0;font-size:13px;color:#6A0620}
+.rv-tabs{display:flex;gap:4px;border-bottom:1px solid #e8dcd8;margin:14px 0 18px}.rv-tabs button{font-weight:600;font-size:15px;font-family:inherit;background:none;border:0;padding:10px 14px;border-bottom:3px solid transparent;color:#6b5a55;cursor:pointer}
+.rv-tabs button[aria-current=page]{color:#1C1310;border-bottom-color:#6A0620}.rv-tabs i{font-style:normal;background:#FAD2E1;color:#6A0620;border-radius:99px;padding:1px 7px;font-size:12px;margin-left:4px}
+.rv-sec{margin:0 0 28px}.rv-sec h2{font-size:18px;margin:0 0 12px}.rv-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.rv-note{background:#FAD2E1;border-radius:12px;padding:12px 16px}
+.rv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.rv-stat{background:#fff;border:1px solid #eee2de;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.rv-stat span{font-size:13px;color:#6b5a55}.rv-stat b{font-size:26px;font-weight:600}.rv-stat em{font-style:normal;font-size:12px;color:#6b5a55}.rv-upt{color:#1f6b3a!important}.rv-downt{color:#9b1c1c!important}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.rv-card{background:#fff;border:1px solid #eee2de;border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s}.rv-card:hover,.rv-card:focus{box-shadow:0 4px 18px rgba(28,19,16,.1);outline:none}
+.rv-thumb{position:relative;aspect-ratio:4/5;background:#f1e9e6}.rv-thumb img{width:100%;height:100%;object-fit:contain;display:block}.rv-type{position:absolute;left:8px;top:8px;background:rgba(28,19,16,.75);color:#fff;font-size:11px;border-radius:99px;padding:2px 8px}
+.rv-cbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}.rv-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:#6b5a55}
+.rv-cap{margin:0;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;font-size:10.5px;color:#6b5a55;text-align:center}.rv-nums b{display:block;font-size:14px;color:#1C1310}
+.rv-badge{font-size:11.5px;font-weight:600;border-radius:99px;padding:2px 8px}.rv-up{background:#dff3e6;color:#1f6b3a}.rv-mid{background:#f1e9e6;color:#6b5a55}.rv-down{background:#fbe3e3;color:#9b1c1c}.rv-dot{font-size:11px;background:#FAD2E1;color:#6A0620;border-radius:99px;padding:2px 8px}
+.rv-filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.rv-filters input{min-width:240px}
+.rv-scrim{position:fixed;inset:0;background:rgba(28,19,16,.35);z-index:80}.rv-panel{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:#fff;z-index:81;overflow-y:auto;padding:24px;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.rv-x{position:absolute;right:14px;top:10px;font-size:28px;background:none;border:0;cursor:pointer;color:#1C1310}.rv-ptop{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}.rv-ptop img{width:150px;aspect-ratio:4/5;object-fit:contain;background:#f1e9e6;border-radius:10px}.rv-ptop a{color:#6A0620;font-size:14px}
+.rv-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.rv-table th,.rv-table td{padding:7px 6px;border-bottom:1px solid #f0e6e2;text-align:right}.rv-table th:first-child{text-align:left}.rv-table i{font-weight:400;color:#6b5a55}.rv-medrow{color:#6b5a55}
+.rv-tags{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.rv-tags label{display:flex;flex-direction:column;font-size:12px;color:#6b5a55;gap:4px}
+.rv-review,.rv-notes{border-top:1px solid #eee2de;padding-top:14px;margin-top:14px}.rv-review h3,.rv-notes h3{font-size:16px;margin:0 0 8px}.rv-review h4,.rv-report h4{font-size:13px;margin:12px 0 4px;color:#6A0620}.rv-review ul,.rv-report ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.rv-review p{font-size:14px;line-height:1.5}
+.rv-verdict{font-size:15px!important;font-weight:600}.rv-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rv-n{background:#FBF7F5;border-radius:10px;padding:8px 12px;margin-bottom:8px}.rv-n p{margin:4px 0 0;font-size:14px;white-space:pre-wrap}
+.rv-add{display:flex;flex-direction:column;gap:8px;margin-top:10px}.rv-add .rv-btn{align-self:flex-start}.rv-capfull{margin-top:16px;font-size:14px}.rv-capfull p{white-space:normal;line-height:1.5}
+.rv-rule{background:#fff;border:1px solid #eee2de;border-left:4px solid #FFA1C2;border-radius:12px;padding:14px 16px;margin-bottom:12px}.rv-rule.rv-approved{border-left-color:#6A0620}.rv-rule.rv-rejected{opacity:.65}
+.rv-rule textarea{width:100%;box-sizing:border-box;font-weight:600}.rv-rtext-ro{font-weight:600;margin:0 0 4px}.rv-rule p{margin:6px 0}.rv-ract{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.rv-sw{display:flex;gap:6px;align-items:center;font-size:14px}
+.rv-evs{display:flex;gap:6px;flex-wrap:wrap}.rv-ev{border:0;padding:0;background:#f1e9e6;border-radius:8px;overflow:hidden;cursor:pointer;width:56px;position:relative}.rv-ev img{width:56px;height:70px;object-fit:cover;display:block}.rv-ev span{position:absolute;bottom:0;left:0;right:0;background:rgba(28,19,16,.7);color:#fff;font-size:10px}
+.rv-report{background:#fff;border:1px solid #eee2de;border-radius:14px;padding:16px 18px}.rv-report h3{font-size:16px;margin:0 0 8px}.rv-report p{line-height:1.5}
+@media (max-width:700px){.rv-wrap{padding:16px}.rv-cols{grid-template-columns:1fr}.rv-filters input{min-width:0;flex:1}.rv-panel{padding:16px}}
 </style>
 </head><body>
 
-<header class="segbar"><b>ATH Studio</b><nav id="seg" aria-label="Sections"><button type="button" data-seg="calls">Open calls</button><button type="button" data-seg="interviews">Artist interviews</button><button type="button" data-seg="editorial">ATH Editorial</button><button type="button" data-seg="heartlist">The Heart List</button><button type="button" data-seg="books">Books</button><button type="button" data-seg="fund">Creative Fund</button><button type="button" data-seg="tools">Artist tools</button></nav></header>
+<header class="segbar"><b>ATH Studio</b><nav id="seg" aria-label="Sections"><button type="button" data-seg="calls">Open calls</button><button type="button" data-seg="interviews">Artist interviews</button><button type="button" data-seg="editorial">ATH Editorial</button><button type="button" data-seg="heartlist">The Heart List</button><button type="button" data-seg="books">Books</button><button type="button" data-seg="fund">Creative Fund</button><button type="button" data-seg="tools">Artist tools</button><button type="button" data-seg="review">Review</button></nav></header>
 <div class="app">
 <aside id="books" class="drawer" aria-label="Books"></aside><aside id="fund" class="drawer" aria-label="Creative Fund"></aside><aside id="tools" class="drawer" aria-label="Artist tools"></aside>
 <aside>
@@ -284,6 +318,7 @@ img.bk-cv{width:100%;object-fit:contain;background:#FAD2E1}.bk-a img{width:100%;
   <div id="out"></div>
 </main>
 </div>
+<section id="review" aria-label="Review"></section>
 <div id="stage" aria-hidden="true"></div>
 
 <script src="month.js"></script>
@@ -1166,6 +1201,7 @@ function setSeg(seg){ document.body.dataset.seg = seg; document.querySelectorAll
   try { localStorage.setItem('athSeg', seg); } catch {}
   if (seg === 'interviews' || seg === 'editorial' || seg === 'heartlist') { IVK = seg === 'editorial' ? 'editorial' : seg === 'heartlist' ? 'heartlist' : 'interview'; IVSEL = selOf(IVK); $('ptype').value = 'interview'; renderIvSide(); }
   else if ($('ptype').value === 'interview') { let pt = null; try { pt = localStorage.getItem('athLastPtype'); } catch {} $('ptype').value = pt && pt !== 'interview' && [...$('ptype').options].some(o => o.value === pt) ? pt : 'calendar'; }
+  if (seg === 'review') { reviewRender(); window.scrollTo({top: 0}); return; }
   if (seg === 'tools') { toolsRender(); render(); window.scrollTo({top: 0}); return; }
   if (seg === 'fund') { fundRender(); render(); window.scrollTo({top: 0}); return; }
   if (seg === 'books') { booksRender(); render(); window.scrollTo({top: 0}); return; }
@@ -1680,6 +1716,7 @@ $('ptype').onchange = () => { try { localStorage.setItem('athLastPtype', $('ptyp
 <script src="fund.js"></script>
 <script src="tools-slides.js"></script>
 <script src="tools.js"></script>
+<script src="review.js"></script>
 <script src="interview.js"></script>
 <script src="editorial.js"></script>
 <script src="heartlist.js"></script>

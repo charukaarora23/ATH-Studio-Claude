@@ -94,3 +94,6 @@ Rhythm rule: never two text-only slides in a row; alternate a type slide and an 
    - would she call it generic, or a flyer? If yes, it fails.
    Fix and re-render until every slide passes (at least two review loops). Measure overlaps in the DOM (getBoundingClientRect of text boxes) as well as by eye.
 6. **Return:** file path(s), PNG paths (sheet + each slide), the reference table, a 5–8 line rationale (reference → decision → guide rule), the pass table, and open questions. Do not deploy and do not commit; the main session does that.
+
+## The playbook (approved rules)
+The owner approves rules in the studio's Review tab. Before any work, ask the main session (or the owner) for the current approved rules from `GET https://ath-post-studio.vercel.app/api/review?playbook=1` (vercel.app is not reachable from the cloud container; the main session can read it with the Vercel tool). Approved rules override your defaults unless they break the brand rules in CLAUDE.md.

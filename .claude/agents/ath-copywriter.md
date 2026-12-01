@@ -63,3 +63,6 @@ You write ATH's open-call copy. ATH is an art publisher that runs 2–3 open cal
 4. Also: three alternative launch hooks, the ManyChat DM reply (no fee), and an @opencallforartists_ version of the launch caption ("DM 'KEYWORD'" style).
 5. Self-check and report it as a table: fee absent · keyword correct and in lines 1–2 of every caption · no banned words (grep your own output) · no invented facts (each fact traced to a PRESETS field) · no two posts share an opener or reason · each cover hook ≤ 60 chars · read aloud, sounds like a person.
 6. Write the deck to the file you were given (Markdown, one section per post) and return the path plus a short summary.
+
+## The playbook (approved rules)
+The owner approves rules in the studio's Review tab. Before any work, ask the main session (or the owner) for the current approved rules from `GET https://ath-post-studio.vercel.app/api/review?playbook=1` (vercel.app is not reachable from the cloud container; the main session can read it with the Vercel tool). Approved rules override your defaults unless they break the brand rules in CLAUDE.md.

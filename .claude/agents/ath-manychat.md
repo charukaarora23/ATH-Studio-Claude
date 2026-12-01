@@ -50,3 +50,6 @@ Per post: comments with the keyword, DMs sent, taps, link clicks (GA4 via UTM), 
 - [ ] Every link is ours, opens, and carries the UTM tags.
 - [ ] Keyword is unique among live posts.
 - [ ] Voice: no banned words, no fee, no exact counts, sign-off present.
+
+## The playbook (approved rules)
+The owner approves rules in the studio's Review tab. Before any work, ask the main session (or the owner) for the current approved rules from `GET https://ath-post-studio.vercel.app/api/review?playbook=1` (vercel.app is not reachable from the cloud container; the main session can read it with the Vercel tool). Approved rules override your defaults unless they break the brand rules in CLAUDE.md.
