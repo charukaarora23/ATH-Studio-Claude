@@ -1,6 +1,7 @@
 // Growth engine, phase 1: which outside services the studio can reach with the keys saved in Vercel.
 // GET /api/connections -> { flodesk:{ok, ...}, manychat:{...}, meta:{...}, ga4:{...}, anthropic:{...} }
 // Never returns a key or any personal data: only ok / why / a name or a count.
+import { googleToken, GA_SCOPE, gaIds } from './_google.js';
 const UA = 'ath-post-studio (growth engine)';
 
 async function get(url, headers) {
@@ -36,8 +37,23 @@ async function meta() {
 }
 
 async function ga4() {
-  if (!process.env.GA4_PROPERTY_ID) return { ok: false, why: 'GA4_PROPERTY_ID not set yet (and the robot needs Viewer on the property)' };
-  return { ok: null, why: 'property ID saved; access is checked when the Review tab first reads it' };
+  const ids = gaIds(); if (!ids.length) return { ok: false, why: 'GA4_PROPERTY_IDS not set yet' };
+  let tok; try { tok = await googleToken(GA_SCOPE); } catch (e) { return { ok: false, why: String(e.message || e) }; }
+  const H = { Authorization: 'Bearer ' + tok };
+  const props = await Promise.all(ids.map(async id => {
+    const a = await get('https://analyticsadmin.googleapis.com/v1beta/properties/' + id, H);
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+    let users = null, why = '';
+    try {
+      const r = await fetch('https://analyticsdata.googleapis.com/v1beta/properties/' + id + ':runReport', { method: 'POST', signal: ctl.signal, headers: { ...H, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dateRanges: [{ startDate: '28daysAgo', endDate: 'yesterday' }], metrics: [{ name: 'activeUsers' }, { name: 'sessions' }] }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { const v = (j.rows && j.rows[0] && j.rows[0].metricValues) || []; users = { activeUsers28d: Number(v[0] && v[0].value || 0), sessions28d: Number(v[1] && v[1].value || 0) }; }
+      else why = 'Data API ' + r.status + (j.error ? ': ' + j.error.message : '');
+    } catch (e) { why = String(e.name || e); } finally { clearTimeout(t); }
+    return { id, name: a.status === 200 && a.body ? a.body.displayName : null, ok: !!users, ...(users || {}), ...(why ? { why } : {}), ...(a.status !== 200 ? { admin: 'Admin API ' + a.status + (a.body && a.body.error ? ': ' + a.body.error.message : '') } : {}) };
+  }));
+  return { ok: props.every(p => p.ok), properties: props };
 }
 
 async function anthropic() {
