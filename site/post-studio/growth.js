@@ -4,7 +4,7 @@
    Servers: api/growth.js (pages, formats, plan), api/review.js, api/manychat.js. Shared helpers come from review.js (rvEsc, rvN, rvPin…). */
 
 const GR = {sub: 'plan', pages: null, formats: null, plan: null, week: '', mc: null, links: null, busy: '', open: '', test: null};
-const G_SUBS = [['plan', 'Plan'], ['review', 'Review'], ['pages', 'Pages'], ['formats', 'Formats'], ['manychat', 'ManyChat']];
+const G_SUBS = [['plan', 'Plan'], ['review', 'Review'], ['pages', 'Pages'], ['formats', 'Format library'], ['manychat', 'ManyChat']];
 const G_TOPICS = ['opencall', 'book', 'read', 'fund', 'newsletter'];
 const G_TOPIC_NAME = {opencall: 'Open call', book: 'Book or magazine', read: 'Article or interview', fund: 'Creative Fund', newsletter: 'Newsletter'};
 const G_TAB_SEG = {'Open calls': 'calls', 'Artist interviews': 'interviews', 'ATH Editorial': 'editorial', 'The Heart List': 'heartlist', 'Books': 'books', 'Creative Fund': 'fund', 'Artist tools': 'tools'};
@@ -84,9 +84,10 @@ async function gFormats(){
     <div class="rv-ctl"><button class="rv-btn" id="gfAdd">Add a format</button></div></div>
   <div class="g-fgrid">${fs.map(f => `<article class="g-fcard" data-gfmt="${f.id}" tabindex="0"><div class="g-fshots">${(f.shots || []).slice(0, 3).map(u => `<img src="${gEsc(u)}" alt="">`).join('') || `<span>${gEsc((f.refs || [])[0] ? f.refs[0].handle : '')}</span>`}</div>
     <div class="g-fbody"><div class="rv-meta"><span class="g-pill g-${f.status || 'idea'}">${st[f.status] || 'Idea'}</span><span class="g-pill">${gEsc(f.pillar || '')}</span><span class="g-pill">${gEsc(f.goal || '')}</span></div>
-    <h3>${gEsc(f.name)}</h3><p class="rv-small rv-muted">${(f.refs || []).map(r => `${gEsc(r.handle)} · ${gEsc(r.numbers || '')}`).join('<br>')}</p><p class="rv-small"><b>How it works:</b> ${gEsc(f.how)}</p><p class="rv-small"><b>ATH version:</b> ${gEsc(f.ath)}</p></div></article>`).join('')}</div></div>
+    <h3>${gEsc(f.name)}</h3>${typeof FMT_POSTS !== 'undefined' && FMT_POSTS.some(p => p.format === f.id) ? `<button class="rv-btn" data-gsee="1" style="margin:4px 0">See the posts →</button>` : '<p class="rv-small rv-muted">No posts made yet.</p>'}<p class="rv-small rv-muted">${(f.refs || []).map(r => `${gEsc(r.handle)} · ${gEsc(r.numbers || '')}`).join('<br>')}</p><p class="rv-small"><b>How it works:</b> ${gEsc(f.how)}</p><p class="rv-small"><b>ATH version:</b> ${gEsc(f.ath)}</p></div></article>`).join('')}</div></div>
   ${GR.open ? gFormatPanel(GR.open === 'new' ? {status: 'idea', refs: [{}]} : fs.find(f => f.id === GR.open)) : ''}`;
   $('gfAdd').onclick = () => { GR.open = 'new'; gFormats(); };
+  el.querySelectorAll('[data-gsee]').forEach(b => b.onclick = e => { e.stopPropagation(); setSeg('formats'); });
   el.querySelectorAll('[data-gfmt]').forEach(c => { c.onclick = () => { GR.open = c.dataset.gfmt; gFormats(); }; c.onkeydown = e => { if (e.key === 'Enter') c.onclick(); }; });
   gWireClose(el, () => gFormats());
   const form = $('gfForm'); if (!form) return;

@@ -164,3 +164,8 @@ The store was suspended on Hobby for **Advanced Operations** (list/put/copy; 2k/
 - Claude (Sonnet 5.5, structured output): `review` (one post, with its cover image, page medians, top/weakest posts, approved rules) and `propose` (last 3 months → 3–7 rules with scope/why/evidence post ids + a report). Approving, rejecting, editing, switching off or adding rules needs `OWNER_PIN` (Vercel env; stored per browser in localStorage athOwnerPin).
 - **Approved rules** = `GET /api/review?playbook=1`. The planner, copywriter, designer and ManyChat agent must follow them.
 
+## Formats tab (built Dec 1 2026): the format library made into real posts
+- Segbar **Formats** (`data-seg=formats`, drawer `#formats`, same pattern as Artist tools): `formats.js` (`FMTVIEW`, `formatsRender`, `formatsGroups`, templates `FMT_T.chant|words|qcover|run|close`, posts `FMT_POSTS` with `format` = library id). Edits saved under ekey `fmt:<post>`. Growth → "Format library" cards show "See the posts →".
+- Built so far: **Manifesto chant** "This December, buy from a living artist" (8 slides, keyword NEWSLETTER) and **Buyer profile / running sentence** "Giving art this December? Start with one question" (9 slides). Both use our Issue 13 artists' work (`FMT_ART`, from the Issue 16 preset, credited; no credit on the full-bleed cover).
+- Waiting (`FMT_WAITING`): one-word reel, own words (Van Gogh letters), one subject many hands need public-domain images; the container cannot reach Wikimedia/Met/Art Institute (proxy 403). Themed artists needs artists' photos; identity needs sourced lines; quiet recommendation needs the book photoshoot.
+
