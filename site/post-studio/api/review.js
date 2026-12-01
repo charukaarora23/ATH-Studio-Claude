@@ -69,13 +69,16 @@ const kwOf = cap => { const m = String(cap || '').match(/\b(?:comment|type|dm us
 
 async function syncPage(page, full, lazy){
   const old = await read(P.posts(page.id), {posts: []}); const byId = Object.fromEntries((old.posts || []).map(p => [p.id, p]));
-  const since = Date.now() - (full || !old.posts || !old.posts.length ? 92 : 10) * DAY;
+  const since = Date.now() - (full || !old.posts || !old.posts.length ? 92 : 10) * DAY, far = Date.now() - 92 * DAY;
+  // the listing always goes back 3 months (cheap) so older posts get fresh picture links (Instagram's expire after a few days);
+  // insights are read only for posts newer than `since`
   let url = `${page.id}/media?fields=${MEDIA_F}&limit=50`, list = [];
-  for (let k = 0; k < 8 && url; k++) {
+  for (let k = 0; k < 10 && url; k++) {
     const j = await gget(url); const got = j.data || []; list.push(...got);
-    if (!got.length || new Date(got[got.length - 1].timestamp).getTime() < since) break;
+    if (!got.length || new Date(got[got.length - 1].timestamp).getTime() < far) break;
     url = j.paging && j.paging.next;
   }
+  for (const m of list) { const p = byId[m.id]; if (p && new Date(m.timestamp).getTime() < since) p.thumb = m.thumbnail_url || m.media_url || p.thumb; }
   list = list.filter(m => new Date(m.timestamp).getTime() >= since);
   const now = Date.now(); let changed = !old.synced || now - new Date(old.synced).getTime() > DAY;
   await pool(list, 8, async m => {
