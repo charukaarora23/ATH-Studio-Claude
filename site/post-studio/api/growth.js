@@ -113,7 +113,8 @@ async function context(week){
     recent = ((d && d.posts) || []).filter(p => Date.now() - new Date(p.ts) < 21 * DAY).map(p => `- ${p.ts.slice(0, 10)} ${p.type} reach ${best(p).reach ?? '?'} shares ${best(p).shares ?? '?'} kw ${p.kw || '-'}: ${String(p.caption).split('\n')[0].slice(0, 110)}`); } catch {}
   const fm = formats.formats.map(f => `- ${f.name} [${f.status}] (${f.pillar}, ${f.goal}): ${f.how} ATH version: ${f.ath} Rights: ${f.rights}`);
   const kws = [...Object.keys(mc.keywords || {}), 'FUND', 'NEWSLETTER', ...(calls.calls || []).filter(c => !c.archived).map(c => (c.f || {}).keyword).filter(Boolean)].map(k => String(k).toUpperCase());
-  return {kws: [...new Set(kws)], text: `WEEK: Monday ${week} to Sunday ${dayOf(week, 6)}. Times are Pakistan time (PKT).
+  const today = new Date().toISOString().slice(0, 10);
+  return {kws: [...new Set(kws)], text: `WEEK: Monday ${week} to Sunday ${dayOf(week, 6)}. Times are Pakistan time (PKT). TODAY is ${today}: plan no posts on days before today.
 
 LIVE OPEN CALLS:\n${liveCalls.join('\n') || '- none'}
 
