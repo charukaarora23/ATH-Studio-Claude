@@ -41,7 +41,7 @@ const read = async (p, empty) => (await readJSON(p)) ?? empty;
 async function loadPages(){
   const j = await gget('me/accounts?fields=name,instagram_business_account{id,username,name,followers_count,media_count,profile_picture_url}&limit=100');
   const old = await read(P.pages, {pages: []}); const byId = Object.fromEntries((old.pages || []).map(p => [p.id, p]));
-  const pages = (j.data || []).map(p => p.instagram_business_account).filter(Boolean).map(a => ({...(byId[a.id] || {}),
+  const pages = (j.data || []).map(p => p.instagram_business_account).filter(a => a && !['charukaarorastudio', 'modernmaharani', 'athfoundation', 'athinfluencer', 'artistswrite'].includes(a.username)).map(a => ({...(byId[a.id] || {}),
     id: a.id, username: a.username, name: a.name || a.username, followers: a.followers_count, posts: a.media_count, pic: a.profile_picture_url}));
   pages.sort((a, b) => (b.username === 'artstoheartsproject') - (a.username === 'artstoheartsproject') || (b.followers || 0) - (a.followers || 0));
   return {pages, at: new Date().toISOString()};

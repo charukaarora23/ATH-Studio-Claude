@@ -23,6 +23,8 @@ const PILLARS = ['Programmes', 'Viral / reach', 'Engagement', 'Statement', 'Coll
 const AUDIENCES = ['Artists', 'Collectors', 'Readers', 'Art lovers'];
 const GOALS = ['Reach', 'Open-call submissions', 'Book sales', 'Email sign-ups', 'DMs', 'Website traffic'];
 const TABS = ['Open calls', 'Artist interviews', 'ATH Editorial', 'The Heart List', 'Books', 'Creative Fund', 'Artist tools', 'New format'];
+// left out of the network, as in the Command Center (personal or inactive pages)
+const LEFT_OUT = ['charukaarorastudio', 'modernmaharani', 'athfoundation', 'athinfluencer', 'artistswrite'];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 async function gget(path){
@@ -47,7 +49,7 @@ async function total(id, metric, since, until){
 async function syncPages(){
   const acc = await gget('me/accounts?fields=instagram_business_account{id,username,name,biography,website,followers_count,follows_count,media_count,profile_picture_url}&limit=100');
   const now = Math.floor(Date.now() / 1000), s1 = now - 28 * 86400, s0 = now - 56 * 86400;
-  const list = (acc.data || []).map(p => p.instagram_business_account).filter(Boolean);
+  const list = (acc.data || []).map(p => p.instagram_business_account).filter(a => a && !LEFT_OUT.includes(a.username));
   const pages = await Promise.all(list.map(async a => {
     const metrics = ['reach', 'accounts_engaged', 'total_interactions', 'profile_views', 'website_clicks'];
     const cur = {}, prev = {};
@@ -192,10 +194,10 @@ export default async function handler(req, res){
     const q = req.query || {};
     if (req.method === 'GET') {
       if (q.cron === 'pages') { if (!/vercel-cron/i.test(req.headers['user-agent'] || '') && !ownerOk(q.pin)) return res.status(403).json({error: 'cron only'}); const d = await syncPages(); return res.status(200).json({ok: true, pages: d.pages.length}); }
+      if (q.run && ownerOk(q.pin) && q.part === 'plan' && q.run === 'propose') return res.status(200).json(await propose(monday(q.week), q.brief || ''));
       if (q.part === 'pages') return res.status(200).json(await getPages());
       if (q.part === 'formats') return res.status(200).json(await getFormats());
       if (q.part === 'plan') { const all = await read(F.plans, {weeks: {}}); const week = monday(q.week); return res.status(200).json({week, plan: all.weeks[week] || null, weeks: Object.keys(all.weeks).sort().reverse(), ai: !!process.env.ANTHROPIC_API_KEY}); }
-      if (q.run && ownerOk(q.pin) && q.part === 'plan' && q.run === 'propose') return res.status(200).json(await propose(monday(q.week), q.brief || ''));
       return res.status(400).json({error: 'part needed'});
     }
     if (req.method !== 'POST') return res.status(405).json({error: 'method not allowed'});
