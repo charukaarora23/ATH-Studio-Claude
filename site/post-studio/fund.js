@@ -63,9 +63,13 @@ const fdFoot = (c = HL.burg, bg = HL.white, fg = HL.burg) => `<p class="a" style
 const fdEm = (t, c) => esc(bkKeep(t)).replace(/\*\*(.+?)\*\*/g, `<span style="color:${c}">$1</span>`);
 /* a polaroid that hugs the work: the whole artwork, its credit on the white strip */
 function fdPol(x, o){ const u = x && bkPic(o.slot, x.art); const n = fdNat(u); const b = bkFitBox(n, o.w, o.h); const W = n ? b.w : o.w, H = n ? b.h : Math.round(o.w * 1.2); const FW = Math.max(W, o.minW || 0);
-  return `<div class="a" style="left:${o.x - FW / 2 - 14}px;top:${o.y - H / 2 - 14}px;padding:14px 14px 0;background:#FFFFFF;box-shadow:0 18px 40px rgba(28,19,16,.22);transform:rotate(${o.r || 0}deg);width:${FW}px">
+  return `<div class="a" style="left:${o.x - FW / 2 - 14}px;top:${o.y - H / 2 - 14}px;padding:14px 14px 0;background:#FFFFFF;box-shadow:0 18px 40px rgba(28,19,16,.22);transform:rotate(${o.r || 0}deg);width:${FW + 28}px;box-sizing:border-box">
     ${u ? `<div class="img" data-slot="${o.slot}" style="width:${W}px;height:${H}px;margin:0 auto;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>` : `<div class="ph" data-slot="${o.slot}" style="width:${W}px;height:${H}px;background:${HL.pink};color:${HL.burg};font-size:18px">Artwork</div>`}
     <p style="${T_REG};font-size:${o.fs || 15}px;line-height:1.2;color:${HL.ink};opacity:.7;padding:10px 2px 14px;white-space:normal;overflow-wrap:anywhere">${esc(fdCred(x))}</p></div>`; }
+/* polaroids hung straight in one row: same picture height, whole works, centred, never past the page */
+function fdRow(works, o){ const W0 = 960, gap = 30, pad = 14; const it = works.filter(Boolean).map((x, i) => { const slot = o.slot + i; const n = fdNat(bkPic(slot, x.art)); return {x, slot, r: n && n.w && n.h ? n.w / n.h : .8}; });
+  if (!it.length) return ''; let h = o.h; const tot = hh => it.reduce((a, b) => a + b.r * hh + pad * 2, 0) + gap * (it.length - 1); if (tot(h) > W0) h = (W0 - gap * (it.length - 1) - pad * 2 * it.length) / it.reduce((a, b) => a + b.r, 0);
+  let x = 540 - tot(h) / 2; return it.map(b => { const w = Math.round(b.r * h); const cx = x + pad + w / 2; x += w + pad * 2 + gap; return fdPol(b.x, {x: cx, y: o.cy, w, h: Math.round(h), r: 0, slot: b.slot, fs: 15}); }).join(''); }
 const FDT = {
   /* cover A: the fund in focus. $500 large, the hook in Baskerville, the work pinned beside it */
   fundcover(o){ const x = o.x || {};
@@ -145,10 +149,10 @@ const FDT = {
     const k = (o.works || []).length; const spots = o.spots || (k >= 3 ? [{x: 220, y: 930, r: -4}, {x: 540, y: 880, r: 2}, {x: 860, y: 950, r: -2}] : k === 2 ? [{x: 330, y: 920, r: -3}, {x: 760, y: 900, r: 3}] : [{x: 540, y: 900, r: 2}]);
     return {bg: dk ? HL.burg : o.ground === 'pink' ? HL.pink : HL.white, html: `${fdBrand(dk ? HL.white : HL.burg)}${o.mono ? ivMono(dk ? 'white' : 'burgundy', 'right:52px;top:36px;width:112px;height:63px') : ''}
       ${o.pillTop ? `<div class="a" style="left:52px;top:130px">${dk ? fdPill(32, HL.pink, HL.burg) : fdPill(32)}</div>` : ''}
-      <p class="a" style="left:52px;right:40px;top:${o.top || 120}px;${T_MED};font-size:${fs}px;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;color:${ink}">${fdEm(o.words, em)}</p>
+      <p class="a" style="left:52px;right:40px;top:${o.top || 120}px;${T_MED};font-size:${fs}px;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;color:${ink}">${fdEm(o.words, em).replace(/\s*\|\s*/g, '<br>')}</p>
       ${o.sub ? `<p class="a" style="left:56px;width:${o.subW || 560}px;top:${o.subTop}px;${BASK};font-size:36px;line-height:1.36;color:${ink}">${fdEm(o.sub, em)}</p>` : ''}
       ${o.pill ? `<div class="a" style="left:52px;bottom:120px">${dk ? fdPill(36, HL.pink, HL.burg) : fdPill(36)}</div>` : ''}
-      ${(o.works || []).slice(0, spots.length).map((x, i) => fdPol(x, {...spots[i], w: o.pw || (k >= 3 ? 280 : 360), h: o.ph || 360, minW: o.minW, slot: (o.slot || 'fdwall') + i})).join('')}
+      ${o.row ? fdRow(o.works || [], {slot: o.slot || 'fdwall', cy: o.rowY || 820, h: o.ph || 420}) : (o.works || []).slice(0, spots.length).map((x, i) => fdPol(x, {...spots[i], w: o.pw || (k >= 3 ? 280 : 360), h: o.ph || 360, minW: o.minW, slot: (o.slot || 'fdwall') + i})).join('')}
       ${dk ? fdFoot(HL.white, HL.white, HL.burg) : fdFoot()}`}; },
   /* the cycle on a calendar: the days that matter marked, the work pinned on the others */
   cal(o){ const d = o.month, y = d.getFullYear(), m = d.getMonth(); const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(); const rows = Math.ceil((first + days) / 7);
@@ -219,9 +223,9 @@ function fdPool(r){ const out = [], seen = new Set(); const add = x => { if (x &
   fdRounds().filter(x => x.id <= r.id).reverse().forEach(x => (x.found || []).forEach(add)); return out; }
 
 /* cover pickers: the winner post and the launch post keep their own choice */
-const FD_LCOVERS = [['lwall', 'What would you make'], ['lwall2', 'Free to submit · Pink'], ['lwall3', 'Funded · Burgundy'], ['lwall4', 'One work'], ['lwall5', 'The studio rent'], ['lcut', 'Cut out'], ['loffer', 'Offer'], ['lfold', 'Folder']];
+const FD_LCOVERS = [['lgrant', 'Get $500 grant'], ['lwall', 'What would you make'], ['lwall2', 'Free to submit · Pink'], ['lwall3', 'Funded · Burgundy'], ['lwall4', 'One work'], ['lwall5', 'The studio rent'], ['lcut', 'Cut out'], ['loffer', 'Offer'], ['lfold', 'Folder']];
 const fdWCover = (v, r) => ['cut', 'ring', 'wall'].find(k => k === v.cover) || ['cut', 'ring', 'wall'].find(k => k === r.cover) || 'cut';
-const fdLCover = (v, r) => FD_LCOVERS.map(c => c[0]).find(k => k === v.cover) || FD_LCOVERS.map(c => c[0]).find(k => k === r.lcover) || 'lwall';
+const fdLCover = (v, r) => FD_LCOVERS.map(c => c[0]).find(k => k === v.cover) || FD_LCOVERS.map(c => c[0]).find(k => k === r.lcover) || 'lgrant';
 function fundGroups(){
   const v = FUNDVIEW; const r = v && FUND && FUND[v.round]; if (!r) return [];
   const KW = (r.keyword || 'FUND').toUpperCase(), amt = r.amount || '$500', w = r.winner || {}, first = fdFirst(w.name), nx = fdNextR(r);
@@ -238,6 +242,7 @@ function fundGroups(){
     const lk = fdLCover(v, r); const cdl = `Applications close **${cl}**.`; const F3 = [['Entry', 'Free'], ['Grant', amt + ' USD'], ['Deadline', cl]];
     const LC = {lcut: () => FDT.cut({lines: [amt], white: true, pill: true, img: cov && cov.art, slot: 'fdcut', top: 330, sub: `**Submit for free** and win ${amt} USD for your art. One artist, every month.`, credit: cov && fdCred(cov)}),
       loffer: () => FDT.offer({amt, x: cov, slot: 'fdoffer', sub: `One artist, every month. No receipts, no reports. ${cdl}`}),
+      lgrant: () => FDT.wall({words: `Get **${amt} USD** | grant for | your art.`, mono: true, pillTop: true, top: 230, fs: 130, works: pick(0, 3), row: true, rowY: 910, ph: 380, slot: 'fdlwall'}),
       lwall: () => FDT.state({head: 'What would you make with **$500?**', fs: 112, headW: 900, sub: 'Submit your work for free. Every month, one artist wins **$500 USD** to spend on whatever their practice needs.', subTop: 500, works: pick(0, 3), zoneTop: 680, zoneH: 340, facts: F3, kw: KW}),
       lwall2: () => FDT.state({ground: 'pink', head: 'Free to submit. **$500 USD** to one artist, every month.', fs: 100, works: pick(0, 2), zoneTop: 640, zoneH: 380, facts: F3, kw: KW}),
       lwall3: () => FDT.state({ground: 'burg', head: 'Your next piece, **funded.**', fs: 120, sub: 'Submit for free. One artist a month wins **$500 USD**. No receipts, no reports, no strings.', subTop: 530, works: pick(0, 3), zoneTop: 720, zoneH: 310, facts: F3, kw: KW}),
