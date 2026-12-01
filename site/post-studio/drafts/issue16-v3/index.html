@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine, Issue 16 · launch carousel v3 (preview)</title>
+<style>
+/* Same faces as the studio's open-call carousels: Hanken Grotesk (ATH Grotesk) + Instrument Serif italic for one phrase */
+@font-face{font-family:"ATH Grotesk";src:url(../../fonts/ath/HankenGrotesk.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"IS";src:url(../../fonts/InstrumentSerif-Regular.ttf) format("truetype")}
+@font-face{font-family:"IS";font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf) format("truetype")}
+:root{--P:#025054;--PK:#FAD2E1;--BU:#6A0620;--W:#FFFFFF;--INK:#1C1310;--G:#8A8180}
+*{box-sizing:border-box;margin:0}
+body{background:#ECE8E6;font-family:"ATH Grotesk",sans-serif;color:var(--INK);-webkit-font-smoothing:antialiased}
+
+/* ---------- slide base ---------- */
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--W);color:var(--INK);font-family:"ATH Grotesk",sans-serif;flex:none}
+.s.pet{background:var(--P);color:var(--W)}
+.a{position:absolute}
+.cn{font-size:21px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.tl{left:72px;top:56px}.tr{right:72px;top:56px}.bl{left:72px;bottom:56px}.br{right:72px;bottom:56px}
+.is{font-family:"IS",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.isr{font-family:"IS",serif;font-style:normal;font-weight:400}
+.pk{color:var(--PK)}.pe{color:var(--P)}.bu{color:var(--BU)}
+.h{font-weight:500;letter-spacing:-.035em;line-height:1.02}
+.sup{font-family:"ATH Grotesk";font-style:normal;font-size:.36em;font-weight:600;letter-spacing:0;vertical-align:top;position:relative;top:.18em;margin-left:.06em}
+.sub{font-size:32px;font-weight:400;line-height:1.42;letter-spacing:-.005em}
+.cr{font-size:20px;line-height:1.3}
+.cr b{font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:999px;font-weight:600;white-space:nowrap}
+.fr{border-radius:20px;display:block}
+.box{position:absolute;display:flex;align-items:flex-end;justify-content:center}
+.box img{max-width:100%;max-height:var(--mh,100%);border-radius:16px;display:block}
+.wline{box-shadow:inset 0 0 0 1px rgba(28,19,16,.12)}
+
+/* ---------- sheet ---------- */
+.sheet{width:1400px;margin:0 auto;padding:56px 40px 80px}
+.sheet h1{font-size:64px;font-weight:500;letter-spacing:-.035em}
+.sheet h1 i{font-family:"IS";font-weight:400;color:var(--P)}
+.sheet .lead{font-size:19px;line-height:1.5;max-width:1100px;margin-top:14px}
+.sheet h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--BU);margin:34px 0 12px;font-weight:700}
+.sheet table{border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;width:100%;font-size:13.5px;line-height:1.42}
+.sheet th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a7f7c;text-align:left;padding:12px 12px;border-bottom:1px solid #eee;font-weight:600}
+.sheet td{padding:11px 12px;border-bottom:1px solid #f1eeec;vertical-align:top}
+.tok{display:flex;gap:16px;flex-wrap:wrap}
+.tok div{background:#fff;border-radius:14px;padding:16px 18px;font-size:13.5px;line-height:1.45;flex:1;min-width:300px}
+.sw{display:flex;gap:8px;margin-bottom:10px}.sw span{flex:1;height:56px;border-radius:8px;font-size:11px;padding:6px 8px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,324px);gap:28px 18px}
+.cell>p{font-size:12.5px;font-weight:600;margin-bottom:6px;color:#5a504e}
+.wrap{width:324px;height:405px;overflow:hidden;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.wrap .s{transform:scale(.3);transform-origin:0 0}
+body.full .sheet>*:not(.grid){display:none}
+body.full .grid{display:block}body.full .cell>p{display:none}
+body.full .wrap{width:1080px;height:1350px;border-radius:0;box-shadow:none;margin-bottom:20px}
+body.full .wrap .s{transform:none}
+</style></head>
+<body>
+<div class="sheet">
+<h1>Issue 16 launch · v3 <i>Petrol</i></h1>
+<p class="lead">Arts to Hearts Magazine, Issue 16, the 4th anniversary issue. 11 slides in posting order. One base colour (Petrol #025054, the ATH secondary colour, taken from the deep blue-green ground of the cover painting) mixed with the brand: White pages for the art, Pink as the one panel and the keyword, Burgundy for labels and text on Pink, Ink only for small text. No orange, no black, no off-white. Faces as in the studio's open-call carousels: Hanken Grotesk + Instrument Serif italic for one phrase. No fee anywhere.</p>
+
+<h2>Reference analysis</h2>
+<table>
+<tr><th>Ref</th><th>Device</th><th>Structure</th><th>Type move</th><th>Colour move</th><th>Makes the viewer</th><th>ATH translation</th><th>Dropped, and why</th></tr>
+<tr><td>1, 2 Roasters</td><td>Spec label over a giant word</td><td>Label carries every fact as LABEL: VALUE rows</td><td>Mono caps rows, numbered header "001 /"</td><td>One flat coloured label on a neutral page</td><td>Read the facts like a product</td><td>Cover: a level Petrol panel over the painting carries masthead, OPEN CALL FOR ARTISTS, 4th anniversary. Slide 8: a level Pink spec panel, Burgundy caps labels + values</td><td>Tilt (never), mono face (Hanken caps tracked instead), periwinkle (Petrol/Pink)</td></tr>
+<tr><td>2 Roasters</td><td>Checkbox options</td><td>■ / □ list in a column</td><td>Small caps beside squares</td><td>Ink only</td><td>See yes/no at a glance</td><td>Slide 10: filled Pink squares = welcome, an empty square = AI-generated work, not eligible</td><td>Vertical text column</td></tr>
+<tr><td>3 Lola Lab</td><td>Serif index with superscripts</td><td>Items run on, joined by slashes</td><td>Display serif, tiny superscript numbers</td><td>Ink on one flat ground</td><td>Read the whole offer as one line</td><td>Slide 4: the four ways into the theme as an Instrument Serif index, Pink superscripts ¹–⁴; slide 5 repeats the numbers over the artworks</td><td>Centred setting, paper texture, "( … )" footer</td></tr>
+<tr><td>4 Fiverr</td><td>Sans sentence, one serif italic word</td><td>Big left-set sentences, footer row</td><td>Grotesk + one italic word</td><td>Dark text on a pale ground</td><td>Feel spoken to</td><td>Slides 3, 6, 7, 10: Hanken sentence with one Instrument Serif italic phrase in Petrol or Pink</td><td>Several italics per slide, underlines</td></tr>
+<tr><td>5 Givers</td><td>Big statement on flat colour, contrast word</td><td>Statement top-left, empty middle, small paragraph bottom</td><td>Big headline + one contrasting italic word</td><td>Flat green ground, light type</td><td>Feel the idea before the details</td><td>Slide 4 on Petrol: "The Art of Starting Again" with Again in Pink italic, her sentence bottom-left</td><td>Script face</td></tr>
+</table>
+
+<div class="tok" style="margin-top:22px">
+<div><b>Colour</b><div class="sw" style="margin-top:8px"><span style="background:#025054;color:#fff">Petrol base</span><span style="background:#fff;color:#1C1310;box-shadow:inset 0 0 0 1px #ddd">White</span><span style="background:#FAD2E1;color:#6A0620">Pink</span><span style="background:#6A0620;color:#FAD2E1">Burgundy</span><span style="background:#1C1310;color:#fff">Ink (small text)</span></div>Petrol carries the cover panel and every statement slide; White carries the art; Pink is the keyword pill, the italic phrase on Petrol and one panel (slide 8). Burgundy only on Pink or as small labels, never a headline on White.</div>
+<div><b>Type</b><br>Cover headline Hanken 700 caps 86 px. Big figures Hanken 600, 300–470 px, −6%. Slide headlines Hanken 500, 60–76 px, −3.5%. One Instrument Serif italic phrase per slide. Index Instrument Serif 62 px. Supporting 30–34 px. Corners 21 px caps +16%, 72 px from the sides, 56 px from top/bottom. Credits 20 px.</div>
+<div><b>Rhythm</b><br>1 art · 2 number · 3 covers (art) · 4 theme (type) · 5 four ways (art) · 6 quote + art · 7 published artists (art) · 8 what you get (type) · 9 $500 + art · 10 who can apply (type) · 11 end with art. Never two type-only slides in a row. Slide 2 works as a cover.</div>
+</div>
+
+<h2>The carousel</h2>
+<div class="grid">
+
+<!-- 1 COVER -->
+<div class="cell"><p>1 · Cover: full-bleed painting + Petrol spec panel</p><div class="wrap"><section class="s" id="s1">
+  <img class="a" src="../../art/issue16/art-howis.jpg" alt="" style="left:-41px;top:-90px;width:1162px;height:1440px">
+  <img class="a" src="brand/monogram-ath-burgundy.svg" alt="AtH" style="right:66px;top:50px;width:104px;height:104px">
+  <div class="a" style="left:0;bottom:0;width:840px;height:556px;background:var(--P)">
+    <img class="a" src="brand/logo-magazine-white.svg" alt="Arts to Hearts Magazine" style="left:66px;top:40px;width:262px">
+    <p class="a cn pk" style="right:56px;top:86px">Issue 16</p>
+    <p class="a" style="left:70px;top:186px;font-size:86px;font-weight:700;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;color:#fff">Open call<br>for artists</p>
+    <p class="a is pk" style="left:72px;top:360px;font-size:78px;line-height:1">The 4th anniversary issue</p>
+    <p class="a cn" style="left:72px;bottom:56px;color:#fff">Link in bio · Comment “ISSUE16”</p>
+    <p class="a cn pk" style="right:56px;bottom:56px">Closes 27 Dec</p>
+  </div>
+</section></div></div>
+
+<!-- 2 THE NUMBER -->
+<div class="cell"><p>2 · The offer as a second cover: giant 100</p><div class="wrap"><section class="s pet" id="s2">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pk">Issue 16</p>
+  <p class="a pill" style="left:72px;top:150px;height:50px;padding:0 24px;background:var(--PK);color:var(--BU);font-size:22px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Open call for artists</p>
+  <p class="a" style="left:44px;top:236px;font-size:470px;font-weight:600;letter-spacing:-.065em;line-height:.85">100</p>
+  <p class="a h" style="left:72px;right:72px;top:676px;font-size:72px">artists in our <span class="is pk" style="font-size:1.16em">4th anniversary issue</span>, chosen by the jury.</p>
+  <p class="a h" style="left:72px;right:72px;top:930px;font-size:72px">One of them wins <span class="pk">$500</span>.</p>
+  <p class="a pill" style="left:72px;top:1106px;height:72px;padding:0 30px;background:var(--PK);color:var(--BU);font-size:30px">Comment <b style="font-weight:800;letter-spacing:.02em">ISSUE16</b> <span style="font-size:30px">→</span></p>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 3 FOUR YEARS / COVERS -->
+<div class="cell"><p>3 · Four years in print: the past covers</p><div class="wrap"><section class="s" id="s3">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pe">Issue 16</p>
+  <p class="a h" style="left:68px;right:40px;top:150px;font-size:100px;line-height:.98;letter-spacing:-.04em">Four years.<br>15 issues.<br>The <span class="is pe" style="font-size:1.18em">sixteenth</span> is open.</p>
+  <p class="a sub" style="left:72px;right:72px;top:496px;font-size:31px">More than a thousand artists published in Arts to Hearts Magazine.</p>
+  <div class="a" style="left:72px;right:72px;bottom:150px;display:flex;gap:14px;align-items:flex-end">
+    <div style="flex:1"><img class="fr wline" src="../../art/issue16/issue11.jpg" style="width:100%"><p class="cn bu" style="font-size:17px;margin-top:18px">Issue 11</p><p class="cr" style="font-size:22px;margin-top:8px;font-weight:600">Rachel Deacon</p></div>
+    <div style="flex:1"><img class="fr wline" src="../../art/issue16/issue12.jpg" style="width:100%"><p class="cn bu" style="font-size:17px;margin-top:18px">Issue 12</p><p class="cr" style="font-size:22px;margin-top:8px;font-weight:600">Celia Gallego</p></div>
+    <div style="flex:1"><img class="fr wline" src="../../art/issue16/issue13.jpg" style="width:100%"><p class="cn bu" style="font-size:17px;margin-top:18px">Issue 13</p><p class="cr" style="font-size:22px;margin-top:8px;font-weight:600">Troy Brooks</p></div>
+    <div style="flex:1"><img class="fr wline" src="../../art/issue16/issue14.jpg" style="width:100%"><p class="cn bu" style="font-size:17px;margin-top:18px">Issue 14</p><p class="cr" style="font-size:22px;margin-top:8px;font-weight:600">John Sloane</p></div>
+  </div>
+  <p class="a cn" style="left:72px;top:780px;font-size:19px;color:var(--G)">Past cover artists</p>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 4 THEME -->
+<div class="cell"><p>4 · The theme: statement + serif index</p><div class="wrap"><section class="s pet" id="s4">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pk">Issue 16</p>
+  <p class="a cn pk" style="left:72px;top:170px">The theme</p>
+  <p class="a h" style="left:68px;right:60px;top:222px;font-size:124px;line-height:.96;letter-spacing:-.04em">The Art of<br>Starting <span class="is pk" style="font-size:1.2em;letter-spacing:-.01em">Again</span></p>
+  <p class="a isr" style="left:72px;right:72px;top:600px;font-size:64px;line-height:1.16">A new chapter<span class="sup pk">01</span> / A place<span class="sup pk">02</span> /<br>A memory<span class="sup pk">03</span> / A change in perspective<span class="sup pk">04</span></p>
+  <p class="a sub" style="left:72px;width:800px;top:1060px;color:#fff">Issue 16 is about what comes after an ending. Show us what starting again looks like in your work.</p>
+  <p class="a cn pk" style="display:none">Any medium · Original work only · No AI</p>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 5 FOUR WAYS IN -->
+<div class="cell"><p>5 · Four ways in, one artwork each</p><div class="wrap"><section class="s" id="s5">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pe">Issue 16</p>
+  <!-- cells -->
+  <div class="a" style="left:72px;top:140px;width:452px">
+    <p class="h" style="font-size:34px">A new chapter<span class="sup pe">01</span></p>
+    <div class="box" style="position:relative;margin-top:16px;justify-content:flex-start;align-items:flex-start;--mh:400px"><img class="wline" src="../../art/issue16/th1.jpg"></div>
+    <p class="cr" style="margin-top:12px;color:var(--G)"><i class="is" style="font-size:23px;color:var(--INK)">Emergent</i> · Jonathan Gillingham</p></div>
+  <div class="a" style="left:556px;top:140px;width:452px">
+    <p class="h" style="font-size:34px">A place<span class="sup pe">02</span></p>
+    <div class="box" style="position:relative;margin-top:16px;justify-content:flex-start;align-items:flex-start;--mh:400px"><img src="../../art/issue16/th2.jpg"></div>
+    <p class="cr" style="margin-top:12px;color:var(--G)"><i class="is" style="font-size:23px;color:var(--INK)">Canoe Pass</i> · Shawna Koontz</p></div>
+  <div class="a" style="left:72px;top:672px;width:452px">
+    <p class="h" style="font-size:34px">A memory<span class="sup pe">03</span></p>
+    <div class="box" style="position:relative;margin-top:16px;justify-content:flex-start;align-items:flex-start;--mh:400px"><img src="../../art/issue16/th3.jpg"></div>
+    <p class="cr" style="margin-top:12px;color:var(--G)"><i class="is" style="font-size:23px;color:var(--INK)">Fragment of Memory No. 5</i> · Vita Mel</p></div>
+  <div class="a" style="left:556px;top:672px;width:452px">
+    <p class="h" style="font-size:34px">A change in perspective<span class="sup pe">04</span></p>
+    <div class="box" style="position:relative;margin-top:16px;justify-content:flex-start;align-items:flex-start;--mh:400px"><img src="../../art/issue16/th4.jpg"></div>
+    <p class="cr" style="margin-top:12px;color:var(--G)"><i class="is" style="font-size:23px;color:var(--INK)">The Space Between</i> · Mickey Hess</p></div>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 6 QUOTE -->
+<div class="cell"><p>6 · Her line + one artwork whole</p><div class="wrap"><section class="s pet" id="s6">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pk">Issue 16</p>
+  <p class="a h" style="left:72px;right:72px;top:150px;font-size:76px">There is no single way<br>to <span class="is pk" style="font-size:1.2em">begin again.</span></p>
+  <div class="box" style="left:72px;top:400px;width:600px;height:740px;justify-content:flex-start"><img src="../../art/issue16/art-lotito.jpg"></div>
+  <p class="a cr" style="left:72px;top:1160px;color:rgba(255,255,255,.72)"><i class="is" style="font-size:23px;color:#fff">Bloom, Anyway</i> · Debbee Lotito</p>
+  <div class="a" style="left:690px;right:72px;bottom:150px;font-size:30px;line-height:1.42;color:#fff">
+    <p style="padding:14px 0;border-top:1px solid rgba(250,210,225,.45)">Any medium.</p>
+    <p style="padding:14px 0;border-top:1px solid rgba(250,210,225,.45)">Work you already made is welcome.</p>
+    <p style="padding:14px 0;border-top:1px solid rgba(250,210,225,.45)">Original work only.</p></div>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 7 PUBLISHED ARTISTS -->
+<div class="cell"><p>7 · Proof: published in Issue 13</p><div class="wrap"><section class="s" id="s7">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pe">Issue 16</p>
+  <p class="a h" style="left:72px;right:72px;top:140px;font-size:72px">Published in <span class="is pe" style="font-size:1.18em">Issue 13</span></p>
+  <div class="a" style="left:72px;right:72px;top:290px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px;row-gap:46px">
+    <div><p class="cr" style="font-size:22px;font-weight:600">Nancy Boisvert</p><div class="box" style="position:relative;margin-top:12px;align-items:flex-start;justify-content:flex-start;--mh:330px"><img src="../../art/issue16/art-boisvert.jpg"></div><p class="is" style="font-size:24px;margin-top:10px;color:#5d5452">A Quiet Companion</p></div>
+    <div><p class="cr" style="font-size:22px;font-weight:600">Marjurye Furlan</p><div class="box" style="position:relative;margin-top:12px;align-items:flex-start;justify-content:flex-start;--mh:330px"><img src="../../art/issue16/art-furlan.jpg"></div><p class="is" style="font-size:24px;margin-top:10px;color:#5d5452">Joy in Full Bloom</p></div>
+    <div><p class="cr" style="font-size:22px;font-weight:600">Isabella Al-Sharif</p><div class="box" style="position:relative;margin-top:12px;align-items:flex-start;justify-content:flex-start;--mh:330px"><img src="../../art/issue16/art-alsharif.jpg"></div><p class="is" style="font-size:24px;margin-top:10px;color:#5d5452">Carry Me</p></div>
+    <div><p class="cr" style="font-size:22px;font-weight:600">Alyona Zavidina</p><div class="box" style="position:relative;margin-top:12px;align-items:flex-start;justify-content:flex-start;--mh:330px"><img src="../../art/issue16/art-zavidina.jpg"></div><p class="is" style="font-size:24px;margin-top:10px;color:#5d5452">Where We Sat</p></div>
+    <div><p class="cr" style="font-size:22px;font-weight:600">Sara Bailey</p><div class="box" style="position:relative;margin-top:12px;align-items:flex-start;justify-content:flex-start;--mh:330px"><img src="../../art/issue16/art-bailey.jpg"></div><p class="is" style="font-size:24px;margin-top:10px;color:#5d5452">Crybaby</p></div>
+    <div><p class="cr" style="font-size:22px;font-weight:600">Zahra Amini</p><div class="box" style="position:relative;margin-top:12px;align-items:flex-start;justify-content:flex-start;--mh:330px"><img class="wline" src="../../art/issue16/art-amini.jpg"></div><p class="is" style="font-size:24px;margin-top:10px;color:#5d5452">Waves Outside Home</p></div>
+  </div>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 8 WHAT YOU GET -->
+<div class="cell"><p>8 · What you get: Pink spec panel</p><div class="wrap"><section class="s pet" id="s8">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pk">Issue 16</p>
+  <p class="a h" style="left:72px;right:72px;top:150px;font-size:76px">Every selected artist <span class="is pk" style="font-size:1.18em">gets</span></p>
+  <div class="a" style="left:72px;right:72px;top:330px;height:860px;background:var(--PK);color:var(--BU);padding:44px 52px 30px;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:26px;border-bottom:2px solid var(--BU)"><p style="font-size:40px;font-weight:700;letter-spacing:-.01em">16 / If selected</p><p class="cn" style="font-size:19px">Arts to Hearts Magazine</p></div>
+    <div class="row" style="display:grid;grid-template-columns:250px 1fr;padding:34px 0;border-bottom:1px solid rgba(106,6,32,.25)"><p class="cn" style="font-size:20px;padding-top:14px">Feature</p><p style="font-size:48px;font-weight:600;line-height:1.08;letter-spacing:-.025em">Two pages in Issue 16<span style="display:block;font-size:30px;font-weight:400;margin-top:8px;letter-spacing:0">with your interview and biography</span></p></div>
+    <div class="row" style="display:grid;grid-template-columns:250px 1fr;padding:34px 0;border-bottom:1px solid rgba(106,6,32,.25)"><p class="cn" style="font-size:20px;padding-top:14px">Certificate</p><p style="font-size:48px;font-weight:600;line-height:1.08;letter-spacing:-.025em">An official certificate</p></div>
+    <div class="row" style="display:grid;grid-template-columns:250px 1fr;padding:34px 0;border-bottom:1px solid rgba(106,6,32,.25)"><p class="cn" style="font-size:20px;padding-top:14px">Distribution</p><p style="font-size:48px;font-weight:600;line-height:1.08;letter-spacing:-.025em">International<span style="display:block;font-size:30px;font-weight:400;margin-top:8px;letter-spacing:0">on Amazon and Barnes &amp; Noble</span></p></div>
+    <div class="row" style="display:grid;grid-template-columns:250px 1fr;padding:34px 0 20px"><p class="cn" style="font-size:20px;padding-top:14px">Promotion</p><p style="font-size:48px;font-weight:600;line-height:1.08;letter-spacing:-.025em">To 100,000+ subscribers</p></div>
+  </div>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 9 THE AWARD -->
+<div class="cell"><p>9 · Three artists receive more: $500</p><div class="wrap"><section class="s" id="s9">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pe">Issue 16</p>
+  <p class="a h" style="left:72px;right:72px;top:150px;font-size:72px">Three artists receive <span class="is pe" style="font-size:1.18em">more.</span></p>
+  <p class="a pe" style="left:52px;top:286px;font-size:330px;font-weight:600;letter-spacing:-.065em;line-height:.85">$500</p>
+  <div class="a" style="left:72px;width:440px;top:650px">
+    <p class="cn bu" style="font-size:20px">Winner</p>
+    <p style="font-size:36px;font-weight:500;line-height:1.25;letter-spacing:-.015em;margin-top:14px">$500 and official recognition in the Issue 16 announcement and campaign.</p>
+    <p class="cn bu" style="font-size:20px;margin-top:52px;padding-top:40px;border-top:1px solid rgba(28,19,16,.15)">Two runners-up</p>
+    <p style="font-size:36px;font-weight:500;line-height:1.25;letter-spacing:-.015em;margin-top:14px">Recognised in the Issue 16 campaign too.</p>
+  </div>
+  <div class="box" style="left:556px;top:640px;width:452px;height:500px;align-items:flex-start;justify-content:flex-end"><img src="../../art/issue16/m17.jpg"></div>
+  <p class="a cr" style="right:72px;top:1158px;text-align:right;color:var(--G)" id="s9cr"><i class="is" style="font-size:23px;color:var(--INK)">She Was Almost Made of Light</i><br>Nayirie Keuteklian</p>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 10 WHO CAN APPLY -->
+<div class="cell"><p>10 · Who can apply: checkboxes + dates</p><div class="wrap"><section class="s pet" id="s10">
+  <p class="a cn tl">Arts to Hearts Magazine</p><p class="a cn tr pk">Issue 16</p>
+  <p class="a h" style="left:72px;right:72px;top:150px;font-size:64px;line-height:1.06">Open to emerging and established artists of all genders, nationalities, backgrounds and <span class="is pk" style="font-size:1.18em">career stages.</span></p>
+  <div class="a" style="left:72px;right:72px;top:470px;font-size:38px;font-weight:500;letter-spacing:-.015em">
+    <p style="display:flex;gap:26px;align-items:center;padding:22px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="width:30px;height:30px;background:var(--PK);flex:none"></span>Any medium</p>
+    <p style="display:flex;gap:26px;align-items:center;padding:22px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="width:30px;height:30px;background:var(--PK);flex:none"></span>No publication or gallery history needed</p>
+    <p style="display:flex;gap:26px;align-items:center;padding:22px 0;border-top:1px solid rgba(255,255,255,.22)"><span style="width:30px;height:30px;background:var(--PK);flex:none"></span>Work you already made is welcome</p>
+    <p style="display:flex;gap:26px;align-items:center;padding:22px 0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.62)"><span style="width:30px;height:30px;border:3px solid var(--PK);flex:none;box-sizing:border-box"></span>AI-generated work is not eligible</p>
+  </div>
+  <div class="a" style="left:72px;right:72px;top:960px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+    <div><p class="pk" style="font-size:58px;font-weight:600;letter-spacing:-.04em;line-height:1">27 Dec</p><p style="font-size:24px;margin-top:12px;line-height:1.3">Submissions close</p></div>
+    <div><p class="pk" style="font-size:58px;font-weight:600;letter-spacing:-.04em;line-height:1">~3 weeks</p><p style="font-size:24px;margin-top:12px;line-height:1.3">Then the results</p></div>
+    <div><p class="pk" style="font-size:58px;font-weight:600;letter-spacing:-.04em;line-height:1">100</p><p style="font-size:24px;margin-top:12px;line-height:1.3">Places, chosen by the jury</p></div>
+  </div>
+  <p class="a cn bl">Link in bio · Comment “ISSUE16”</p><p class="a cn br">Closes 27 Dec</p>
+</section></div></div>
+
+<!-- 11 END -->
+<div class="cell"><p>11 · End card: framed artwork + keyword</p><div class="wrap"><section class="s pet" id="s11">
+  <img class="a" src="brand/monogram-ath-white.svg" alt="AtH" style="left:488px;top:48px;width:104px;height:104px">
+  <img class="a fr" src="../../art/issue16/m19.jpg" alt="" style="left:72px;top:196px;width:936px;height:697px">
+  <p class="a cr" style="left:72px;top:908px;color:rgba(255,255,255,.72)"><i class="is" style="font-size:23px;color:#fff">Me and Geoff at Remington Hot Springs</i> · Marshall Sharpe</p>
+  <p class="a" style="left:72px;right:72px;top:972px;text-align:center;font-size:40px;font-weight:500;letter-spacing:-.02em">Comment</p>
+  <p class="a pk" style="left:40px;right:40px;top:1030px;text-align:center;font-size:150px;font-weight:700;letter-spacing:-.04em;line-height:1">ISSUE16</p>
+  <p class="a" style="left:72px;right:72px;top:1180px;text-align:center;font-size:30px;line-height:1.4">and we’ll send you the link. Or apply via link in bio.</p>
+  <p class="a cn" style="left:0;right:0;bottom:56px;text-align:center">Closes 27 December</p>
+</section></div></div>
+
+</div>
+</div>
+<script>if(/full/.test(location.search))document.body.classList.add('full')</script>
+</body></html>

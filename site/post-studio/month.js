@@ -448,132 +448,151 @@ function magMigrate(){ if (state.style !== 'magazine' || (state.magSlides || 10)
   state.magSlides = 11; }
 
 function magLaunch(){
-  const C = state.colour, Tn = tint(C), S = [];
-  const label = String(state.editionLabel || '4th anniversary issue').trim(); const sp = label.indexOf(' ');
-  const big = sp > 0 ? label.slice(0, sp) : label, rest = sp > 0 ? label.slice(sp + 1) : '';
-  const bm = big.match(/^(\d+)(st|nd|rd|th)$/i);
-  const bigHtml = bm ? `${bm[1]}<span style="font-size:150px;letter-spacing:-.04em;vertical-align:top;line-height:1;position:relative;top:10px;margin-left:12px">${bm[2]}</span>` : esc(big);
-  const pa = PAST_ARTISTS(), ca = COVER_ARTISTS();
-  const coverCap = i => { const [n, e] = ca[i] || []; return n ? `<b style="font-weight:600">${esc(n)}</b> · <i class="ser">${esc(e || '')}</i>` : `<span class="gap">Cover artist</span>`; };
-  const cvBox = (i, style, pos) => cvImg(i) ? magArt('cv' + (i + 1), cvImg(i), style, pos) : `<div data-slot="cv${i + 1}" class="a ph" style="${style};font-size:18px">Magazine cover</div>`;
+  // Approved design v4 (Dec 2026, drafts/issue16-v4): one base colour (the call colour, Cobalt for Issue 16) with the brand:
+  // White pages for the art, Pink for the one italic phrase and the keyword, Rose for small labels on colour, Burgundy for small labels on White.
+  // Faces: Hanken Grotesk for facts, Instrument Serif ('IS') for the voice. ATH PROJECT monogram on every slide.
+  const C = state.colour || '#1E4FA3', PK = '#FAD2E1', RO = '#FFA1C2', BU = '#6A0620', W = '#FFFFFF', IK = '#1C1310', G = '#4b4341', S = [];
+  const kw = KW(), close = short(), ed = esc(state.edition || ''), issue = 'Issue ' + ed;
+  const mag = esc(state.bookName || state.series || 'Arts to Hearts Magazine');
+  const label = String(state.editionLabel || '4th anniversary issue').trim();
+  const ft = col => `<div class="a" style="left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;white-space:nowrap;color:${col}"><span>${CMODE() ? `Link in bio · Comment “${kw}”` : `${VERB} “${kw}”`}</span><span>Closes ${close}</span></div>`;
+  const rh = (col, mono) => `<p class="a" style="left:72px;top:64px;font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;white-space:nowrap;color:${col}">${mag} · ${issue}</p><img class="a" src="brand/monogram-${mono}.svg" alt="" style="right:72px;top:54px;width:64px;height:36px">`;
+  const cap = (t, col, extra) => `<p class="a" style="${extra};font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:${col}">${t}</p>`;
+  const hd = 'font-weight:500;letter-spacing:-.035em;line-height:1.04';
+  const it = (t, col, k) => `<span style="font-family:'IS',serif;font-style:italic;font-weight:400;letter-spacing:-.005em;font-size:${k || 1.18}em;color:${col}">${t}</span>`;
+  const pic = (key, src, style, size, pos) => src ? `<div data-slot="${key}" data-nolabel class="a img" style="${style};background-image:url(${src});background-size:${size || 'contain'};background-repeat:no-repeat;background-position:${pos || 'center'};border-radius:6px"></div>`
+    : `<div data-slot="${key}" class="a ph" style="${style};font-size:18px">Artwork</div>`;
+  const pa = PAST_ARTISTS(), ca = COVER_ARTISTS(), ta = lines(state.themeArts).map(l => l.split('|').map(x => x.trim()));
+  const kinds = KINDS().slice(0, 4).map(k => esc(k[0]));
+  const sup = n => `<span style="font-size:20px;font-weight:600;letter-spacing:.04em;vertical-align:top;position:relative;top:4px;margin-left:6px;color:${RO}">0${n}</span>`;
 
-  // 1 cover: artwork above, call-colour band, the anniversary across the seam.
-  // No credit shows on this cover. The hidden credit line keeps its place: text edits are saved by position, so removing it would move saved edits onto other lines
-  S.push({bg:C, html:`
-    <div data-slot="imgCover" data-nolabel class="a img" style="left:0;right:0;top:0;height:880px;background-image:url(${state.images.imgCover || ''});background-position:center 28%"></div>
-    <div class="a" style="left:0;right:0;top:0;height:160px;background:linear-gradient(180deg,rgba(20,14,12,.42),rgba(20,14,12,0))"></div>
-    <div class="a" style="left:0;right:0;top:880px;bottom:0;background:${C}"></div>
-    <p class="a cn" style="left:52px;top:48px;color:${WHITE}">Arts to Hearts Project</p><p class="a cn" style="right:52px;top:48px;color:${WHITE}">Issue ${esc(state.edition)}</p>
-    <p class="a cn" style="right:46px;top:150px;writing-mode:vertical-rl;white-space:nowrap;color:${WHITE};text-shadow:0 1px 8px rgba(0,0,0,.35)">${pick('Four years in print', 'Four years of artists', 'Four years in print')}</p>
-    ${state.credit ? `<p class="a" style="display:none">${esc(state.credit)}</p>` : ''}
-    <p class="a" style="left:30px;top:690px;font-size:430px;font-weight:600;letter-spacing:-.07em;line-height:.8;color:${WHITE}">${bigHtml}</p>
-    <p class="a scr" style="left:52px;top:1060px;width:470px;font-size:76px;line-height:.95;color:${Tn}">${esc(rest).replace(/ (\S+)$/, '<br>$1')}</p>
-    <p class="a lab" style="left:560px;top:930px;color:${Tn}">Open call</p>
-    <p class="a" style="left:560px;right:52px;top:972px;font-size:96px;font-weight:700;letter-spacing:-.01em;line-height:.9;text-transform:uppercase;color:${WHITE}">${esc(state.headline || 'Call for artists').replace(/ (\S+)$/, '<br>$1')}</p>
-    <p class="a sub" style="left:560px;right:40px;top:1158px;font-size:28px;line-height:1.3;color:${WHITE}">${esc(state.coverLine)}</p>
-    <p class="a cn" style="left:52px;bottom:48px;color:${WHITE}">${CMODE() ? `Link in bio · comment “${KW()}”` : `${VERB} “${KW()}”`}</p><p class="a cn" style="right:52px;bottom:48px;color:${WHITE}">Closes ${short()}</p>`});
+  // 1 cover: the painting full bleed, "Open call / for artists" as the masthead, Issue and the anniversary under it
+  const hdl = String(state.headline || 'Open call for artists').replace(/^call for artists$/i, 'Open call for artists');
+  const hm = hdl.match(/^(.*?)\s+(for artists)$/i) || [null, hdl, ''];
+  S.push({bg:'#0d0b0c', html:`
+    <div data-slot="imgCover" data-nolabel class="a img" style="inset:0;background-image:url(${state.images.imgCover || ''});background-size:cover;background-position:center 30%"></div>
+    <div class="a" style="left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(13,11,12,.55) 0%,rgba(13,11,12,.38) 50%,rgba(13,11,12,.12) 80%,rgba(13,11,12,0) 100%)"></div>
+    <div class="a" style="left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(13,11,12,0),rgba(13,11,12,.45))"></div>
+    <p class="a" style="left:72px;top:64px;font-size:20px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${W}">${mag}</p>
+    <img class="a" src="brand/monogram-white.svg" alt="" style="right:72px;top:52px;width:78px;height:44px">
+    <p class="a" style="left:64px;top:124px;font-size:212px;font-weight:600;letter-spacing:-.04em;line-height:.9;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${W};white-space:nowrap">${esc(hm[1])}</p>
+    <p class="a" style="left:72px;top:318px;font-family:'IS',serif;font-style:italic;font-size:124px;letter-spacing:-.005em;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${PK};white-space:nowrap">${esc(hm[2])}</p>
+    <div class="a" style="left:72px;width:460px;top:478px;height:1px;background:rgba(255,255,255,.45)"></div>
+    <p class="a" style="left:72px;top:504px;font-size:64px;font-weight:600;letter-spacing:-.025em;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${W}">${issue}</p>
+    <p class="a" style="left:72px;top:584px;font-size:34px;font-weight:500;letter-spacing:-.01em;line-height:1.2;text-shadow:0 2px 18px rgba(0,0,0,.45);color:${PK}">The ${esc(label)}</p>
+    ${ft(W)}`});
 
-  // 2 four years in print: the sixteenth is open
-  S.push({bg:CREAM, html:`${corners(INK, BURG, 'Four years')}
-    <p class="a R c" style="left:80px;right:80px;top:170px;font-size:84px;color:${INK}">Four years. ${esc(state.editions)} issues.<br>The <span style="color:${C};font-weight:600">${ordinal(state.edition)}</span> is open.</p>
-    ${[3, 1, 0].map((ci, j) => cvBox(ci, `left:${64 + j * 325}px;width:302px;top:440px;height:440px`, 'center bottom')).join('')}
-    ${[3, 1, 0].map((ci, j) => `<p class="a crd c" style="left:${64 + j * 325}px;width:302px;top:898px;font-size:19px;color:${INK}">${coverCap(ci)}</p>`).join('')}
-    <p class="a c sub" style="left:120px;right:120px;top:1040px;font-size:28px;opacity:.75;color:${INK}">${esc(state.published)} artists published in ${esc(state.bookName || state.series)}.</p>`});
+  // 2 the number
+  S.push({bg:C, html:`${rh(W, 'white')}
+    ${cap('Open call for artists', RO, 'left:72px;top:170px')}
+    <p class="a" style="left:50px;top:190px;font-family:'IS',serif;font-size:560px;line-height:1;letter-spacing:-.04em;color:${W}">${esc(state.selected)}</p>
+    <p class="a" style="left:72px;right:72px;top:760px;font-size:64px;${hd};color:${W}">artists in our ${it(esc(label.replace(/\s*issue$/i, '')) + ' issue,', PK, 1.16)} chosen by the jury.</p>
+    <p class="a" style="left:72px;right:72px;top:960px;font-size:64px;${hd};color:${W}">One of them wins <span style="color:${PK}">${esc(state.prize)}</span>.</p>
+    <p class="a" style="left:72px;top:1100px;height:76px;padding:0 34px;display:inline-flex;align-items:center;gap:16px;border-radius:999px;background:${PK};color:${BU};font-size:30px;font-weight:600;white-space:nowrap">Comment <b style="font-weight:800;letter-spacing:.02em">${kw}</b> <span>→</span></p>
+    ${ft(W)}`});
 
-  // 3 past cover artists: four covers, two by two
-  S.push({bg:INK, html:`${corners(WHITE, PEONY, 'On the cover')}
-    <p class="a R c" style="left:80px;right:80px;top:130px;font-size:80px;color:${WHITE}">Past cover artists</p>
-    <p class="a c sub" style="left:140px;right:140px;top:236px;font-size:28px;opacity:.75;color:${WHITE}">${pick('Their work became the face of the magazine.', 'Their art was chosen for the cover.', 'The artists behind our covers.')}</p>
-    ${[0, 1, 2, 3].map(i => { const x = i % 2 ? 560 : 90, y = i < 2 ? 320 : 790; return cvBox(i, `left:${x}px;width:430px;top:${y}px;height:400px`, 'center') + `<p class="a c" style="left:${x}px;width:430px;top:${y + 410}px;font-size:22px;color:${WHITE}">${coverCap(i)}</p>`; }).join('')}`});
+  // 3 four years: the back issues
+  const cvRow = (i, top) => { const [n, e] = ca[i] || []; return `${pic('cv' + (i + 1), cvImg(i), `left:632px;width:160px;top:${top}px;height:216px`, 'contain', 'center bottom')}
+    <p class="a" style="left:818px;top:${top + 140}px;font-size:16px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:${BU}">${esc(e || '')}</p>
+    <p class="a" style="left:818px;right:60px;top:${top + 166}px;font-size:26px;font-weight:600;letter-spacing:-.01em;color:${IK}">${esc(n || '')}</p>`; };
+  S.push({bg:W, html:`${rh(IK, 'burgundy')}
+    <p class="a" style="left:72px;right:72px;top:146px;font-size:76px;${hd};color:${IK}">Four years. ${esc(state.editions)} issues.<br>The ${it(ordinal(state.edition), C)} is open.</p>
+    <p class="a" style="left:72px;right:72px;top:332px;font-size:30px;line-height:1.42;color:${G}">${esc(state.published)} artists published in ${mag}.</p>
+    ${pic('cv1', cvImg(0), 'left:72px;top:420px;width:520px;height:696px', 'contain', 'left top')}
+    <p class="a" style="left:72px;top:1138px;font-size:16px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:${BU}">${esc((ca[0] || [])[1] || '')} · Cover artist</p>
+    <p class="a" style="left:72px;top:1166px;font-size:28px;font-weight:600;letter-spacing:-.01em;color:${IK}">${esc((ca[0] || [])[0] || '')}</p>
+    ${cvRow(1, 420)}${cvRow(2, 660)}${cvRow(3, 900)}
+    ${ft(IK)}`});
 
-  // 4 published artists: six from a past issue
-  S.push({bg:C, html:`${corners(WHITE, WHITE, 'From past issues')}
-    <p class="a R c" style="left:80px;right:80px;top:130px;font-size:80px;color:${WHITE}">Published artists</p>
-    <p class="a c sub" style="left:120px;right:120px;top:236px;font-size:28px;opacity:.85;color:${WHITE}">${pick('A few of the artists in our past issues.', 'Artists from our past issues.', 'Real artists. Real pages.')}</p>
-    ${[0, 1, 2, 3, 4, 5].map(i => { const [n, e] = pa[i] || []; const x = 56 + (i % 3) * 332, y = i < 3 ? 320 : 790; const u = paImg(i);
-      return (u ? magArt('pa' + (i + 1), u, `left:${x}px;width:304px;top:${y}px;height:350px`, 'center bottom') : `<div data-slot="pa${i + 1}" class="a ph" style="left:${x}px;width:304px;top:${y}px;height:350px;font-size:18px;color:${WHITE}">Their work</div>`)
-        + (n ? `<p class="a" style="left:${x}px;width:304px;top:${y + 362}px;text-align:center;font-size:23px;font-weight:600;line-height:1.2;color:${WHITE}">${esc(n)}</p><p class="a" style="left:${x}px;width:304px;top:${y + 394}px;text-align:center;font-size:19px;line-height:1.3;opacity:.9;color:${WHITE}">${esc(noHandle(e))}</p>`
-          : `<p class="a" style="left:${x}px;width:304px;top:${y + 362}px;font-size:19px;color:${WHITE}"><span class="gap">Artist name</span></p>`); }).join('')}`});
+  // 4 the theme: serif statement + index
+  const th = String(state.theme || '').trim(), tw = th.split(' ');
+  const thHead = tw.length > 2 ? `${esc(tw.slice(0, -2).join(' '))}<br>${esc(tw[tw.length - 2])} ${it(esc(tw[tw.length - 1]), PK, 1)}` : esc(th);
+  S.push({bg:C, html:`${rh(W, 'white')}
+    ${cap('The theme', RO, 'left:72px;top:170px')}
+    <p class="a" style="left:66px;right:40px;top:214px;font-family:'IS',serif;font-size:168px;line-height:.9;letter-spacing:-.02em;color:${W}">${thHead}</p>
+    <p class="a" style="left:72px;right:72px;top:640px;font-size:46px;font-weight:500;line-height:1.36;letter-spacing:-.02em;color:${W}">${kinds.map((k, i) => k + sup(i + 1)).join('<br>')}</p>
+    <div class="a" style="left:72px;right:72px;top:1020px;height:1px;background:rgba(255,255,255,.28)"></div>
+    <p class="a" style="left:72px;width:820px;top:1050px;font-size:32px;line-height:1.42;color:${W}">${esc(state.themeIntro || state.themeLine || '')}</p>
+    ${ft(W)}`});
 
-  // 5 the theme in focus: the theme as the headline, what it means, four ways into it with an artwork each
-  const kinds = KINDS().slice(0, 4), ta = lines(state.themeArts).map(l => l.split('|').map(x => x.trim()));
-  const th = String(state.theme || '').trim(), tw = th.split(' '), cut = tw.length > 2 ? 2 : 1;
-  const thHead = tw.length > 2 ? `${esc(tw.slice(0, tw.length - cut).join(' '))}<br><span class="scr" style="font-size:1.32em;letter-spacing:-.01em;line-height:.9;color:${C}">${esc(tw.slice(-cut).join(' '))}</span>` : esc(th);
-  S.push({bg:CREAM, html:`${corners(INK, BURG, 'The theme')}
-    <p class="a lab" style="left:80px;top:150px;color:${C}">The theme of Issue ${esc(state.edition)}</p>
-    <p class="a R" style="left:76px;right:60px;top:196px;font-size:118px;line-height:.98;color:${INK}">${thHead}</p>
-    <p class="a sub" style="left:80px;right:110px;top:490px;font-size:31px;color:${INK}">${esc(state.themeIntro || state.themeLine || '')}</p>
-    ${[0, 1, 2, 3].map(i => { const x = 64 + i * 244, u = state.images['th' + (i + 1)], [tt, ar] = ta[i] || [];
-      return `<div class="a" style="left:${x}px;width:220px;top:680px;display:flex;flex-direction:column;color:${INK}">`
-        + (u ? `<div data-slot="th${i + 1}" data-nolabel class="img" style="position:relative;width:220px;height:380px;background-image:url(${u});background-size:contain;background-position:center bottom"></div>` : `<div data-slot="th${i + 1}" class="ph" style="width:220px;height:380px;font-size:16px">Artwork</div>`)
-        + `<p style="margin-top:16px;font-size:23px;font-weight:600;line-height:1.15">${esc((kinds[i] || [])[0] || '')}</p>`
-        + (tt ? `<p style="margin-top:6px;font-size:16px;line-height:1.3;opacity:.7"><i class="ser">${esc(tt)}</i> by ${esc(ar || '')}</p>` : '') + `</div>`; }).join('')}`});
+  // 5 her line + one painting whole
+  const [tc0, tc1] = String(state.themeCredit || '').split(/\s+by\s+/);
+  const q = String(state.quote || '').trim(), qm = q.match(/^(.*\S)\s+(\S+\s+\S+[.!?]?)$/) || [null, q, ''];
+  S.push({bg:W, html:`${rh(IK, 'burgundy')}
+    <p class="a" style="left:72px;right:72px;top:146px;font-size:72px;${hd};color:${IK}">${esc(qm[1])} <span style="white-space:nowrap">${it(esc(qm[2]), C)}</span></p>
+    ${pic('imgTheme', state.images.imgTheme, 'left:72px;top:350px;width:630px;height:840px', 'contain', 'left top')}
+    <p class="a" style="left:736px;right:72px;top:350px;font-family:'IS',serif;font-style:italic;font-size:40px;line-height:1.1;color:${IK}">${esc(tc0 || '')}</p>
+    <p class="a" style="left:736px;right:72px;top:404px;font-size:24px;color:${G}">${esc((tc1 || '').replace(/\s*@\S+/g, ''))}</p>
+    <div class="a" style="left:736px;right:72px;bottom:160px;font-size:26px;line-height:1.35;color:${G}">
+      <p style="padding:16px 0;border-top:1px solid rgba(28,19,16,.14)">Any medium</p>
+      <p style="padding:16px 0;border-top:1px solid rgba(28,19,16,.14)">Original work, including work you already made</p>
+      <p style="padding:16px 0 0;border-top:1px solid rgba(28,19,16,.14)">No AI-generated work</p></div>
+    ${ft(IK)}`});
 
-  // 6 the theme
-  S.push({bg:C, html:`${corners(WHITE, WHITE, 'The theme')}
-    <p class="a ser" style="left:52px;top:120px;width:600px;font-size:60px;line-height:1.08;letter-spacing:-.015em;color:${WHITE}">${esc(state.quote)}</p>
-    ${magArt('imgTheme', state.images.imgTheme, 'left:240px;right:240px;top:330px;height:700px', 'center').replace('data-slot="imgTheme"', 'data-slot="imgTheme" data-nolabel')}
-    ${state.themeCredit ? `<p class="a" style="display:none">${esc(state.themeCredit)}</p>` : ''}
-    <p class="a lab" style="left:52px;top:1110px;color:${WHITE}">${esc(state.theme)}</p>
-    <p class="a sub" style="left:52px;right:52px;top:1150px;font-size:28px;color:${WHITE}">${esc(state.submit)}</p>`});
+  // 6 four ways in, one artwork each
+  const way = (i, x, w, top, h) => { const [t, a] = ta[i] || []; return `<p class="a" style="left:${x}px;width:${w + 40}px;top:${top}px;font-size:32px;${hd};white-space:nowrap;color:${W}">${kinds[i] || ''}${sup(i + 1)}</p>
+    ${pic('th' + (i + 1), state.images['th' + (i + 1)], `left:${x}px;width:${w}px;top:${top + 50}px;height:${h}px`, 'contain', 'left top')}
+    <p class="a" style="left:${x}px;width:${w}px;top:${top + 62 + h}px;font-size:20px;line-height:1.35;color:rgba(255,255,255,.7)">${t ? `<i style="font-family:'IS';font-size:24px;color:${W}">${esc(t)}</i> · ${esc(a || '')}` : ''}</p>`; };
+  S.push({bg:C, html:`${rh(W, 'white')}
+    ${way(0, 72, 520, 150, 347)}${way(2, 72, 520, 660, 372)}${way(1, 632, 376, 150, 444)}${way(3, 632, 376, 750, 360)}
+    ${ft(W)}`});
 
-  // 6 what you receive: one sentence, the gifts picked out
-  const k = t => `<span style="font-weight:600;color:${Tn}">${t}</span>`;
+  // 7 published artists: names above, titles below, no handles
+  S.push({bg:W, html:`${rh(IK, 'burgundy')}
+    <p class="a" style="left:72px;right:72px;top:140px;font-size:68px;${hd};color:${IK}">Published in ${it(esc(PAST()[0] || 'past issues'), C)}</p>
+    ${[0, 1, 2, 3, 4, 5].map(i => { const [n, e] = pa[i] || []; const x = 72 + (i % 3) * 320, y = i < 3 ? 262 : 742;
+      return `<p class="a" style="left:${x}px;width:296px;top:${y}px;font-size:22px;font-weight:600;letter-spacing:-.005em;color:${IK}">${esc(n || '')}</p>
+      ${pic('pa' + (i + 1), paImg(i), `left:${x}px;width:296px;top:${y + 40}px;height:340px`, 'contain', 'left bottom')}
+      <p class="a" style="left:${x}px;width:296px;top:${y + 392}px;font-family:'IS',serif;font-style:italic;font-size:25px;color:${G}">${esc(noHandle(e || ''))}</p>`; }).join('')}
+    ${ft(IK)}`});
+
+  // 8 what every selected artist receives
   const ben = lines(state.benefits).slice(0, 4).map(l => l.split('|').map(x => x.trim()));
-  const said = ben.map(([t, d], i) => `${k(esc(i ? t : t.charAt(0).toLowerCase() + t.slice(1)).replace(/-/g, '&#8209;'))}${d ? ' ' + esc(d) : ''}.`).join(' ');
-  S.push({bg:C, html:`${corners(WHITE, WHITE, 'If selected')}
-    <p class="a R" style="left:52px;right:52px;top:140px;font-size:64px;line-height:1.08;color:${WHITE}">Every selected artist gets ${said}</p>
-    <div class="a" style="left:538px;top:860px;width:4px;height:150px;background:${WHITE}"></div>
-    <div class="a" style="left:525px;top:990px;width:30px;height:30px;border-right:4px solid ${WHITE};border-bottom:4px solid ${WHITE};transform:rotate(45deg)"></div>
-    <p class="a R c" style="left:52px;right:52px;top:1080px;font-size:56px;color:${WHITE}">${k('Apply now')}.</p>`});
+  const capOf = ['Feature', 'Certificate', 'Distribution', 'Promotion'];
+  S.push({bg:C, html:`${rh(W, 'white')}
+    <p class="a" style="left:72px;right:72px;top:146px;font-size:76px;${hd};color:${W}">Every selected artist ${it('receives', PK)}</p>
+    <div class="a" style="left:72px;right:72px;top:340px;color:${W}">${ben.map(([t, d], i) => `<div style="display:grid;grid-template-columns:270px 1fr;padding:54px 0 58px;border-top:1px solid rgba(255,255,255,.3)${i === ben.length - 1 ? ';border-bottom:1px solid rgba(255,255,255,.3)' : ''}">
+      <p style="font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:${RO};padding-top:16px">${capOf[i] || ''}</p>
+      <div><p style="font-size:52px;font-weight:500;letter-spacing:-.03em;line-height:1.05">${esc(t)}</p>${d ? `<p style="font-size:30px;margin-top:10px;color:${PK};line-height:1.3">${esc(d)}</p>` : ''}</div></div>`).join('')}</div>
+    ${ft(W)}`});
 
-  // 7 the award, on a framed page
-  S.push({bg:INK, html:`
-    <div class="a" style="left:52px;right:52px;top:52px;bottom:52px;background:${CREAM}"></div>
-    <p class="a cn" style="left:92px;top:88px;color:${INK}">Arts to Hearts Project</p>
-    <p class="a cn" style="right:80px;top:88px;writing-mode:vertical-rl;white-space:nowrap;color:${INK}">Issue ${esc(state.edition)} · ${esc(label)}</p>
-    ${cvBox(0, 'left:92px;top:150px;width:430px;height:570px', 'left top')}
-    <p class="a crd" style="left:92px;top:730px;width:430px;font-size:17px;color:${INK}">${coverCap(0)}</p>
-    <div class="a" style="left:570px;top:150px;right:140px;color:${INK}">
-      <p class="R" style="font-size:64px">${pick('Three artists receive more.', 'Three artists go further.', 'Three artists receive more.')}</p>
-      <p class="lab" style="margin-top:34px;color:${C}">Winner</p>
-      <p class="sub" style="font-size:28px;margin-top:8px">The cash award and ${esc(state.prizeExtra)}.</p>
-      <p class="lab" style="margin-top:28px;color:${C}">Two runners-up</p>
-      <p class="sub" style="font-size:28px;margin-top:8px">${esc(state.runners)}</p></div>
-    <p class="a" style="left:78px;top:800px;font-size:340px;font-weight:400;letter-spacing:-.07em;line-height:.85;color:${C}">${esc(state.prize)}</p>
-    <p class="a cn" style="left:92px;bottom:88px;color:${BURG}">${CMODE() ? `Link in bio · comment “${KW()}”` : `${VERB} “${KW()}”`}</p><p class="a cn" style="right:92px;bottom:88px;color:${INK}">Closes ${short()}</p>`});
+  // 9 three artists receive more
+  const [awT, awA] = String(state.awardCredit || '').split('|').map(x => (x || '').trim());
+  S.push({bg:W, html:`${rh(IK, 'burgundy')}
+    <p class="a" style="left:72px;right:72px;top:146px;font-size:72px;${hd};color:${IK}">Three artists receive ${it('more.', C)}</p>
+    <p class="a" style="left:56px;top:262px;font-family:'IS',serif;font-size:320px;line-height:1;letter-spacing:-.03em;color:${C}">${esc(state.prize)}</p>
+    <div class="a" style="left:72px;width:440px;top:660px;color:${IK}">
+      <p style="font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:${BU}">Winner</p>
+      <p style="font-size:34px;font-weight:500;line-height:1.28;letter-spacing:-.015em;margin-top:16px">${esc(state.prize)} and ${esc(state.prizeExtra)}.</p>
+      <div style="height:1px;background:rgba(28,19,16,.14);margin:40px 0"></div>
+      <p style="font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:${BU}">Two runners-up</p>
+      <p style="font-size:34px;font-weight:500;line-height:1.28;letter-spacing:-.015em;margin-top:16px">${esc(state.runners)}</p></div>
+    ${pic('mgAward', state.images.mgAward, 'right:72px;top:620px;width:450px;height:526px', 'contain', 'right bottom')}
+    <p class="a" style="right:72px;top:1162px;text-align:right;font-size:20px;line-height:1.35;color:#857C7A">${awT ? `<i style="font-family:'IS';font-size:24px;color:${IK}">${esc(awT)}</i> · ${esc(awA || '')}` : ''}</p>
+    ${ft(IK)}`});
 
-  // 8 the places and the dates
-  const n = Math.min(Math.max(parseInt(state.selected, 10) || 100, 20), 120);
-  S.push({bg:INK, html:`${corners(WHITE, PEONY, 'Selection')}
-    <p class="a R c" style="left:80px;right:80px;top:200px;font-size:80px;color:${WHITE}">${esc(state.selected)} places, chosen by ${state.jury ? esc(state.jury) : 'the jury'}.</p>
-    <div class="a" style="left:150px;right:150px;top:500px;display:grid;grid-template-columns:repeat(20,1fr);gap:10px">${Array.from({length: n}, (_, i) => `<span style="aspect-ratio:1;border-radius:50%;${i === n - 1 ? `background:${C}` : 'border:2px solid rgba(255,255,255,.35)'}"></span>`).join('')}</div>
-    <p class="a ser" style="right:150px;top:${500 + Math.ceil(n / 20) * 50}px;font-size:30px;color:${C}">← yours?</p>
-    <div class="a" style="left:80px;right:80px;top:900px;display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid rgba(255,255,255,.25);color:${WHITE}">
-      <div style="padding:30px 20px 0 0"><p class="R" style="font-size:64px">${short()}</p><p class="sub" style="font-size:26px;margin-top:8px;opacity:.8">Submissions close</p></div>
-      <div style="padding:30px 20px 0 28px;border-left:2px solid rgba(255,255,255,.25)"><p class="R" style="font-size:64px">3 weeks</p><p class="sub" style="font-size:26px;margin-top:8px;opacity:.8">Then results</p></div>
-      <div style="display:none;padding:30px 0 0 28px;border-left:2px solid rgba(255,255,255,.25)"><p class="R" style="font-size:64px">${esc(state.fee || '')}</p><p class="sub" style="font-size:26px;margin-top:8px;opacity:.8">To enter one artwork</p></div></div>`});
+  // 10 who can apply
+  const lv = String(state.levels || '').trim().replace(/\.$/, ''), lm = lv.match(/^(.*\S)\s+(\S+\s+\S+)$/) || [null, lv, ''];
+  const box = (t, no) => `<p style="display:flex;gap:28px;align-items:center;padding:24px 0;border-top:1px solid rgba(255,255,255,.28)${no ? ';border-bottom:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.7)' : ''}"><span style="width:28px;height:28px;flex:none;${no ? `border:3px solid ${PK}` : `background:${PK}`}"></span>${t}</p>`;
+  const dt = (b, s) => `<p><b style="display:block;font-family:'IS';font-weight:400;font-size:92px;line-height:1;letter-spacing:-.02em;color:${PK}">${b}</b><span style="display:block;font-size:24px;margin-top:10px;line-height:1.3">${s}</span></p>`;
+  S.push({bg:C, html:`${rh(W, 'white')}
+    <p class="a" style="left:72px;right:72px;top:146px;font-size:62px;${hd};line-height:1.1;color:${W}">Open to ${esc(lm[1].replace(/^./, c => c.toLowerCase()))} ${it(esc(lm[2]) + '.', PK)}</p>
+    <div class="a" style="left:72px;right:72px;top:500px;font-size:36px;font-weight:500;letter-spacing:-.015em;color:${W}">${box('Any medium')}${box('No publication or gallery history needed')}${box('Work you already made is welcome')}${box('AI-generated work is not eligible', 1)}</div>
+    <div class="a" style="left:72px;right:72px;top:1000px;display:grid;grid-template-columns:280px 380px 1fr;color:${W}">${dt(close, 'Submissions close')}${dt('~3 weeks', 'From the close to the results')}${dt(esc(state.selected), 'Places, chosen by the jury')}</div>
+    ${ft(W)}`});
 
-  // 9 who can apply
-  S.push({bg:CREAM, html:`${corners(INK, BURG, 'Who can apply')}
-    <p class="a R c" style="left:80px;right:80px;top:370px;font-size:100px;line-height:1.12;color:${INK}">${pick('Your work deserves<br>the ', 'It is time for<br>your ', 'Step into<br>the ')}<span style="display:inline-block;background:${INK};color:${CREAM};border-radius:999px;padding:0 .28em .06em;line-height:1.05">spotlight.</span></p>
-    <p class="a c sub" style="left:130px;right:130px;top:720px;color:${INK}">${esc(state.levels)}</p>
-    <p class="a c sub" style="left:150px;right:150px;top:910px;font-size:26px;opacity:.75;color:${INK}">${esc(state.elig)}</p>`});
+  // 11 end card
+  const [enT, enA] = String(state.endCredit || '').split('|').map(x => (x || '').trim());
+  S.push({bg:C, html:`
+    <img class="a" src="brand/monogram-white.svg" alt="" style="left:500px;top:52px;width:80px;height:45px">
+    ${pic('mgEnd', state.images.mgEnd, 'left:72px;top:150px;width:936px;height:697px', 'contain', 'center')}
+    <p class="a" style="left:72px;top:862px;font-size:20px;line-height:1.35;color:rgba(255,255,255,.7)">${enT ? `<i style="font-family:'IS';font-size:24px;color:${W}">${esc(enT)}</i> · ${esc(enA || '')}` : ''}</p>
+    <p class="a" style="left:72px;right:72px;top:944px;text-align:center;font-size:36px;font-weight:500;letter-spacing:-.02em;color:${W}">${CMODE() ? 'Comment' : esc(VERB === 'COMMENT' ? 'Comment' : 'DM')}</p>
+    <p class="a" style="left:40px;right:40px;top:996px;text-align:center;font-size:160px;font-weight:700;letter-spacing:-.045em;line-height:1;color:${PK}">${kw}</p>
+    <p class="a" style="left:72px;right:72px;top:1170px;text-align:center;font-size:30px;line-height:1.4;color:${W}">and we’ll send you the link. Or apply via link in bio.</p>
+    <p class="a" style="left:0;right:0;bottom:56px;text-align:center;font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:${RO}">Closes ${esc(dateLong())}</p>`});
 
-  // 10 end card
-  const covers = [3, 2, 1, 0].map(i => cvImg(i)).filter(Boolean).map(u => `<img src="${u}" alt="" style="height:230px;display:block;box-shadow:0 18px 30px -16px rgba(0,0,0,.45)">`).join('');
-  S.push({bg:C, html:`${corners(WHITE, WHITE, 'Submissions open')}
-    <img class="a" src="brand/monogram-white.svg" alt="" style="left:508px;top:110px;width:64px">
-    <p class="a H c" style="left:60px;right:60px;top:220px;font-size:108px;color:${WHITE}">${pick('Take your place<br>in ', 'Be in<br>', 'Your page in<br>')}Issue ${esc(state.edition)}.</p>
-    <div class="a" style="left:60px;right:60px;top:480px;height:250px;display:flex;align-items:flex-end;justify-content:center;gap:16px">${covers}</div>
-    <p class="a c" style="left:0;right:0;top:746px;font-family:'ATH Serif',serif;font-style:italic;font-size:19px;opacity:.85;color:${WHITE}">Past issues of ${esc(state.bookName || state.series)}</p>
-    <div class="a" style="left:110px;right:110px;top:880px;height:124px;border-radius:999px;background:${CREAM};color:${BURG};display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 56px">
-      <span style="font-size:44px;font-weight:700;letter-spacing:-.02em">${ctaBtn()}</span>
-      <span style="width:88px;height:88px;border-radius:50%;background:${BURG};color:${CREAM};display:inline-flex;align-items:center;justify-content:center"><svg width="36" height="16" viewBox="0 0 46 20"><path d="M2 10h40M33 2l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-    <p class="a c" style="left:0;right:0;top:1050px;font-size:28px;opacity:.9;color:${WHITE}">${ctaSub()}</p>
-    <p class="a c" style="left:0;right:0;top:1100px;font-size:26px;opacity:.75;color:${WHITE}">artstoheartsproject.com</p>`});
-
-  const titles = ['cover','four-years','cover-artists','published-artists','theme-in-focus','the-theme','what-you-receive','the-award','selection','who-can-apply','apply'];
+  const titles = ['cover','the-number','four-years','the-theme','her-line','four-ways-in','published-artists','what-you-receive','the-award','who-can-apply','apply'];
   return S.map((x, i) => ({...x, title: titles[i]}));
 }
 
@@ -950,7 +969,7 @@ ${tags}`},
 // Optional single graphics: not in the schedule, use them on any day as extra posts.
 function singlePosts(){ const name = GE(), sel = esc(state.selected); return [
  {left:26, title:'Get published', kind:'Single', slides:() => [T.hook({ground:'cream', img2: state.images.imgBooks || null, imgLabel:'Real photo needed<br>The books together', size:84, tr:'The collection', head:`Get published in the ${name}.`, sub:`${sel} places in a juried hardcover book.`})],
-  caption:() => `Get published in the ${N()}.\n\nJoin ${state.published} artists already in print across ${state.editions} editions of the ${S()}. ${SEL()} places, juried.\n\n${kwLine()}\n${closeLn()}\n\n${tags}`},
+  caption:() => `Get published in the ${N()}.\n\nJoin ${manyArtists(state.published)} artists already in print across ${state.editions} editions of the ${S()}. ${SEL()} places, juried.\n\n${kwLine()}\n${closeLn()}\n\n${tags}`},
  {left:20, title:'At a glance', kind:'Single', slides:() => [T.brief()], caption:() => `${theN()} open call, at a glance.\n\n${kwLine()}\n${closeLn()}\n\n${tags}`},
  {left:16, title:'The theme', kind:'Single', slides:() => [T.themeRecap()], caption:() => `${themeTag()}${KINDS().slice(0,4).map(k => k[0]).join(', ')}.\n\n${kwLine()}\n${closeLn()}\n\n${tags}`},
  ...[[14, '2', 'weeks left'], [10, '10', 'days left'], [5, '5', 'days left'], [3, '3', 'days left'], [1, '24', 'hours left']].map(([left, big, unit]) => ({left, title:`${big} ${unit}`, kind:'Single · countdown', slides:() => [T.count({img:ART[left % 5], pos:'center 30%', big, unit})],
