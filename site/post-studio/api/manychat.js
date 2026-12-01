@@ -11,7 +11,7 @@
 // Keywords come from: live calls in the Call manager (calls/calls.json, field "keyword" + "link"),
 // the studio's own list (manychat/keywords.json, written by the ManyChat tab later), and BUILTIN below.
 // No store writes on a comment: "one DM per person per keyword" is kept with a ManyChat tag ig:<KEYWORD>.
-import { readJSON } from './_store.js';
+import { readJSON, writeJSON, backupDaily } from './_store.js';
 
 const MC = 'https://api.manychat.com/fb/';
 const SIGN = '— the Arts to Hearts team';
@@ -54,6 +54,28 @@ const LIB = {
   thanks: ['Thank you, you are in. ' + SIGN, 'Lovely, we have added you. ' + SIGN, 'Done. Watch your inbox. ' + SIGN],
 };
 const pick = a => a[Math.floor(Math.random() * a.length)];
+// The owner can rewrite the library in the ManyChat tab (manychat/library.json); it replaces the defaults above part by part.
+let LIBX = {lib: LIB, at: 0};
+async function lib() {
+  if (Date.now() - LIBX.at < 60000) return LIBX.lib;
+  let saved = null; try { saved = await readJSON('manychat/library.json'); } catch {}
+  const L = JSON.parse(JSON.stringify(LIB));
+  if (saved && saved.lib) for (const [part, v] of Object.entries(saved.lib)) { if (!(part in L)) continue;
+    if (Array.isArray(L[part])) { if (Array.isArray(v) && v.filter(Boolean).length) L[part] = v.filter(Boolean); }
+    else if (v && typeof v === 'object') for (const [t, x] of Object.entries(v)) { if (!(t in L[part])) continue; if (Array.isArray(L[part][t]) ? Array.isArray(x) && x.filter(Boolean).length : typeof x === 'string' && x.trim()) L[part][t] = Array.isArray(x) ? x.filter(Boolean) : x; } }
+  LIBX = {lib: L, at: Date.now(), saved: !!saved}; return L;
+}
+// Counts per day and keyword, kept in memory and saved at most every 10 minutes per warm function (keeps store operations low).
+const STATS = {buf: {}, last: 0};
+function count(kw, what) { const d = new Date().toISOString().slice(0, 10); const b = STATS.buf[d] = STATS.buf[d] || {}; const k = b[kw] = b[kw] || {}; k[what] = (k[what] || 0) + 1; }
+async function flush(force) {
+  if (!Object.keys(STATS.buf).length || (!force && Date.now() - STATS.last < 600000)) return; STATS.last = Date.now();
+  const buf = STATS.buf; STATS.buf = {};
+  try { const all = (await readJSON('manychat/stats.json')) || {days: {}};
+    for (const [d, kws] of Object.entries(buf)) { const day = all.days[d] = all.days[d] || {}; for (const [k, v] of Object.entries(kws)) { const t = day[k] = day[k] || {}; for (const [w, n] of Object.entries(v)) t[w] = (t[w] || 0) + n; } }
+    const keep = Object.keys(all.days).sort().slice(-120); all.days = Object.fromEntries(keep.map(d => [d, all.days[d]])); all.at = new Date().toISOString();
+    await writeJSON('manychat/stats.json', all); } catch { /* counts are best effort */ }
+}
 const fill = (t, v) => t.replace(/\{first\}/g, v.first).replace(/\{name\}/g, v.name);
 
 function utm(url, keyword, campaign) {
@@ -61,21 +83,23 @@ function utm(url, keyword, campaign) {
 }
 const norm = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
+let EXTRA_RETIRED = [];
 async function registry() {
-  const out = {...BUILTIN};
+  const out = Object.fromEntries(Object.entries(BUILTIN).map(([k, v]) => [k, {...v, src: 'built in'}]));
   try {
     const c = await readJSON('calls/calls.json');
     for (const x of (c && c.calls) || []) { const f = x.f || {}; const k = norm(f.keyword); if (!k || x.archived || !(f.link || x.link)) continue;
-      const nm = [f.series, f.name].filter(Boolean).join(' ').trim() || x.id; out[k] = {topic: 'opencall', name: 'the ' + nm.replace(/^the\s+/i, ''), url: f.link || x.link, campaign: 'call-' + k.toLowerCase()}; }
+      const nm = [f.series, f.name].filter(Boolean).join(' ').trim() || x.id; out[k] = {topic: 'opencall', name: 'the ' + nm.replace(/^the\s+/i, ''), url: f.link || x.link, campaign: 'call-' + k.toLowerCase(), src: 'Call manager'}; }
   } catch {}
-  try { const m = await readJSON('manychat/keywords.json'); for (const [k, v] of Object.entries((m && m.keywords) || {})) if (v && v.url && v.active !== false) out[norm(k)] = v; } catch {}
+  try { const m = await readJSON('manychat/keywords.json'); EXTRA_RETIRED = ((m && m.retired) || []).map(norm);
+    for (const [k, v] of Object.entries((m && m.keywords) || {})) if (v && v.url && v.active !== false) out[norm(k)] = {...v, src: 'ManyChat tab'}; } catch {}
   return out;
 }
 // The keyword is a whole word in the comment ("issue16 please!" counts, "nice" does not).
 function findKeyword(comment, reg) {
   const words = String(comment || '').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
   for (const w of words) if (reg[w]) return {k: w, e: reg[w]};
-  for (const w of words) if (RETIRED.includes(w)) return {k: w, retired: true};
+  for (const w of words) if (RETIRED.includes(w) || EXTRA_RETIRED.includes(w)) return {k: w, retired: true};
   return null;
 }
 
@@ -91,13 +115,14 @@ const INTEREST = {opencall: 'interest:applicant', book: 'interest:reader', read:
 async function answerComment(b, dry) {
   // ManyChat sometimes leaves a variable unfilled ("{{...}}" or empty): then read the person's last message ourselves.
   if (!dry && b.contact_id && (!b.comment || /\{\{/.test(b.comment))) { const j = await mc('subscriber/getInfo?subscriber_id=' + encodeURIComponent(b.contact_id)); const d = j && j.data || {}; b.comment = d.last_input_text || d.last_text_input || ''; if (!b.first_name || /\{\{/.test(b.first_name)) b.first_name = d.first_name || ''; }
-  const reg = await registry(); const hit = findKeyword(b.comment, reg);
+  const LIB = await lib(); const reg = await registry(); const hit = findKeyword(b.comment, reg);
   const first = String(b.first_name || '').trim().split(/\s+/)[0] || 'there';
   if (!hit) return {ok: 'no'};
+  if (!dry) { count(hit.k, hit.retired ? 'old' : 'comments'); await flush(); }
   if (hit.retired) return {ok: 'yes', keyword: hit.k, reply: pick(LIB.reply), opener: fill(pick(LIB.retired), {first, name: ''}), button: LIB.button[0], link: utm(NEWSLETTER, hit.k, 'retired'), link_text: pick(LIB.linktext.newsletter) + '\n\n' + SIGN, email_ask: LIB.emailask.newsletter};
   const e = hit.e, topic = LIB.opener[e.topic] ? e.topic : 'read', tagName = 'ig:' + hit.k;
-  if (!dry && await tagged(b.contact_id, tagName)) return {ok: 'no', keyword: hit.k, why: 'already sent'};
-  if (!dry) { await tag(b.contact_id, tagName); if (INTEREST[topic]) await tag(b.contact_id, INTEREST[topic]); }
+  if (!dry && await tagged(b.contact_id, tagName)) { count(hit.k, 'repeat'); return {ok: 'no', keyword: hit.k, why: 'already sent'}; }
+  if (!dry) { count(hit.k, 'dms'); await tag(b.contact_id, tagName); if (INTEREST[topic]) await tag(b.contact_id, INTEREST[topic]); }
   const v = {first, name: e.name || 'this'};
   return {ok: 'yes', keyword: hit.k, reply: pick(LIB.reply), opener: fill(pick(LIB.opener[topic]), v), button: LIB.button[0],
     link: utm(e.url, hit.k, e.campaign), link_text: pick(LIB.linktext[topic]) + '\n\n' + SIGN, email_ask: LIB.emailask[topic]};
@@ -127,12 +152,13 @@ async function setupSegments() {
 }
 
 async function answerEmail(b) {
+  const LIB = await lib();
   const email = String(b.email || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return {ok: 'no', thanks: 'That does not look like an email address. Could you send it again?'};
   const reg = await registry(), e = reg[norm(b.keyword)], topic = (e && e.topic) || 'newsletter';
   const ids = await segIds(), seg = (SEG_FOR[topic] || ['newsletter']).map(k => ids[SEG[k]]).filter(Boolean);
   const r = await fd('subscribers', {email, ...(seg.length ? {segment_ids: seg} : {})});
-  await tag(b.contact_id, 'email:captured');
+  await tag(b.contact_id, 'email:captured'); count(norm(b.keyword) || 'NONE', r.status && r.status < 300 ? 'emails' : 'emailfail'); await flush();
   return {ok: r.status && r.status < 300 ? 'yes' : 'no', thanks: pick(LIB.thanks)};
 }
 
@@ -146,9 +172,50 @@ async function setupFields() {
   return {fields: out};
 }
 
+// ---------- the ManyChat tab ----------
+const ownerOk = pin => !!process.env.OWNER_PIN && String(pin || '').trim() === String(process.env.OWNER_PIN).trim();
+async function admin() {
+  const [reg, L, stats, kwf, fields, ga] = await Promise.all([registry(), lib(), readJSON('manychat/stats.json').catch(() => null), readJSON('manychat/keywords.json').catch(() => null), mc('page/getCustomFields'), readJSON('review/ga.json').catch(() => null)]);
+  const have = new Set(((fields && fields.data) || []).map(f => f.name));
+  // keywords in recent captions on @artstoheartsproject that no longer lead anywhere
+  let posts = []; try { const pg = await readJSON('review/pages.json'); const main = ((pg && pg.pages) || []).find(p => p.username === 'artstoheartsproject');
+    if (main) posts = (((await readJSON('review/page-' + main.id + '.json')) || {}).posts || []).filter(p => Date.now() - new Date(p.ts) < 45 * 864e5); } catch {}
+  const usage = {}; for (const p of posts) if (p.kw) (usage[p.kw] = usage[p.kw] || []).push({id: p.id, ts: p.ts, link: p.link, comments: (p.now || {}).comments, cap: String(p.caption || '').split('\n')[0].slice(0, 80)});
+  return {keywords: Object.entries(reg).map(([k, v]) => ({keyword: k, ...v, link: utm(v.url, k, v.campaign), posts: usage[k] || []})),
+    retired: [...RETIRED, ...EXTRA_RETIRED], studio: (kwf && kwf.keywords) || {}, unknown: Object.entries(usage).filter(([k]) => !reg[k]).map(([k, v]) => ({keyword: k, retired: RETIRED.includes(k) || EXTRA_RETIRED.includes(k), posts: v})),
+    library: L, librarySaved: !!LIBX.saved, stats: stats || {days: {}}, fields: FIELDS.map(f => ({field: f, ok: have.has(f)})), manychat: !!(fields && fields.status === 'success'),
+    ga: ga && ga.byKeyword ? Object.fromEntries(Object.entries(ga.byKeyword).filter(([k]) => !/^\d+$/.test(k))) : {}, owner: !!process.env.OWNER_PIN};
+}
+async function checkLinks() {
+  const reg = await registry(); const out = {};
+  await Promise.all(Object.entries(reg).map(async ([k, v]) => { try { const r = await fetch(v.url, {redirect: 'follow', signal: AbortSignal.timeout(9000), headers: {'User-Agent': 'Mozilla/5.0 (ath-post-studio link check)'}}); out[k] = r.status < 400 ? 'ok' : r.status === 403 || r.status === 429 ? 'unchecked' : 'broken ' + r.status; } catch { out[k] = 'unchecked'; } }));
+  return {links: out, at: new Date().toISOString()};
+}
+const OUR = /(^|\.)(artstoheartsproject\.com|substack\.com)$/i;
+async function saveKeyword(b) {
+  const k = norm(b.keyword); if (!k || k.length < 3 || k.length > 20) throw new Error('A keyword is 3 to 20 letters or numbers.');
+  let host = ''; try { host = new URL(b.url).hostname; } catch { throw new Error('The link is not a full web address.'); }
+  if (!OUR.test(host)) throw new Error('Links must go to our own sites (artstoheartsproject.com and its subdomains, or our Substack).');
+  const reg = await registry(); if (reg[k] && reg[k].src !== 'ManyChat tab') throw new Error(`${k} is already live from ${reg[k].src}. Pick another keyword.`);
+  if (RETIRED.includes(k)) throw new Error(`${k} was used on older posts. Pick a fresh keyword so the numbers stay clean.`);
+  const m = (await readJSON('manychat/keywords.json')) || {keywords: {}, retired: []};
+  m.keywords[k] = {topic: LIB.opener[b.topic] ? b.topic : 'read', name: String(b.name || '').slice(0, 120) || 'this', url: b.url, campaign: String(b.campaign || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60) || k.toLowerCase(), active: b.active !== false, added: (m.keywords[k] || {}).added || new Date().toISOString()};
+  m.retired = (m.retired || []).filter(x => x !== k);
+  await writeJSON('manychat/keywords.json', m); await backupDaily('manychat/keywords.json', m); return m;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   try {
+    if (req.method === 'GET' && req.query.admin === 'links') return res.status(200).json(await checkLinks());
+    if (req.method === 'GET' && req.query.admin) return res.status(200).json(await admin());
+    if (req.method === 'POST') { const a = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+      if (a.admin === 'keyword') { try { return res.status(200).json(await saveKeyword(a)); } catch (e) { return res.status(400).json({error: e.message}); } }
+      if (a.admin === 'retire') { const k = norm(a.keyword); const m = (await readJSON('manychat/keywords.json')) || {keywords: {}, retired: []};
+        delete m.keywords[k]; if (a.retire !== false) m.retired = [...new Set([...(m.retired || []), k])]; await writeJSON('manychat/keywords.json', m); return res.status(200).json(m); }
+      if (a.admin === 'library') { if (!ownerOk(a.pin)) return res.status(403).json({error: 'Only the owner approves the message library.'});
+        await writeJSON('manychat/library.json', {lib: a.lib || {}, approved: new Date().toISOString()}); LIBX.at = 0; return res.status(200).json({ok: true, library: await lib()}); }
+      if (a.admin === 'flush') { await flush(true); return res.status(200).json({ok: true}); } }
     if (req.method === 'GET' && req.query.setup === 'fields') return res.status(200).json(await setupFields());
     if (req.method === 'GET' && req.query.setup === 'segments') return res.status(200).json(await setupSegments());
     if (req.method === 'GET') { if (!req.query.test) return res.status(200).json({ready: true, keywords: Object.keys(await registry())});

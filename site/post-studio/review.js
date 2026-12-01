@@ -9,7 +9,7 @@ const RV_AUD = ['Artists', 'Collectors', 'Readers', 'Art lovers'];
 const RV_GOALS = ['Reach', 'Open-call submissions', 'Book sales', 'Email sign-ups', 'DMs', 'Website traffic'];
 const RV_COLS = [['reach', 'Reach'], ['likes', 'Likes'], ['comments', 'Comments'], ['saves', 'Saves'], ['shares', 'Shares'], ['follows', 'Follows']];
 const rvEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const rvN = v => typeof v === 'number' ? (v >= 10000 ? (v / 1000).toFixed(v >= 100000 ? 0 : 1) + 'K' : v.toLocaleString('en-GB')) : '–';
+const rvN = v => typeof v === 'number' ? (v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : v >= 10000 ? (v / 1000).toFixed(v >= 100000 ? 0 : 1) + 'K' : v.toLocaleString('en-GB')) : '–';
 const rvPin = () => { try { return localStorage.getItem('athOwnerPin') || ''; } catch { return ''; } };
 const rvWho = () => { try { return localStorage.getItem('athReviewName') || ''; } catch { return ''; } };
 const rvBest = p => p.d7 || p.now || {};
@@ -202,4 +202,4 @@ async function rvOwnerLogin(){
   const pin = prompt('Owner PIN (only the owner approves playbook rules):'); if (!pin) return;
   try { const j = await rvApi({action: 'owner', pin}); if (!j.ok) { alert('That PIN is not right.'); return; } localStorage.setItem('athOwnerPin', pin); rvSay('Signed in as the owner on this browser.'); rvDraw(); } catch (e) { alert(e.message); }
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && RV.open && document.body.dataset.seg === 'review') { RV.open = ''; rvDraw(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && RV.open && document.body.dataset.seg === 'growth' && GR.sub === 'review') { RV.open = ''; rvDraw(); } });

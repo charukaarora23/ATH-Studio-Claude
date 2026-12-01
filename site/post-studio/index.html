@@ -144,8 +144,9 @@ img.bk-cv{width:100%;object-fit:contain;background:#FAD2E1}.bk-a img{width:100%;
 @media(max-width:640px){.bk-head{flex-direction:column}.bk-row{grid-template-columns:1fr}}
 
 /* Review tab (growth engine): its own full-width page */
-body[data-seg=review] .app{display:none}body:not([data-seg=review]) #review{display:none}
-#review{font-family:var(--sans,'Hanken Grotesk',sans-serif);color:#1C1310;background:#FBF7F5;min-height:calc(100vh - 56px)}
+body[data-seg=growth] .app{display:none}body:not([data-seg=growth]) #growth{display:none}
+#growth [hidden]{display:none!important}
+#growth{font-family:var(--sans,'Hanken Grotesk',sans-serif);color:#1C1310;background:#FBF7F5;min-height:calc(100vh - 56px)}
 .rv-wrap{max-width:1280px;margin:0 auto;padding:24px 24px 80px}.rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .rv-head h1{font-size:28px;margin:0 0 4px}.rv-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rv-ctl select,.rv-filters select,.rv-filters input,.rv-add input,.rv-add textarea,.rv-tags select,.rv-rule textarea{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #d9c9c4;border-radius:10px;background:#fff;color:#1C1310}
 .rv-btn{font-weight:600;font-size:14px;font-family:inherit;padding:9px 16px;border-radius:999px;border:0;background:#6A0620;color:#fff;cursor:pointer}.rv-btn:disabled{opacity:.55;cursor:default}
@@ -175,11 +176,37 @@ body[data-seg=review] .app{display:none}body:not([data-seg=review]) #review{disp
 .rv-rule textarea{width:100%;box-sizing:border-box;font-weight:600}.rv-rtext-ro{font-weight:600;margin:0 0 4px}.rv-rule p{margin:6px 0}.rv-ract{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.rv-sw{display:flex;gap:6px;align-items:center;font-size:14px}
 .rv-evs{display:flex;gap:6px;flex-wrap:wrap}.rv-ev{border:0;padding:0;background:#f1e9e6;border-radius:8px;overflow:hidden;cursor:pointer;width:56px;position:relative}.rv-ev img{width:56px;height:70px;object-fit:cover;display:block}.rv-ev span{position:absolute;bottom:0;left:0;right:0;background:rgba(28,19,16,.7);color:#fff;font-size:10px}
 .rv-report{background:#fff;border:1px solid #eee2de;border-radius:14px;padding:16px 18px}.rv-report h3{font-size:16px;margin:0 0 8px}.rv-report p{line-height:1.5}
+
+/* Growth sub-tabs: Plan, Review, Pages, Formats, ManyChat */
+.g-nav{position:sticky;top:56px;z-index:40;display:flex;gap:2px;align-items:center;padding:0 24px;background:#fff;border-bottom:1px solid #eee2de;overflow-x:auto}
+.g-nav button{font-family:inherit;font-weight:600;font-size:14px;background:none;border:0;padding:12px 14px;border-bottom:3px solid transparent;color:#6b5a55;cursor:pointer;white-space:nowrap}.g-nav button[aria-current=page]{color:#1C1310;border-bottom-color:#6A0620}
+.g-status{margin-left:auto;font-size:13px;color:#6A0620;white-space:nowrap;padding-left:12px}
+.g-table{overflow-x:auto;background:#fff;border:1px solid #eee2de;border-radius:14px}.g-table table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:900px}.g-table th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#6b5a55;text-align:left;padding:10px;border-bottom:1px solid #eee2de;white-space:nowrap}
+.g-table td{padding:10px;border-bottom:1px solid #f3ebe8;vertical-align:top}.g-table tr:last-child td{border-bottom:0}.g-table .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.g-table tbody tr[data-gpage]{cursor:pointer}.g-table tbody tr[data-gpage]:hover td{background:#FBF7F5}
+.g-table em{font-style:normal;font-size:11px;display:block}.g-pg{display:flex;gap:10px;align-items:center;min-width:190px}.g-pg img,.g-pg span{width:38px;height:38px;border-radius:50%;background:#f1e9e6;flex:none;object-fit:cover}.g-pg a{display:block;font-size:12px;color:#6A0620}
+.g-pur{max-width:300px;font-size:13px;line-height:1.4}.g-ok{color:#1f6b3a;font-weight:600;font-size:12.5px}.g-bad{color:#9b1c1c;font-weight:600}
+.g-form{display:flex;flex-direction:column;gap:10px;margin:12px 0}.g-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#6b5a55}.g-form input,.g-form textarea,.g-form select,.g-row input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #d9c9c4;border-radius:10px;background:#fff;color:#1C1310}
+.g-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g-row{display:flex;gap:10px;flex-wrap:wrap}.g-row input{flex:1;min-width:220px}.g-h3{font-size:14px;margin:18px 0 6px}
+.g-bars div{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin-bottom:5px}.g-bars i{display:block;height:8px;background:#FFA1C2;border-radius:4px}.g-bars b{text-align:right;font-weight:500}
+.g-tops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.g-tops a{display:flex;flex-direction:column;gap:3px;color:#1C1310;text-decoration:none;font-size:12.5px}.g-tops img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f1e9e6;border-radius:8px}.g-tops small{color:#6b5a55}
+.g-fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.g-fcard{background:#fff;border:1px solid #eee2de;border-radius:14px;overflow:hidden;cursor:pointer}.g-fcard:hover{box-shadow:0 4px 18px rgba(28,19,16,.1)}
+.g-fshots{display:flex;gap:2px;height:150px;background:#FAD2E1;align-items:center;justify-content:center;color:#6A0620;font-weight:600}.g-fshots img{flex:1;min-width:0;height:100%;object-fit:cover}.g-fbody{padding:12px 14px}.g-fbody h3{margin:8px 0 4px;font-size:17px}.g-fbody p{margin:6px 0;line-height:1.4}
+.g-pill{font-size:11.5px;border-radius:99px;padding:2px 9px;background:#f1e9e6;color:#6b5a55;white-space:nowrap}.g-approved,.g-built{background:#dff3e6;color:#1f6b3a}.g-idea,.g-proposed{background:#FAD2E1;color:#6A0620}.g-made{background:#e5ecf8;color:#2b4f86}.g-posted{background:#1C1310;color:#fff}.g-dropped,.g-retired{background:#eee;color:#888}.g-kw{background:#6A0620;color:#fff;font-weight:600}
+.g-shots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.g-shots span{position:relative}.g-shots img{width:80px;height:100px;object-fit:cover;border-radius:6px}.g-shots button{position:absolute;top:2px;right:2px;border:0;background:#fff;border-radius:50%;width:20px;height:20px;cursor:pointer}
+.g-brief textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:10px 12px;border:1px solid #d9c9c4;border-radius:12px;margin-top:6px}.g-approve{background:#1f6b3a}
+.g-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.g-target{font-size:18px!important;line-height:1.25}.g-goals p{margin:6px 0 0}
+.g-two{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}.g-two p,.g-two li{font-size:14px;line-height:1.5}
+.g-day h3{font-size:15px;margin:18px 0 8px;color:#6A0620}.g-slot{background:#fff;border:1px solid #eee2de;border-left:4px solid #FFA1C2;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}.g-slot:hover{box-shadow:0 4px 18px rgba(28,19,16,.08)}
+.g-s-approved{border-left-color:#1f6b3a}.g-s-made{border-left-color:#2b4f86}.g-s-posted{border-left-color:#1C1310}.g-s-dropped{opacity:.55}
+.g-slot-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.g-hook{font-weight:600;font-size:15.5px;margin:8px 0 4px;line-height:1.35}.g-slot p{margin:4px 0}
+.g-dm{max-width:420px;background:#fff;border:1px solid #eee2de;border-radius:16px;padding:14px;margin-top:10px}.g-bub{background:#f1e9e6;border-radius:16px;padding:9px 13px;margin:4px 0 10px;font-size:14px}.g-btn{border:1px solid #6A0620;color:#6A0620;border-radius:10px;text-align:center;padding:7px;margin:-4px 0 10px;font-weight:600;font-size:14px}
+.g-lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.g-lib label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#6b5a55;margin-bottom:8px}.g-lib textarea{font:inherit;font-size:13px;padding:8px;border:1px solid #d9c9c4;border-radius:10px;resize:vertical}
+@media (max-width:900px){.g-lib,.g-two,.g-row3{grid-template-columns:1fr}.g-nav{padding:0 8px}}
 @media (max-width:700px){.rv-wrap{padding:16px}.rv-cols{grid-template-columns:1fr}.rv-filters input{min-width:0;flex:1}.rv-panel{padding:16px}}
 </style>
 </head><body>
 
-<header class="segbar"><b>ATH Studio</b><nav id="seg" aria-label="Sections"><button type="button" data-seg="calls">Open calls</button><button type="button" data-seg="interviews">Artist interviews</button><button type="button" data-seg="editorial">ATH Editorial</button><button type="button" data-seg="heartlist">The Heart List</button><button type="button" data-seg="books">Books</button><button type="button" data-seg="fund">Creative Fund</button><button type="button" data-seg="tools">Artist tools</button><button type="button" data-seg="review">Review</button></nav></header>
+<header class="segbar"><b>ATH Studio</b><nav id="seg" aria-label="Sections"><button type="button" data-seg="calls">Open calls</button><button type="button" data-seg="interviews">Artist interviews</button><button type="button" data-seg="editorial">ATH Editorial</button><button type="button" data-seg="heartlist">The Heart List</button><button type="button" data-seg="books">Books</button><button type="button" data-seg="fund">Creative Fund</button><button type="button" data-seg="tools">Artist tools</button><button type="button" data-seg="growth">Growth</button></nav></header>
 <div class="app">
 <aside id="books" class="drawer" aria-label="Books"></aside><aside id="fund" class="drawer" aria-label="Creative Fund"></aside><aside id="tools" class="drawer" aria-label="Artist tools"></aside>
 <aside>
@@ -318,7 +345,7 @@ body[data-seg=review] .app{display:none}body:not([data-seg=review]) #review{disp
   <div id="out"></div>
 </main>
 </div>
-<section id="review" aria-label="Review"></section>
+<section id="growth" aria-label="Growth"><nav id="gnav" class="g-nav" aria-label="Growth"></nav><div id="gplan"></div><div id="review" hidden></div><div id="gpages" hidden></div><div id="gformats" hidden></div><div id="gmc" hidden></div></section>
 <div id="stage" aria-hidden="true"></div>
 
 <script src="month.js"></script>
@@ -1201,7 +1228,7 @@ function setSeg(seg){ document.body.dataset.seg = seg; document.querySelectorAll
   try { localStorage.setItem('athSeg', seg); } catch {}
   if (seg === 'interviews' || seg === 'editorial' || seg === 'heartlist') { IVK = seg === 'editorial' ? 'editorial' : seg === 'heartlist' ? 'heartlist' : 'interview'; IVSEL = selOf(IVK); $('ptype').value = 'interview'; renderIvSide(); }
   else if ($('ptype').value === 'interview') { let pt = null; try { pt = localStorage.getItem('athLastPtype'); } catch {} $('ptype').value = pt && pt !== 'interview' && [...$('ptype').options].some(o => o.value === pt) ? pt : 'calendar'; }
-  if (seg === 'review') { reviewRender(); window.scrollTo({top: 0}); return; }
+  if (seg === 'growth') { growthRender(); window.scrollTo({top: 0}); return; }
   if (seg === 'tools') { toolsRender(); render(); window.scrollTo({top: 0}); return; }
   if (seg === 'fund') { fundRender(); render(); window.scrollTo({top: 0}); return; }
   if (seg === 'books') { booksRender(); render(); window.scrollTo({top: 0}); return; }
@@ -1707,7 +1734,7 @@ $('ptype').onchange = () => { try { localStorage.setItem('athLastPtype', $('ptyp
   fillForm(); buildPtype(); let pt = null; try { pt = localStorage.getItem('athLastPtype'); } catch {}
   $('ptype').value = pt && [...$('ptype').options].some(o => o.value === pt) ? pt : '0';
   if (pt === 'interview') $('ptype').value = 'calendar';
-  sizePreviews(); await document.fonts.ready; let seg = 'calls'; try { seg = localStorage.getItem('athSeg') || 'calls'; } catch {} if (!document.querySelector('#seg [data-seg="' + seg + '"]')) seg = 'calls'; setSeg(seg); if (had) status('Welcome back. Your edits are restored.'); })();
+  sizePreviews(); await document.fonts.ready; let seg = 'calls'; try { seg = localStorage.getItem('athSeg') || 'calls'; } catch {} if (seg === 'review') seg = 'growth'; if (!document.querySelector('#seg [data-seg="' + seg + '"]')) seg = 'calls'; setSeg(seg); if (had) status('Welcome back. Your edits are restored.'); })();
 </script>
 <script src="calls.js"></script>
 <script src="campaign.js"></script>
@@ -1717,6 +1744,7 @@ $('ptype').onchange = () => { try { localStorage.setItem('athLastPtype', $('ptyp
 <script src="tools-slides.js"></script>
 <script src="tools.js"></script>
 <script src="review.js"></script>
+<script src="growth.js"></script>
 <script src="interview.js"></script>
 <script src="editorial.js"></script>
 <script src="heartlist.js"></script>
