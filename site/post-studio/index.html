@@ -145,9 +145,9 @@ img.bk-cv{width:100%;object-fit:contain;background:#FAD2E1}.bk-a img{width:100%;
 </style>
 </head><body>
 
-<header class="segbar"><b>ATH Studio</b><nav id="seg" aria-label="Sections"><button type="button" data-seg="calls">Open calls</button><button type="button" data-seg="interviews">Artist interviews</button><button type="button" data-seg="editorial">ATH Editorial</button><button type="button" data-seg="heartlist">The Heart List</button><button type="button" data-seg="books">Books</button><button type="button" data-seg="fund">Creative Fund</button><button type="button" data-seg="tools">Artist tools</button><button type="button" data-seg="arthist">Art history</button></nav></header>
+<header class="segbar"><b>ATH Studio</b><nav id="seg" aria-label="Sections"><button type="button" data-seg="calls">Open calls</button><button type="button" data-seg="interviews">Artist interviews</button><button type="button" data-seg="editorial">ATH Editorial</button><button type="button" data-seg="heartlist">The Heart List</button><button type="button" data-seg="books">Books</button><button type="button" data-seg="fund">Creative Fund</button><button type="button" data-seg="tools">Artist tools</button></nav></header>
 <div class="app">
-<aside id="books" class="drawer" aria-label="Books"></aside><aside id="fund" class="drawer" aria-label="Creative Fund"></aside><aside id="tools" class="drawer" aria-label="Artist tools"></aside><aside id="arthist" class="drawer" aria-label="Art history"></aside>
+<aside id="books" class="drawer" aria-label="Books"></aside><aside id="fund" class="drawer" aria-label="Creative Fund"></aside><aside id="tools" class="drawer" aria-label="Artist tools"></aside>
 <aside>
   <h1>ATH Post Studio</h1>
   <p class="sub">Fill in one open call and the launch carousel renders on the right in ATH colours plus the call’s own colour. Dashed boxes mark details still to supply.</p>
@@ -1165,7 +1165,6 @@ function setSeg(seg){ document.body.dataset.seg = seg; document.querySelectorAll
   try { localStorage.setItem('athSeg', seg); } catch {}
   if (seg === 'interviews' || seg === 'editorial' || seg === 'heartlist') { IVK = seg === 'editorial' ? 'editorial' : seg === 'heartlist' ? 'heartlist' : 'interview'; IVSEL = selOf(IVK); $('ptype').value = 'interview'; renderIvSide(); }
   else if ($('ptype').value === 'interview') { let pt = null; try { pt = localStorage.getItem('athLastPtype'); } catch {} $('ptype').value = pt && pt !== 'interview' && [...$('ptype').options].some(o => o.value === pt) ? pt : 'calendar'; }
-  if (seg === 'arthist') { arthistRender(); render(); window.scrollTo({top: 0}); return; }
   if (seg === 'tools') { toolsRender(); render(); window.scrollTo({top: 0}); return; }
   if (seg === 'fund') { fundRender(); render(); window.scrollTo({top: 0}); return; }
   if (seg === 'books') { booksRender(); render(); window.scrollTo({top: 0}); return; }
@@ -1479,8 +1478,7 @@ function render(){
   const seg0 = document.body.dataset.seg || 'calls'; const base = (seg0 === 'arthist' ? 'ath-art-history' : seg0 !== 'calls' && $('ptype').value === 'interview' && SECTIONS[IVK] ? 'ath-' + SECTIONS[IVK].title : (state.name || 'call')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g, '');
   const pick = $('ptype').value || '0';
   const groups = [];
-  if (seg0 === 'arthist') { if (typeof AHVIEW !== 'undefined' && AHVIEW) arthistGroups().forEach(g => groups.push(g)); }
-  else if (seg0 === 'tools') { if (typeof TOOLSVIEW !== 'undefined' && TOOLSVIEW) toolsGroups().forEach(g => groups.push(g)); }
+  if (seg0 === 'tools') { if (typeof TOOLSVIEW !== 'undefined' && TOOLSVIEW) toolsGroups().forEach(g => groups.push(g)); }
   else if (seg0 === 'fund') { if (typeof FUNDVIEW !== 'undefined' && FUNDVIEW) fundGroups().forEach(g => groups.push(g)); }
   else if (seg0 === 'books') { if (typeof BOOKVIEW !== 'undefined' && BOOKVIEW) bookGroups().forEach(g => groups.push(g)); }
   else if (pick === 'daily') { if (!dLoaded) loadDaily(); const p = DPOSTS[DSEL]; const cat = p && DCAT[p.cat];
@@ -1667,7 +1665,7 @@ $('ptype').onchange = () => { try { localStorage.setItem('athLastPtype', $('ptyp
   fillForm(); buildPtype(); let pt = null; try { pt = localStorage.getItem('athLastPtype'); } catch {}
   $('ptype').value = pt && [...$('ptype').options].some(o => o.value === pt) ? pt : '0';
   if (pt === 'interview') $('ptype').value = 'calendar';
-  sizePreviews(); await document.fonts.ready; let seg = 'calls'; try { seg = localStorage.getItem('athSeg') || 'calls'; } catch {} setSeg(seg); if (had) status('Welcome back. Your edits are restored.'); })();
+  sizePreviews(); await document.fonts.ready; let seg = 'calls'; try { seg = localStorage.getItem('athSeg') || 'calls'; } catch {} if (!document.querySelector('#seg [data-seg="' + seg + '"]')) seg = 'calls'; setSeg(seg); if (had) status('Welcome back. Your edits are restored.'); })();
 </script>
 <script src="calls.js"></script>
 <script src="campaign.js"></script>
@@ -1676,7 +1674,6 @@ $('ptype').onchange = () => { try { localStorage.setItem('athLastPtype', $('ptyp
 <script src="fund.js"></script>
 <script src="tools-slides.js"></script>
 <script src="tools.js"></script>
-<script src="arthist.js"></script>
 <script src="interview.js"></script>
 <script src="editorial.js"></script>
 <script src="heartlist.js"></script>
