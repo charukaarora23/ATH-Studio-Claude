@@ -179,6 +179,25 @@ const FDT = {
       <p class="a" style="left:64px;width:560px;top:960px;${BASK};font-size:36px;line-height:1.36;color:${HL.white}">${fdEm(o.sub || '', HL.rose)}</p>
       ${fdPol(x, {x: 840, y: 1090, w: 260, h: 280, r: 4, slot: o.slot, fs: 15, minW: 250})}
       ${fdFoot(HL.white, HL.white, HL.burg)}`}; },
+  /* the launch statement: one line in Inter Tight with a Baskerville italic phrase, the work hung in a row, the facts in a strip */
+  state(o){ const dk = o.ground === 'burg'; const ink = dk ? HL.white : HL.ink, em = dk ? HL.rose : HL.burg, soft = dk ? 'rgba(255,255,255,.72)' : 'rgba(28,19,16,.6)', rule = dk ? 'rgba(250,210,225,.35)' : 'rgba(28,19,16,.16)';
+    const it = t => esc(bkKeep(t)).replace(/\*\*(.+?)\*\*/g, `<span style="${BASK};font-style:italic;letter-spacing:-.01em;font-size:.94em;color:${em}">$1</span>`);
+    const works = (o.works || []).filter(Boolean); const one = works.length === 1; const zoneTop = o.zoneTop || 640, zoneH = o.zoneH || 400;
+    const gap = 36, maxW = one ? 420 : (940 - gap * (works.length - 1)) / Math.max(1, works.length);
+    const boxes = works.map((x, i) => { const u = bkPic((o.slot || 'fdst') + i, x.art); const n = fdNat(u); const b = bkFitBox(n, maxW, zoneH); return {x, u, i, W: n ? b.w : maxW, H: n ? b.h : zoneH}; });
+    const total = boxes.reduce((a, b) => a + b.W, 0) + gap * Math.max(0, boxes.length - 1); let cx = one ? (o.right ? 1080 - 70 - boxes[0].W : 540 - boxes[0].W / 2) : 540 - total / 2;
+    const hung = boxes.map(b => { const left = cx; cx += b.W + gap; const top = zoneTop + (zoneH - b.H);
+      return `${b.u ? `<div class="a img" data-slot="${(o.slot || 'fdst') + b.i}" style="left:${left}px;top:${top}px;width:${b.W}px;height:${b.H}px;background-image:url(${b.u});background-size:contain;background-repeat:no-repeat;background-position:center;box-shadow:0 14px 34px rgba(28,19,16,${dk ? .45 : .16})"></div>` : `<div class="a ph" data-slot="${(o.slot || 'fdst') + b.i}" style="left:${left}px;top:${top}px;width:${b.W}px;height:${b.H}px;background:${dk ? '#8A2740' : HL.pink};color:${dk ? HL.pink : HL.burg};font-size:18px">Artwork</div>`}
+        <p class="a" style="left:${left}px;width:${Math.max(b.W, 200)}px;top:${zoneTop + zoneH + 16}px;${T_REG};font-size:17px;line-height:1.3;color:${soft}">${esc(fdCred(b.x))}</p>`; }).join('');
+    const facts = (o.facts || []).map(f => `<div style="flex:1;padding-top:22px;border-top:1.5px solid ${rule}"><p style="${T_MED};font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:${em}">${esc(f[0])}</p><p style="${T_MED};font-size:36px;line-height:1.1;letter-spacing:-.02em;color:${ink};margin-top:10px">${esc(bkKeep(f[1]))}</p></div>`).join('');
+    return {bg: dk ? HL.burg : o.ground === 'pink' ? HL.pink : HL.white, html: `${fdBrand(dk ? HL.white : HL.burg)}${ivMono(dk ? 'white' : 'burgundy', 'right:52px;top:36px;width:112px;height:63px')}
+      <div class="a" style="left:60px;top:150px">${dk ? fdPill(30, HL.pink, HL.burg) : fdPill(30)}</div>
+      <p class="a" style="left:58px;width:${o.headW || 960}px;top:250px;${T_MED};font-size:${o.fs || 104}px;line-height:1.02;letter-spacing:-.045em;color:${ink}">${it(o.head)}</p>
+      ${o.sub ? `<p class="a" style="left:62px;width:${o.subW || 820}px;top:${o.subTop}px;${BASK};font-size:34px;line-height:1.4;color:${ink};opacity:.82">${fdEm(o.sub, em)}</p>` : ''}
+      ${hung}
+      ${facts ? `<div class="a" style="left:60px;right:60px;top:${o.factsTop || 1130}px;display:flex;gap:28px">${facts}</div>` : ''}
+      <p class="a" style="left:60px;bottom:48px;${T_REG};font-size:22px;color:${dk ? HL.pink : HL.burg};opacity:.85">@artstoheartsproject</p>
+      <p class="a" style="right:60px;bottom:48px;${T_MED};font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:${dk ? HL.pink : HL.burg}">Comment ${esc(o.kw || 'FUND')} &rarr;</p>`}; },
   /* the recap circle: the work around a title, labelled like files; folders for what is still to come */
   ring(o){ const items = o.items.slice(0, 6); const pos = [[290, 300], [790, 290], [860, 700], [780, 1070], [290, 1080], [210, 700]];
     const folderIc = (x, y, label) => `<div class="a" style="left:${x - 70}px;top:${y - 50}px;width:140px;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="position:relative;width:132px;height:96px"><div style="position:absolute;left:0;top:0;width:58px;height:22px;border-radius:8px 8px 0 0;background:#E98AAE"></div><div style="position:absolute;left:0;top:14px;width:132px;height:82px;border-radius:0 10px 10px 10px;background:${HL.rose}"></div></div><p style="${T_REG};font-size:20px;color:${HL.ink};white-space:nowrap">${esc(label)}</p></div>`;
@@ -200,7 +219,7 @@ function fdPool(r){ const out = [], seen = new Set(); const add = x => { if (x &
   fdRounds().filter(x => x.id <= r.id).reverse().forEach(x => (x.found || []).forEach(add)); return out; }
 
 /* cover pickers: the winner post and the launch post keep their own choice */
-const FD_LCOVERS = [['lwall', 'Statement'], ['lwall2', 'Statement · Pink'], ['lwall3', 'Statement · Burgundy'], ['lwall4', 'Statement · One work'], ['lwall5', 'Statement · Free to enter'], ['lcut', 'Cut out'], ['loffer', 'Offer'], ['lfold', 'Folder']];
+const FD_LCOVERS = [['lwall', 'What would you make'], ['lwall2', 'Free to submit · Pink'], ['lwall3', 'Funded · Burgundy'], ['lwall4', 'One work'], ['lwall5', 'The studio rent'], ['lcut', 'Cut out'], ['loffer', 'Offer'], ['lfold', 'Folder']];
 const fdWCover = (v, r) => ['cut', 'ring', 'wall'].find(k => k === v.cover) || ['cut', 'ring', 'wall'].find(k => k === r.cover) || 'cut';
 const fdLCover = (v, r) => FD_LCOVERS.map(c => c[0]).find(k => k === v.cover) || FD_LCOVERS.map(c => c[0]).find(k => k === r.lcover) || 'lwall';
 function fundGroups(){
@@ -216,14 +235,14 @@ function fundGroups(){
   const tags = '#ATHCreativeFund #artstoheartsproject #artistgrant #supportartists #artistsoninstagram';
   let S = [], cap = '', head = '';
   if (v.id === 'launch') { head = 'The fund is open'; const cov = P[0];
-    const lk = fdLCover(v, r); const cdl = `Applications close **${cl}**.`;
+    const lk = fdLCover(v, r); const cdl = `Applications close **${cl}**.`; const F3 = [['Entry', 'Free'], ['Grant', amt + ' USD'], ['Deadline', cl]];
     const LC = {lcut: () => FDT.cut({lines: [amt], white: true, pill: true, img: cov && cov.art, slot: 'fdcut', top: 330, sub: `**Submit for free** and win ${amt} USD for your art. One artist, every month.`, credit: cov && fdCred(cov)}),
       loffer: () => FDT.offer({amt, x: cov, slot: 'fdoffer', sub: `One artist, every month. No receipts, no reports. ${cdl}`}),
-      lwall: () => FDT.wall({words: `Submit for free. **Win ${amt} USD** for your art.`, mono: true, pill: true, fs: 118, works: pick(0, 3), pw: 290, ph: 380, spots: [{x: 230, y: 780, r: -4}, {x: 545, y: 730, r: 2}, {x: 860, y: 800, r: -2}], slot: 'fdlwall'}),
-      lwall2: () => FDT.wall({ground: 'pink', words: `Submit for free. **Win ${amt} USD** for your art.`, mono: true, pill: true, fs: 118, works: pick(0, 2), pw: 380, ph: 440, spots: [{x: 320, y: 830, r: -3}, {x: 770, y: 800, r: 3}], slot: 'fdlwall'}),
-      lwall3: () => FDT.wall({ground: 'burg', words: `Submit for free. **Win ${amt} USD** for your art.`, mono: true, pill: true, fs: 118, works: pick(0, 3), pw: 290, ph: 380, spots: [{x: 230, y: 780, r: -4}, {x: 545, y: 730, r: 2}, {x: 860, y: 800, r: -2}], slot: 'fdlwall'}),
-      lwall4: () => FDT.wall({words: `Submit for free. **Win ${amt} USD.**`, mono: true, pillTop: true, top: 230, fs: 118, sub: `One artist, every month. No receipts, no reports. ${cdl}`, subTop: 560, subW: 440, works: pick(0, 1), pw: 420, ph: 560, minW: 320, spots: [{x: 790, y: 870, r: 3}], slot: 'fdlwall'}),
-      lwall5: () => FDT.wall({words: `Free to enter. **${amt} USD** to one artist, every month.`, mono: true, pill: true, fs: 104, works: pick(0, 3), pw: 280, ph: 360, spots: [{x: 230, y: 830, r: -4}, {x: 545, y: 790, r: 2}, {x: 860, y: 850, r: -2}], slot: 'fdlwall'}),
+      lwall: () => FDT.state({head: 'What would you make with **$500?**', fs: 112, headW: 900, sub: 'Submit your work for free. Every month, one artist wins **$500 USD** to spend on whatever their practice needs.', subTop: 500, works: pick(0, 3), zoneTop: 680, zoneH: 340, facts: F3, kw: KW}),
+      lwall2: () => FDT.state({ground: 'pink', head: 'Free to submit. **$500 USD** to one artist, every month.', fs: 100, works: pick(0, 2), zoneTop: 640, zoneH: 380, facts: F3, kw: KW}),
+      lwall3: () => FDT.state({ground: 'burg', head: 'Your next piece, **funded.**', fs: 120, sub: 'Submit for free. One artist a month wins **$500 USD**. No receipts, no reports, no strings.', subTop: 530, works: pick(0, 3), zoneTop: 720, zoneH: 310, facts: F3, kw: KW}),
+      lwall4: () => FDT.state({head: 'Submit for free. Win **$500 USD.**', fs: 96, headW: 500, sub: 'One artist, every month. Spend it on paint, a camera, rent, a course, or time to make the work.', subTop: 620, subW: 420, works: pick(0, 1), right: true, zoneTop: 400, zoneH: 620, facts: F3, kw: KW}),
+      lwall5: () => FDT.state({head: 'The studio rent. The paint. The time. **We\'ll cover $500 of it.**', fs: 88, headW: 960, works: pick(0, 3), zoneTop: 660, zoneH: 360, facts: F3, kw: KW}),
       lfold: () => FDT.folder({tabs: ['Free to enter', amt + ' USD', 'Every month'], tab: amt + ' USD', pill: true, mono: true, photo: cov && cov.art, slot: 'fdlfold', head: ['Submit for free.', `**Win ${amt} USD.**`], body: `One artist, every month. ${cdl}`, credit: cov && fdCred(cov)})};
     S = [LC[lk](),
       FDT.folder({tabs: T3, tab: 'What it is', kicker: 'A monthly artist grant', head: ['An unrestricted', `**${amt}** grant.`], body: 'Awarded to one artist every month. Use it for whatever your practice needs.'}),
