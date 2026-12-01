@@ -471,13 +471,15 @@ function magLaunch(){
   const hm = hdl.match(/^(.*?)\s+(for artists)$/i) || [null, hdl, ''];
   S.push({bg:'#0d0b0c', html:`
     <div data-slot="imgCover" data-nolabel class="a img" style="inset:0;background-image:url(${state.images.imgCover || ''});background-size:cover;background-position:center 30%"></div>
-    <p class="a" style="left:72px;top:62px;font-size:22px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;white-space:nowrap;color:${W}">${mag}</p>
-    <img class="a" src="brand/monogram-white.svg" alt="" style="right:72px;top:50px;width:78px;height:44px">
-    <p class="a" style="left:60px;top:104px;font-size:228px;font-weight:600;letter-spacing:-.055em;line-height:.86;color:${W};white-space:nowrap">${esc(hm[1])}</p>
-    <p class="a" style="left:72px;top:300px;font-family:'IS',serif;font-style:italic;font-size:132px;line-height:1;color:${PK};white-space:nowrap">${esc(hm[2])}</p>
-    <div class="a" style="left:72px;top:456px;width:440px;height:1px;background:rgba(255,255,255,.45)"></div>
-    <p class="a" style="left:72px;top:478px;font-size:68px;font-weight:600;letter-spacing:-.03em;line-height:1;color:${W}">${issue}</p>
-    <p class="a" style="left:72px;top:558px;font-size:36px;font-weight:500;letter-spacing:-.015em;line-height:1.2;color:${PK}">The ${esc(label)}</p>
+    <div class="a" style="left:0;right:0;top:0;height:220px;background:linear-gradient(180deg,rgba(13,11,12,.5),rgba(13,11,12,0))"></div>
+    <div class="a" style="left:0;right:0;bottom:0;height:760px;background:linear-gradient(180deg,rgba(13,11,12,0) 0%,rgba(13,11,12,.45) 32%,rgba(13,11,12,.78) 62%,rgba(13,11,12,.88) 100%)"></div>
+    <p class="a" style="left:72px;top:64px;font-size:20px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;white-space:nowrap;color:${W}">${mag}</p>
+    <img class="a" src="brand/monogram-white.svg" alt="" style="right:72px;top:52px;width:78px;height:44px">
+    <p class="a" style="left:64px;top:742px;font-size:196px;font-weight:600;letter-spacing:-.04em;line-height:.9;color:${W};white-space:nowrap">${esc(hm[1])}</p>
+    <p class="a" style="left:72px;top:926px;font-family:'IS',serif;font-style:italic;font-size:118px;letter-spacing:-.005em;line-height:1;color:${PK};white-space:nowrap">${esc(hm[2])}</p>
+    <div class="a" style="left:72px;right:72px;top:1086px;height:1px;background:rgba(255,255,255,.4)"></div>
+    <p class="a" style="left:72px;top:1112px;font-size:52px;font-weight:600;letter-spacing:-.02em;line-height:1;color:${W}">${issue}</p>
+    <p class="a" style="right:72px;top:1124px;font-size:30px;font-weight:500;letter-spacing:-.005em;line-height:1.2;color:${PK};text-align:right">The ${esc(label)}</p>
     ${ft(W)}`});
 
   // 2 the number
