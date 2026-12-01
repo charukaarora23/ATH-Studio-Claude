@@ -249,7 +249,7 @@ function fundGroups(){
       lwall4: () => FDT.state({head: 'Submit for free. Win **$500 USD.**', fs: 96, headW: 500, sub: 'One artist, every month. Spend it on paint, a camera, rent, a course, or time to make the work.', subTop: 620, subW: 420, works: pick(0, 1), right: true, zoneTop: 400, zoneH: 620, facts: F3, kw: KW}),
       lwall5: () => FDT.state({head: 'The studio rent. The paint. The time. **We\'ll cover $500 of it.**', fs: 88, headW: 960, works: pick(0, 3), zoneTop: 660, zoneH: 360, facts: F3, kw: KW}),
       lfold: () => FDT.folder({tabs: ['Free to enter', amt + ' USD', 'Every month'], tab: amt + ' USD', pill: true, mono: true, photo: cov && cov.art, slot: 'fdlfold', head: ['Submit for free.', `**Win ${amt} USD.**`], body: `One artist, every month. ${cdl}`, credit: cov && fdCred(cov)})};
-    S = [LC[lk](),
+    S = [{...LC[lk](), ...(lk === 'lgrant' ? {kj: '0g'} : {})},
       FDT.folder({tabs: T3, tab: 'What it is', kicker: 'A monthly artist grant', head: ['An unrestricted', `**${amt}** grant.`], body: 'Awarded to one artist every month. Use it for whatever your practice needs.'}),
       FDT.wall({words: 'Paint & canvas. Paper & ink. Film. Camera gear. Studio rent. Courses. Framing. **Time to create.**', works: pick(1, 3)}),
       FDT.folder({tabs: T3, tab: "Who it's for", rows: [['Visual art', 'Painting, drawing, illustration, digital art, mixed media, collage and printmaking.'], ['Photography', 'Any subject, any style, any camera, including your phone.'], ['Creative writing', 'Poetry, short stories, flash fiction and personal essays.']], rowW: 250, foot: '18 or older, anywhere in the world, at any career stage. **Free to apply.**'}),
