@@ -242,7 +242,7 @@ function fundGroups(){
     const lk = fdLCover(v, r); const cdl = `Applications close **${cl}**.`; const F3 = [['Entry', 'Free'], ['Grant', amt + ' USD'], ['Deadline', cl]];
     const LC = {lcut: () => FDT.cut({lines: [amt], white: true, pill: true, img: cov && cov.art, slot: 'fdcut', top: 330, sub: `**Submit for free** and win ${amt} USD for your art. One artist, every month.`, credit: cov && fdCred(cov)}),
       loffer: () => FDT.offer({amt, x: cov, slot: 'fdoffer', sub: `One artist, every month. No receipts, no reports. ${cdl}`}),
-      lgrant: () => FDT.wall({words: `Get **${amt} USD** | grant for | your art.`, mono: true, pillTop: true, top: 230, fs: 130, works: pick(0, 3), row: true, rowY: 910, ph: 380, slot: 'fdlwall'}),
+      lgrant: () => FDT.wall({words: `Get **${amt} USD** grant | for your art.`, mono: true, pillTop: true, top: 240, fs: 92, works: pick(0, 3), row: true, rowY: 790, ph: 420, slot: 'fdlwall'}),
       lwall: () => FDT.state({head: 'What would you make with **$500?**', fs: 112, headW: 900, sub: 'Submit your work for free. Every month, one artist wins **$500 USD** to spend on whatever their practice needs.', subTop: 500, works: pick(0, 3), zoneTop: 680, zoneH: 340, facts: F3, kw: KW}),
       lwall2: () => FDT.state({ground: 'pink', head: 'Free to submit. **$500 USD** to one artist, every month.', fs: 100, works: pick(0, 2), zoneTop: 640, zoneH: 380, facts: F3, kw: KW}),
       lwall3: () => FDT.state({ground: 'burg', head: 'Your next piece, **funded.**', fs: 120, sub: 'Submit for free. One artist a month wins **$500 USD**. No receipts, no reports, no strings.', subTop: 530, works: pick(0, 3), zoneTop: 720, zoneH: 310, facts: F3, kw: KW}),
