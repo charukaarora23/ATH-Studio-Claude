@@ -207,7 +207,7 @@ export default async function handler(req, res){
   res.setHeader('Cache-Control', 'no-store');
   try {
     const q = req.query || {};
-    if (req.method === 'GET') {
+    if (req.method === 'GET' && !q.run) {
       if (q.cron) {
         if (!/vercel-cron/i.test(req.headers['user-agent'] || '') && !ownerOk(q.pin)) return res.status(403).json({error: 'cron only'});
         const pg = await loadPages(); const done = [];
@@ -225,8 +225,10 @@ export default async function handler(req, res){
       const [rules, reports, ga] = await Promise.all([read(P.rules, {rules: []}), read(P.reports, {reports: []}), read(P.ga, null)]);
       return res.status(200).json({pages: pages.pages, pagesAt: pages.at, rules: rules.rules || [], reports: reports.reports || [], ga, owner: !!process.env.OWNER_PIN, ai: !!process.env.ANTHROPIC_API_KEY});
     }
-    if (req.method !== 'POST') return res.status(405).json({error: 'method not allowed'});
-    const b = await body(req);
+    // owner-only GET form of the actions (lets the owner or Claude run a review or the day-one rules from a link)
+    const viaGet = req.method === 'GET' && q.run && ownerOk(q.pin);
+    if (req.method !== 'POST' && !viaGet) return res.status(405).json({error: 'method not allowed'});
+    const b = viaGet ? {action: q.run, page: q.page, id: q.id, full: !!q.full, pin: q.pin} : await body(req);
     if (b.action === 'owner') return res.status(200).json({ok: ownerOk(b.pin)});
     if (b.action === 'pages') { const pg = await loadPages(); await writeJSON(P.pages, pg); return res.status(200).json(pg); }
     if (b.action === 'sync') { const p = await pageOf(b.page); const d = await syncPage(p, !!b.full);
