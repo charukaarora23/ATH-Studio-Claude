@@ -15,17 +15,6 @@ Already done through the API: template fields now point to our shop and newslett
 3. Delete the empty duplicate folders: the second "ATH Club", second "PDFs", "Portflio", "Virtual Exhibtion", "Studiowaitlist", "MAGWAIT LIST" (after moving their flows).
 4. Leave Story Reply and Ads triggers as they are for now; we review them later with the numbers.
 
-## C. Build the master flow (about 15 min, ONLY after I tell you the studio endpoint is live)
-I will send the final field names and the endpoint URL when `/api/manychat` is built and tested. The shape:
-1. Automation → New Automation → name it **ATH · Master comment flow**, folder `Master`.
-2. Trigger: **Instagram → Post or Reel Comments → Any Post or Reel**, comment **contains any word** (no keyword list: the studio decides).
-3. Action: **External Request** (POST) to the studio with the comment text, the post ID and the contact ID. Map the response to custom fields (names will be given): `ath_reply`, `ath_opener`, `ath_button`, `ath_link`, `ath_ok`.
-4. Condition: `ath_ok` is `yes` → continue; otherwise stop (no DM for ordinary comments).
-5. **Reply to comment** with `{{ath_reply}}` (the studio rotates the wording).
-6. **Send message** `{{ath_opener}}` with one button `{{ath_button}}` (no link here).
-7. On button tap → **Send message** with a URL button to `{{ath_link}}`.
-8. Then **User input: email** ("Want the next one in your inbox? Drop your email.") → save to the Email field → External Request to the studio (it adds the person to Flodesk and tags `email:captured`).
-9. Turn it **on**, test on one post with the keyword I give you, send me a screenshot of the DM.
-
-## D. Switch-over (one post at a time, after C works)
-For each live post moving to the new system: open its old comment trigger → **turn it off**. Two active triggers on one post = two DMs to the same person, which Instagram treats as spam.
+## C and D
+The detailed, click-by-click team guide (master automation, test, switch-over) is the doc: https://claude.ai/artifact/6gDb4frimd3MUkoYCgUc1s
+Studio endpoint: https://ath-post-studio.vercel.app/api/manychat (GET lists live keywords; ?test=WORD shows the answer). Fields created by API: ath_ok, ath_keyword, ath_reply, ath_opener, ath_button, ath_link, ath_link_text, ath_email_ask, ath_thanks.
