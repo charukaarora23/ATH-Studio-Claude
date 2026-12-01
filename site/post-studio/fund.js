@@ -56,7 +56,7 @@ function fdPlan(r){ const o = fdDate(r.opens), c = fdDate(r.closes), a = fdDate(
 const FDNAT = {};
 function fdNat(u){ if (!u) return null; if (FDNAT[u] !== undefined) return FDNAT[u]; FDNAT[u] = null; const im = new Image();
   im.onload = () => { FDNAT[u] = {w: im.naturalWidth, h: im.naturalHeight}; clearTimeout(fdNat.t); fdNat.t = setTimeout(() => { if (FUNDVIEW) render(); }, 150); }; im.src = u; return null; }
-const fdPill = (sz = 34) => `<span style="display:inline-block;${T_MED};font-size:${sz}px;line-height:1;letter-spacing:-.005em;color:#FFFFFF;background:${HL.burg};border-radius:999px;padding:${Math.round(sz * .45)}px ${Math.round(sz * .95)}px">ATH Creative Fund</span>`;
+const fdPill = (sz = 34, bg = HL.burg, fg = '#FFFFFF') => `<span style="display:inline-block;${T_MED};font-size:${sz}px;line-height:1;letter-spacing:-.005em;color:${fg};background:${bg};border-radius:999px;padding:${Math.round(sz * .45)}px ${Math.round(sz * .95)}px">ATH Creative Fund</span>`;
 const fdCred = x => x ? [x.title, x.name].filter(Boolean).join(' by ') + (x.handle ? ' ' + x.handle : '') : '';
 const fdBrand = (c = HL.burg) => `<p class="a cn" style="left:52px;top:48px;color:${c}">Arts to Hearts Project</p>`;
 const fdFoot = (c = HL.burg, bg = HL.white, fg = HL.burg) => `<p class="a" style="left:52px;bottom:52px;${T_REG};font-size:24px;color:${c};opacity:.85">@artstoheartsproject</p><div class="a" style="right:52px;bottom:40px;width:56px;height:56px;border-radius:50%;background:${bg};display:flex;align-items:center;justify-content:center;${T_MED};font-size:28px;color:${fg}">&rarr;</div>`;
@@ -133,7 +133,7 @@ const FDT = {
       ${fdBrand(u ? HL.white : HL.burg)}${o.mono ? ivMono(u ? 'white' : 'burgundy', 'right:52px;top:36px;width:112px;height:63px') : ''}
       ${tabs.map((t, i) => `<div class="a" style="left:${80 + i * (tw + 14)}px;top:${top - 70}px;width:${tw}px;height:84px;border-radius:22px 22px 0 0;background:${t === on ? HL.burg : '#8A2740'};display:flex;align-items:flex-start;justify-content:center;padding-top:22px;box-sizing:border-box"><p style="${T_MED};font-size:21px;letter-spacing:.2em;text-transform:uppercase;color:${t === on ? HL.white : HL.pink};opacity:${t === on ? 1 : .8}">${esc(t)}</p></div>`).join('')}
       <div class="a" style="left:80px;right:80px;top:${top}px;bottom:${bot}px;background:${HL.burg};border-radius:${tabs.length ? '0 0' : '22px 22px'} 26px 26px;box-shadow:0 30px 60px rgba(28,19,16,.25);padding:${o.photo ? 70 : 80}px 76px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:${o.center ? 'center' : 'flex-start'};text-align:${o.center ? 'center' : 'left'};gap:30px">
-        ${o.kicker ? `<p style="${T_MED};font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:${HL.pink}">${esc(o.kicker)}</p>` : ''}
+        ${o.pill ? `<div>${fdPill(34, HL.pink, HL.burg)}</div>` : o.kicker ? `<p style="${T_MED};font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:${HL.pink}">${esc(o.kicker)}</p>` : ''}
         ${o.head ? `<p style="${BASK};font-size:${o.headSz || 92}px;line-height:1.04;letter-spacing:-.015em;color:${HL.white}">${o.head.map(h => fdEm(h, HL.rose)).join('<br>')}</p>` : ''}
         ${o.body ? `<p style="${BASK};font-size:${o.body.length > 300 ? 36 : o.body.length > 180 ? 42 : 48}px;line-height:1.36;color:${HL.white}">${fdEm(o.body, HL.rose)}</p>` : ''}
         ${o.rows ? `<div style="width:100%;display:flex;flex-direction:column">${o.rows.map(rw => `<div style="display:flex;align-items:baseline;gap:30px;padding:${o.rows.length > 4 ? 20 : 28}px 0;border-top:1px solid rgba(250,210,225,.28)"><p style="${T_MED};font-size:${o.rowSz || 30}px;line-height:1.1;color:${HL.rose};min-width:${o.rowW || 240}px;flex:none">${esc(rw[0])}</p><p style="${BASK};font-size:${o.rowTx || 32}px;line-height:1.35;color:${HL.white}">${fdEm(rw[1], HL.rose)}</p></div>`).join('')}</div>` : ''}
@@ -167,6 +167,16 @@ const FDT = {
       ${cells.join('')}
       ${dlLine ? `<div class="a" style="left:100px;right:100px;top:${cardBot - 130}px;height:96px;border-radius:999px;background:${HL.pink};display:flex;align-items:center;justify-content:center"><p style="${T_MED};font-size:40px;letter-spacing:-.015em;color:${HL.burg}">${esc(dlLine)}</p></div>` : ''}
       ${fdFoot()}`}; },
+  /* the launch offer: free to enter, $500 to win, the work pinned beside it */
+  offer(o){ const x = o.x || {};
+    return {bg: HL.burg, html: `${fdBrand(HL.white)}${ivMono('white', 'right:52px;top:36px;width:112px;height:63px')}
+      <div class="a" style="left:60px;top:170px">${fdPill(34, HL.pink, HL.burg)}</div>
+      <p class="a" style="left:56px;top:290px;${T_MED};font-size:168px;line-height:.92;letter-spacing:-.05em;color:${HL.white}">Submit<br>for free.</p>
+      <p class="a" style="left:64px;top:640px;${BASK};font-style:italic;font-size:64px;line-height:1.1;color:${HL.pink}">and win</p>
+      <p class="a" style="left:56px;top:730px;${T_MED};font-size:168px;line-height:.92;letter-spacing:-.05em;color:${HL.rose};white-space:nowrap">${esc(o.amt)} USD</p>
+      <p class="a" style="left:64px;width:560px;top:960px;${BASK};font-size:36px;line-height:1.36;color:${HL.white}">${fdEm(o.sub || '', HL.rose)}</p>
+      ${fdPol(x, {x: 840, y: 1090, w: 260, h: 280, r: 4, slot: o.slot, fs: 15, minW: 250})}
+      ${fdFoot(HL.white, HL.white, HL.burg)}`}; },
   /* the recap circle: the work around a title, labelled like files; folders for what is still to come */
   ring(o){ const items = o.items.slice(0, 6); const pos = [[290, 300], [790, 290], [860, 700], [780, 1070], [290, 1080], [210, 700]];
     const folderIc = (x, y, label) => `<div class="a" style="left:${x - 70}px;top:${y - 50}px;width:140px;display:flex;flex-direction:column;align-items:center;gap:10px"><div style="position:relative;width:132px;height:96px"><div style="position:absolute;left:0;top:0;width:58px;height:22px;border-radius:8px 8px 0 0;background:#E98AAE"></div><div style="position:absolute;left:0;top:14px;width:132px;height:82px;border-radius:0 10px 10px 10px;background:${HL.rose}"></div></div><p style="${T_REG};font-size:20px;color:${HL.ink};white-space:nowrap">${esc(label)}</p></div>`;
@@ -187,6 +197,10 @@ function fdPool(r){ const out = [], seen = new Set(); const add = x => { if (x &
   fdRecips(r).reverse().forEach(({w}) => { add(w); if (w.art2) add({...w, art: w.art2, title: w.title2 || ''}); });
   fdRounds().filter(x => x.id <= r.id).reverse().forEach(x => (x.found || []).forEach(add)); return out; }
 
+/* cover pickers: the winner post and the launch post keep their own choice */
+const FD_LCOVERS = [['lcut', 'Cut out'], ['loffer', 'Offer'], ['lwall', 'Statement'], ['lfold', 'Folder']];
+const fdWCover = (v, r) => ['cut', 'ring', 'wall'].find(k => k === v.cover) || ['cut', 'ring', 'wall'].find(k => k === r.cover) || 'cut';
+const fdLCover = (v, r) => FD_LCOVERS.map(c => c[0]).find(k => k === v.cover) || FD_LCOVERS.map(c => c[0]).find(k => k === r.lcover) || 'lcut';
 function fundGroups(){
   const v = FUNDVIEW; const r = v && FUND && FUND[v.round]; if (!r) return [];
   const KW = (r.keyword || 'FUND').toUpperCase(), amt = r.amount || '$500', w = r.winner || {}, first = fdFirst(w.name), nx = fdNextR(r);
@@ -200,7 +214,12 @@ function fundGroups(){
   const tags = '#ATHCreativeFund #artstoheartsproject #artistgrant #supportartists #artistsoninstagram';
   let S = [], cap = '', head = '';
   if (v.id === 'launch') { head = 'The fund is open'; const cov = P[0];
-    S = [FDT.cut({lines: [amt], img: cov && cov.art, slot: 'fdcut', top: 380, label: 'ATH Creative Fund' + cyG, sub: 'To one artist, every month. **No receipts. No reports.**', credit: cov && fdCred(cov)}),
+    const lk = fdLCover(v, r); const cdl = `Applications close **${cl}**.`;
+    const LC = {lcut: () => FDT.cut({lines: [amt], white: true, pill: true, img: cov && cov.art, slot: 'fdcut', top: 330, sub: `**Submit for free** and win ${amt} USD for your art. One artist, every month.`, credit: cov && fdCred(cov)}),
+      loffer: () => FDT.offer({amt, x: cov, slot: 'fdoffer', sub: `One artist, every month. No receipts, no reports. ${cdl}`}),
+      lwall: () => FDT.wall({words: `Submit for free. **Win ${amt} USD** for your art.`, mono: true, pill: true, fs: 118, works: pick(0, 3), pw: 290, ph: 380, spots: [{x: 230, y: 780, r: -4}, {x: 545, y: 730, r: 2}, {x: 860, y: 800, r: -2}], slot: 'fdlwall'}),
+      lfold: () => FDT.folder({tabs: ['Free to enter', amt + ' USD', 'Every month'], tab: amt + ' USD', pill: true, mono: true, photo: cov && cov.art, slot: 'fdlfold', head: ['Submit for free.', `**Win ${amt} USD.**`], body: `One artist, every month. ${cdl}`, credit: cov && fdCred(cov)})};
+    S = [LC[lk](),
       FDT.folder({tabs: T3, tab: 'What it is', kicker: 'A monthly artist grant', head: ['An unrestricted', `**${amt}** grant.`], body: 'Awarded to one artist every month. Use it for whatever your practice needs.'}),
       FDT.wall({words: 'Paint & canvas. Paper & ink. Film. Camera gear. Studio rent. Courses. Framing. **Time to create.**', works: pick(1, 3)}),
       FDT.folder({tabs: T3, tab: "Who it's for", rows: [['Visual art', 'Painting, drawing, illustration, digital art, mixed media, collage and printmaking.'], ['Photography', 'Any subject, any style, any camera, including your phone.'], ['Creative writing', 'Poetry, short stories, flash fiction and personal essays.']], rowW: 250, foot: '18 or older, anywhere in the world, at any career stage. **Free to apply.**'}),
@@ -245,7 +264,7 @@ function fundGroups(){
     const F = fdRounds().filter(x => x.id <= r.id).flatMap(x => (x.found || []).filter(y => y.art)); const who = w.who || (w.country ? `an artist from ${w.country}` : 'an artist');
     if (!w.name) S = [FDT.folder({tabs: W3, tab: 'The artist', head: ['Add the', 'recipient first'], body: 'Open the Recipient tab: name, handle, work, photo, why we chose them, their own words.'})];
     else { const nxo = fdDay(fdDate(nx.opens)); const aboutLine = bkFirst(w.about || '');
-      const ck = ['cut', 'ring', 'wall'].includes(v.cover || r.cover) ? (v.cover || r.cover) : 'cut';
+      const ck = fdWCover(v, r);
       const cover = ck === 'ring' ? FDT.ring({title: isFirst ? ['Our first', 'fund artist'] : ['This month\'s', 'fund artist'], items: [{...w, label: w.name, sub: w.title}, ...F.slice(0, 3).map(x => ({...x, label: x.name, sub: x.title})), {folder: 'creative-fund'}, {folder: 'applications'}], sub: `**${w.name}**, ${who}, receives our **${amt}** grant for their practice.`, pill: true, fs: 72})
         : ck === 'wall' ? FDT.wall({mono: true, pill: true, words: isFirst ? `Our first ${amt} grant goes to **${w.name}**, ${who}.` : `This month's ${amt} grant goes to **${w.name}**, ${who}.`, works: [F[0], w, F[1]].filter(Boolean), pw: 300, ph: 360})
         : FDT.cut({white: true, lines: isFirst ? ['The', 'first'] : ['Meet', first], img: w.art, slot: 'fdcut', fs: isFirst ? 400 : 330, top: 120, pill: true, sub: `${isFirst ? 'Our first' : 'This month\'s'} Creative Fund artist: **${w.name}**, ${who}. ${amt} for their practice, no receipts, no reports.`, credit: fdCred(w)});
@@ -290,7 +309,7 @@ function fundGroups(){
       slides: [{...FDT.kit({kind: 'artist', x: w, slot: 'fdk1', kicker: isFirst ? 'The first' : 'This month\'s', head: 'ATH Creative Fund artist', sub: `${w.name} · ${amt} grant from Arts to Hearts Project`, zone: 'Mention sticker: @artstoheartsproject'}), title: 'fund-story-artist', label: `${first}'s story`},
         {...FDT.kit({kind: 'ours', x: w, slot: 'fdk2', kicker: isFirst ? 'Our first Creative Fund artist' : 'This month\'s Creative Fund artist', head: w.name, sub: `The fund is open again. Applications close ${ncl}.`, zone: 'Link sticker: apply for the fund'}), title: 'fund-story-ours', label: 'Our story'}]}); }
   const VK = (FUNDDEMO ? 'demo:' : '') + 'fund:' + r.id + ':' + v.id;
-  return [...[{book: true, credits, ...(v.id === 'winner' && w.name ? {covers: [['cut', 'The first'], ['ring', 'Circle'], ['wall', 'Statement']], cover: ['cut', 'ring', 'wall'].includes(v.cover || r.cover) ? (v.cover || r.cover) : 'cut'} : {}), title: `${cy} · ${head}`, meta: `ATH Creative Fund · ${S.length} slides · keyword ${KW} (set it in ManyChat to send ${r.link || FD_LINK})`, cap: cap + '\n\n' + tags, pin: `Comment ${KW} and we'll send you the link to apply.`, slides: S.map((s, j) => ({...s, title: 'fund-' + v.id + '-' + (j + 1)}))}], ...extra].map((g, k) => ({...g, view: VK, ekey: VK + (k ? ':stories' : '')}));
+  return [...[{book: true, credits, ...(v.id === 'winner' && w.name ? {covers: [['cut', 'The first'], ['ring', 'Circle'], ['wall', 'Statement']], cover: fdWCover(v, r)} : {}), ...(v.id === 'launch' ? {covers: FD_LCOVERS, cover: fdLCover(v, r)} : {}), title: `${cy} · ${head}`, meta: `ATH Creative Fund · ${S.length} slides · keyword ${KW} (set it in ManyChat to send ${r.link || FD_LINK})`, cap: cap + '\n\n' + tags, pin: `Comment ${KW} and we'll send you the link to apply.`, slides: S.map((s, j) => ({...s, title: 'fund-' + v.id + '-' + (j + 1)}))}], ...extra].map((g, k) => ({...g, view: VK, ekey: VK + (k ? ':stories' : '')}));
 }
 function fdW(x, slot){ return {artist: x.name || '', handle: x.handle || '', title: x.title || '', medium: x.medium || '', img: bkPic(slot, x.art || ''), face: x.face || ''}; }
 

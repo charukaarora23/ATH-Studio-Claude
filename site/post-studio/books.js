@@ -386,7 +386,7 @@ function bkSelection(D){
   return {rows: rows.slice(0, 4), countries: [...C], n: W.length, painters, mixed, she, known};
 }
 // names that must never break across lines
-const bkKeep = t => String(t || '').replace(/-\s*\n\s*/g, '-').replace(/(\w)\(/g, '$1 (').replace(/\s+/g, ' ').trim().replace(/Arts to Hearts/g, 'Arts to Hearts').replace(/United (States|Kingdom)/g, 'United $1').replace(/Magazine, Issue (\d+)/g, 'Magazine, Issue $1').replace(/Issue (\d+)/g, 'Issue $1').replace(/ to (the )?(?=[A-Z])/g, (m, t) => ' to\u00a0' + (t ? 'the\u00a0' : ''));
+const bkKeep = t => String(t || '').replace(/-\s*\n\s*/g, '-').replace(/(\w)\(/g, '$1 (').replace(/\s+/g, ' ').trim().replace(/Arts to Hearts/g, 'Arts to Hearts').replace(/United (States|Kingdom)/g, 'United $1').replace(/Magazine, Issue (\d+)/g, 'Magazine, Issue $1').replace(/Issue (\d+)/g, 'Issue $1').replace(/(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)\b/g, '$1\u00a0$2').replace(/\$(\d[\d,]*) USD/g, '$$$1\u00a0USD').replace(/ to (the )?(?=[A-Z])/g, (m, t) => ' to\u00a0' + (t ? 'the\u00a0' : ''));
 const bkWhole = h => h.replace(/([\p{L}\d]+(?:[-‑][\p{L}\d]+)+)/gu, '<span style="white-space:nowrap">$1</span>');   // hyphenated words never split across lines
 const bkFirst = t => { const m = String(t || '').match(/^[^.!?]+[.!?]+/); return m ? m[0].trim() : String(t || '').trim(); };
 
