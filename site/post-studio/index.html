@@ -1253,6 +1253,9 @@ const MONTHS_L = ['January','February','March','April','May','June','July','Augu
 function dl(){ const [y,m,d] = String(state.deadline||'2026-12-13').split('-').map(Number); return new Date(y, m-1, d); }
 const ORD = ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth','twenty-first','twenty-second','twenty-third','twenty-fourth','twenty-fifth'];
 const ordinal = n => ORD[Number(n)] || (n + 'th');
+// never an exact artist count in posts (user rule): 1,300+ -> "more than a thousand"
+function manyArtists(v){ const n = Number(String(v || '').replace(/[^0-9]/g, '')) || 0; return n >= 2000 ? 'thousands of' : n >= 1000 ? 'more than a thousand' : n >= 200 ? 'hundreds of' : 'many'; }
+const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 const short = () => dl().getDate() + ' ' + MONTHS[dl().getMonth()];
 function mix(hex, to, t){ const a = hex.replace('#',''), b = to.replace('#',''); const p = i => parseInt(a.substr(i,2),16), q = i => parseInt(b.substr(i,2),16);
   return '#' + [0,2,4].map(i => Math.round(p(i) + (q(i)-p(i))*t).toString(16).padStart(2,'0')).join(''); }
@@ -1322,7 +1325,7 @@ function launch(){
   const thisIssue = magCall ? `${magName} ${state.name || ('Issue ' + (state.edition || pastN + 1))}` : state.name;
   const spines = eds.map((n,i) => { const [b,f] = SPINES[i % SPINES.length]; return `<div style="flex:1;height:${HEIGHTS[i % HEIGHTS.length]}px;background:${b};border-radius:3px 3px 0 0;position:relative;box-shadow:inset -3px 0 0 rgba(0,0,0,.12)">${spineLab(n,f,magCall ? 19 : 22)}</div>`; }).join('');
   S.push({bg:CREAM, html:`${corners(INK, BURG, 'The series')}
-    <p class="a R c" style="left:80px;right:80px;top:200px;font-size:84px;color:${INK}">${esc(state.editions)} ${esc(state.seriesNoun || 'editions')}. ${esc(state.published)} artists.<br>The <span style="color:${C};font-weight:600">${state.edition && Number(state.edition) < 30 ? ordinal(state.edition) : 'next ' + (magCall ? 'issue' : 'edition')}</span> is open.</p>
+    <p class="a R c" style="left:80px;right:80px;top:200px;font-size:84px;color:${INK}">${esc(state.editions)} ${esc(state.seriesNoun || 'editions')}. ${capFirst(manyArtists(state.published))} artists.<br>The <span style="color:${C};font-weight:600">${state.edition && Number(state.edition) < 30 ? ordinal(state.edition) : 'next ' + (magCall ? 'issue' : 'edition')}</span> is open.</p>
     <div class="a" style="left:64px;right:64px;top:640px;height:420px;display:flex;align-items:flex-end;gap:8px;border-bottom:6px solid ${INK};padding:0 10px">${spines}
       <div style="flex:1.3;height:390px;border:3px dashed ${C};border-bottom:none;border-radius:3px 3px 0 0;position:relative;background:${rgba(Tn,.45)}">${spineLab(thisIssue, C, magCall ? 21 : 26)}</div></div>
     <p class="a c sub" style="left:0;right:0;top:1110px;font-size:28px;opacity:.7;color:${INK}">Publishing contemporary artists since ${esc(state.since)}.</p>`});
@@ -1443,7 +1446,7 @@ function caption(){
   const kw = (state.keyword || 'KEYWORD').toUpperCase();
   return `Open call for artists: ${/^issue\s/i.test(state.name) ? `${state.series}, ${state.name}` : `${state.series}: ${state.name}`}. Submissions close ${dl().getDate()} ${MONTHS_L[dl().getMonth()]}.
 
-What happens when ${state.selected} artists from around the world come together around a single idea? ${/^issue\s/i.test(state.name) ? `${state.series}, ${state.name}` : `The ${state.name}`} is now open for submissions. ${/magazine/i.test(state.series || '') ? `The magazine has published` : state.edition ? `Edition ${state.edition} of a series that has published` : `Part of a series that has published`} ${state.published} artists since ${state.since}.
+What happens when ${state.selected} artists from around the world come together around a single idea? ${/^issue\s/i.test(state.name) ? `${state.series}, ${state.name}` : `The ${state.name}`} is now open for submissions. ${/magazine/i.test(state.series || '') ? `The magazine has published` : state.edition ? `Edition ${state.edition} of a series that has published` : `Part of a series that has published`} ${manyArtists(state.published)} artists since ${state.since}.
 
 ${state.selected} artists will be selected by ${state.jury || 'the jury'} and published in a juried hardcover book, distributed through Amazon, Barnes & Noble and the ATH Shop, and introduced to collectors, galleries and curators.
 

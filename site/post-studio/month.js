@@ -478,7 +478,7 @@ function magLaunch(){
     <p class="a R c" style="left:80px;right:80px;top:170px;font-size:84px;color:${INK}">Four years. ${esc(state.editions)} issues.<br>The <span style="color:${C};font-weight:600">${ordinal(state.edition)}</span> is open.</p>
     ${[3, 1, 0].map((ci, j) => cvBox(ci, `left:${64 + j * 325}px;width:302px;top:440px;height:440px`, 'center bottom')).join('')}
     ${[3, 1, 0].map((ci, j) => `<p class="a crd c" style="left:${64 + j * 325}px;width:302px;top:898px;font-size:19px;color:${INK}">${coverCap(ci)}</p>`).join('')}
-    <p class="a c sub" style="left:120px;right:120px;top:1040px;font-size:28px;opacity:.75;color:${INK}">${esc(state.published)} artists published in ${esc(state.bookName || state.series)}.</p>`});
+    <p class="a c sub" style="left:120px;right:120px;top:1040px;font-size:28px;opacity:.75;color:${INK}">${capFirst(manyArtists(state.published))} artists published in ${esc(state.bookName || state.series)}.</p>`});
 
   // 3 past cover artists: four covers, two by two
   S.push({bg:INK, html:`${corners(WHITE, PEONY, 'On the cover')}
@@ -950,7 +950,7 @@ ${tags}`},
 // Optional single graphics: not in the schedule, use them on any day as extra posts.
 function singlePosts(){ const name = GE(), sel = esc(state.selected); return [
  {left:26, title:'Get published', kind:'Single', slides:() => [T.hook({ground:'cream', img2: state.images.imgBooks || null, imgLabel:'Real photo needed<br>The books together', size:84, tr:'The collection', head:`Get published in the ${name}.`, sub:`${sel} places in a juried hardcover book.`})],
-  caption:() => `Get published in the ${N()}.\n\nJoin ${state.published} artists already in print across ${state.editions} editions of the ${S()}. ${SEL()} places, juried.\n\n${kwLine()}\n${closeLn()}\n\n${tags}`},
+  caption:() => `Get published in the ${N()}.\n\nJoin ${manyArtists(state.published)} artists already in print across ${state.editions} editions of the ${S()}. ${SEL()} places, juried.\n\n${kwLine()}\n${closeLn()}\n\n${tags}`},
  {left:20, title:'At a glance', kind:'Single', slides:() => [T.brief()], caption:() => `${theN()} open call, at a glance.\n\n${kwLine()}\n${closeLn()}\n\n${tags}`},
  {left:16, title:'The theme', kind:'Single', slides:() => [T.themeRecap()], caption:() => `${themeTag()}${KINDS().slice(0,4).map(k => k[0]).join(', ')}.\n\n${kwLine()}\n${closeLn()}\n\n${tags}`},
  ...[[14, '2', 'weeks left'], [10, '10', 'days left'], [5, '5', 'days left'], [3, '3', 'days left'], [1, '24', 'hours left']].map(([left, big, unit]) => ({left, title:`${big} ${unit}`, kind:'Single · countdown', slides:() => [T.count({img:ART[left % 5], pos:'center 30%', big, unit})],

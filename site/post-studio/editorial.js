@@ -106,8 +106,11 @@ const ED_K = (t, fg = EP.burg) => `<p style="${T_MED};font-size:26px;letter-spac
 const ED_FOOT = (t, fg = EP.burg) => `<p class="a" style="left:72px;right:72px;top:1130px;${T_MED};font-size:36px;letter-spacing:-.02em;color:${fg}">${t}</p>`;
 const ED_COL = inner => `<div class="a" style="left:72px;right:72px;top:210px;bottom:290px;display:flex;flex-direction:column;gap:40px">${inner}</div>`;
 const edBody = (html, sz, extra = '') => `<p style="${BASK};font-size:${sz}px;line-height:1.3;color:${EP.burg};${extra}">${html}</p>`;
-// "Raise your prices when you sell out" → "How to raise your prices when you sell out"
-const edLoop = t => { t = String(t || '').trim().replace(/[.?]$/, ''); return /^(how|why|what|when|where|which|who|should|can|do|is)\b/i.test(t) ? t + '?' : 'How to ' + t.charAt(0).toLowerCase() + t.slice(1); };
+// Questions keep their question mark; anything else stays the article's own heading in sentence case.
+// (Was: "How to " + heading, which printed "How to online Galleries" / "How to one Thing That Surprises…", Nov 2026.)
+const edLoop = t => { t = String(t || '').trim().replace(/[.?:]$/, ''); const w = t.split(' ');
+  if (w.filter(x => /^[A-Z]/.test(x)).length > w.length * .6) t = w.map((x, i) => i === 0 || /^[A-Z]{2,}$|^I$/.test(x) ? x : x.toLowerCase()).join(' ');
+  return /^(how|why|what|when|where|which|who|should|can|do|is)\b/i.test(t) ? t + '?' : t; };
 
 EDT.coverHook = o => { const q = o.q; const sz = q.length > 44 ? 104 : q.length > 30 ? 120 : 136;
   return {bg: EP.burg, html: `<p class="a cn" style="left:52px;top:48px;color:${EP.pink}">Arts to Hearts Project</p>${ivMono('peony', 'right:52px;top:40px;width:96px;height:54px')}
@@ -120,7 +123,7 @@ EDT.mistake = o => ({bg: EP.white, html: `${edCorner(EP.burg)}${ED_COL(`
     ${edBody(mark(esc(o.good)), o.sz)}`)}`});
 EDT.step = o => ({bg: EP.white, html: `${edCorner(EP.burg)}${o.mono ? ivMono('burgundy', 'right:52px;top:40px;width:96px;height:54px') : ''}${ED_COL(`
     ${edBody(`${mark(esc(o.title + '.'))}${o.how ? ' ' + esc(o.how) : ''}`, o.sz)}`)}${o.foot ? ED_FOOT(o.foot) : ''}`});
-EDT.more = o => { const it = o.items.map(v => mark(esc(v.replace(/\?$/, '').replace(/^How\b/, 'how'))));
+EDT.more = o => { const it = o.items.map(v => mark(esc(v.replace(/\?$/, '').replace(/^([A-Z])([a-z])/, (m, a, b) => a.toLowerCase() + b))));   // mid-sentence: lowercase the first letter ("One thing…" → "one thing…"), names like "I" or "UK" stay
   const list = it.length > 1 ? it.slice(0, -1).join(', ') + ', and ' + it[it.length - 1] : it[0];
   return {bg: EP.white, html: `${edCorner(EP.burg)}${ED_COL(edBody(`The rest is in the article: ${list}.`, o.sz))}
     <p class="a" style="left:72px;right:72px;top:1080px;${T_REG};font-size:34px;line-height:1.38;color:${EP.burg}">Comment <span style="${T_MED}">${esc(o.key)}</span> and we’ll send you the article, or tap the link in bio.</p>`}; };
