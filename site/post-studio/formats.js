@@ -61,13 +61,32 @@ const fmCapCredit = list => list.map(fmWork).map(w => w.pd ? `${w.title}${w.date
 // ---------- groups the dashboard renders ----------
 function formatsGroups(){
   const v = FMTVIEW; if (!v) return []; const P = FMT_POSTS.find(x => x.id === v.id); if (!P) return [];
-  const out = [], kw = P.keyword ? `keyword ${P.keyword}` : 'no keyword';
+  const out = [], kw = P.keyword ? `keyword ${P.keyword}` : 'no keyword', chk = fmCheckLine(P);
   if (P.slides) { const slides = P.slides().map((s, j) => ({...s, title: `format-${P.id}-${j + 1}`}));
-    out.push({book: true, credits: {}, title: P.title, meta: `${slides.length} slides · ${kw}${P.note ? ' · ' + P.note : ''}`, cap: P.cap || '', pin: '', slides, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id}); }
+    out.push({book: true, credits: {}, title: P.title, meta: `${slides.length} slides · ${kw} · ${chk}${P.note ? ' · ' + P.note : ''}`, cap: P.cap || '', pin: '', slides, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id}); }
+  // a reel: beats play in the studio's reel engine (Preview, Music, Make video = MP4 in the browser); text editable like any slide
+  if (P.reel) { const beats = P.reel().map((s, j) => ({h: 1920, ...s, reel: P.id, label: s.label || 'Beat ' + (j + 1), title: `reel-${P.id}-${j + 1}`, dur: (state.durs || {})[s.photoKey || ('end-' + P.id)] || s.dur || 2.4}));
+    const secs = beats.reduce((a, b) => a + b.dur, 0);
+    out.push({book: true, story: true, credits: {}, reel: P.id, title: P.title + (P.slides ? ' · Reel' : ''), meta: `Reel · ${beats.length} beats · ${secs.toFixed(1)} s · 1080×1920 · edit any text, change a beat's length, add music, then Make video${!P.slides ? ' · ' + kw + ' · ' + chk : ''}`, cap: P.reelCap || (P.slides ? '' : P.cap || ''), pin: '', slides: beats, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id + ':reel'}); }
   if (P.frames) { const fr = P.frames().map((s, j) => ({h: 1920, ...s, label: s.label || 'Frame ' + (j + 1), title: `format-${P.id}-frame-${j + 1}`}));
     out.push({book: true, story: true, credits: {}, title: P.title + (P.slides ? ' · Reel / story frames' : ''), meta: `${fr.length} frames (1080×1920)${P.video ? ' · ready MP4 below' : ''}${!P.slides ? ' · ' + kw : ''}${!P.slides && P.note ? ' · ' + P.note : ''}`, cap: P.slides ? '' : (P.cap || ''), pin: '', slides: fr, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id + ':frames'}); }
   return out;
 }
+// fact-check status: a post carries checks [{claim, source, url, status:'confirmed'|'unconfirmed'}] and proof:{by, at}
+function fmCheckLine(P){
+  const c = P.checks || []; if (!c.length) return P.facts === false ? 'no facts to check' : 'NOT FACT-CHECKED YET';
+  const bad = c.filter(x => x.status !== 'confirmed').length;
+  return bad ? `${bad} claim${bad > 1 ? 's' : ''} NOT CONFIRMED (do not post)` : `fact-checked: ${c.length} claims, all sourced${P.proof ? ' · proofread' : ''}`;
+}
+// one reel beat: an artwork whole (never cropped) inside a box on a brand ground, the words above/below it. o = {post, n, img, bg, box:[x,y,w,h], html (text layers), dur}
+function fmReelBeat(o){
+  const key = `rfm_${o.post}_${o.n}`, w = o.img ? fmWork(o.img) : null, u = w ? bkPic(key, w.img) : '', [x, y, bw, bh] = o.box || [60, 420, 960, 1100];
+  const n = u ? fmFit(u, bw, bh) : null, iw = n ? n.w : bw, ih = n ? n.h : bh;
+  return {h: 1920, bg: o.bg || FC.white, photoKey: w ? key : undefined, dur: o.dur || 2.4, label: o.label,
+    html: `${w ? `<div class="a img" data-slot="${key}" data-fit="contain" data-box="${x},${y},${bw},${bh}" style="left:${Math.round(x + (bw - iw) / 2)}px;top:${Math.round(y + (bh - ih) / 2)}px;width:${iw}px;height:${ih}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>` : ''}${o.html || ''}`};
+}
+// the small, quiet credit carried on every image (bottom of the frame or under the work)
+const fmMicro = (w, dark, style = '') => { w = fmWork(w); return `<p class="a" style="${style};${T_REG};font-size:17px;line-height:1.3;letter-spacing:.01em;color:${dark ? 'rgba(255,255,255,.62)' : 'rgba(28,19,16,.5)'}">${esc(w.artist || '')}${w.title ? ', ' + fmIt(esc(w.title)) : ''}${w.date ? ', ' + esc(w.date) : ''}${w.museum ? ' · ' + esc(w.museum) : ''}</p>`; };
 
 // ---------- the left drawer ----------
 let FMTLIB = null;
@@ -80,7 +99,7 @@ async function formatsRender(){
   el.innerHTML = `<div class="bk-top"><div><h1>Formats</h1><p class="meta">Your reference formats, made into real posts in the ATH brand, several options each. Open one: it appears on the right, ready to edit and download. Click any text to change it, drag to move, click a picture to swap it. Edits are saved for the team.</p></div></div>
     ${ids.map(id => { const f = byId[id] || {name: id}, posts = FMT_POSTS.filter(p => p.format === id); return `<section class="bk-detail" style="margin-bottom:12px"><h2 style="font-size:17px;margin:0 0 4px">${bkEsc(f.name)}</h2>
       ${(f.refs || []).length ? `<p class="meta">From ${bkEsc(f.refs.map(r => r.handle).join(', '))}${f.refs[0].numbers ? ' · ' + bkEsc(f.refs[0].numbers) : ''}</p>` : ''}
-      ${posts.length ? `<div class="bk-plan">${posts.map((p, i) => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">${p.frames && !p.slides ? 'Reel' : 'Post ' + (i + 1)}</span><div><b>${bkEsc(p.title)}</b><p class="meta">${bkEsc(p.what || '')}</p>${p.video ? `<p class="meta"><a href="${p.video}" download>Download the reel (MP4)</a></p>` : ''}</div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div>`
+      ${posts.length ? `<div class="bk-plan">${posts.map((p, i) => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">${(p.reel || p.frames) && !p.slides ? 'Reel' : p.reel ? 'Post + reel' : 'Post ' + (i + 1)}</span><div><b>${bkEsc(p.title)}</b><p class="meta">${bkEsc(p.what || '')}</p><p class="meta" style="color:${/NOT/.test(fmCheckLine(p)) ? '#9b1c1c' : '#1f6b3a'}">${bkEsc(fmCheckLine(p))}</p>${p.video ? `<p class="meta"><a href="${p.video}" download>Download the reel (MP4)</a></p>` : ''}</div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div>`
         : '<p class="meta">Posts for this format are being made.</p>'}</section>`; }).join('')}
     ${FMTVIEW ? '<p class="meta bk-close"><button type="button" class="btn ghost" id="fmclose">Close the post</button></p>' : ''}`;
   el.querySelectorAll('[data-fmopen]').forEach(x => x.onclick = () => { FMTVIEW = {id: x.dataset.fmopen}; formatsRender(); render(); const o = document.getElementById('out'); if (o) o.scrollIntoView({behavior: 'smooth'}); });

@@ -1,4 +1,26 @@
-# Formats tab · shared design system (Dec 2 2026)
+# Formats tab · shared design system v2 (Dec 2 2026, after the owner's review)
+
+## What she said about v1 (read it, every line matters)
+- Artworks on Black look dull and make no sense. Black was never a dominant brand colour: **no Black or Night surfaces.**
+- Each format had its own look: "your design consistencies are not there altogether… the branding is very disconnected… we don't have packages." → **one package for the whole tab.**
+- What she liked: the gardens post (Pink/Maroon tinge, on brand), Rose takeaway headlines on the Van Gogh letters, the end cards.
+- Content was surface-level: "needs to be emotional or factual… value-driven… maximum shares… pain points… engagement strategy… how we link things." Topics like "SNOW" or "Which stopped you?" made no sense: every post needs an intentional angle ("Monet's garden through Monet's lens").
+- Series: an overview post, then one deep carousel per subject with real context.
+- Every carousel also gets a reel version; reels are real reels made in the studio (edit text, music, export MP4), not images.
+- Credits: a small, quiet credit on every image in the graphic + full credits and sources in the caption. Thorough image checks.
+- Fact-check + proofread everything; nothing unconfirmed goes out.
+
+## The package (all formats)
+- **Surfaces:** White, Pink #FAD2E1 and Burgundy #6A0620 only (Rose #FFA1C2 for headline accents on Burgundy, one phrase). Covers are fully branded (Burgundy or Pink ground, big Inter Tight title, one Baskerville italic phrase, brand line + monogram). Inside slides put the artwork **at full scale** (as large as the canvas allows, whole) on White or Pink with **minimal branding** (brand line only, tiny credit). Text slides use one of the fixed text layouts below. End card = `fmEnd({bg:'burg'})` for every post.
+- **Fixed text layouts (reuse, don't invent new ones per post):** (1) *Context* — small caps label in Burgundy + Baskerville paragraph 52–60 px on White; (2) *Statement* — Inter Tight Medium 76–96 px on Burgundy, one Rose phrase; (3) *Quote* — Baskerville 56–64 px with the source line under it in Inter Tight 22 px; (4) *Question* — Inter Tight 80 px on Pink, the comment prompt in Burgundy.
+- **Credits on graphics:** `fmMicro(work, dark, style)` (17 px, 50% ink) under or beside every artwork; never on the cover image itself (caption credits it).
+- **Rhythm:** cover → context (the hook's why) → artwork → story beat → artwork → … → takeaway for artists today → question → end. Never two text slides in a row; alternate words and art.
+- **Reels:** built with `fmReelBeat({post, n, img, bg, box, html, dur})` (artwork whole in a box on White/Pink/Burgundy, words above it in the reel's own few layouts) and listed as `reel(){ … }` on the post. The studio's reel engine does Preview, Music (upload, fades in/out), per-beat length, Make video (MP4 in the browser). First beat hooks in 1 second.
+- **Facts:** every post carries `checks: [{claim, source, url, status}]` from the fact-checker and `proof: {at}` from the proofreader; the drawer shows "NOT FACT-CHECKED" until then.
+
+---
+
+# (v1, superseded where it conflicts with v2 above)
 
 The owner's verdict on the first attempt: "terrible… nowhere near the aesthetics and instructions I've given… follow my design brief properly, keep design consistency but bring variety, every category has multiple post options, use openly sourced public-domain images." Everything below exists to meet that.
 
