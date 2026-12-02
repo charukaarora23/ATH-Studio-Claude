@@ -47,7 +47,7 @@
       "object_id": 87467
      },
      "look": "Bottom left, under the walking stick: the inscription.",
-     "line": "Fantin-Latour inscribed it: “A mon ami Manet.” To my friend Manet. He painted the polished man about town Manet actually was.",
+     "line": "Fantin-Latour inscribed it: “A mon Ami Manet.” To my friend Manet. He painted the polished man about town Manet actually was.",
      "sources": [
       "S114",
       "S60"
@@ -56,7 +56,7 @@
     {
      "type": "quote",
      "quote": "We form a group and make noise because there are many painters and one is easily forgotten.",
-     "attribution": "Henri Fantin-Latour, letter to Edwin Edwards, 1865",
+     "attribution": "Henri Fantin-Latour, letter to Edwin Edwards, 1865 (English translation)",
      "line": "Three years later, Fantin introduced Manet to a painter named Berthe Morisot.",
      "sources": [
       "S68",
@@ -73,11 +73,12 @@
       "museum": "The Metropolitan Museum of Art",
       "object_id": 337557
      },
-     "line": "Manet portrayed her twelve times in six years, in paint and in prints like this etching. Through her, he became friends with the painters around her.",
+     "line": "Manet portrayed her twelve times in six years, in paint and in prints like this etching. She belonged to the circle of painters soon called the Impressionists.",
      "sources": [
       "S1",
-      "S100",
-      "S93"
+      "S93",
+      "S10",
+      "S100"
      ]
     },
     {
@@ -107,7 +108,7 @@
       "museum": "The Art Institute of Chicago",
       "object_id": 80857
      },
-     "line": "He invited Mary Cassatt to show with the Impressionists. Here she is at the Louvre; the print was meant for a journal he planned with Camille Pissarro.",
+     "line": "He invited Mary Cassatt to show with the Impressionists. Here she is at the Louvre; the print was meant for a journal he planned with Camille Pissarro and others.",
      "sources": [
       "S21",
       "S25"
@@ -183,7 +184,7 @@
      "sources": []
     }
    ],
-   "caption": "Paris saw a radical. His friend painted this.\n\nIn 1867 Henri Fantin-Latour painted Édouard Manet, the painter the public saw as a coarse, radical bohemian, as the polished man he actually was, and inscribed it “A mon ami Manet”: to my friend Manet.\n\nThat portrait starts a chain. The next year Fantin introduced Manet to Berthe Morisot. He portrayed her twelve times, and she brought him into the circle around her. Edgar Degas drew Manet, and in 1877 invited Mary Cassatt to show with the Impressionists, the year the Salon rejected her. Camille Pissarro got Paul Cézanne into the first group show when some feared his work would harm it. At 67, Cézanne still listed himself as “pupil of Pissarro”.\n\nEach of them was knocked back. Each had a friend who looked closely.\n\nThis is Portraits between friends: one friendship per post, starting with Manet and Morisot.\n\nWhich artist friend would you paint? Tell us below.\n\nImages, all public domain:\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago.\nÉdouard Manet, Berthe Morisot, 1872, etching and drypoint. The Metropolitan Museum of Art.\nEdgar Degas, Édouard Manet, Seated, Holding His Hat, c. 1868. The Metropolitan Museum of Art.\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago.\nPaul Cézanne, Auvers, Panoramic View, 1873–75. The Art Institute of Chicago.\nCamille Pissarro, Portrait of Paul Cézanne, 1874 (later impression of the plate). The Metropolitan Museum of Art.\nHenri Fantin-Latour, Self-Portrait, 1857. The Art Institute of Chicago.\n\n#ArtHistory #Impressionism #Manet #BertheMorisot #ArtistFriends"
+   "caption": "Paris saw a radical. His friend painted this.\n\nIn 1867 Henri Fantin-Latour painted Édouard Manet, the painter the public saw as a radical bohemian, as the polished man he actually was, and inscribed it “A mon Ami Manet”: to my friend Manet.\n\nThat portrait starts a chain. The next year Fantin introduced Manet to Berthe Morisot. He portrayed her twelve times. She belonged to the circle of painters soon called the Impressionists. Edgar Degas drew Manet, and in 1877 invited Mary Cassatt to show with the Impressionists, the year the Salon rejected her. Camille Pissarro got Paul Cézanne into the first group show when some feared his work would harm it. In 1906, at 67, Cézanne listed himself in a catalogue as “pupil of Pissarro”.\n\nEach of them was knocked back. Each had a friend who looked closely.\n\nThis is Portraits between friends: one friendship per post, starting with Manet and Morisot.\n\nWhich artist friend would you paint? Tell us below.\n\nImages, all public domain:\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago.\nÉdouard Manet, Berthe Morisot, 1872, etching and drypoint. The Metropolitan Museum of Art.\nEdgar Degas, Édouard Manet, Seated, Holding His Hat, c. 1868. The Metropolitan Museum of Art.\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago.\nPaul Cézanne, Auvers, Panoramic View, 1873–75. The Art Institute of Chicago.\nCamille Pissarro, Portrait of Paul Cézanne, 1874, etching. The Metropolitan Museum of Art.\nHenri Fantin-Latour, Self-Portrait, 1857. The Art Institute of Chicago.\n\n#ArtHistory #Impressionism #Manet #BertheMorisot #ArtistFriends"
   },
   {
    "id": "pe3-manet-morisot",
@@ -226,7 +227,7 @@
     {
      "type": "quote",
      "quote": "I look more peculiar than ugly; it seems that people asking about it have used the words femme fatale to describe me.",
-     "attribution": "Berthe Morisot, on The Balcony (1868–69), Manet's first portrait of her. English translation.",
+     "attribution": "Berthe Morisot, on The Balcony (1868), Manet's first portrait of her. English translation.",
      "line": "That was her view of his view. She had been showing her own paintings at the Salon since 1864, four years before they met.",
      "sources": [
       "S9",
@@ -245,7 +246,7 @@
       "museum": "The Metropolitan Museum of Art",
       "object_id": 337557
      },
-     "line": "Fantin-Latour introduced them in 1868. In 1869 she gave Manet one of her own paintings. Impressed, he began asking her opinion on his work.",
+     "line": "Fantin-Latour introduced them in 1868. In 1869 she gave Manet one of her own paintings. Impressed, he began now and then to ask her opinion on art.",
      "sources": [
       "S3",
       "S110",
@@ -272,7 +273,7 @@
       "object_id": 18667
      },
      "look": "Where she is looking: away, out of the picture.",
-     "line": "1874. The Salon turned her down; she showed with the Impressionists instead, the only woman among them. Manet stayed out. In his portraits that year, she looks away.",
+     "line": "1874. The Salon turned her down; she showed with the Impressionists instead, the only woman among them. Manet stayed out. In this portrait from that year, she looks away.",
      "sources": [
       "S10",
       "S11",
@@ -320,7 +321,7 @@
       "object_id": 153798
      },
      "look": "The fan in her gloved hands, and her eyes on us.",
-     "line": "A woman with a fan again, begun at Bougival in 1882. This time Morisot holds the brush, and the woman looks straight at us.",
+     "line": "A woman with a fan again, probably begun at Bougival in 1882. This time Morisot holds the brush, and the woman looks straight at us.",
      "sources": [
       "S15",
       "S117"
@@ -352,7 +353,7 @@
      "sources": []
     }
    ],
-   "caption": "Her eyes were green. Manet painted them black.\n\nÉdouard Manet portrayed Berthe Morisot twelve times between 1868 and 1874, several times all in black. She was no ordinary sitter: she had shown at the Salon since 1864, and in 1869 she gave Manet one of her own paintings, The Harbor at Lorient. From then on he sometimes asked her opinion. She is credited with getting him to paint outdoors.\n\nIn 1874 she showed with the Impressionists, the only woman in the first exhibition, while Manet stayed out. That December she married his brother Eugène and never sat for Manet again. In her own paintings she blurred a mirror and signed her name along it, and painted a woman with a fan who looks straight back at us.\n\nIn 1894 she bought his 1872 portrait of her, black eyes and all.\n\nWhat do people get wrong about your work? Tell us below.\n\nImages, all public domain:\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago.\nÉdouard Manet, Berthe Morisot in Black, 1872–74, lithograph. The Art Institute of Chicago.\nÉdouard Manet, Berthe Morisot, 1872, etching and drypoint. The Metropolitan Museum of Art.\nBerthe Morisot, Woman at Her Toilette, 1875–80. The Art Institute of Chicago.\nBerthe Morisot, Woman in a Garden, 1882–83. The Art Institute of Chicago.\nBerthe Morisot, Self-Portrait, c. 1885, pastel. The Art Institute of Chicago.\n\nNext in Portraits between friends: Mary Cassatt and Edgar Degas.\n\n#BertheMorisot #Manet #WomenArtists #Impressionism #ArtHistory"
+   "caption": "Her eyes were green. Manet painted them black.\n\nÉdouard Manet portrayed Berthe Morisot twelve times between 1868 and 1874, several times all in black. She was no ordinary sitter: she had shown at the Salon since 1864, and in 1869 she gave Manet one of her own paintings, The Harbor at Lorient. From then on he sometimes asked her opinion. She is credited with getting him to paint outdoors.\n\nIn 1874 she showed with the Impressionists, the only woman in the first exhibition, while Manet stayed out. That December she married his brother Eugène and never sat for Manet again. In one of her own paintings she blurred a mirror and signed her name along it; in another, a woman with a fan looks straight back at us.\n\nIn 1894 she bought his 1872 portrait of her, black eyes and all.\n\nWhat do people get wrong about your work? Tell us below.\n\nImages, all public domain:\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago.\nÉdouard Manet, Berthe Morisot in Black, 1872–74, lithograph. The Art Institute of Chicago.\nÉdouard Manet, Berthe Morisot, 1872, etching and drypoint. The Metropolitan Museum of Art.\nBerthe Morisot, Woman at Her Toilette, 1875–80. The Art Institute of Chicago.\nBerthe Morisot, Woman in a Garden, 1882–83. The Art Institute of Chicago.\nBerthe Morisot, Self-Portrait, c. 1885, pastel. The Art Institute of Chicago.\n\nNext in Portraits between friends: Mary Cassatt and Edgar Degas.\n\n#BertheMorisot #Manet #WomenArtists #Impressionism #ArtHistory"
   }
  ],
  "reels": [
@@ -411,7 +412,7 @@
     },
     {
      "seconds": 6,
-     "vo": "Manet portrayed her twelve times. Through her, he found his way into a new circle of painters.",
+     "vo": "Manet portrayed her twelve times. She belonged to a circle of new painters.",
      "text": "Twelve portraits in six years",
      "image": {
       "path": "art/pd/pairs/manet-portrait-of-berthe-morisot-with-a-fan-18667.jpg",
@@ -423,6 +424,7 @@
      },
      "sources": [
       "S1",
+      "S10",
       "S100"
      ]
     },
@@ -585,7 +587,7 @@
     {
      "seconds": 5,
      "vo": "But Morisot was a painter too, showing at the Salon four years before they met.",
-     "text": "A painter since 1864",
+     "text": "At the Salon since 1864",
      "image": {
       "path": "art/pd/pairs/manet-berthe-morisot-337557.jpg",
       "artist": "Édouard Manet",
@@ -601,7 +603,7 @@
     },
     {
      "seconds": 5,
-     "vo": "In 1869 she gave Manet one of her paintings. After that, he started asking her advice.",
+     "vo": "In 1869 she gave Manet one of her paintings. After that, he sometimes asked her advice.",
      "text": "He asked her opinion",
      "image": {
       "path": "art/pd/pairs/degas-douard-manet-seated-holding-his-hat-333813.jpg",
@@ -669,7 +671,7 @@
     },
     {
      "seconds": 5,
-     "vo": "In her own paintings, she blurred a mirror and signed her name along it.",
+     "vo": "In one of her own paintings, she blurred a mirror and signed her name along it.",
      "text": "Her name on the mirror",
      "image": {
       "path": "art/pd/pairs/morisot-woman-at-her-toilette-11723.jpg",
@@ -704,7 +706,7 @@
     {
      "seconds": 5,
      "vo": "And in 1894 she bought his 1872 portrait of her. Black eyes and all.",
-     "text": "She bought his version",
+     "text": "Black eyes and all",
      "image": {
       "path": "art/pd/pairs/manet-berthe-morisot-in-black-46792.jpg",
       "artist": "Édouard Manet",
@@ -965,6 +967,36 @@
    "id": "S120",
    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
    "quote": "The Salon de Paris rejected Cézanne's submissions every year from 1864 to 1869."
+  },
+  {
+   "id": "S121",
+   "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Bouquet_of_Violets",
+   "quote": "Manet also created an etching and two lithographs of the same composition."
+  },
+  {
+   "id": "S122",
+   "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+   "quote": "The change in his art was influenced primarily by the example of Édouard Manet, whom Degas had met in 1864 (while both were copying the same Diego Velázquez portrait in the Louvre, according to a story that may be apocryphal)."
+  },
+  {
+   "id": "S123",
+   "url": "https://en.wikipedia.org/wiki/The_Balcony_(Manet)",
+   "quote": "| year=1868 (infobox); Morisot herself said \"Je suis plus étrange que laide; il paraît que l'épithète de femme fatale a circulé parmi les curieux\""
+  },
+  {
+   "id": "S124",
+   "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+   "quote": "In 1864, Morisot exhibited for the first time in the highly esteemed Paris Salon, listed as a student of Joseph Guichard and Achille-Francois Oudinot. Her work was selected for exhibition in six subsequent Salons"
+  },
+  {
+   "id": "S125",
+   "url": "https://api.artic.edu/api/v1/artworks/223042?fields=id,title,artist_display,date_display",
+   "quote": "\"artist_display\": \"Henri Fantin-Latour\\nFrench, 1836-1904\", \"date_display\": \"1857\" (sheet is inscribed 1857 top right, checked by eye)"
+  },
+  {
+   "id": "S126",
+   "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+   "quote": "{{Short description|French painter (1839–1906)}} (born 1839, so 67 in 1906; 1874 + 32 = 1906)"
   }
  ],
  "wanted_images": [
@@ -992,5 +1024,599 @@
    "museum": "Musée d'Orsay, Paris",
    "object_id": "not confirmed (Orsay unreachable from here)"
   }
- ]
+ ],
+ "checks": {
+  "pe3-overview": [
+   {
+    "claim": "Cover: Paris saw Manet as a radical (public perception of Manet as a radical bohemian painter)",
+    "source": "S60",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": "AIC description, word for word."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Édouard Manet, 1867, AIC 87467, public domain",
+    "source": "AIC record",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": "Title, artist, date match; is_public_domain true; file matches (top hat, cane, inscription lower left)."
+   },
+   {
+    "claim": "Inscription “A mon Ami Manet.” lower left, under the walking stick",
+    "source": "S114",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "corrected",
+    "note": "Museum transcription capitalises “Ami”; slide and caption now quote it exactly. Position checked by eye on the file: lower left, below the cane."
+   },
+   {
+    "claim": "Fantin painted the polished man about town Manet actually was",
+    "source": "S60",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": "AIC: “the genteel man-about-town he actually was”."
+   },
+   {
+    "claim": "Fantin quote “We form a group and make noise because there are many painters and one is easily forgotten.” letter to Edwin Edwards, 1865",
+    "source": "S68",
+    "url": "https://en.wikipedia.org/wiki/Henri_Fantin-Latour",
+    "status": "corrected",
+    "note": "Verbatim from Wikipedia (citing Lucie-Smith, Henri Fantin-Latour, 1977, p. 13). It is an English translation, so “(English translation)” added to the attribution."
+   },
+   {
+    "claim": "Three years later (1868) Fantin introduced Manet to Morisot",
+    "source": "S3",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": "1865 + 3 = 1868."
+   },
+   {
+    "claim": "Image: Manet, Berthe Morisot, 1872, etching and drypoint, Met 337557, public domain",
+    "source": "S93",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/337557",
+    "status": "confirmed",
+    "note": "Met: objectDate 1872, medium “Etching and drypoint; first state of three”, isPublicDomain true; file matches."
+   },
+   {
+    "claim": "Manet portrayed her twelve times in six years (1868–74), in paint and prints",
+    "source": "S1",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": "AIC: twelve times between 1868 and 1874 in etching, lithography, oil paint and watercolour."
+   },
+   {
+    "claim": "“Through her, he became friends with the painters around her”",
+    "source": "S100, S122",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "corrected",
+    "note": "Wikipedia (Manet) says this, but Wikipedia (Degas) has Manet and Degas meeting in 1864, before Manet met Morisot (1868), so the chain is not reliable. Replaced with: “She belonged to the circle of painters soon called the Impressionists” (S10: she showed at the first Impressionist exhibition; S100: she was a member of the group). Same fix in the caption and reel beat 4."
+   },
+   {
+    "claim": "Image: Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868, Met 333813, public domain",
+    "source": "S119",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333813",
+    "status": "confirmed",
+    "note": "Met: objectDate “ca. 1868” (range 1863–73), graphite and black chalk, isPublicDomain true. File shows Manet seated with a hat on his knee."
+   },
+   {
+    "claim": "Degas was another of the circle / friend of Manet",
+    "source": "S92, S122",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Nine years later (1877) Degas opened a door for a painter the Salon had just refused",
+    "source": "S21",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": "1868 + 9 = 1877 (the drawing is “ca.” 1868). 1877: both her Salon entries rejected; Degas invited her to show with the Impressionists."
+   },
+   {
+    "claim": "Image: Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80, AIC 80857, public domain",
+    "source": "AIC record",
+    "url": "https://api.artic.edu/api/v1/artworks/80857",
+    "status": "confirmed",
+    "note": "Title/date match; is_public_domain true; file shows standing woman with umbrella and seated woman reading a guidebook."
+   },
+   {
+    "claim": "Degas invited Cassatt to show with the Impressionists",
+    "source": "S21",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "The print was meant for a journal Degas planned with Pissarro",
+    "source": "S25",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "corrected",
+    "note": "Source: “planned by Degas (together with Camille Pissarro and others)”; slide now says “with Camille Pissarro and others”. The Etruscan Gallery print fits the source’s description (Cassatt at the Louvre, Lydia reading a guidebook). The journal’s name (Le Jour et la Nuit) is not used in the copy."
+   },
+   {
+    "claim": "Image: Cézanne, Auvers, Panoramic View, 1873–75, AIC 14556, public domain",
+    "source": "S47",
+    "url": "https://api.artic.edu/api/v1/artworks/14556",
+    "status": "confirmed",
+    "note": "Rooftops of Auvers seen from above, as the AIC text says; is_public_domain true."
+   },
+   {
+    "claim": "Cézanne painted it while Pissarro was mentoring him",
+    "source": "S47",
+    "url": "https://api.artic.edu/api/v1/artworks/14556",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Some feared his bold work would harm their 1874 show; Pissarro got him in",
+    "source": "S48, S90",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": "Same paragraph of the Cézanne article: first group exhibition, 15 April–15 May 1874."
+   },
+   {
+    "claim": "Image: Pissarro, Portrait of Paul Cézanne, 1874, Met 358711, public domain",
+    "source": "S94",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
+    "status": "confirmed",
+    "note": "Met: 1874, etching, isPublicDomain true; plate signed “1874 Pissarro” (checked by eye)."
+   },
+   {
+    "claim": "Caption: “(later impression of the plate)”",
+    "source": "Met record",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
+    "status": "cut",
+    "note": "The Met record does not say this (the sheet carries a numbered stamp “25/75”, but no source states a later printing). Caption now reads “1874, etching”."
+   },
+   {
+    "claim": "In 1906, at 67, Cézanne had himself listed in a catalogue as “pupil of Pissarro”",
+    "source": "S50, S126",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "confirmed",
+    "note": "“Paul Cézanne, pupil of Pissarro” in an exhibition catalogue, 1906, “then 67”. Caption reworded to “In 1906, at 67, Cézanne listed himself in a catalogue…” (removed “still”)."
+   },
+   {
+    "claim": "The Salon refused Cézanne six years running",
+    "source": "S120",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": "Every year from 1864 to 1869 = six years."
+   },
+   {
+    "claim": "The Salon refused Cassatt in 1877",
+    "source": "S21",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "The Salon refused Morisot in 1874",
+    "source": "S10",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "A critic called Manet’s Balcony “coarse art”",
+    "source": "S113",
+    "url": "https://en.wikipedia.org/wiki/The_Balcony_(Manet)",
+    "status": "confirmed",
+    "note": "Albert Wolff."
+   },
+   {
+    "claim": "Caption: the public saw Manet as a “coarse” radical bohemian",
+    "source": "S60",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "corrected",
+    "note": "AIC calls his compositions coarse, not the man; caption now says “a radical bohemian”."
+   },
+   {
+    "claim": "Image: Fantin-Latour, Self-Portrait, 1857, AIC 223042, public domain; made at 21",
+    "source": "S64, S125",
+    "url": "https://api.artic.edu/api/v1/artworks/223042",
+    "status": "confirmed",
+    "note": "AIC: “created when he was just 21 years old”; born 1836; sheet dated 1857 (checked by eye)."
+   },
+   {
+    "claim": "“I thought it could last, it was my mistake” in the same 1865 letter",
+    "source": "S68",
+    "url": "https://en.wikipedia.org/wiki/Henri_Fantin-Latour",
+    "status": "confirmed",
+    "note": "Same quoted letter, word for word (English translation)."
+   },
+   {
+    "claim": "Caption image list and “all public domain”",
+    "source": "AIC + Met APIs",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": "All seven images: AIC is_public_domain true (87467, 80857, 14556, 223042) and Met isPublicDomain true (337557, 333813, 358711)."
+   }
+  ],
+  "pe3-manet-morisot": [
+   {
+    "claim": "Hook: her eyes were green; Manet painted them black",
+    "source": "S101, S107",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Bouquet_of_Violets",
+    "status": "confirmed",
+    "note": "Two Wikipedia articles (Bouquet of Violets, 1872; With a Fan, 1874, Lille). The Musée d’Orsay notices behind them were unreachable (403, archive.org blocked). The eyes in the AIC watercolour on the cover are also painted dark (checked by eye)."
+   },
+   {
+    "claim": "Image: Manet, Portrait of Berthe Morisot with a Fan, 1874, watercolour, AIC 18667, public domain",
+    "source": "S1",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": "Title/date/medium match; is_public_domain true."
+   },
+   {
+    "claim": "Image: Manet, Berthe Morisot in Black, 1872–74, lithograph, AIC 46792, public domain",
+    "source": "AIC record",
+    "url": "https://api.artic.edu/api/v1/artworks/46792",
+    "status": "confirmed",
+    "note": "Title/date/medium match; is_public_domain true. File: black hat with bow, black ribbons, dark eyes (checked by eye)."
+   },
+   {
+    "claim": "Between 1872 and 1874 Manet portrayed her in black several times",
+    "source": "S103",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Bouquet_of_Violets",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "He may have thought she looked Spanish",
+    "source": "S102",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Bouquet_of_Violets",
+    "status": "confirmed",
+    "note": "Source: “may allude to Manet’s impression that she looked Spanish”."
+   },
+   {
+    "claim": "Quote “I look more peculiar than ugly; it seems that people asking about it have used the words femme fatale to describe me.”",
+    "source": "S9, S123",
+    "url": "https://en.wikipedia.org/wiki/The_Balcony_(Manet)",
+    "status": "confirmed",
+    "note": "Wikipedia’s English translation of her French words, word for word."
+   },
+   {
+    "claim": "The Balcony dated (1868–69)",
+    "source": "S123",
+    "url": "https://en.wikipedia.org/wiki/The_Balcony_(Manet)",
+    "status": "corrected",
+    "note": "The cited source dates it 1868 (infobox); attribution now “(1868)”."
+   },
+   {
+    "claim": "The Balcony was Manet’s first portrait of her",
+    "source": "S7",
+    "url": "https://en.wikipedia.org/wiki/The_Balcony_(Manet)",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "She had shown at the Salon since 1864, four years before they met (1868)",
+    "source": "S5, S124, S3",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": "First Salon 1864, then six more Salons; introduced to Manet 1868."
+   },
+   {
+    "claim": "Fantin-Latour introduced them in 1868",
+    "source": "S3",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "In 1869 she gave Manet one of her paintings (The Harbor at Lorient)",
+    "source": "S110",
+    "url": "https://en.wikipedia.org/wiki/The_Harbor_at_Lorient",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Impressed, he began asking her opinion on his work",
+    "source": "S109",
+    "url": "https://en.wikipedia.org/wiki/The_Harbor_at_Lorient",
+    "status": "corrected",
+    "note": "Source: “Manet occasionally began consulting Morisot for artistic questions”. Slide now: “he began now and then to ask her opinion on art”; reel: “he sometimes asked her advice”."
+   },
+   {
+    "claim": "She already painted outdoors; Corot introduced her to it; she is credited with getting Manet to try it; he took some of her techniques",
+    "source": "S4",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "After the early 1870s his colours grew lighter",
+    "source": "S6",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "1874: the Salon turned her down; she showed with the Impressionists, the only woman",
+    "source": "S10",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Manet stayed out of the 1874 show",
+    "source": "S11",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": "“Manet declined participation”."
+   },
+   {
+    "claim": "“In his portraits that year, she looks away”",
+    "source": "S108 + image",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Fan",
+    "status": "corrected",
+    "note": "S108 covers one 1874 oil only (Lille), and he made at least one other 1874 portrait (in mourning, private collection, per S121’s article). Now: “In this portrait from that year, she looks away”, which the AIC watercolour shows (she looks off to the right, checked by eye)."
+   },
+   {
+    "claim": "In December 1874 she married his brother Eugène",
+    "source": "S112",
+    "url": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet",
+    "status": "confirmed",
+    "note": "22 December 1874, Passy."
+   },
+   {
+    "claim": "Eugène put much of his energy into her career",
+    "source": "S14",
+    "url": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Manet’s last portrait of her was made just after the wedding; she never posed for him again",
+    "source": "S106",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Fan",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Image: Morisot, Woman at Her Toilette, 1875–80, AIC 11723, public domain",
+    "source": "AIC record",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "confirmed",
+    "note": "Title/date match; is_public_domain true; inscribed lower left “Berthe Morisot”."
+   },
+   {
+    "claim": "In the mirror a blurred reflection; her name signed along the bottom",
+    "source": "S115, S13",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "confirmed",
+    "note": "Checked by eye: mirror at left, signature at its foot."
+   },
+   {
+    "claim": "Back turned, earrings still on after a ball",
+    "source": "S116",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "confirmed",
+    "note": "Back turned checked by eye."
+   },
+   {
+    "claim": "She may be a stand-in for Morisot herself",
+    "source": "S13",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "confirmed",
+    "note": "AIC: “may suggest that the figure is a stand-in for the artist herself”; the slide keeps “may”."
+   },
+   {
+    "claim": "Image: Morisot, Woman in a Garden, 1882–83, AIC 153798, public domain",
+    "source": "S15",
+    "url": "https://api.artic.edu/api/v1/artworks/153798",
+    "status": "confirmed",
+    "note": "is_public_domain true. Fan in gloved hands and direct gaze checked by eye; main figure unidentified (S117), so the copy never names her."
+   },
+   {
+    "claim": "Begun at Bougival in 1882",
+    "source": "S15",
+    "url": "https://api.artic.edu/api/v1/artworks/153798",
+    "status": "corrected",
+    "note": "AIC says “probably begun in the summer of 1882”; “probably” added."
+   },
+   {
+    "claim": "Image: Morisot, Self-Portrait, c. 1885, pastel, AIC 113714, public domain",
+    "source": "S118",
+    "url": "https://api.artic.edu/api/v1/artworks/113714",
+    "status": "confirmed",
+    "note": "Medium “Pastel, with stumping”; is_public_domain true."
+   },
+   {
+    "claim": "About 1885, two years after Manet died (1883)",
+    "source": "S8, S118",
+    "url": "https://en.wikipedia.org/wiki/The_Balcony_(Manet)",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "In 1894 she bought his 1872 portrait of her, black eyes and all",
+    "source": "S104, S101",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Bouquet_of_Violets",
+    "status": "confirmed",
+    "note": "5,100 francs at the Duret sale."
+   },
+   {
+    "claim": "She kept it until she died",
+    "source": "S105",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Bouquet_of_Violets",
+    "status": "confirmed",
+    "note": "After her death in 1895 it went to Julie."
+   },
+   {
+    "claim": "Caption: The Harbor at Lorient; credited with getting him to paint outdoors; only woman in the first exhibition; married Eugène that December",
+    "source": "S110, S4, S10, S112",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Caption: “In her own paintings she blurred a mirror … and painted a woman with a fan”",
+    "source": "S115, S13, S117",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "corrected",
+    "note": "Two different paintings; now “In one of her own paintings … ; in another, a woman with a fan looks straight back at us.”"
+   },
+   {
+    "claim": "Caption image list and “all public domain”",
+    "source": "AIC + Met APIs",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": "AIC 18667, 46792, 11723, 153798, 113714 and Met 337557 all public domain; dates/media match."
+   }
+  ],
+  "reel:pe3-overview": [
+   {
+    "claim": "Beat 1: in 1867 Paris thought Manet a radical; his friend painted him like this",
+    "source": "S60, S114",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 2: Fantin wrote that there are many painters, and one is easily forgotten",
+    "source": "S68",
+    "url": "https://en.wikipedia.org/wiki/Henri_Fantin-Latour",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 3: a year after the portrait (1868) Fantin introduced Manet to Morisot",
+    "source": "S3",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 4: twelve portraits in six years; “Through her, he found his way into a new circle of painters”",
+    "source": "S1, S100, S122",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "corrected",
+    "note": "Second sentence replaced: “She belonged to a circle of new painters.” (see overview slide 4)."
+   },
+   {
+    "claim": "Beat 5: Degas, one of that circle, drew Manet",
+    "source": "S119, S92",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333813",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 6: 1877 Salon rejected Cassatt; that year Degas invited her to show with them",
+    "source": "S21",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 7: some feared Cézanne’s bold paintings would harm the first show; Pissarro got him in",
+    "source": "S48, S90",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 8: thirty-two years later (1906), in an exhibition catalogue, Cézanne listed himself as Pissarro’s pupil",
+    "source": "S50, S94",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "confirmed",
+    "note": "1874 + 32 = 1906."
+   },
+   {
+    "claim": "Beat 9: every one of them knocked back; image Degas 1885 pastel AIC 111902, public domain",
+    "source": "S120, S21, S10, S113, S27",
+    "url": "https://api.artic.edu/api/v1/artworks/111902",
+    "status": "confirmed",
+    "note": "Image title/date match (signed “Degas 85”); is_public_domain true."
+   },
+   {
+    "claim": "Beat 10: next story, Manet and Morisot and the colour of her eyes",
+    "source": "S101",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Bouquet_of_Violets",
+    "status": "confirmed",
+    "note": ""
+   }
+  ],
+  "reel:pe3-manet-morisot": [
+   {
+    "claim": "Beat 1: Morisot had green eyes; Manet painted them black",
+    "source": "S101, S107",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Fan",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 2: 1868–74, twelve times, several all in black",
+    "source": "S1, S103",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 3: showing at the Salon four years before they met; on-screen “A painter since 1864”",
+    "source": "S5, S124, S3",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "corrected",
+    "note": "She studied and painted from 1857 (copying at the Louvre), so “a painter since 1864” is wrong; text now “At the Salon since 1864”."
+   },
+   {
+    "claim": "Beat 4: in 1869 she gave Manet a painting; after that he started asking her advice",
+    "source": "S110, S109",
+    "url": "https://en.wikipedia.org/wiki/The_Harbor_at_Lorient",
+    "status": "corrected",
+    "note": "Now “he sometimes asked her advice” (source: “occasionally”)."
+   },
+   {
+    "claim": "Beat 5: she already painted outdoors, credited with getting him to try it; his colours grew lighter",
+    "source": "S4, S6",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 6: 1874, only woman with the Impressionists; Manet stayed out",
+    "source": "S10, S11",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 7: that December she married Eugène; never sat for Manet again",
+    "source": "S112, S106",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Fan",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 8: “In her own paintings, she blurred a mirror and signed her name along it”",
+    "source": "S115, S13",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "corrected",
+    "note": "One painting: now “In one of her own paintings, …”."
+   },
+   {
+    "claim": "Beat 9: around 1885, two years after his death, she drew her own face",
+    "source": "S118, S8",
+    "url": "https://api.artic.edu/api/v1/artworks/113714",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Beat 10: in 1894 she bought his 1872 portrait, black eyes and all; on-screen “She bought his version” over the AIC lithograph",
+    "source": "S104, S101, S121",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot_with_a_Bouquet_of_Violets",
+    "status": "corrected",
+    "note": "The lithograph is not the painting she bought, and no source ties this sheet to that composition (Wikipedia lists an etching and two lithographs after it). On-screen text changed to “Black eyes and all” so it does not label the print as the painting she bought. Swap in the Orsay painting if cleared."
+   }
+  ]
+ },
+ "proof": {
+  "at": "2026-12-02",
+  "notes": [
+   "Independent fact-check: every source quote re-fetched on 2 Dec 2026 (Wikipedia raw text, AIC API, Met collection API) and found word for word; all 12 image files opened and compared with their museum records; all images public domain per the APIs.",
+   "Not reachable from here: musee-orsay.fr (403) and web.archive.org (blocked). The green-eyes fact therefore rests on two Wikipedia articles, not the Orsay notice itself; check the Orsay notice before boosting this post.",
+   "Accents checked: Édouard, Cézanne, Fantin-Latour, Eugène, Musée. British spelling in our copy (colour, centre); museum titles keep their own spelling (The Harbor at Lorient).",
+   "Quote marks: curly quotes throughout; the inscription is now quoted as the museum transcribes it (“A mon Ami Manet.”).",
+   "No hype words or listicle tone found. Word limits rechecked after edits (spread ≤16, plate/detail ≤30, story ≤55, reel text ≤7, vo 6–18)."
+  ]
+ }
 }
