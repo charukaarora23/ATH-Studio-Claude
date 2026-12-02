@@ -53,8 +53,8 @@
    },
    {
     "type": "pair",
-    "head": "Manet painted Berthe Morisot twelve times.",
-    "body": "Between 1868 and 1874, in oil, watercolour, etching and lithography. And she got him painting outdoors.",
+    "head": "Manet portrayed Berthe Morisot twelve times.",
+    "body": "Between 1868 and 1874, in oil, watercolour, etching and lithography. And she is credited with getting him to paint outdoors.",
     "image": {
      "key": "morisot_etch",
      "museum": "The Metropolitan Museum of Art",
@@ -127,7 +127,7 @@
    {
     "type": "pair",
     "head": "Fantin-Latour painted Manet as he really was.",
-    "body": "The public saw a coarse, radical bohemian. In 1867 his friend painted the well-dressed man-about-town he knew.",
+    "body": "The public saw a radical bohemian who painted coarse, shocking pictures. In 1867 his friend painted the well-dressed man-about-town he knew.",
     "image": {
      "key": "manet_fantin",
      "museum": "The Art Institute of Chicago",
@@ -176,7 +176,7 @@
      "path": "art/pd/pairs/degas-douard-manet-seated-holding-his-hat-333813.jpg",
      "public_domain_verified": true
     },
-    "credit": "Edgar Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868. The Metropolitan Museum of Art. Public domain.",
+    "credit": "Edgar Degas, Édouard Manet, Seated, Holding His Hat, c. 1868. The Metropolitan Museum of Art. Public domain.",
     "sources": [
      "S3",
      "S80",
@@ -213,7 +213,7 @@
    "slides": [
     {
      "type": "cover",
-     "head": "He painted her twelve times. She changed how he painted.",
+     "head": "He portrayed her twelve times. She changed how he painted.",
      "body": "Édouard Manet and Berthe Morisot",
      "image": {
       "key": "morisot_black",
@@ -348,7 +348,7 @@
     {
      "type": "work",
      "head": "That year she married his brother.",
-     "body": "Eugène Manet put much of his energy into supporting her career. This is a summer at Bougival in 1882; the child in the straw hat is likely their daughter, Julie, who later posed for her uncle Édouard too.",
+     "body": "Eugène Manet put much of his energy into supporting her career. She probably began this at Bougival in the summer of 1882; the child in the straw hat is likely based on their daughter, Julie, who also posed for her uncle Édouard.",
      "image": {
       "key": "garden",
       "museum": "The Art Institute of Chicago",
@@ -420,7 +420,7 @@
    "slides": [
     {
      "type": "cover",
-     "head": "She pressed her nose to his window. Then he invited her in.",
+     "head": "She pressed her nose to a window to see his work. Then he invited her in.",
      "body": "Mary Cassatt and Edgar Degas",
      "image": {
       "key": "etruscan",
@@ -446,7 +446,7 @@
      "type": "quote",
      "head": "“I used to go and flatten my nose against that window and absorb all I could of his art. It changed my life. I saw art then as I wanted to see it.”",
      "body": "",
-     "attribution": "Mary Cassatt, on Degas's pastels in a dealer's window, 1875",
+     "attribution": "Mary Cassatt, recalling Degas's pastels in a dealer's window in 1875",
      "image": null,
      "credit": null,
      "sources": [
@@ -481,8 +481,8 @@
     {
      "type": "quote",
      "head": "“I was furious, all the more so since he had worked on it. At that time this appeared new and the jury consisted of three people of which one was a pharmacist!”",
-     "body": "Degas advised on her Little Girl in a Blue Armchair (1878) and painted part of it himself. The American section of the 1878 World's Fair refused it. She wrote this to the dealer Ambroise Vollard in 1903.",
-     "attribution": "Mary Cassatt, letter to Ambroise Vollard, 1903",
+     "body": "Degas advised her on the background of her Little Girl in a Blue Armchair (1878) and worked on it himself. The American section of the 1878 World's Fair refused it. She wrote this to the dealer Ambroise Vollard around 1903.",
+     "attribution": "Mary Cassatt, letter to Ambroise Vollard, c. 1903",
      "image": null,
      "credit": null,
      "sources": [
@@ -493,7 +493,7 @@
     {
      "type": "work",
      "head": "They went to the Louvre together.",
-     "body": "Degas, Mary and her sister Lydia studied the paintings side by side. He made two prints of the sisters there, for a print journal they were planning, and reworked this plate through twenty states.",
+     "body": "Degas, Mary and her sister Lydia studied the art side by side. He made two prints of the sisters there, for a print journal they were planning, and reworked this plate through twenty states.",
      "image": {
       "key": "louvre_etch",
       "museum": "The Metropolitan Museum of Art",
@@ -576,7 +576,7 @@
     {
      "type": "context",
      "head": "It was never simple.",
-     "body": "Seeing one of her paintings, Degas said “No woman has the right to draw like that.” She disliked his portrait of her so much she sold it: “I would not want it known that I posed for it.” They still visited each other until he died in 1917.",
+     "body": "Seeing one of her paintings, Degas said “No woman has the right to draw like that.” She thought his portrait of her showed her as “a repugnant person”, and later sold it: “I would not want it known that I posed for it.” They still visited each other until he died in 1917.",
      "image": null,
      "credit": null,
      "sources": [
@@ -695,7 +695,7 @@
     {
      "type": "work",
      "head": "In 1872 Pissarro asked him to come and work.",
-     "body": "Cézanne went to paint near Pissarro in Pontoise. Pissarro's son Lucien remembered him walking a few miles to join his father wherever he was painting. Pissarro painted this snow at his home in Pontoise in 1879.",
+     "body": "Cézanne went to paint near Pissarro in Pontoise. Pissarro's son Lucien remembered him walking a few miles to join his father at different spots around the town. Pissarro painted this snow at his home in Pontoise in 1879.",
      "image": {
       "key": "rabbit",
       "museum": "The Art Institute of Chicago",
@@ -718,10 +718,9 @@
      ]
     },
     {
-     "type": "quote",
-     "head": "“Always only paint with the three primary colours (red, yellow, blue) and their immediate deviations.”",
-     "body": "Pissarro's advice to Cézanne, who had been painting in dark colours.",
-     "attribution": "Camille Pissarro to Paul Cézanne",
+     "type": "context",
+     "head": "He moved Cézanne out of the dark.",
+     "body": "In Pontoise, Pissarro persuaded Cézanne to turn away from the dark colours he had been using.",
      "image": null,
      "credit": null,
      "sources": [
@@ -765,7 +764,7 @@
     {
      "type": "work",
      "head": "Pissarro got him into the first show.",
-     "body": "In 1874 some of the group feared Cézanne's bold paintings would harm their exhibition. Pissarro pushed him through. The critics mocked Cézanne hardest of all. Pissarro etched him that year, in his cap and heavy coat.",
+     "body": "In 1874 some of the group feared Cézanne's bold paintings would harm their exhibition. Pissarro pushed him through. The critics mocked Cézanne in particular. Pissarro etched him that year, in his cap and heavy coat.",
      "image": {
       "key": "cezanne_etch",
       "museum": "The Metropolitan Museum of Art",
@@ -803,7 +802,7 @@
     {
      "type": "context",
      "head": "Learn from someone. Stay yourself.",
-     "body": "Pissarro's son Lucien called him a “splendid teacher, never imposing his personality on his pupil.” Cézanne kept his own way of seeing. This is his etching from Auvers, 1873.",
+     "body": "Pissarro's son Lucien, whom he also taught, called him a “splendid teacher, never imposing his personality on his pupil.” Cézanne kept his own way of seeing. This is his etching from Auvers, 1873.",
      "image": {
       "key": "auvers_etch",
       "museum": "The Art Institute of Chicago",
@@ -850,7 +849,7 @@
    "slides": [
     {
      "type": "cover",
-     "head": "Paris saw a coarse bohemian. His friend saw the real Manet.",
+     "head": "Paris saw a radical bohemian. His friend saw the real Manet.",
      "body": "Henri Fantin-Latour and Édouard Manet",
      "image": {
       "key": "manet_fantin",
@@ -874,7 +873,7 @@
     {
      "type": "context",
      "head": "A portrait can be a defence.",
-     "body": "In 1867 Henri Fantin-Latour painted his friend Édouard Manet finely dressed, with an elegant walking stick, against a plain background. It answered everyone who thought Manet was a coarse, radical bohemian.",
+     "body": "In 1867 Henri Fantin-Latour painted his friend Édouard Manet finely dressed, with an elegant walking stick, against a plain background. It answered everyone who saw Manet as a radical bohemian painting coarse, shocking pictures.",
      "image": null,
      "credit": null,
      "sources": [
@@ -962,7 +961,7 @@
       "path": "art/pd/pairs/degas-douard-manet-seated-holding-his-hat-333813.jpg",
       "public_domain_verified": true
      },
-     "credit": "Edgar Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868. The Metropolitan Museum of Art. Public domain.",
+     "credit": "Edgar Degas, Édouard Manet, Seated, Holding His Hat, c. 1868. The Metropolitan Museum of Art. Public domain.",
      "sources": [
       "S80",
       "S81"
@@ -971,12 +970,11 @@
     {
      "type": "context",
      "head": "In 1870 he put Manet at the centre.",
-     "body": "A Studio at Les Batignolles shows Manet painting, with Renoir, Zola, Bazille, Monet and others around him. The picture echoes Zola's view of Manet: “Around the painter reviled by the public, a common front has been created of painters and writers claiming him as a master”. Bazille was killed in the war that November. He was 28.",
+     "body": "A Studio at Les Batignolles shows Manet painting, with Renoir, Zola, Bazille, Monet and others around him. A painter the public reviled, with painters and writers standing around him. Bazille was killed in the war that November. He was 28.",
      "image": null,
      "credit": null,
      "sources": [
       "S69",
-      "S71",
       "S72",
       "S73",
       "S82"
@@ -1010,7 +1008,7 @@
     {
      "type": "context",
      "head": "Stand up for work that isn't yours.",
-     "body": "Fantin never joined the Impressionist shows and his own paintings stayed traditional, like this still life from 1873. He stood by Manet anyway, in paint, for years.",
+     "body": "Fantin never joined the Impressionist shows and his own paintings stayed traditional, like this still life from 1873. He stood by Manet anyway, in his pictures, for years.",
      "image": {
       "key": "corner",
       "museum": "The Art Institute of Chicago",
@@ -1078,7 +1076,7 @@
     },
     {
      "seconds": 2.5,
-     "text": "Manet painted Berthe Morisot 12 times.",
+     "text": "Manet portrayed Berthe Morisot 12 times.",
      "image": {
       "key": "morisot_etch",
       "museum": "The Metropolitan Museum of Art",
@@ -1093,11 +1091,11 @@
       "path": "art/pd/pairs/manet-berthe-morisot-337557.jpg",
       "public_domain_verified": true
      },
-     "voiceover": "Manet painted Berthe Morisot twelve times."
+     "voiceover": "Manet portrayed Berthe Morisot twelve times."
     },
     {
      "seconds": 2.5,
-     "text": "She got him painting outdoors.",
+     "text": "She's credited with getting him outdoors.",
      "image": {
       "key": "toilette",
       "museum": "The Art Institute of Chicago",
@@ -1112,7 +1110,7 @@
       "path": "art/pd/pairs/morisot-woman-at-her-toilette-11723.jpg",
       "public_domain_verified": true
      },
-     "voiceover": "And she got him painting outdoors."
+     "voiceover": "And she is credited with getting him to paint outdoors."
     },
     {
      "seconds": 2.5,
@@ -1192,7 +1190,7 @@
     },
     {
      "seconds": 2.5,
-     "text": "The public saw Manet as a coarse bohemian.",
+     "text": "The public saw Manet as a radical bohemian.",
      "image": {
       "key": "jesus",
       "museum": "The Art Institute of Chicago",
@@ -1207,7 +1205,7 @@
       "path": "art/pd/pairs/manet-jesus-mocked-by-the-soldiers-16499.jpg",
       "public_domain_verified": true
      },
-     "voiceover": "The public saw Manet as a coarse bohemian."
+     "voiceover": "The public saw Manet as a radical bohemian."
     },
     {
      "seconds": 2.5,
@@ -1255,9 +1253,9 @@
     },
     {
      "seconds": 3,
-     "text": "Comment NEWSLETTER for the full stories.",
+     "text": "Comment NEWSLETTER for more stories like these.",
      "image": null,
-     "voiceover": "Comment NEWSLETTER and we'll send you the stories."
+     "voiceover": "Comment NEWSLETTER and we'll send you more stories like these."
     }
    ],
    "sources": [
@@ -1278,7 +1276,7 @@
    "beats": [
     {
      "seconds": 1.5,
-     "text": "He painted her 12 times.",
+     "text": "He portrayed her 12 times.",
      "image": {
       "key": "morisot_black",
       "museum": "The Art Institute of Chicago",
@@ -1293,7 +1291,7 @@
       "path": "art/pd/pairs/manet-berthe-morisot-in-black-46792.jpg",
       "public_domain_verified": true
      },
-     "voiceover": "He painted her twelve times."
+     "voiceover": "He portrayed her twelve times."
     },
     {
      "seconds": 2.5,
@@ -1360,7 +1358,7 @@
     },
     {
      "seconds": 2.5,
-     "text": "She got him painting outdoors.",
+     "text": "She's credited with getting him outdoors.",
      "image": {
       "key": "morisot_self",
       "museum": "The Art Institute of Chicago",
@@ -1442,9 +1440,9 @@
     },
     {
      "seconds": 3,
-     "text": "Comment NEWSLETTER for the full story.",
+     "text": "Comment NEWSLETTER for more stories like this.",
      "image": null,
-     "voiceover": "Comment NEWSLETTER for the full story."
+     "voiceover": "Comment NEWSLETTER for more stories like this."
     }
    ],
    "sources": [
@@ -1464,7 +1462,7 @@
    "beats": [
     {
      "seconds": 1.5,
-     "text": "She pressed her nose to his window.",
+     "text": "She pressed her nose to a window to see his work.",
      "image": {
       "key": "etruscan",
       "museum": "The Art Institute of Chicago",
@@ -1479,7 +1477,7 @@
       "path": "art/pd/pairs/degas-mary-cassatt-at-the-louvre-the-etruscan-gallery-80857.jpg",
       "public_domain_verified": true
      },
-     "voiceover": "She pressed her nose to his window."
+     "voiceover": "She pressed her nose to a dealer's window to see his work."
     },
     {
      "seconds": 3,
@@ -1527,7 +1525,7 @@
     },
     {
      "seconds": 3,
-     "text": "Another jury said no. “One was a pharmacist!”",
+     "text": "Another jury said no. “…one was a pharmacist!”",
      "image": null,
      "voiceover": "When another jury turned her down, she wrote: one was a pharmacist."
     },
@@ -1552,7 +1550,7 @@
     },
     {
      "seconds": 2.5,
-     "text": "He taught her etching.",
+     "text": "He introduced her to etching.",
      "image": {
       "key": "opera",
       "museum": "The Art Institute of Chicago",
@@ -1567,7 +1565,7 @@
       "path": "art/pd/pairs/cassatt-in-the-opera-box-no-3-88989.jpg",
       "public_domain_verified": true
      },
-     "voiceover": "He taught her etching."
+     "voiceover": "He introduced her to etching."
     },
     {
      "seconds": 2.5,
@@ -1621,9 +1619,9 @@
     },
     {
      "seconds": 3,
-     "text": "Comment NEWSLETTER for the full story.",
+     "text": "Comment NEWSLETTER for more stories like this.",
      "image": null,
-     "voiceover": "Comment NEWSLETTER for the full story."
+     "voiceover": "Comment NEWSLETTER for more stories like this."
     }
    ],
    "sources": [
@@ -1701,9 +1699,9 @@
     },
     {
      "seconds": 3,
-     "text": "“Always only paint with the three primary colours…”",
+     "text": "He moved Cézanne out of the dark.",
      "image": null,
-     "voiceover": "His advice: always only paint with the three primary colours."
+     "voiceover": "Pissarro persuaded him to turn away from his dark colours."
     },
     {
      "seconds": 2.5,
@@ -1795,9 +1793,9 @@
     },
     {
      "seconds": 3,
-     "text": "Comment NEWSLETTER for the full story.",
+     "text": "Comment NEWSLETTER for more stories like this.",
      "image": null,
-     "voiceover": "Comment NEWSLETTER for the full story."
+     "voiceover": "Comment NEWSLETTER for more stories like this."
     }
    ],
    "sources": [
@@ -1817,7 +1815,7 @@
    "beats": [
     {
      "seconds": 1.5,
-     "text": "The public saw Manet as a coarse bohemian.",
+     "text": "The public saw Manet as a radical bohemian.",
      "image": {
       "key": "jesus",
       "museum": "The Art Institute of Chicago",
@@ -1832,7 +1830,7 @@
       "path": "art/pd/pairs/manet-jesus-mocked-by-the-soldiers-16499.jpg",
       "public_domain_verified": true
      },
-     "voiceover": "The public saw Manet as a coarse bohemian."
+     "voiceover": "The public saw Manet as a radical bohemian."
     },
     {
      "seconds": 2.5,
@@ -1955,9 +1953,9 @@
     },
     {
      "seconds": 3,
-     "text": "Comment NEWSLETTER for the full story.",
+     "text": "Comment NEWSLETTER for more stories like this.",
      "image": null,
-     "voiceover": "Comment NEWSLETTER for the full story."
+     "voiceover": "Comment NEWSLETTER for more stories like this."
     }
    ],
    "sources": [
@@ -1977,7 +1975,7 @@
   {
    "post": "pe-overview",
    "kind": "carousel",
-   "text": "Before the world believed in them, these painters painted each other.\nComment NEWSLETTER and we'll send you artists' stories like these, in your inbox.\n\nManet painted Berthe Morisot twelve times between 1868 and 1874, and she got him painting outdoors.\nDegas invited Mary Cassatt to show with the Impressionists in 1877, the year the Salon rejected both of her paintings.\nPissarro got Cézanne into the first Impressionist exhibition in 1874, when others feared his paintings would harm it.\nFantin-Latour painted Manet as the well-dressed man he was, while the public saw a coarse bohemian.\n\nEach friendship gets its own post over the next two weeks. Save this one to come back to.\n\nWho is the artist friend who changed your work? Tell us below, and tag them.\n\nWorks (all public domain):\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Berthe Morisot, 1872. The Metropolitan Museum of Art. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago. Public domain.\nCamille Pissarro, Portrait of Paul Cézanne, 1874. The Metropolitan Museum of Art. Public domain.\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago. Public domain.\nEdgar Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868. The Metropolitan Museum of Art. Public domain.\n\n#ArtHistory #Impressionism #ArtistFriends #BertheMorisot #MaryCassatt #Cezanne #ArtsToHeartsProject",
+   "text": "Before the world believed in them, these painters painted each other.\nComment NEWSLETTER and we'll send you artists' stories like these, in your inbox.\n\nManet portrayed Berthe Morisot twelve times between 1868 and 1874, and she is credited with getting him to paint outdoors.\nDegas invited Mary Cassatt to show with the Impressionists in 1877, the year the Salon rejected both of her paintings.\nPissarro got Cézanne into the first Impressionist exhibition in 1874, when others feared his paintings would harm it.\nFantin-Latour painted Manet as the well-dressed man he was, while the public saw a radical bohemian.\n\nEach friendship gets its own post over the next two weeks. Save this one to come back to.\n\nWho is the artist friend who changed your work? Tell us below, and tag them.\n\nWorks (all public domain):\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Berthe Morisot, 1872. The Metropolitan Museum of Art. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago. Public domain.\nCamille Pissarro, Portrait of Paul Cézanne, 1874. The Metropolitan Museum of Art. Public domain.\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago. Public domain.\nEdgar Degas, Édouard Manet, Seated, Holding His Hat, c. 1868. The Metropolitan Museum of Art. Public domain.\n\n#ArtHistory #Impressionism #ArtistFriends #BertheMorisot #MaryCassatt #Cezanne #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#ArtHistory",
@@ -1999,7 +1997,7 @@
   {
    "post": "pe-manet-morisot",
    "kind": "carousel",
-   "text": "Manet painted Berthe Morisot twelve times. She changed how he painted.\nComment NEWSLETTER and we'll send you artists' stories like this one, in your inbox.\n\nHenri Fantin-Latour introduced them in 1868. Over the next six years Manet portrayed her in oil, watercolour, etching and lithography. He kept his first portrait of her, The Balcony, until he died.\n\nShe had been painting outdoors for years, and she is credited with getting him to try it. After the early 1870s his colours grew lighter.\n\nIn 1874 the Salon rejected her, and she showed ten works at the first Impressionist exhibition, the only woman in it. Manet stayed out. That same year she married his brother Eugène, who put much of his energy into supporting her career.\n\nWhose eye do you trust most with your work? Tell us below, and if you've ever told them.\n\nWorks (all public domain):\nÉdouard Manet, Berthe Morisot in Black, 1872–74. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Berthe Morisot, 1872. The Metropolitan Museum of Art. Public domain.\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Woman at Her Toilette, 1875–80. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Woman in a Garden, 1882–83. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Self-Portrait, c. 1885. The Art Institute of Chicago. Public domain.\n\n#BertheMorisot #Manet #Impressionism #WomenArtists #ArtHistory #ArtistFriends #ArtsToHeartsProject",
+   "text": "Manet portrayed Berthe Morisot twelve times. She changed how he painted.\nComment NEWSLETTER and we'll send you artists' stories like this one, in your inbox.\n\nHenri Fantin-Latour introduced them in 1868. Over the next six years Manet portrayed her in oil, watercolour, etching and lithography. He kept his first portrait of her, The Balcony, until he died.\n\nShe had been painting outdoors for years, and she is credited with getting him to try it. After the early 1870s his colours grew lighter.\n\nIn 1874 the Salon rejected her, and she showed ten works at the first Impressionist exhibition, the only woman in it. Manet stayed out. That same year she married his brother Eugène, who put much of his energy into supporting her career.\n\nWhose eye do you trust most with your work? Tell us below, and if you've ever told them.\n\nWorks (all public domain):\nÉdouard Manet, Berthe Morisot in Black, 1872–74. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Berthe Morisot, 1872. The Metropolitan Museum of Art. Public domain.\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Woman at Her Toilette, 1875–80. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Woman in a Garden, 1882–83. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Self-Portrait, c. 1885. The Art Institute of Chicago. Public domain.\n\n#BertheMorisot #Manet #Impressionism #WomenArtists #ArtHistory #ArtistFriends #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#BertheMorisot",
@@ -2024,7 +2022,7 @@
   {
    "post": "pe-degas-cassatt",
    "kind": "carousel",
-   "text": "Mary Cassatt pressed her nose to a shop window to see Degas's pastels. Two years later he invited her in.\nComment NEWSLETTER and we'll send you artists' stories like this one, in your inbox.\n\nIn 1877 the Salon rejected both of her paintings. That year Degas invited her to show with the Impressionists. “It changed my life,” she said of first seeing his work.\n\nShe, her sister Lydia and Degas went to the Louvre together, and he made prints of the sisters there. He taught her etching and let her use his press. In 1880 he walked away from the print journal they were making together, and she never worked with him as closely again.\n\nIt was never simple. She sold his portrait of her. They still visited each other until he died in 1917.\n\nWho opened a door for you when others didn't? Tell us below, and tag them.\n\nWorks (all public domain):\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago. Public domain.\nMary Cassatt, On a Balcony, 1878–79. The Art Institute of Chicago. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1879–80. The Metropolitan Museum of Art. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885. The Art Institute of Chicago. Public domain.\nMary Cassatt, The Letter, 1890–91. The Art Institute of Chicago. Public domain.\nMary Cassatt, The Child's Bath, 1893. The Art Institute of Chicago. Public domain.\n\n#MaryCassatt #Degas #Impressionism #WomenArtists #ArtHistory #Printmaking #ArtsToHeartsProject",
+   "text": "Mary Cassatt pressed her nose to a dealer's window to see Degas's pastels. Two years later he invited her in.\nComment NEWSLETTER and we'll send you artists' stories like this one, in your inbox.\n\nIn 1877 the Salon rejected both of her paintings. That year Degas invited her to show with the Impressionists. “It changed my life,” she said of first seeing his work.\n\nShe, her sister Lydia and Degas went to the Louvre together, and he made prints of the sisters there. He introduced her to etching and let her use his press. In 1880 he walked away from the print journal they were making together, and she never worked with him as closely again.\n\nIt was never simple. She later sold his portrait of her. They still visited each other until he died in 1917.\n\nWho opened a door for you when others didn't? Tell us below, and tag them.\n\nWorks (all public domain):\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago. Public domain.\nMary Cassatt, On a Balcony, 1878–79. The Art Institute of Chicago. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1879–80. The Metropolitan Museum of Art. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885. The Art Institute of Chicago. Public domain.\nMary Cassatt, The Letter, 1890–91. The Art Institute of Chicago. Public domain.\nMary Cassatt, The Child's Bath, 1893. The Art Institute of Chicago. Public domain.\n\n#MaryCassatt #Degas #Impressionism #WomenArtists #ArtHistory #Printmaking #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#MaryCassatt",
@@ -2049,7 +2047,7 @@
   {
    "post": "pe-pissarro-cezanne",
    "kind": "carousel",
-   "text": "At 67, Cézanne still called himself “pupil of Pissarro”.\nComment NEWSLETTER and we'll send you artists' stories like this one, in your inbox.\n\nThey met at a free art school in Paris, where the other students mocked Cézanne's work. The Salon rejected him every year from 1864 to 1869. Pissarro kept encouraging him.\n\nIn 1872 Pissarro invited him to work in Pontoise. He told him to paint with the three primary colours, and Cézanne's dark palette brightened. In 1874, when some of the group feared his paintings would harm their first exhibition, Pissarro got him in.\n\n“We were always together, but still each of us kept what counts alone: our own feelings,” Pissarro said.\n\nWho taught you the most, and what did you keep that was only yours? Tell us below.\n\nWorks (all public domain):\nCamille Pissarro, Portrait of Paul Cézanne, 1874. The Metropolitan Museum of Art. Public domain.\nCamille Pissarro, Camille Pissarro, A Self-Portrait, c. 1890. The Art Institute of Chicago. Public domain.\nCamille Pissarro, Rabbit Warren at Pontoise, Snow, 1879. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Auvers, Panoramic View, 1873–75. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Landscape at Auvers, 1873. The Art Institute of Chicago. Public domain.\n\n#Cezanne #Pissarro #Impressionism #ArtHistory #ArtistFriends #ArtTeacher #ArtsToHeartsProject",
+   "text": "At 67, Cézanne still called himself “pupil of Pissarro”.\nComment NEWSLETTER and we'll send you artists' stories like this one, in your inbox.\n\nThey met at a free art school in Paris, where the other students mocked Cézanne's work. The Salon rejected him every year from 1864 to 1869. Pissarro kept encouraging him.\n\nIn 1872 Pissarro invited him to work in Pontoise. He persuaded him to turn away from dark colours, and Cézanne's canvases grew much brighter. In 1874, when some of the group feared his paintings would harm their first exhibition, Pissarro got him in.\n\n“We were always together, but still each of us kept what counts alone: our own feelings,” Pissarro said.\n\nWho taught you the most, and what did you keep that was only yours? Tell us below.\n\nWorks (all public domain):\nCamille Pissarro, Portrait of Paul Cézanne, 1874. The Metropolitan Museum of Art. Public domain.\nCamille Pissarro, Camille Pissarro, A Self-Portrait, c. 1890. The Art Institute of Chicago. Public domain.\nCamille Pissarro, Rabbit Warren at Pontoise, Snow, 1879. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Auvers, Panoramic View, 1873–75. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Landscape at Auvers, 1873. The Art Institute of Chicago. Public domain.\n\n#Cezanne #Pissarro #Impressionism #ArtHistory #ArtistFriends #ArtTeacher #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#Cezanne",
@@ -2073,7 +2071,7 @@
   {
    "post": "pe-fantin-manet",
    "kind": "carousel",
-   "text": "The public saw Manet as a coarse bohemian. His friend Fantin-Latour painted the man he really was.\nComment NEWSLETTER and we'll send you artists' stories like this one, in your inbox.\n\nManet's paintings kept causing scandals. In 1867 Henri Fantin-Latour, a friend since they met at the Louvre in 1857, painted him finely dressed, with a walking stick, against a plain background.\n\nIn 1870 he put Manet at the centre of his group portrait A Studio at Les Batignolles. In 1880 he drew the 1867 portrait again for an article on Manet's exhibition.\n\nFantin never showed in the Impressionist exhibitions, and his own work stayed traditional. He stood by his friend anyway.\n\nTag the artist friend who always shows up for your work, and tell them why.\n\nWorks (all public domain):\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Jesus Mocked by the Soldiers, 1865. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Self-Portrait, 1857. The Art Institute of Chicago. Public domain.\nEdgar Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868. The Metropolitan Museum of Art. Public domain.\nHenri Fantin-Latour, Portrait of Édouard Manet, 1867/1880. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Still Life: Corner of a Table, 1873. The Art Institute of Chicago. Public domain.\n\n#Manet #FantinLatour #ArtHistory #Portrait #ArtistFriends #Impressionism #ArtsToHeartsProject",
+   "text": "The public saw Manet as a radical bohemian. His friend Fantin-Latour painted the man he really was.\nComment NEWSLETTER and we'll send you artists' stories like this one, in your inbox.\n\nManet's paintings kept causing scandals. In 1867 Henri Fantin-Latour, a friend since they met at the Louvre in 1857, painted him finely dressed, with a walking stick, against a plain background.\n\nIn 1870 he put Manet at the centre of his group portrait A Studio at Les Batignolles. In 1880 he drew the 1867 portrait again for an article on Manet's exhibition.\n\nFantin never showed in the Impressionist exhibitions, and his own work stayed traditional. He stood by his friend anyway.\n\nTag the artist friend who always shows up for your work, and tell them why.\n\nWorks (all public domain):\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Jesus Mocked by the Soldiers, 1865. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Self-Portrait, 1857. The Art Institute of Chicago. Public domain.\nEdgar Degas, Édouard Manet, Seated, Holding His Hat, c. 1868. The Metropolitan Museum of Art. Public domain.\nHenri Fantin-Latour, Portrait of Édouard Manet, 1867/1880. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Still Life: Corner of a Table, 1873. The Art Institute of Chicago. Public domain.\n\n#Manet #FantinLatour #ArtHistory #Portrait #ArtistFriends #Impressionism #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#Manet",
@@ -2098,7 +2096,7 @@
   {
    "post": "pe-overview-reel",
    "kind": "reel",
-   "text": "Paris kept saying no. So these painters painted each other.\nComment NEWSLETTER and we'll send you the full stories, in your inbox.\n\nManet and Morisot. Degas and Cassatt. Pissarro and Cézanne. Fantin-Latour and Manet. The carousel on our grid has each story.\n\nWho is the artist friend who changed your work?\n\nWorks (all public domain):\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Berthe Morisot, 1872. The Metropolitan Museum of Art. Public domain.\nBerthe Morisot, Woman at Her Toilette, 1875–80. The Art Institute of Chicago. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Auvers, Panoramic View, 1873–75. The Art Institute of Chicago. Public domain.\nCamille Pissarro, Portrait of Paul Cézanne, 1874. The Metropolitan Museum of Art. Public domain.\nÉdouard Manet, Jesus Mocked by the Soldiers, 1865. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Self-Portrait, 1857. The Art Institute of Chicago. Public domain.\n\n#ArtHistory #Impressionism #ArtistFriends #ArtReels #ArtsToHeartsProject",
+   "text": "Paris kept saying no. So these painters painted each other.\nComment NEWSLETTER and we'll send you more stories like these, in your inbox.\n\nManet and Morisot. Degas and Cassatt. Pissarro and Cézanne. Fantin-Latour and Manet. The carousel on our grid has each story.\n\nWho is the artist friend who changed your work?\n\nWorks (all public domain):\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Berthe Morisot, 1872. The Metropolitan Museum of Art. Public domain.\nBerthe Morisot, Woman at Her Toilette, 1875–80. The Art Institute of Chicago. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Auvers, Panoramic View, 1873–75. The Art Institute of Chicago. Public domain.\nCamille Pissarro, Portrait of Paul Cézanne, 1874. The Metropolitan Museum of Art. Public domain.\nÉdouard Manet, Jesus Mocked by the Soldiers, 1865. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Self-Portrait, 1857. The Art Institute of Chicago. Public domain.\n\n#ArtHistory #Impressionism #ArtistFriends #ArtReels #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#ArtHistory",
@@ -2121,7 +2119,7 @@
   {
    "post": "pe-manet-morisot-reel",
    "kind": "reel",
-   "text": "He painted her twelve times. She changed how he painted.\nComment NEWSLETTER for the full story of Manet and Morisot, in your inbox.\n\nWhose eye do you trust with your work?\n\nWorks (all public domain):\nÉdouard Manet, Berthe Morisot in Black, 1872–74. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Berthe Morisot, 1872. The Metropolitan Museum of Art. Public domain.\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Woman at Her Toilette, 1875–80. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Self-Portrait, c. 1885. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Woman in a Garden, 1882–83. The Art Institute of Chicago. Public domain.\n\n#BertheMorisot #Manet #WomenArtists #ArtHistory #ArtsToHeartsProject",
+   "text": "He portrayed her twelve times. She changed how he painted.\nComment NEWSLETTER for more artists' stories like this, in your inbox.\n\nWhose eye do you trust with your work?\n\nWorks (all public domain):\nÉdouard Manet, Berthe Morisot in Black, 1872–74. The Art Institute of Chicago. Public domain.\nÉdouard Manet, Berthe Morisot, 1872. The Metropolitan Museum of Art. Public domain.\nÉdouard Manet, Portrait of Berthe Morisot with a Fan, 1874. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Woman at Her Toilette, 1875–80. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Self-Portrait, c. 1885. The Art Institute of Chicago. Public domain.\nBerthe Morisot, Woman in a Garden, 1882–83. The Art Institute of Chicago. Public domain.\n\n#BertheMorisot #Manet #WomenArtists #ArtHistory #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#BertheMorisot",
@@ -2143,7 +2141,7 @@
   {
    "post": "pe-degas-cassatt-reel",
    "kind": "reel",
-   "text": "The Salon rejected Mary Cassatt in 1877. That year, Degas invited her in.\nComment NEWSLETTER for the full story, in your inbox.\n\nWho opened a door for you?\n\nWorks (all public domain):\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago. Public domain.\nMary Cassatt, On a Balcony, 1878–79. The Art Institute of Chicago. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1879–80. The Metropolitan Museum of Art. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885. The Art Institute of Chicago. Public domain.\nMary Cassatt, In the Opera Box, No. 3, 1880. The Art Institute of Chicago. Public domain.\nMary Cassatt, The Letter, 1890–91. The Art Institute of Chicago. Public domain.\nMary Cassatt, The Child's Bath, 1893. The Art Institute of Chicago. Public domain.\n\n#MaryCassatt #Degas #WomenArtists #ArtHistory #ArtsToHeartsProject",
+   "text": "The Salon rejected Mary Cassatt in 1877. That year, Degas invited her in.\nComment NEWSLETTER for more artists' stories like this, in your inbox.\n\nWho opened a door for you?\n\nWorks (all public domain):\nEdgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80. The Art Institute of Chicago. Public domain.\nMary Cassatt, On a Balcony, 1878–79. The Art Institute of Chicago. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1879–80. The Metropolitan Museum of Art. Public domain.\nEdgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885. The Art Institute of Chicago. Public domain.\nMary Cassatt, In the Opera Box, No. 3, 1880. The Art Institute of Chicago. Public domain.\nMary Cassatt, The Letter, 1890–91. The Art Institute of Chicago. Public domain.\nMary Cassatt, The Child's Bath, 1893. The Art Institute of Chicago. Public domain.\n\n#MaryCassatt #Degas #WomenArtists #ArtHistory #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#MaryCassatt",
@@ -2166,7 +2164,7 @@
   {
    "post": "pe-pissarro-cezanne-reel",
    "kind": "reel",
-   "text": "At 67, Cézanne still called himself Pissarro's pupil.\nComment NEWSLETTER for the full story, in your inbox.\n\nWho taught you the most?\n\nWorks (all public domain):\nCamille Pissarro, Portrait of Paul Cézanne, 1874. The Metropolitan Museum of Art. Public domain.\nCamille Pissarro, Camille Pissarro, A Self-Portrait, c. 1890. The Art Institute of Chicago. Public domain.\nCamille Pissarro, Rabbit Warren at Pontoise, Snow, 1879. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Auvers, Panoramic View, 1873–75. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Self-Portrait, 1898. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Landscape at Auvers, 1873. The Art Institute of Chicago. Public domain.\n\n#Cezanne #Pissarro #ArtHistory #ArtistFriends #ArtsToHeartsProject",
+   "text": "At 67, Cézanne still called himself Pissarro's pupil.\nComment NEWSLETTER for more artists' stories like this, in your inbox.\n\nWho taught you the most?\n\nWorks (all public domain):\nCamille Pissarro, Portrait of Paul Cézanne, 1874. The Metropolitan Museum of Art. Public domain.\nCamille Pissarro, Camille Pissarro, A Self-Portrait, c. 1890. The Art Institute of Chicago. Public domain.\nCamille Pissarro, Rabbit Warren at Pontoise, Snow, 1879. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Auvers, Panoramic View, 1873–75. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Self-Portrait, 1898. The Art Institute of Chicago. Public domain.\nPaul Cézanne, Landscape at Auvers, 1873. The Art Institute of Chicago. Public domain.\n\n#Cezanne #Pissarro #ArtHistory #ArtistFriends #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#Cezanne",
@@ -2188,7 +2186,7 @@
   {
    "post": "pe-fantin-manet-reel",
    "kind": "reel",
-   "text": "The public saw Manet as a coarse bohemian. His friend painted the man he knew.\nComment NEWSLETTER for the full story, in your inbox.\n\nTag the friend who shows up for your work.\n\nWorks (all public domain):\nÉdouard Manet, Jesus Mocked by the Soldiers, 1865. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Self-Portrait, 1857. The Art Institute of Chicago. Public domain.\nEdgar Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868. The Metropolitan Museum of Art. Public domain.\nHenri Fantin-Latour, Portrait of Édouard Manet, 1867/1880. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Still Life: Corner of a Table, 1873. The Art Institute of Chicago. Public domain.\n\n#Manet #FantinLatour #ArtHistory #ArtistFriends #ArtsToHeartsProject",
+   "text": "The public saw Manet as a radical bohemian. His friend painted the man he knew.\nComment NEWSLETTER for more artists' stories like this, in your inbox.\n\nTag the friend who shows up for your work.\n\nWorks (all public domain):\nÉdouard Manet, Jesus Mocked by the Soldiers, 1865. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Édouard Manet, 1867. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Self-Portrait, 1857. The Art Institute of Chicago. Public domain.\nEdgar Degas, Édouard Manet, Seated, Holding His Hat, c. 1868. The Metropolitan Museum of Art. Public domain.\nHenri Fantin-Latour, Portrait of Édouard Manet, 1867/1880. The Art Institute of Chicago. Public domain.\nHenri Fantin-Latour, Still Life: Corner of a Table, 1873. The Art Institute of Chicago. Public domain.\n\n#Manet #FantinLatour #ArtHistory #ArtistFriends #ArtsToHeartsProject",
    "keyword": "NEWSLETTER",
    "hashtags": [
     "#Manet",
@@ -2697,7 +2695,7 @@
   },
   {
    "id": "S23",
-   "claim": "Degas advised on and worked on Little Girl in a Blue Armchair (1878); the American section of the 1878 World's Fair rejected it; her 1903 letter to Vollard.",
+   "claim": "Degas advised on and worked on Little Girl in a Blue Armchair (1878); the American section of the 1878 World's Fair rejected it; her letter to Vollard of about 1903 (Archives of American Art dates it \"ca. 1903\").",
    "source_title": "Wikipedia, Little Girl in a Blue Armchair",
    "url": "https://en.wikipedia.org/wiki/Little_Girl_in_a_Blue_Armchair",
    "quote": "\"It was the portrait of a friend of M. Degas. I had done the child in the armchair and he found it good and advised me on the background and he even worked on it. I sent it to the American section of the big exposition [of 1878], they refused it ... I was furious, all the more so since he had worked on it. At that time this appeared new and the jury consisted of three people of which one was a pharmacist!\""
@@ -3087,5 +3085,1124 @@
    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
    "quote": "Portrait of Paul Cézanne"
   }
- ]
+ ],
+ "checks": {
+  "overview": [
+   {
+    "claim": "Salon rejected Cézanne every year from 1864 to 1869",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "In 1877 the Salon turned down both of Cassatt's paintings",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": "\"In 1877, both her entries were rejected\"."
+   },
+   {
+    "claim": "Manet portrayed Morisot twelve times, 1868–1874, in oil, watercolour, etching and lithography",
+    "source": "AIC 18667 description",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "corrected",
+    "note": "Was \"painted … twelve times\". AIC says \"represented … twelve times … in etching, lithography, oil paint, and watercolor\", so several are prints. Changed to \"portrayed\"."
+   },
+   {
+    "claim": "She got him painting outdoors",
+    "source": "Wikipedia, Édouard Manet",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "corrected",
+    "note": "Source: she \"is credited with convincing Manet to attempt plein air painting\". Softened to \"is credited with getting him to paint outdoors\"."
+   },
+   {
+    "claim": "1877: Salon rejection, same year Degas invited Cassatt to show with the Impressionists",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Degas etched Cassatt at the Louvre, Lydia seated with a guidebook",
+    "source": "Wikipedia, Edgar Degas",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "confirmed",
+    "note": "\"depicting Cassatt at the Louvre looking at artworks while Lydia reads a guidebook\"."
+   },
+   {
+    "claim": "In 1874 some feared Cézanne's bold paintings would harm the first exhibition; Pissarro got him in",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": "\"Pissarro pushed through Cézanne's participation despite concerns…\"."
+   },
+   {
+    "claim": "Pissarro etched Cézanne in 1874",
+    "source": "Met 358711",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
+    "status": "confirmed",
+    "note": "Plate signed and dated 1874; the Met impression is a later posthumous edition (stamped 25/75), so never call it a lifetime print."
+   },
+   {
+    "claim": "The public saw Manet as a radical bohemian painting coarse pictures; Fantin painted the well-dressed man-about-town in 1867",
+    "source": "AIC 87467 description",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "corrected",
+    "note": "Was \"a coarse, radical bohemian\". AIC: \"a radical bohemian painter of coarse and confrontational compositions\" (the coarseness is the pictures, not the man) and \"the genteel man-about-town he actually was\"."
+   },
+   {
+    "claim": "Quote: \"We form a group and make noise because there are many painters and one is easily forgotten.\" Fantin-Latour to Edwin Edwards, 1865",
+    "source": "Wikipedia, Henri Fantin-Latour (cites Lucie-Smith, Henri Fantin-Latour, 1977, p. 13)",
+    "url": "https://en.wikipedia.org/wiki/Henri_Fantin-Latour",
+    "status": "confirmed",
+    "note": "Word for word as Wikipedia gives it (an English translation). Primary letter not reachable; Wikipedia's citation is Edward Lucie-Smith 1977, p. 13."
+   },
+   {
+    "claim": "Fantin-Latour introduced Morisot to Manet (1868)",
+    "source": "Wikipedia, Berthe Morisot",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Degas drew Manet around 1868",
+    "source": "Met 333813",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333813",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Degas planned a print journal with Pissarro and worked on it with Cassatt",
+    "source": "Wikipedia, Edgar Degas; Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Morisot, Degas, Pissarro and Cézanne all showed in the first 1874 exhibition",
+    "source": "Wikipedia, Berthe Morisot",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Image: Édouard Manet, Portrait of Berthe Morisot with a Fan, 1874 (Art Institute of Chicago 18667), public domain",
+    "source": "AIC API 18667",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Berthe Morisot, 1872 (The Met 337557), public domain",
+    "source": "Met API 337557",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/337557",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80 (Art Institute of Chicago 80857), public domain",
+    "source": "AIC API 80857",
+    "url": "https://api.artic.edu/api/v1/artworks/80857",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Camille Pissarro, Portrait of Paul Cézanne, 1874 (The Met 358711), public domain",
+    "source": "Met API 358711",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Édouard Manet, 1867 (Art Institute of Chicago 87467), public domain",
+    "source": "AIC API 87467",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868 (The Met 333813), public domain",
+    "source": "Met API 333813",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333813",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-manet-morisot": [
+   {
+    "claim": "He portrayed her twelve times (cover)",
+    "source": "AIC 18667 description",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "corrected",
+    "note": "Was \"painted her twelve times\"; several of the twelve are etchings/lithographs."
+   },
+   {
+    "claim": "She changed how he painted",
+    "source": "Wikipedia, Édouard Manet",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": "\"Manet incorporated some of her techniques into his paintings\"; lighter colours after the early 1870s under Monet and Morisot."
+   },
+   {
+    "claim": "They met in 1868; Fantin-Latour introduced them",
+    "source": "Wikipedia, Berthe Morisot",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Morisot had shown at the Salon since 1864",
+    "source": "Wikipedia, Édouard Manet",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "She had painted outdoors since Corot introduced her to it",
+    "source": "Wikipedia, Édouard Manet",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "The Balcony (1868–69) was his first portrait of her; Manet kept it until he died; now in the Musée d'Orsay",
+    "source": "Wikipedia, The Balcony (Manet)",
+    "url": "https://en.wikipedia.org/wiki/The_Balcony_(Manet)",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Over six years: oils, watercolours, lithographs, etchings",
+    "source": "AIC 18667 description",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Quote: \"I look more peculiar than ugly; it seems that people asking about it have used the words femme fatale to describe me.\"",
+    "source": "Wikipedia, The Balcony (Manet)",
+    "url": "https://en.wikipedia.org/wiki/The_Balcony_(Manet)",
+    "status": "confirmed",
+    "note": "Word for word as Wikipedia's English translation. French original given there: \"Je suis plus étrange que laide; il paraît que l'épithète de femme fatale a circulé parmi les curieux\" (from her 1869 letters; the printed Correspondance could not be reached). Keep \"(English translation)\"."
+   },
+   {
+    "claim": "Wet-into-wet for the dress, then dry brush for the fabric and the ribbon in her hair; watercolour, 1874",
+    "source": "AIC 18667 description",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Credited with convincing Manet to paint outdoors; he took some of her techniques; colours lighter after the early 1870s",
+    "source": "Wikipedia, Édouard Manet",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "1874: Salon rejected her, she never submitted again; ten works at the first Impressionist exhibition; only woman",
+    "source": "Wikipedia, Berthe Morisot",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Manet stayed out of the 1874 show",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": "\"Manet declined participation\"."
+   },
+   {
+    "claim": "Woman at Her Toilette was in the fifth show, 1880; signed along the bottom of the mirror",
+    "source": "AIC 11723 description",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "She married Eugène Manet in 1874; he put much of his energy into her career",
+    "source": "Wikipedia, Berthe Morisot; Wikipedia, Eugène Manet",
+    "url": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Woman in a Garden: Bougival, summer 1882; child in straw hat likely Julie",
+    "source": "AIC 153798 description",
+    "url": "https://api.artic.edu/api/v1/artworks/153798",
+    "status": "corrected",
+    "note": "Was \"This is a summer at Bougival in 1882\". AIC: \"probably begun in the summer of 1882\" and the child \"is likely based on Julie\". Softened to match."
+   },
+   {
+    "claim": "Julie posed for her uncle Édouard",
+    "source": "Wikipedia, Berthe Morisot",
+    "url": "https://en.wikipedia.org/wiki/Berthe_Morisot",
+    "status": "corrected",
+    "note": "Removed \"later\": Julie was born in 1878 and Manet died in 1883, so she posed as a small child, not later."
+   },
+   {
+    "claim": "Morisot self-portrait, around 1885",
+    "source": "AIC 113714",
+    "url": "https://api.artic.edu/api/v1/artworks/113714",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Image: Édouard Manet, Berthe Morisot in Black, 1872–74 (Art Institute of Chicago 46792), public domain",
+    "source": "AIC API 46792",
+    "url": "https://api.artic.edu/api/v1/artworks/46792",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Berthe Morisot, 1872 (The Met 337557), public domain",
+    "source": "Met API 337557",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/337557",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Portrait of Berthe Morisot with a Fan, 1874 (Art Institute of Chicago 18667), public domain",
+    "source": "AIC API 18667",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Berthe Morisot, Woman at Her Toilette, 1875–80 (Art Institute of Chicago 11723), public domain",
+    "source": "AIC API 11723",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Berthe Morisot, Woman in a Garden, 1882–83 (Art Institute of Chicago 153798), public domain",
+    "source": "AIC API 153798",
+    "url": "https://api.artic.edu/api/v1/artworks/153798",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Berthe Morisot, Self-Portrait, c. 1885 (Art Institute of Chicago 113714), public domain",
+    "source": "AIC API 113714",
+    "url": "https://api.artic.edu/api/v1/artworks/113714",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-degas-cassatt": [
+   {
+    "claim": "She pressed her nose to a window to see his work (cover)",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "corrected",
+    "note": "Was \"his window\". It was an art dealer's window showing Degas's pastels, not Degas's own window."
+   },
+   {
+    "claim": "Quote: \"I used to go and flatten my nose against that window and absorb all I could of his art. It changed my life. I saw art then as I wanted to see it.\"",
+    "source": "Wikipedia, Mary Cassatt (cites Mathews 1998, p. 114)",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "corrected",
+    "note": "Words confirmed verbatim. Attribution changed to \"recalling Degas's pastels in a dealer's window in 1875\": 1875 is when she saw them; she said this later. Primary source not reachable from here (archive.org full text blocked); Wikipedia cites Nancy Mathews' 1998 biography."
+   },
+   {
+    "claim": "1877: both Salon entries rejected; first time in seven years with nothing in the Salon; Degas invited her",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Degas had admired her portrait at the Salon of 1874",
+    "source": "Wikipedia, Edgar Degas",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "confirmed",
+    "note": "Portrait \"Ida\"."
+   },
+   {
+    "claim": "On a Balcony hung in her second show with the group, 1880",
+    "source": "AIC 26650 description",
+    "url": "https://api.artic.edu/api/v1/artworks/26650",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Quote: \"I was furious, all the more so since he had worked on it. At that time this appeared new and the jury consisted of three people of which one was a pharmacist!\"",
+    "source": "Wikipedia, Little Girl in a Blue Armchair (cites Bullard 1972; Mathews 1994; Archives of American Art letter)",
+    "url": "https://en.wikipedia.org/wiki/Little_Girl_in_a_Blue_Armchair",
+    "status": "corrected",
+    "note": "Words confirmed verbatim. Date corrected from \"1903\" to \"c. 1903\" / \"around 1903\": the Archives of American Art record cited by Wikipedia is \"Mary Cassatt letter to Ambroise Vollard, ca. 1903\"."
+   },
+   {
+    "claim": "Degas advised on Little Girl in a Blue Armchair (1878) and worked on it; refused by the American section of the 1878 fair",
+    "source": "Wikipedia, Little Girl in a Blue Armchair",
+    "url": "https://en.wikipedia.org/wiki/Little_Girl_in_a_Blue_Armchair",
+    "status": "corrected",
+    "note": "Was \"painted part of it himself\". Her letter says he \"advised me on the background and he even worked on it\"; infra-red at the NGA confirmed his contribution. Now \"advised her on the background … and worked on it himself\"."
+   },
+   {
+    "claim": "Degas, Mary and Lydia studied at the Louvre together; two prints for a planned print journal",
+    "source": "Wikipedia, Edgar Degas",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "corrected",
+    "note": "\"studied the paintings\" changed to \"studied the art\": the source says \"artworks\", and one print is set in the Etruscan (antiquities) gallery."
+   },
+   {
+    "claim": "The plate went through twenty states",
+    "source": "Met 927294",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/927294",
+    "status": "confirmed",
+    "note": "\"unique impression of the fourth state of twenty\"."
+   },
+   {
+    "claim": "Mary with her back to us, confident, arm and umbrella diagonal; Lydia seated, looking up timidly from her guidebook; pastel 1885",
+    "source": "AIC 111902 description",
+    "url": "https://api.artic.edu/api/v1/artworks/111902",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Lydia died in 1882",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Winter 1879–80 she worked by day at his studio on his press; April 1880 Degas withdrew and the journal folded; never worked as closely again",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": "\"worked most closely together in the fall and winter of 1879–80\"."
+   },
+   {
+    "claim": "Degas introduced her to etching",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "In 1890 she began a series of colour prints drawing on Japanese woodblock prints",
+    "source": "AIC 13508 description",
+    "url": "https://api.artic.edu/api/v1/artworks/13508",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Degas: \"No woman has the right to draw like that.\"",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": "Said on seeing Two Women Picking Fruit."
+   },
+   {
+    "claim": "She sold his portrait of her: \"I would not want it known that I posed for it.\"",
+    "source": "Wikipedia, Edgar Degas (cites Baumann et al. 1994, p. 270)",
+    "url": "https://en.wikipedia.org/wiki/Edgar_Degas",
+    "status": "corrected",
+    "note": "Was \"disliked it so much she sold it\" (causal link not in the source). Now: she thought it showed her as \"a repugnant person\", and later sold it. Letter to Durand-Ruel, 1912 or 1913."
+   },
+   {
+    "claim": "They visited each other until he died in 1917",
+    "source": "Wikipedia, Mary Cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "The Child's Bath was the first Cassatt the Art Institute of Chicago bought, in 1910",
+    "source": "AIC 111442 description",
+    "url": "https://api.artic.edu/api/v1/artworks/111442",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80 (Art Institute of Chicago 80857), public domain",
+    "source": "AIC API 80857",
+    "url": "https://api.artic.edu/api/v1/artworks/80857",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Mary Cassatt, On a Balcony, 1878–79 (Art Institute of Chicago 26650), public domain",
+    "source": "AIC API 26650",
+    "url": "https://api.artic.edu/api/v1/artworks/26650",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1879–80 (The Met 927294), public domain",
+    "source": "Met API 927294",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/927294",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885 (Art Institute of Chicago 111902), public domain",
+    "source": "AIC API 111902",
+    "url": "https://api.artic.edu/api/v1/artworks/111902",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Mary Cassatt, The Letter, 1890–91 (Art Institute of Chicago 13508), public domain",
+    "source": "AIC API 13508",
+    "url": "https://api.artic.edu/api/v1/artworks/13508",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Mary Cassatt, The Child's Bath, 1893 (Art Institute of Chicago 111442), public domain",
+    "source": "AIC API 111442",
+    "url": "https://api.artic.edu/api/v1/artworks/111442",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-pissarro-cezanne": [
+   {
+    "claim": "At 67, in 1906, Cézanne had himself listed as \"Paul Cézanne, pupil of Pissarro\"",
+    "source": "Wikipedia, Camille Pissarro",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "confirmed",
+    "note": "Born January 1839, so 67 in 1906. \"called himself\" = had himself listed in an exhibition catalogue."
+   },
+   {
+    "claim": "They met at the free Académie Suisse in Paris",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Other students mocked Cézanne; Rewald: he never forgot how Pissarro encouraged him",
+    "source": "Wikipedia, Camille Pissarro",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "confirmed",
+    "note": "Rewald's words are paraphrased and credited to Rewald, not shown as a quote."
+   },
+   {
+    "claim": "The École des Beaux-Arts rejected him; Salon rejected him 1864–1869",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "In 1872 Pissarro invited him to work in Pontoise",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Lucien remembered Cézanne walking a few miles to join his father",
+    "source": "Wikipedia, Camille Pissarro",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "corrected",
+    "note": "Was \"wherever he was painting\"; source: \"at various settings in Pontoise\". Now \"at different spots around the town\"."
+   },
+   {
+    "claim": "Rabbit Warren painted at his home in Pontoise in 1879",
+    "source": "AIC 20530 description",
+    "url": "https://api.artic.edu/api/v1/artworks/20530",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Quote: \"Always only paint with the three primary colours (red, yellow, blue) and their immediate deviations.\"",
+    "source": "Wikipedia, Paul Cézanne (cites Becks-Malorny, Cézanne, p. 20)",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "cut",
+    "note": "Cut by the main session: attribution not certain (the same advice is usually recorded as given to Louis Le Bail). Only the sourced claim remains: he persuaded Cézanne to turn away from the darker colours."
+   },
+   {
+    "claim": "Auvers, Panoramic View: first long stay at Auvers, mentored by Pissarro; rooftops from above; blocky patches; ragged, unfinished areas; feeling of seeing and painting",
+    "source": "AIC 14556 description",
+    "url": "https://api.artic.edu/api/v1/artworks/14556",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Quote: \"We were always together, but still each of us kept what counts alone: our own feelings.\"",
+    "source": "Wikipedia, Paul Cézanne (cites Becks-Malorny)",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": "Verbatim as Wikipedia's English (\"Pissarro later reported\"). Translation of Pissarro's French (\"sensation\"); primary letter not reachable."
+   },
+   {
+    "claim": "1874: some feared Cézanne would harm the show; Pissarro pushed him through",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "The critics mocked Cézanne in particular",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "corrected",
+    "note": "Was \"hardest of all\". Source: \"Cézanne in particular caused a sensation, arousing indignation and derision from the critics\"."
+   },
+   {
+    "claim": "The etching shows him in a cap and heavy coat",
+    "source": "Met 358711 (image)",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
+    "status": "confirmed",
+    "note": "Checked by eye on the image."
+   },
+   {
+    "claim": "Quote: \"a father for me. A man to consult and a little like the good Lord.\"",
+    "source": "Wikipedia, Camille Pissarro",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "confirmed",
+    "note": "Source: \"he was a father for me. A man to consult and a little like the good Lord.\""
+   },
+   {
+    "claim": "He called Pissarro \"the first Impressionist\"",
+    "source": "Wikipedia, Camille Pissarro",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Pissarro died in 1903",
+    "source": "Wikipedia, Camille Pissarro",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "confirmed",
+    "note": "13 November 1903."
+   },
+   {
+    "claim": "Lucien called him a \"splendid teacher, never imposing his personality on his pupil.\"",
+    "source": "Wikipedia, Camille Pissarro",
+    "url": "https://en.wikipedia.org/wiki/Camille_Pissarro",
+    "status": "corrected",
+    "note": "Lucien was describing his father as his own teacher; added \"whom he also taught\" so it does not read as a remark about Cézanne."
+   },
+   {
+    "claim": "Cézanne kept his own way of seeing (master and disciple became equals)",
+    "source": "Wikipedia, Paul Cézanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Cézanne etching, Landscape at Auvers, 1873",
+    "source": "AIC 61942",
+    "url": "https://api.artic.edu/api/v1/artworks/61942",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Image: Camille Pissarro, Portrait of Paul Cézanne, 1874 (The Met 358711), public domain",
+    "source": "Met API 358711",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Camille Pissarro, Camille Pissarro, A Self-Portrait, c. 1890 (Art Institute of Chicago 105222), public domain",
+    "source": "AIC API 105222",
+    "url": "https://api.artic.edu/api/v1/artworks/105222",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Camille Pissarro, Rabbit Warren at Pontoise, Snow, 1879 (Art Institute of Chicago 20530), public domain",
+    "source": "AIC API 20530",
+    "url": "https://api.artic.edu/api/v1/artworks/20530",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Paul Cézanne, Auvers, Panoramic View, 1873–75 (Art Institute of Chicago 14556), public domain",
+    "source": "AIC API 14556",
+    "url": "https://api.artic.edu/api/v1/artworks/14556",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Paul Cézanne, Landscape at Auvers, 1873 (Art Institute of Chicago 61942), public domain",
+    "source": "AIC API 61942",
+    "url": "https://api.artic.edu/api/v1/artworks/61942",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-fantin-manet": [
+   {
+    "claim": "Paris saw a radical bohemian (cover)",
+    "source": "AIC 87467 description",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "corrected",
+    "note": "Was \"a coarse bohemian\". AIC: \"a radical bohemian painter of coarse and confrontational compositions\"."
+   },
+   {
+    "claim": "1867 portrait: finely dressed, elegant walking stick, plain background; answered the public view of Manet",
+    "source": "AIC 87467 description",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "corrected",
+    "note": "Body reworded the same way: \"a radical bohemian painting coarse, shocking pictures\"."
+   },
+   {
+    "claim": "Jesus Mocked (1865): no halo, like a real man under a studio light; caused a scandal",
+    "source": "AIC 16499 description",
+    "url": "https://api.artic.edu/api/v1/artworks/16499",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Olympia was caricatured in the press",
+    "source": "Wikipedia, Édouard Manet",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "They met at the Louvre in 1857; Fantin spent years copying old masters there",
+    "source": "Wikipedia, A Studio at Les Batignolles; Wikipedia, Henri Fantin-Latour",
+    "url": "https://en.wikipedia.org/wiki/A_Studio_at_Les_Batignolles",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Fantin drew himself at 21 in 1857",
+    "source": "AIC 223042 description",
+    "url": "https://api.artic.edu/api/v1/artworks/223042",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "In 1862 Manet put him in Music in the Tuileries, bearded, looking out",
+    "source": "Wikipedia, Music in the Tuileries",
+    "url": "https://en.wikipedia.org/wiki/Music_in_the_Tuileries",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Quote: Fantin-Latour to Edwin Edwards, 1865 (\"We form a group … it was my mistake\")",
+    "source": "Wikipedia, Henri Fantin-Latour (cites Lucie-Smith 1977, p. 13)",
+    "url": "https://en.wikipedia.org/wiki/Henri_Fantin-Latour",
+    "status": "confirmed",
+    "note": "Verbatim including the source's ellipsis and closing punctuation."
+   },
+   {
+    "claim": "Degas drew Manet around 1868, hat in hand",
+    "source": "Met 333813",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333813",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "The group met at the Café Guerbois and helped each other with money and work",
+    "source": "Wikipedia, A Studio at Les Batignolles",
+    "url": "https://en.wikipedia.org/wiki/A_Studio_at_Les_Batignolles",
+    "status": "confirmed",
+    "note": "\"mutual material assistance and shared work\"."
+   },
+   {
+    "claim": "A Studio at Les Batignolles (1870): Manet painting at the centre with Renoir, Zola, Bazille, Monet and others",
+    "source": "Wikipedia, Henri Fantin-Latour",
+    "url": "https://en.wikipedia.org/wiki/Henri_Fantin-Latour",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Quote presented as Zola's view: \"Around the painter reviled by the public, a common front has been created of painters and writers claiming him as a master\"",
+    "source": "Wikipedia, Henri Fantin-Latour",
+    "url": "https://en.wikipedia.org/wiki/Henri_Fantin-Latour",
+    "status": "cut",
+    "note": "Wikipedia says the painting \"seems to be an echo of Zola's opinion\" and then quotes a line whose author is unclear (it reads like a museum description, not Zola's own words; the Orsay page returned 403). Cut the quote; replaced with plain description \"A painter the public reviled, with painters and writers standing around him.\""
+   },
+   {
+    "claim": "Bazille was killed in the war that November, aged 28",
+    "source": "Wikipedia, Frédéric Bazille",
+    "url": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Bazille",
+    "status": "confirmed",
+    "note": "28 November 1870; born 6 December 1841."
+   },
+   {
+    "claim": "In 1880 Fantin redrew the 1867 portrait for an article on Manet's exhibition at La Vie Moderne",
+    "source": "AIC 28170 description",
+    "url": "https://api.artic.edu/api/v1/artworks/28170",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Manet died in 1883",
+    "source": "Wikipedia, Édouard Manet",
+    "url": "https://en.wikipedia.org/wiki/%C3%89douard_Manet",
+    "status": "confirmed",
+    "note": "30 April 1883."
+   },
+   {
+    "claim": "Fantin never joined the Impressionist shows; his work stayed traditional",
+    "source": "Wikipedia, A Studio at Les Batignolles; Wikipedia, Henri Fantin-Latour",
+    "url": "https://en.wikipedia.org/wiki/A_Studio_at_Les_Batignolles",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Still Life: Corner of a Table, 1873",
+    "source": "AIC 75507",
+    "url": "https://api.artic.edu/api/v1/artworks/75507",
+    "status": "confirmed",
+    "note": ""
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Édouard Manet, 1867 (Art Institute of Chicago 87467), public domain",
+    "source": "AIC API 87467",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Jesus Mocked by the Soldiers, 1865 (Art Institute of Chicago 16499), public domain",
+    "source": "AIC API 16499",
+    "url": "https://api.artic.edu/api/v1/artworks/16499",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Self-Portrait, 1857 (Art Institute of Chicago 223042), public domain",
+    "source": "AIC API 223042",
+    "url": "https://api.artic.edu/api/v1/artworks/223042",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868 (The Met 333813), public domain",
+    "source": "Met API 333813",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333813",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Portrait of Édouard Manet, 1867/1880 (Art Institute of Chicago 28170), public domain",
+    "source": "AIC API 28170",
+    "url": "https://api.artic.edu/api/v1/artworks/28170",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Still Life: Corner of a Table, 1873 (Art Institute of Chicago 75507), public domain",
+    "source": "AIC API 75507",
+    "url": "https://api.artic.edu/api/v1/artworks/75507",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-overview-reel": [
+   {
+    "claim": "Same facts as the overview carousel",
+    "source": "see overview",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "corrected",
+    "note": "\"painted … 12 times\" → \"portrayed\"; \"got him painting outdoors\" → \"credited with getting him outdoors\"; \"coarse bohemian\" → \"radical bohemian\"; end beat no longer promises \"the full stories\" (NEWSLETTER sends the newsletter sign-up, not the stories)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Portrait of Berthe Morisot with a Fan, 1874 (Art Institute of Chicago 18667), public domain",
+    "source": "AIC API 18667",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Berthe Morisot, 1872 (The Met 337557), public domain",
+    "source": "Met API 337557",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/337557",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Berthe Morisot, Woman at Her Toilette, 1875–80 (Art Institute of Chicago 11723), public domain",
+    "source": "AIC API 11723",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80 (Art Institute of Chicago 80857), public domain",
+    "source": "AIC API 80857",
+    "url": "https://api.artic.edu/api/v1/artworks/80857",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885 (Art Institute of Chicago 111902), public domain",
+    "source": "AIC API 111902",
+    "url": "https://api.artic.edu/api/v1/artworks/111902",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Paul Cézanne, Auvers, Panoramic View, 1873–75 (Art Institute of Chicago 14556), public domain",
+    "source": "AIC API 14556",
+    "url": "https://api.artic.edu/api/v1/artworks/14556",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Camille Pissarro, Portrait of Paul Cézanne, 1874 (The Met 358711), public domain",
+    "source": "Met API 358711",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Jesus Mocked by the Soldiers, 1865 (Art Institute of Chicago 16499), public domain",
+    "source": "AIC API 16499",
+    "url": "https://api.artic.edu/api/v1/artworks/16499",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Édouard Manet, 1867 (Art Institute of Chicago 87467), public domain",
+    "source": "AIC API 87467",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Self-Portrait, 1857 (Art Institute of Chicago 223042), public domain",
+    "source": "AIC API 223042",
+    "url": "https://api.artic.edu/api/v1/artworks/223042",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-manet-morisot-reel": [
+   {
+    "claim": "Same facts as the Manet and Morisot carousel",
+    "source": "see pe-manet-morisot",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "corrected",
+    "note": "\"painted her 12 times\" → \"portrayed\"; \"She got him painting outdoors\" → \"She's credited with getting him outdoors\"; end beat \"for the full story\" → \"for more stories like this\"."
+   },
+   {
+    "claim": "Image: Édouard Manet, Berthe Morisot in Black, 1872–74 (Art Institute of Chicago 46792), public domain",
+    "source": "AIC API 46792",
+    "url": "https://api.artic.edu/api/v1/artworks/46792",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Berthe Morisot, 1872 (The Met 337557), public domain",
+    "source": "Met API 337557",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/337557",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Édouard Manet, Portrait of Berthe Morisot with a Fan, 1874 (Art Institute of Chicago 18667), public domain",
+    "source": "AIC API 18667",
+    "url": "https://api.artic.edu/api/v1/artworks/18667",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Berthe Morisot, Woman at Her Toilette, 1875–80 (Art Institute of Chicago 11723), public domain",
+    "source": "AIC API 11723",
+    "url": "https://api.artic.edu/api/v1/artworks/11723",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Berthe Morisot, Self-Portrait, c. 1885 (Art Institute of Chicago 113714), public domain",
+    "source": "AIC API 113714",
+    "url": "https://api.artic.edu/api/v1/artworks/113714",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Berthe Morisot, Woman in a Garden, 1882–83 (Art Institute of Chicago 153798), public domain",
+    "source": "AIC API 153798",
+    "url": "https://api.artic.edu/api/v1/artworks/153798",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-degas-cassatt-reel": [
+   {
+    "claim": "Same facts as the Degas and Cassatt carousel",
+    "source": "see pe-degas-cassatt",
+    "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+    "status": "corrected",
+    "note": "\"his window\" → \"a window to see his work\" (a dealer's window); \"He taught her etching\" → \"He introduced her to etching\" (source wording); pharmacist fragment now marked with an ellipsis; end beat no longer promises \"the full story\"."
+   },
+   {
+    "claim": "In the Opera Box, No. 3 shown under \"He introduced her to etching\"",
+    "source": "AIC 88989",
+    "url": "https://api.artic.edu/api/v1/artworks/88989",
+    "status": "confirmed",
+    "note": "Image only; no claim that this was the print-journal plate (unproven, as the brief says)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Etruscan Gallery, 1879–80 (Art Institute of Chicago 80857), public domain",
+    "source": "AIC API 80857",
+    "url": "https://api.artic.edu/api/v1/artworks/80857",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Mary Cassatt, On a Balcony, 1878–79 (Art Institute of Chicago 26650), public domain",
+    "source": "AIC API 26650",
+    "url": "https://api.artic.edu/api/v1/artworks/26650",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1879–80 (The Met 927294), public domain",
+    "source": "Met API 927294",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/927294",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Mary Cassatt at the Louvre: The Paintings Gallery, 1885 (Art Institute of Chicago 111902), public domain",
+    "source": "AIC API 111902",
+    "url": "https://api.artic.edu/api/v1/artworks/111902",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Mary Cassatt, In the Opera Box, No. 3, 1880 (Art Institute of Chicago 88989), public domain",
+    "source": "AIC API 88989",
+    "url": "https://api.artic.edu/api/v1/artworks/88989",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Mary Cassatt, The Letter, 1890–91 (Art Institute of Chicago 13508), public domain",
+    "source": "AIC API 13508",
+    "url": "https://api.artic.edu/api/v1/artworks/13508",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Mary Cassatt, The Child's Bath, 1893 (Art Institute of Chicago 111442), public domain",
+    "source": "AIC API 111442",
+    "url": "https://api.artic.edu/api/v1/artworks/111442",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-pissarro-cezanne-reel": [
+   {
+    "claim": "Same facts as the Pissarro and Cézanne carousel",
+    "source": "see pe-pissarro-cezanne",
+    "url": "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "status": "corrected",
+    "note": "Voiceover \"His advice\" → \"Pissarro's advice\" (see attribution note on the carousel); end beat no longer promises \"the full story\"."
+   },
+   {
+    "claim": "Image: Camille Pissarro, Portrait of Paul Cézanne, 1874 (The Met 358711), public domain",
+    "source": "Met API 358711",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/358711",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Camille Pissarro, Camille Pissarro, A Self-Portrait, c. 1890 (Art Institute of Chicago 105222), public domain",
+    "source": "AIC API 105222",
+    "url": "https://api.artic.edu/api/v1/artworks/105222",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Camille Pissarro, Rabbit Warren at Pontoise, Snow, 1879 (Art Institute of Chicago 20530), public domain",
+    "source": "AIC API 20530",
+    "url": "https://api.artic.edu/api/v1/artworks/20530",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Paul Cézanne, Auvers, Panoramic View, 1873–75 (Art Institute of Chicago 14556), public domain",
+    "source": "AIC API 14556",
+    "url": "https://api.artic.edu/api/v1/artworks/14556",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Paul Cézanne, Self-Portrait, 1898 (Art Institute of Chicago 63132), public domain",
+    "source": "AIC API 63132",
+    "url": "https://api.artic.edu/api/v1/artworks/63132",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Paul Cézanne, Landscape at Auvers, 1873 (Art Institute of Chicago 61942), public domain",
+    "source": "AIC API 61942",
+    "url": "https://api.artic.edu/api/v1/artworks/61942",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ],
+  "pe-fantin-manet-reel": [
+   {
+    "claim": "Same facts as the Fantin-Latour and Manet carousel",
+    "source": "see pe-fantin-manet",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "corrected",
+    "note": "\"coarse bohemian\" → \"radical bohemian\"; end beat no longer promises \"the full story\". The 1870 group-portrait beat makes no Zola claim."
+   },
+   {
+    "claim": "Image: Édouard Manet, Jesus Mocked by the Soldiers, 1865 (Art Institute of Chicago 16499), public domain",
+    "source": "AIC API 16499",
+    "url": "https://api.artic.edu/api/v1/artworks/16499",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Édouard Manet, 1867 (Art Institute of Chicago 87467), public domain",
+    "source": "AIC API 87467",
+    "url": "https://api.artic.edu/api/v1/artworks/87467",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Self-Portrait, 1857 (Art Institute of Chicago 223042), public domain",
+    "source": "AIC API 223042",
+    "url": "https://api.artic.edu/api/v1/artworks/223042",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Edgar Degas, Édouard Manet, Seated, Holding His Hat, ca. 1868 (The Met 333813), public domain",
+    "source": "Met API 333813",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/333813",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Portrait of Édouard Manet, 1867/1880 (Art Institute of Chicago 28170), public domain",
+    "source": "AIC API 28170",
+    "url": "https://api.artic.edu/api/v1/artworks/28170",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   },
+   {
+    "claim": "Image: Henri Fantin-Latour, Still Life: Corner of a Table, 1873 (Art Institute of Chicago 75507), public domain",
+    "source": "AIC API 75507",
+    "url": "https://api.artic.edu/api/v1/artworks/75507",
+    "status": "confirmed",
+    "note": "Title, artist, date and museum match the live API record; is_public_domain/isPublicDomain = true (checked 2 Dec 2026)."
+   }
+  ]
+ },
+ "proof": {
+  "at": "2026-12-02T00:00:00Z",
+  "notes": [
+   "Independent fact-check, 2 Dec 2026: every source quote re-fetched (AIC and Met APIs, Wikipedia raw wikitext) and found verbatim; all 25 images re-checked live for title, artist, date, museum and public-domain status.",
+   "Main corrections: \"painted her twelve times\" → \"portrayed\" (several of the twelve are prints); \"his window\" → a dealer's window; \"coarse bohemian\" → \"radical bohemian\" (AIC calls his pictures coarse, not the man); Vollard letter dated c. 1903; Bougival painting \"probably begun\" 1882; Julie \"also\" (not \"later\") posed for Édouard; three-primary-colours advice no longer said to be spoken to Cézanne; Zola quote cut.",
+   "Reel ends and reel captions no longer promise \"the full story/stories\": NEWSLETTER sends the newsletter sign-up; the newsletter carries the longer version of only one story.",
+   "Credits: \"ca. 1868\" → \"c. 1868\" in on-screen credits and captions to match the other dates. Image data fields keep the museum's own spelling.",
+   "Proofread: British spelling throughout (colour, centre, favourite), accents correct (Cézanne, Édouard, Fantin-Latour, Eugène, Musée d'Orsay); hashtags stay unaccented (#Cezanne) as Instagram tags. No exclamation marks outside quotes; no hype words found.",
+   "Primary sources: Wikipedia's citations are recorded in checks (Mathews 1998; Bullard 1972 / Archives of American Art; Baumann 1994; Lucie-Smith 1977; Becks-Malorny). archive.org full-text and the Musée d'Orsay site were blocked from this container, so the original letters were not read; quotes are English translations as printed in the sources.",
+   "The brief (painting-each-other.md) hook lines were updated to match the corrected covers."
+  ]
+ }
 }
