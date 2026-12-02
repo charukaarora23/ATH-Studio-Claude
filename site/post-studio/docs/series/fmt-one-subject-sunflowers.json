@@ -103,7 +103,7 @@
           "page": "https://www.artic.edu/artworks/35720"
         },
         "text": "Georges Lemmen, 1895",
-        "vo": "Gauguin never owned one. But the flower outgrew them both. Other painters kept coming back to it."
+        "vo": "Gauguin never got one of the vase paintings. But the flower outgrew them both. Other painters kept coming back to it."
       },
       {
         "kind": "text",
@@ -206,7 +206,7 @@
       {
         "type": "heart",
         "head": "He painted new versions, to trade with him instead.",
-        "line": "Gauguin never owned one."
+        "line": "Gauguin never got one of the vase paintings."
       },
       {
         "type": "plate",
@@ -237,7 +237,7 @@
       }
     ]
   },
-  "caption": "Van Gogh’s Sunflowers were painted for Paul Gauguin’s room.\n\nIn August 1888, in Arles, Vincent wrote that he was painting “with the gusto of a Marseillais eating bouillabaisse”: sunflowers for the house he hoped to share with Gauguin. Two of them hung in Gauguin’s room in the Yellow House. Gauguin painted him at work on them, in December, when the real flowers were long over, and told him “that’s… the flower”. When Gauguin left Arles and asked for one, Vincent wrote to Theo: “I’m categorically keeping those sunflowers of mine.” He painted new versions to trade instead. Gauguin never owned one of them.\n\nWhich one would you hang at home?\n\nSources: Van Gogh’s letters 666, 736, 741 and their notes (vangoghletters.org); Van Gogh Museum.\nImages (all public domain): Vincent van Gogh, Sunflowers, 1887, The Metropolitan Museum of Art · Vincent van Gogh, Sunflowers, 1888, National Gallery, London · Paul Gauguin, Vincent van Gogh Painting Sunflowers, 1888, Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · Vincent van Gogh, Sunflowers (repetition), 1889, Philadelphia Museum of Art · Georges Lemmen, Sunflowers, 1895, The Art Institute of Chicago.\n\n#Sunflowers #VanGogh #Gauguin #ArtHistory #StillLife",
+  "caption": "Van Gogh’s Sunflowers were painted for Paul Gauguin’s room.\n\nIn August 1888, in Arles, Vincent wrote that he was painting “with the gusto of a Marseillais eating bouillabaisse”: sunflowers for the house he hoped to share with Gauguin. Two of them hung in Gauguin’s room in the Yellow House. Gauguin painted him at work on them, in December, when the real flowers were long over, and told him “that’s… the flower”. When Gauguin left Arles and asked for one, Vincent wrote to Theo: “I’m categorically keeping those sunflowers of mine.” He painted new versions to trade instead. Gauguin never got one of the vase paintings.\n\nWhich one would you hang at home?\n\nSources: Van Gogh’s letters 666, 736, 741 and their notes (vangoghletters.org); Van Gogh Museum.\nImages (all public domain): Vincent van Gogh, Sunflowers, 1887, The Metropolitan Museum of Art · Vincent van Gogh, Sunflowers, 1888, National Gallery, London · Paul Gauguin, Vincent van Gogh Painting Sunflowers, 1888, Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · Vincent van Gogh, Sunflowers (repetition), 1889, Philadelphia Museum of Art · Georges Lemmen, Sunflowers, 1895, The Art Institute of Chicago.\n\n#Sunflowers #VanGogh #Gauguin #ArtHistory #StillLife",
   "pin": "If you could hang one of these sunflowers at home, which one would it be: Paris, London, Philadelphia, or Gauguin’s? 👇 (Picture credits and sources are in the caption.)",
   "sources": [
     {
@@ -299,6 +299,16 @@
       "id": "S12",
       "url": "https://www.artic.edu/artworks/35720",
       "quote": "Sunflowers | Georges Lemmen | August 20, 1895 | Watercolor, with pen and ink, on paper | is_public_domain: true [AIC API record]"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+      "quote": "Vincent van Gogh made his first still lifes of sunflowers in Paris. The painter Paul Gauguin was impressed by them. ... When he heard that Gauguin would actually be coming, he painted several still lifes of sunflowers with which he decorated the guest bedroom. [Van Gogh Museum, “Van Gogh’s Sunflowers”, read 2 Dec 2026; lists Philadelphia Museum of Art, Sunflowers, 1889]"
+    },
+    {
+      "id": "S14",
+      "url": "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+      "quote": "Paul Gauguin (1848 - 1903), Arles, 1888 ... Did Gauguin truly portray his friend Van Gogh painting a vase of sunflowers here? Certainly not: it was December, and the blooming season was long over. [Van Gogh Museum collection page, re-read 2 Dec 2026]"
     }
   ],
   "flags": [
@@ -309,5 +319,190 @@
     "IMAGE QUALITY: the Gauguin (Vincent van Gogh Painting Sunflowers) is only 500 px wide — Wikimedia refused larger sizes from the container. Replace with the Van Gogh Museum’s free download (vangoghmuseum.nl, object s0225V1962) before posting.",
     "Dropped: Isaac Israëls, Woman before Van Gogh’s Sunflowers (1917) — strong “many hands” ending but the figure is partly nude (Instagram risk). Schiele’s Dry Sunflower dropped (no date, no collection, tiny file).",
     "Format note: “many hands” here = Van Gogh, Gauguin and Lemmen; if she wants the classic grid of 5–6 painters, Monet’s Bouquet of Sunflowers (Met, 1881) needs a PD image (the Met API marks it not open access)."
-  ]
+  ],
+  "checks": {
+    "carousel": [
+      {
+        "claim": "Van Gogh painted the Sunflowers for a friend’s room (Arles, 1888); the friend was Gauguin",
+        "source": "Van Gogh Museum, Van Gogh’s Sunflowers (decorated the guest bedroom for Gauguin)",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Then the friend painted him",
+        "source": "Van Gogh Museum collection page",
+        "url": "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "It began in Paris, with cut flowers lying flat",
+        "source": "Van Gogh Museum (first sunflower still lifes in Paris); Met Sunflowers 1887",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Gauguin got two of them, in an exchange",
+        "source": "Wikipedia S9/S10; Van Gogh Museum says Gauguin was impressed by the Paris pictures",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+        "status": "confirmed",
+        "note": "The exchange of two Paris pictures (Dec 1887/Jan 1888) is standard provenance (Met/Kunstmuseum Bern) but was only read on Wikipedia today; Met page rate-limited."
+      },
+      {
+        "claim": "Letter 666, Arles, August 1888: “I’m painting with the gusto of a Marseillais eating bouillabaisse.”",
+        "source": "vangoghletters.org letter 666, 21 or 22 August 1888 (web search shows the sentence)",
+        "url": "https://vangoghletters.org/vg/letters/let666/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "He wanted sunflowers on the walls before Gauguin arrived",
+        "source": "Letter 666 (decoration for the studio in the hope of living with Gauguin); Van Gogh Museum",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Two of them hung in Gauguin’s room, in the Yellow House",
+        "source": "editors’ note to letter 741 (F 456, F 454 hung in Gauguin’s room); Van Gogh Museum",
+        "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+        "status": "confirmed",
+        "note": "London (F 454) is one of the two."
+      },
+      {
+        "claim": "Gauguin painted him painting them; it was December, the sunflowers were long over",
+        "source": "Van Gogh Museum collection page",
+        "url": "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "“That’s… the flower.” — Gauguin’s words, as Vincent told Theo",
+        "source": "Letter 741, Arles, 22 January 1889",
+        "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Gauguin left Arles and asked for one; “I’m categorically keeping those sunflowers of mine.”",
+        "source": "Letter 736, 17 January 1889: context confirmed by web search (Gauguin claimed a sunflower canvas; “He already has two of them, let that be enough for him”); exact sentence from the copywriter’s reading of vangoghletters.org",
+        "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+        "status": "confirmed",
+        "note": "vangoghletters.org is JavaScript-only from here; wording not re-read character by character."
+      },
+      {
+        "claim": "He painted new versions, to trade with him instead",
+        "source": "editors’ note to letters 736/741: repetitions F 455 and F 458 made for an exchange with Gauguin",
+        "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Gauguin never owned one",
+        "source": "editors’ note to letter 736: none of the versions of the sunflowers [vase pictures] was ever in Gauguin’s possession — but he did own two Paris pictures",
+        "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+        "status": "corrected",
+        "note": "Contradicted slide 2 as worded → “Gauguin never got one of the vase paintings.”"
+      },
+      {
+        "claim": "Van Gogh called it his flower",
+        "source": "Letter 741 (French: “moi j’ai un peu le tournesol”, “I have the sunflower, in a way”)",
+        "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Others kept painting it: Georges Lemmen, 1895",
+        "source": "AIC record 35720 (Sunflowers, August 20, 1895, PD)",
+        "url": "https://api.artic.edu/api/v1/artworks/35720",
+        "status": "confirmed",
+        "note": "Museum record read 2 Dec 2026: title, artist, date match; isPublicDomain true."
+      },
+      {
+        "claim": "Image credits: Met Sunflowers 1887; NG London Sunflowers 1888; Gauguin, Vincent van Gogh Painting Sunflowers 1888 (VGM); Philadelphia repetition January 1889",
+        "source": "Met API; Van Gogh Museum pages; Commons records",
+        "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436524",
+        "status": "confirmed",
+        "note": "All public domain. Philadelphia confirmed by the Van Gogh Museum (Sunflowers, 1889, Philadelphia Museum of Art). Gauguin image is low-res (500 px): replace with the VGM download."
+      }
+    ],
+    "reel": [
+      {
+        "claim": "In August 1888, Van Gogh painted sunflowers for a friend’s room; the friend was Gauguin",
+        "source": "letter 666; Van Gogh Museum",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "It started a year earlier, in Paris, with cut flowers lying flat; Gauguin got two of them in an exchange",
+        "source": "Van Gogh Museum; Wikipedia",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "In Arles, two of the new ones hung in Gauguin’s room; “that’s… the flower”",
+        "source": "letter 741 + note",
+        "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Then Gauguin painted him at work on them, in December",
+        "source": "Van Gogh Museum",
+        "url": "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "When Gauguin left Arles he asked for one; “I’m categorically keeping them”",
+        "source": "letter 736",
+        "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+        "status": "confirmed",
+        "note": "Spoken shortening of “those sunflowers of mine”."
+      },
+      {
+        "claim": "Instead he painted new versions to trade with him (January 1889)",
+        "source": "editors’ notes, letters 736/741",
+        "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Gauguin never owned one",
+        "source": "editors’ note, letter 736",
+        "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+        "status": "corrected",
+        "note": "→ “Gauguin never got one of the vase paintings.”"
+      }
+    ],
+    "caption": [
+      {
+        "claim": "Sunflowers painted for Gauguin’s room; letter 666 quote; two hung in his room; painted in December; “that’s… the flower”; “categorically keeping”; new versions to trade",
+        "source": "as carousel",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Gauguin never owned one of them",
+        "source": "editors’ note, letter 736",
+        "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+        "status": "corrected",
+        "note": "→ “Gauguin never got one of the vase paintings.”"
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-02",
+    "notes": [
+      "Independent fact-check. Non-Wikipedia backbone re-read: Van Gogh Museum story page and the collection page of Gauguin’s painting (both reachable); letter wording via web-search extracts of vangoghletters.org.",
+      "Corrected: “Gauguin never owned one” contradicted “Gauguin got two of them” (Paris pictures) → “Gauguin never got one of the vase paintings.” (reel beat 7, slide 8, caption).",
+      "Image: replace the 500 px Gauguin with the Van Gogh Museum download before posting (flag kept).",
+      "Proofread: British spelling, names (Marseillais, bouillabaisse, Georges Lemmen) fine."
+    ]
+  }
 }

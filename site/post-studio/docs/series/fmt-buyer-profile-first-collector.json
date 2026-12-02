@@ -256,5 +256,55 @@
     "Not implied: that these works are for sale or were bought. If any of these artists sells through us, she may prefer a line saying where; otherwise keep it as is.",
     "Credits matched by the Issue 16 preset slots (art-boisvert = artists line 1, pa14 = line 14, art-zavidina = line 4, m16/m18 = pool lines 16/18, th2 = themeArts line 2); please confirm with the artists before posting.",
     "End card keyword NEWSLETTER is a label, not a ManyChat keyword; if she wants comment-to-DM, set one in the ManyChat tab (e.g. COLLECT) or switch the end card to FOLLOW. The reel says “The link is on our page”: check the newsletter link is in the bio/link page before posting."
-  ]
+  ],
+  "checks": {
+    "carousel": [
+      {
+        "claim": "Character sketch of a first-time collector (walks past three times, keeps the card, buys out of love, wants to know the artist)",
+        "source": "not a factual claim; no statistics",
+        "url": "",
+        "status": "confirmed",
+        "note": "Reads as a portrait, not data."
+      },
+      {
+        "claim": "Newsletter link artstoheartsproject.com/ath-newsletter/",
+        "source": "owner’s Growth Engine decision (main soft CTA)",
+        "url": "https://artstoheartsproject.com/ath-newsletter/",
+        "status": "confirmed",
+        "note": "Check the link is live and in the bio before posting."
+      },
+      {
+        "claim": "Credits: A Quiet Companion (Nancy Boisvert, artists 1), Mi Casa, Su Casa (Rachela Nardella, pool 18), Dreamer (Jesslyn Lettan, artists 14), Sentimental Reasons (Barbara and Pele) (Natalie Steigmann-Gall, pool 16), Where We Sat (Alyona Zavidina, artists 4), Canoe Pass (Shawna Koontz, themeArts 2)",
+        "source": "site/post-studio/index.html (Issue 16 preset)",
+        "url": "",
+        "status": "confirmed",
+        "note": "Re-read the preset; line numbers match the picture files."
+      }
+    ],
+    "reel": [
+      {
+        "claim": "Same sketch; “the link is on our page”",
+        "source": "owner CTA",
+        "url": "https://artstoheartsproject.com/ath-newsletter/",
+        "status": "confirmed",
+        "note": "Confirm the bio link."
+      }
+    ],
+    "caption": [
+      {
+        "claim": "Same sketch, newsletter link and six credits",
+        "source": "site/post-studio/index.html (Issue 16 preset)",
+        "url": "",
+        "status": "confirmed",
+        "note": ""
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-02",
+    "notes": [
+      "Independent check: no outside facts claimed; credits matched to the Issue 16 preset. No text changes.",
+      "Proofread: British spelling (décor, favourite style) and punctuation fine."
+    ]
+  }
 }

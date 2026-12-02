@@ -116,7 +116,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Theo_van_Gogh_1878_(cropped).jpg"
         },
         "text": "1914",
-        "vo": "Theo kept every letter. After both brothers died, his widow Jo published them."
+        "vo": "Theo kept his letters. After both brothers died, his widow Jo published them."
       },
       {
         "kind": "text",
@@ -220,7 +220,7 @@
         "type": "heart",
         "label": "Letter 682 · Arles, 18 September 1888",
         "head": "“There’s nothing more genuinely artistic than to love people.”",
-        "line": "He was writing to the brother who loved painters."
+        "line": "He was writing to the brother who was kind to painters."
       },
       {
         "type": "plate",
@@ -234,7 +234,7 @@
           "licence": "Public domain",
           "page": "https://www.metmuseum.org/art/collection/search/459123"
         },
-        "head": "Theo kept **every letter.**",
+        "head": "Theo kept **his letters.**",
         "line": "After both brothers had died, Theo’s widow, Jo van Gogh-Bonger, published them in 1914."
       },
       {
@@ -251,7 +251,7 @@
       }
     ]
   },
-  "caption": "Van Gogh’s letters to Theo, in his own words.\n\nFor eighteen years, from 1872 to 1890, Vincent van Gogh wrote to his younger brother Theo. In 1880 he was 27, poor, and had put his pencil down. He wrote: “I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing.” Three years later, when Theo thought about painting too, Vincent told him: “If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT, old chap, and that voice will be silenced too, but precisely because of that.” Theo kept every letter. In 1914 his widow, Jo van Gogh-Bonger, published them.\n\nWho is your Theo, the person who believes in your work?\n\nLetters quoted from the Van Gogh Museum / Huygens edition, vangoghletters.org (letters 158, 274, 400, 638, 682; translations from that edition).\nImages (all public domain): Vincent van Gogh, Self-Portrait with a Straw Hat, 1887, The Metropolitan Museum of Art · Theo van Gogh, photograph by De Lavieter & Co, 1878, Nationaal Archief · Vincent van Gogh, Road in Etten, 1881, The Met · Vincent van Gogh, Nursery on Schenkweg, 1882, The Met · Vincent van Gogh, Starry Night (over the Rhône), 1888, Musée d’Orsay · Vincent van Gogh, Madame Roulin and Her Baby, 1888, The Met.\n\n#VanGogh #VincentVanGogh #ArtHistory #ArtistLife #KeepPainting",
+  "caption": "Van Gogh’s letters to Theo, in his own words.\n\nFor eighteen years, from 1872 to 1890, Vincent van Gogh wrote to his younger brother Theo. In 1880 he was 27, poor, and had put his pencil down. He wrote: “I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing.” Three years later, when Theo thought about painting too, Vincent told him: “If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT, old chap, and that voice will be silenced too, but precisely because of that.” Theo kept his letters. In 1914 his widow, Jo van Gogh-Bonger, published them.\n\nWho is your Theo, the person who believes in your work?\n\nLetters quoted from the Van Gogh Museum / Huygens edition, vangoghletters.org (letters 158, 274, 400, 638, 682; translations from that edition).\nImages (all public domain): Vincent van Gogh, Self-Portrait with a Straw Hat, 1887, The Metropolitan Museum of Art · Theo van Gogh, photograph by De Lavieter & Co, 1878, Nationaal Archief · Vincent van Gogh, Road in Etten, 1881, The Met · Vincent van Gogh, Nursery on Schenkweg, 1882, The Met · Vincent van Gogh, Starry Night (over the Rhône), 1888, Musée d’Orsay · Vincent van Gogh, Madame Roulin and Her Baby, 1888, The Met.\n\n#VanGogh #VincentVanGogh #ArtHistory #ArtistLife #KeepPainting",
   "pin": "Who’s the person who believes in your work, your Theo? Tell us about them 👇 (Letter numbers, dates and picture credits are in the caption.)",
   "sources": [
     {
@@ -313,6 +313,36 @@
       "id": "S12",
       "url": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_127.jpg",
       "quote": "Vincent van Gogh (1853–1890) ... Date of birth/death 30 March 1853 29 July 1890 [Commons creator template, read on the file page; 24 Sept 1880 − 30 March 1853 = 27 years old]"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.vangoghmuseum.nl/en/collection/b0001V1962",
+      "quote": "Letter from Vincent van Gogh to Theo van Gogh. Vincent van Gogh (1853 - 1890), The Hague, 29 September 1872 [Van Gogh Museum collection page: first letter to Theo; with July 1890 this is the 18-year span]"
+    },
+    {
+      "id": "S14",
+      "url": "https://www.vangoghmuseum.nl/en/collection/b0359V1962",
+      "quote": "Letter from Vincent van Gogh to Theo van Gogh with sketch of Man Pulling a Harrow. Vincent van Gogh (1853 - 1890), Nieuw Amsterdam, 28 October 1883 [Van Gogh Museum collection page = letter 400]"
+    },
+    {
+      "id": "S15",
+      "url": "https://quoteinvestigator.com/?p=453798",
+      "quote": "In October 1883 Vincent van Gogh sent a letter to his brother Theo which contained a version of the quotation in Dutch ... “you aren’t a painter” — IT’S THEN THAT YOU SHOULD PAINT [Quote Investigator, citing vangoghletters.org letter 400, Nieuw-Amsterdam, Sunday, 28 October 1883; read via web search 2 Dec 2026]"
+    },
+    {
+      "id": "S16",
+      "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+      "quote": "This saying appeared in a letter dated September 18, 1888 written by Vincent van Gogh to his brother Theo in which the artist expressed heartfelt thanks to his sibling for kind financial support. [Quote Investigator; verified against scans]"
+    },
+    {
+      "id": "S17",
+      "url": "https://vangoghletters.org/vg/publications_3.html",
+      "quote": "Jo van Gogh-Bonger prepared Vincent’s letters to Theo for publication in 1914, under the title Brieven aan zijn broeder (‘Letters to His Brother’) ... a bulky, three-volume edition [vangoghletters.org publication history, read via web search 2 Dec 2026]"
+    },
+    {
+      "id": "S18",
+      "url": "https://csmonitor.com/1985/0110/utheo.html",
+      "quote": "working one’s way through an invisible iron wall that seems to stand between what one feels and what one can do [Christian Science Monitor, 10 Jan 1985, on the letters to Theo; The Herald (4 Jul 2020) dates the passage to October 1882]"
     }
   ],
   "flags": [
@@ -322,5 +352,225 @@
     "“When Theo thought about painting too” rests on letter 400 itself (“if you were to become a painter…”, S4). If she wants zero inference: “Vincent wrote to Theo:”.",
     "Image dates vs letters: Starry Night over the Rhône was painted in September 1888, two months after letter 638 (July 1888); the slide says “Arles, July 1888. Letter 638” for the quote, and the credit gives the painting’s own date. Madame Roulin is used as a picture of the people he loved in Arles; no claim is made about her in the text.",
     "Confirmed only via Wikipedia: Jo published the letters in 1914 (S7, S11); Theo born 1857 (four years younger); Theo an art dealer."
-  ]
+  ],
+  "checks": {
+    "carousel": [
+      {
+        "claim": "Van Gogh wrote to his brother for 18 years",
+        "source": "Van Gogh Museum: first letter to Theo, The Hague, 29 September 1872; last letters July 1890",
+        "url": "https://www.vangoghmuseum.nl/en/collection/b0001V1962",
+        "status": "confirmed",
+        "note": "29 Sep 1872 to July 1890 = 17 years 10 months, rounds to 18. Wikipedia’s “from August 1872” is the visit before the first letter."
+      },
+      {
+        "claim": "Theo van Gogh, his younger brother, an art dealer",
+        "source": "Van Gogh Museum / vangoghletters.org (Theo, Goupil & Cie / Boussod, Valadon); Theo born 1857",
+        "url": "https://www.vangoghmuseum.nl/en",
+        "status": "confirmed",
+        "note": "Standard biography; also Wikipedia S9."
+      },
+      {
+        "claim": "He believed in Vincent and kept him going (with money)",
+        "source": "Quote Investigator on letter 682: Vincent thanks Theo “for kind financial support”",
+        "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "1880: he was 27, poor, and had stopped drawing",
+        "source": "Letter 158 (extreme poverty; pencil put down) + birth 30 March 1853 (Van Gogh Museum: 1853–1890)",
+        "url": "https://vangoghletters.org/vg/letters/let158/letter.html",
+        "status": "confirmed",
+        "note": "27 on 24 Sep 1880."
+      },
+      {
+        "claim": "Quote, Letter 158, Cuesmes, 24 September 1880: “I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing.”",
+        "source": "vangoghletters.org letter 158 (confirmed by web search showing the vangoghletters translation and date)",
+        "url": "https://vangoghletters.org/vg/letters/let158/letter.html",
+        "status": "confirmed",
+        "note": "Word for word as the Van Gogh Museum/Huygens translation; Cuesmes, Friday 24 September 1880."
+      },
+      {
+        "claim": "“He did.” (he went back to drawing)",
+        "source": "Letters 159 onwards / Van Gogh Museum: drawings from 1880–81, e.g. Road in Etten 1881 (Met)",
+        "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/459193",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Quote, Letter 274, 22 October 1882: “An invisible iron wall that seems to stand between what one feels and what one can do.”",
+        "source": "Christian Science Monitor 1985 quotes the same translation; The Herald dates it to a letter to Theo of October 1882; copywriter read vangoghletters.org let274",
+        "url": "https://csmonitor.com/1985/0110/utheo.html",
+        "status": "confirmed",
+        "note": "Wording and month confirmed outside Wikipedia; the letter number 274 and day (22 Oct) come from vangoghletters.org, which renders only with JavaScript and could not be re-read from the container. Low risk."
+      },
+      {
+        "claim": "Quote, Letter 400, 28 October 1883: “If something in you yourself says ‘you aren’t a painter’ — it’s then that you should paint”",
+        "source": "Quote Investigator (vangoghletters translation, letter 400) + Van Gogh Museum letter page (Nieuw Amsterdam, 28 October 1883)",
+        "url": "https://quoteinvestigator.com/?p=453798",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Written to Theo when he thought of painting too",
+        "source": "vangoghletters.org: from letter 393 onwards Vincent urges Theo to leave the art trade and become a painter; letter 400 itself",
+        "url": "https://vangoghletters.org/vg/letters/let400/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Quote, Letter 638, Arles, July 1888: “The sight of the stars always makes me dream.”",
+        "source": "vangoghletters.org letter 638, Arles, 9 or 10 July 1888 (web search shows the exact sentence)",
+        "url": "https://vangoghletters.org/vg/letters/let638/letter.html",
+        "status": "confirmed",
+        "note": "Sentence continues “…in as simple a way as…”; the slide ends at “dream.” Painting (Starry Night over the Rhône) is September 1888: its credit carries its own date."
+      },
+      {
+        "claim": "Quote, Letter 682, Arles, 18 September 1888: “There’s nothing more genuinely artistic than to love people.”",
+        "source": "vangoghletters.org letter 682; Quote Investigator",
+        "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "He was writing to the brother who loved painters",
+        "source": "Letter 682: “You’re kind to painters”",
+        "url": "https://vangoghletters.org/vg/letters/let682/letter.html",
+        "status": "corrected",
+        "note": "“loved painters” → “was kind to painters” (his own words)."
+      },
+      {
+        "claim": "Theo kept every letter",
+        "source": "Not confirmable outside Wikipedia (“every scrap”); some letters are lost",
+        "url": "https://vangoghletters.org/vg/publications_3.html",
+        "status": "corrected",
+        "note": "→ “Theo kept his letters.”"
+      },
+      {
+        "claim": "After both brothers had died, Theo’s widow, Jo van Gogh-Bonger, published them in 1914",
+        "source": "vangoghletters.org publication history: Brieven aan zijn broeder, 1914, three volumes",
+        "url": "https://vangoghletters.org/vg/publications_3.html",
+        "status": "confirmed",
+        "note": "Vincent d. 1890, Theo d. 1891."
+      }
+    ],
+    "reel": [
+      {
+        "claim": "For eighteen years, Van Gogh wrote to his little brother, Theo",
+        "source": "Van Gogh Museum, first letter 29 Sep 1872",
+        "url": "https://www.vangoghmuseum.nl/en/collection/b0001V1962",
+        "status": "confirmed",
+        "note": "Rounded."
+      },
+      {
+        "claim": "Theo believed in him, and kept him going with money",
+        "source": "Quote Investigator / letter 682",
+        "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "In 1880 he was twenty-seven, poor, and had stopped drawing; quote from letter 158",
+        "source": "vangoghletters.org letter 158",
+        "url": "https://vangoghletters.org/vg/letters/let158/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "In 1882, the invisible iron wall",
+        "source": "CSM 1985; The Herald (October 1882)",
+        "url": "https://csmonitor.com/1985/0110/utheo.html",
+        "status": "confirmed",
+        "note": "Spoken paraphrase of the exact line."
+      },
+      {
+        "claim": "If something in you says you aren’t a painter… it’s then that you should paint (1883)",
+        "source": "Quote Investigator; Van Gogh Museum letter 400 page",
+        "url": "https://quoteinvestigator.com/?p=453798",
+        "status": "confirmed",
+        "note": "Spoken shortening (“yourself”, “old chap” dropped), marked with … ; carousel/caption keep the exact wording."
+      },
+      {
+        "claim": "In Arles: the sight of the stars always makes me dream",
+        "source": "letter 638",
+        "url": "https://vangoghletters.org/vg/letters/let638/letter.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "There’s nothing more genuinely artistic than to love people",
+        "source": "letter 682",
+        "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Theo kept every letter",
+        "source": "see carousel",
+        "url": "https://vangoghletters.org/vg/publications_3.html",
+        "status": "corrected",
+        "note": "→ “Theo kept his letters.”"
+      },
+      {
+        "claim": "After both brothers died, his widow Jo published them (1914)",
+        "source": "vangoghletters.org publication history",
+        "url": "https://vangoghletters.org/vg/publications_3.html",
+        "status": "confirmed",
+        "note": ""
+      }
+    ],
+    "caption": [
+      {
+        "claim": "For eighteen years, from 1872 to 1890",
+        "source": "Van Gogh Museum letter page",
+        "url": "https://www.vangoghmuseum.nl/en/collection/b0001V1962",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Quotes from letters 158, 274, 400, 638, 682, with the translations of the Van Gogh Museum/Huygens edition",
+        "source": "as above",
+        "url": "https://vangoghletters.org/vg/letters/let400/letter.html",
+        "status": "confirmed",
+        "note": "Letter 274 number/day not re-read (JS-only site); wording confirmed."
+      },
+      {
+        "claim": "Theo kept every letter",
+        "source": "see carousel",
+        "url": "https://vangoghletters.org/vg/publications_3.html",
+        "status": "corrected",
+        "note": "→ “Theo kept his letters.”"
+      },
+      {
+        "claim": "In 1914 his widow, Jo van Gogh-Bonger, published them",
+        "source": "vangoghletters.org publication history",
+        "url": "https://vangoghletters.org/vg/publications_3.html",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Image credits: Met Self-Portrait with a Straw Hat 1887, Road in Etten 1881, Nursery on Schenkweg March–May 1882, Madame Roulin and Her Baby 1888",
+        "source": "Met Open Access API",
+        "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436532",
+        "status": "confirmed",
+        "note": "Museum record read 2 Dec 2026: title, artist, date match; isPublicDomain true."
+      },
+      {
+        "claim": "Image credits: Theo photo (De Lavieter & Co, May 1878) and Starry Night over the Rhône (Orsay, 1888)",
+        "source": "Wikimedia Commons file records (PD, PD-Art), read when downloaded",
+        "url": "https://commons.wikimedia.org/wiki/File:Theo_van_Gogh_1878_(cropped).jpg",
+        "status": "confirmed",
+        "note": "Commons API rate-limited today; licence text saved with each image JSON shows Public Domain Mark."
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-02",
+    "notes": [
+      "Independent fact-check (not the copywriter). vangoghletters.org renders only with JavaScript and the old Wayback copies are blocked here, so letter wording was confirmed through web-search extracts of vangoghletters.org, Quote Investigator, the Van Gogh Museum collection pages and the CSM/Herald for letter 274.",
+      "Corrected: “Theo kept every letter” (absolute claim, Wikipedia only) → “Theo kept his letters” (slide 9, reel beat 8, caption).",
+      "Corrected: “the brother who loved painters” → “the brother who was kind to painters” (his own words in letter 682).",
+      "Proofread: British spelling, curly quotes, em dashes and names (Jo van Gogh-Bonger, Rhône, Nieuw-Amsterdam) fine. No other changes."
+    ]
+  }
 }

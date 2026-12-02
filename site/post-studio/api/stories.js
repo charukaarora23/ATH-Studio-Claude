@@ -25,7 +25,7 @@ const RECIPE = `THE APPROVED ATH STORY RECIPE (owner-approved; follow exactly):
 - Mark the one emphasised phrase per line with **double asterisks** (rendered as Baskerville italic).
 - Carousel 10-12 slides, house types only: cover (first), face (a person's photo: label + name + one line), photo (full-bleed photo: label + bold line), plate (an artwork shown whole: bold head + line), caps (big caps statement + short sub; bg pink|white|burg), heart (Heart List text: two sentences), end (last: head line, key FOLLOW, line '@artstoheartsproject for more stories like this one.'). The easy question goes on a caps slide just before the end card. Never two text-only slides (caps/heart) in a row.
 - Reel 9-12 beats, 115-135 voice words in total (under 60 s): kinds photo (full-bleed photo; 'text' = short label like a date or name; the first beat also 'hook' = big caps line with one **phrase**), art (an artwork whole), text (caps statement on bg pink|burg|white; the last beat is the easy question). Every beat has 'vo' (spoken, short sentences). Screen text never repeats the voice.
-- Every slide/beat with a picture has image_query: a precise Wikimedia Commons search for a PUBLIC-DOMAIN picture (the artwork's exact title + artist, or a period photo), and image_kind: artwork|photo.
+- Every slide/beat with a picture has image_query: a precise Wikimedia Commons search for a PUBLIC-DOMAIN picture that shows EXACTLY what the slide says: the artwork's exact title + artist (e.g. "Self-Portrait with Bandaged Ear Van Gogh"), or a precise period photo ("Yellow House Arles photograph 1888"). Never a generic place or a different work. Labels on a picture must be true of that picture. Use image_kind artwork|photo. If no fitting public-domain picture is likely, make the slide caps/heart instead.
 - Caption: line 1 a searchable headline; the story in 2-4 short lines; the easy question; then 'Picture credits: added by the studio.'; 3-5 hashtags. Pin: a warm pinned first comment that starts the conversation around the question.
 - British spelling, warm plain English, no hype words, no exact counts about ATH, never an application fee.`;
 
@@ -58,6 +58,15 @@ async function draftStory(topic, notes){
 
 // a public-domain picture from Wikimedia Commons for a query; stored once in Blob, served through our image proxy
 const strip = h => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+// Commons metadata carries Wikidata labels in many languages ("Title title QS:P1476,en:..."): keep the plain first part
+const clean = t => strip(t).replace(/\s*(title|label|date) QS:.*$/i, '').replace(/^[A-Z][a-z]+:\s+(?=\S)/, '').trim();
+// English text when the field holds several languages, else its first part
+function one(raw){ raw = String(raw || ''); const en = raw.match(/lang="en"[^>]*>([^<]+)</i); if (en) return clean(en[1]);
+  const seg = raw.replace(/<br\s*\/?>/gi, '</p>').split(/<\/(?:span|div|p)>/i).map(strip).filter(Boolean)[0]; return clean(seg || raw); }
+// the picture must be about what the query names: most of its key words in the file's title or description
+const STOP = new Set(['the', 'a', 'an', 'of', 'and', 'in', 'at', 'by', 'with', 'on', 'to', 'for', 'painting', 'photo', 'photograph', 'portrait', 'public', 'domain']);
+const words = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]{3,}/g) || [];
+function fits(q, text){ const k = [...new Set(words(q).filter(w => !STOP.has(w)))]; if (!k.length) return false; const hay = new Set(words(text)); const hit = k.filter(w => hay.has(w)).length; return hit >= Math.max(2, Math.ceil(k.length * .6)) || (k.length === 1 && hit === 1); }
 async function commonsPic(q, key, used){
   if (!q) return null;
   const u = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1280&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap');
@@ -66,13 +75,14 @@ async function commonsPic(q, key, used){
   for (const p of pages) {
     const ii = (p.imageinfo || [])[0]; if (!ii || used.has(p.title)) continue; const md = ii.extmetadata || {}, lic = strip((md.LicenseShortName || {}).value) + ' ' + strip((md.License || {}).value);
     if (!/public domain|^pd|\bpd-|cc0/i.test(lic)) continue; if ((ii.width || 0) < 500) continue;
+    if (!fits(q, p.title + ' ' + strip((md.ObjectName || {}).value) + ' ' + strip((md.ImageDescription || {}).value).slice(0, 400))) continue;
     const src = ii.thumburl || ii.url; let buf; try { const r = await fetch(src, {headers: UA}); if (!r.ok) continue; buf = Buffer.from(await r.arrayBuffer()); } catch { continue; }
     const ext = /\.png($|\?)/i.test(src) ? 'png' : 'jpg';
     const saved = await put(`stories/img/${key}.${ext}`, buf, {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: ext === 'png' ? 'image/png' : 'image/jpeg', cacheControlMaxAge: 31536000});
     used.add(p.title);
     const w = ii.thumbwidth || ii.width, h = ii.thumbheight || ii.height;
-    return {path: 'api/img?u=' + encodeURIComponent(saved.url), title: strip((md.ObjectName || {}).value) || p.title.replace(/^File:|\.\w+$/g, ''), artist: strip((md.Artist || {}).value).slice(0, 80) || 'Unknown',
-      date: strip((md.DateTimeOriginal || {}).value).slice(0, 40), source: 'Wikimedia Commons', licence: strip((md.LicenseShortName || {}).value) || 'Public domain', page: ii.descriptionurl || '', w, h};
+    return {path: 'api/img?u=' + encodeURIComponent(saved.url), title: one((md.ObjectName || {}).value) || p.title.replace(/^File:|\.\w+$/g, '').replace(/_/g, ' '), artist: one((md.Artist || {}).value).slice(0, 80) || 'Unknown',
+      date: one((md.DateTimeOriginal || {}).value).slice(0, 40), source: 'Wikimedia Commons', licence: strip((md.LicenseShortName || {}).value) || 'Public domain', page: ii.descriptionurl || '', w, h};
   }
   return null;
 }

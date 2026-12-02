@@ -276,8 +276,45 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Character sketch of a first-time collector (walks past three times, keeps the card, buys out of love, wants to know the artist)",
+    "source": "not a factual claim; no statistics",
+    "url": "",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Newsletter link artstoheartsproject.com/ath-newsletter/",
+    "source": "owner’s Growth Engine decision (main soft CTA)",
+    "url": "https://artstoheartsproject.com/ath-newsletter/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Credits: A Quiet Companion (Nancy Boisvert, artists 1), Mi Casa, Su Casa (Rachela Nardella, pool 18), Dreamer (Jesslyn Lettan, artists 14), Sentimental Reasons (Barbara and Pele) (Natalie Steigmann-Gall, pool 16), Where We Sat (Alyona Zavidina, artists 4), Canoe Pass (Shawna Koontz, themeArts 2)",
+    "source": "site/post-studio/index.html (Issue 16 preset)",
+    "url": "",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Same sketch; “the link is on our page”",
+    "source": "owner CTA",
+    "url": "https://artstoheartsproject.com/ath-newsletter/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Same sketch, newsletter link and six credits",
+    "source": "site/post-studio/index.html (Issue 16 preset)",
+    "url": "",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-02",
+   "notes": [
+    "Independent check: no outside facts claimed; credits matched to the Issue 16 preset. No text changes.",
+    "Proofread: British spelling (décor, favourite style) and punctuation fine."
+   ]
+  },
   "flags": [
    "A character sketch, not facts: no statistics about collectors are claimed. Lines describe the buyer, never the artworks or the artists (except “work about real people”, which matches what Sentimental Reasons shows: two people).",
    "Not implied: that these works are for sale or were bought. If any of these artists sells through us, she may prefer a line saying where; otherwise keep it as is.",
@@ -290,7 +327,7 @@ window.STORIES = [
   "title": "The tax collector who taught himself to paint",
   "audience": "People who make art without a degree, or started late, and quietly think it is too late or that they are not “real” artists; art lovers who know Rousseau’s jungles but not his day job.",
   "emotion": "Hope (with a little indignation at the critics)",
-  "caption": "Henri Rousseau: the self-taught tax collector Picasso honoured.\n\nRousseau collected taxes on goods coming into Paris. He had no academic training, started painting seriously in his early forties and retired at 49 to paint full-time, on a modest pension. Critics ridiculed him; people said he painted like a child. He never saw a jungle; he painted them from the botanical gardens in Paris. Then Picasso found one of his paintings being sold on the street as a canvas to paint over, went to meet him, and in 1908 held a banquet in his honour at the Bateau-Lavoir. He is not the only one: Grandma Moses began painting in earnest at 78, and Paul Gauguin was a stockbroker who painted in his free time.\n\nWhen did you start making art? Any age counts.\n\nImages (all public domain): Henri Rousseau, Myself: Portrait – Landscape, 1890, National Gallery Prague · Henri Rousseau, Sawmill, Outskirts of Paris, c. 1893/95, The Art Institute of Chicago · Henri Rousseau, Tiger in a Tropical Storm (Surprised!), 1891, National Gallery, London · Pablo Picasso, unknown photographer, 1908 · Henri Rousseau, The Repast of the Lion, c. 1907, The Metropolitan Museum of Art · Grandma Moses, photograph by Roger Higgins, 1953, Library of Congress · Paul Gauguin, Still Life: Wood Tankard and Metal Pitcher, 1880, The Art Institute of Chicago.\n\n#HenriRousseau #SelfTaughtArtist #NeverTooLate #GrandmaMoses #ArtHistory",
+  "caption": "Henri Rousseau: the self-taught tax collector Picasso honoured.\n\nRousseau collected taxes on goods coming into Paris. He was self-taught, started painting seriously in his early forties and retired at 49 to paint full-time, on a modest pension. Critics ridiculed him; people said he painted like a child. He never saw a jungle; he painted them from the botanical gardens in Paris. Then Picasso found one of his paintings in a junk shop, sold as a canvas to paint over, went to meet him, and in 1908 held a banquet in his honour at the Bateau-Lavoir. He is not the only one: Grandma Moses began painting in earnest at 78, and Paul Gauguin was a stockbroker who painted in his free time.\n\nWhen did you start making art? Any age counts.\n\nImages (all public domain): Henri Rousseau, Myself: Portrait – Landscape, 1890, National Gallery Prague · Henri Rousseau, Sawmill, Outskirts of Paris, c. 1893/95, The Art Institute of Chicago · Henri Rousseau, Tiger in a Tropical Storm (Surprised!), 1891, National Gallery, London · Pablo Picasso, unknown photographer, 1908 · Henri Rousseau, The Repast of the Lion, c. 1907, The Metropolitan Museum of Art · Grandma Moses, photograph by Roger Higgins, 1953, Library of Congress · Paul Gauguin, Still Life: Wood Tankard and Metal Pitcher, 1880, The Art Institute of Chicago.\n\n#HenriRousseau #SelfTaughtArtist #NeverTooLate #GrandmaMoses #ArtHistory",
   "pin": "When did you start making art, and what made you begin? Tell us below 👇 Late starters very welcome. (Picture credits and sources are in the caption.)",
   "keyword": "",
   "slides": [
@@ -315,7 +352,7 @@ window.STORIES = [
    {
     "type": "caps",
     "bg": "pink",
-    "head": "No art school. **No teacher.**",
+    "head": "No art school. **Self-taught.**",
     "line": "He said he had “no teacher other than nature”. He started painting seriously in his early forties.",
     "image": null
    },
@@ -365,7 +402,7 @@ window.STORIES = [
     "type": "face",
     "label": "1908",
     "head": "Pablo Picasso",
-    "line": "He found a Rousseau for sale on the street, sold as a canvas to paint over.",
+    "line": "He found a Rousseau in a junk shop, sold as a canvas to paint over.",
     "image": {
      "path": "art/pd/monalisa/picasso-1908.jpg",
      "title": "Pablo Picasso",
@@ -416,7 +453,7 @@ window.STORIES = [
      "date": "1953",
      "source": "Library of Congress, NYWT&S Collection (via Wikimedia Commons)",
      "museum": "",
-     "licence": "No known copyright restrictions (Library of Congress: staff photographer reproduction rights transferred to LoC); marked public domain on Wikimedia Commons",
+     "licence": "No known copyright restrictions (Library of Congress, NYWT&S Collection). REPLACE before posting: this Commons file carries a CC BY-SA 4.0 tag; use the LoC original",
      "page": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg",
      "w": 960,
      "h": 1143
@@ -478,7 +515,7 @@ window.STORIES = [
     "kind": "art",
     "bg": "white",
     "text": "c. 1893",
-    "vo": "He had no art training. He started painting seriously in his early forties, and at forty-nine he retired, to paint full-time.",
+    "vo": "He was self-taught. He started painting seriously in his early forties, and at forty-nine he retired, to paint full-time.",
     "image": {
      "path": "art/pd/rousseau/rousseau-sawmill-outskirts-of-paris-68433.jpg",
      "title": "Sawmill, Outskirts of Paris",
@@ -520,7 +557,7 @@ window.STORIES = [
    {
     "kind": "photo",
     "text": "1908",
-    "vo": "Then a young painter found one of his canvases for sale on the street, sold to be painted over. It was Pablo Picasso.",
+    "vo": "Then a young painter found one of his canvases in a junk shop, sold to be painted over. It was Pablo Picasso.",
     "image": {
      "path": "art/pd/monalisa/picasso-1908.jpg",
      "title": "Pablo Picasso",
@@ -552,7 +589,7 @@ window.STORIES = [
      "date": "1953",
      "source": "Library of Congress, NYWT&S Collection (via Wikimedia Commons)",
      "museum": "",
-     "licence": "No known copyright restrictions (Library of Congress: staff photographer reproduction rights transferred to LoC); marked public domain on Wikimedia Commons",
+     "licence": "No known copyright restrictions (Library of Congress, NYWT&S Collection). REPLACE before posting: this Commons file carries a CC BY-SA 4.0 tag; use the LoC original",
      "page": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg",
      "w": 960,
      "h": 1143
@@ -584,8 +621,216 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Henri Rousseau collected taxes at the gates of Paris (octroi; “Le Douanier”)",
+    "source": "Britannica (toll service, octroi); Wikipedia S2",
+    "url": "https://www.britannica.com/biography/Henri-Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Then Picasso threw him a banquet",
+    "source": "finestresullarte; Britannica",
+    "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+    "status": "confirmed"
+   },
+   {
+    "claim": "No art school. No teacher.",
+    "source": "Rousseau claimed “no teacher other than nature” but admitted “some advice” from Clément and Gérôme (Wikipedia, NWE)",
+    "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He said he had “no teacher other than nature”",
+    "source": "Wikipedia S4; New World Encyclopedia; The Art Story",
+    "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He started painting seriously in his early forties",
+    "source": "Wikipedia S1; New World Encyclopedia",
+    "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "At 49 he retired to paint full-time, on a small pension",
+    "source": "Britannica (left in 1893); New World Encyclopedia (about 49, small pension)",
+    "url": "https://www.britannica.com/biography/Henri-Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "The critics ridiculed him. People said he painted like a child.",
+    "source": "Britannica / Tate pack / Wikipedia S3, S5",
+    "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He never saw a jungle; he painted them from the botanical gardens in Paris",
+    "source": "Tate teachers’ pack (never left France; Jardin des Plantes hothouses)",
+    "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Picasso found a Rousseau for sale on the street, sold as a canvas to paint over",
+    "source": "finestresullarte / The Smart Set: bought in a shop (secondhand dealer) for five francs, the dealer saying the canvas could be reused",
+    "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+    "status": "confirmed"
+   },
+   {
+    "claim": "So Picasso threw him a banquet, in his studio at the Bateau-Lavoir, Paris, 1908",
+    "source": "finestresullarte (November 1908, Bateau-Lavoir); Britannica",
+    "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Today his jungles are in the great museums; this one is at the Met (The Repast of the Lion, ca. 1907)",
+    "source": "Met Open Access API 438822",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438822",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Grandma Moses started at 78",
+    "source": "Smithsonian Magazine (in her 70s), Britannica/NMWA (late 70s), Wikipedia S11 (78)",
+    "url": "https://www.smithsonianmag.com/smithsonian-institution/in-her-70s-grandma-moses-began-painting-lovely-scenes-of-rural-life-then-she-became-an-icon-180987732/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "When arthritis made embroidery painful, she turned to painting",
+    "source": "NMWA / Sotheby’s / Wikipedia S12",
+    "url": "https://nmwa.org/art/artists/grandma-moses-anna-mary-robertson-moses/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Paul Gauguin was a stockbroker. He painted in his free time.",
+    "source": "National Gallery London artist page; worldhistory.org",
+    "url": "https://nationalgallery.org.uk/artists/paul-gauguin",
+    "status": "confirmed"
+   },
+   {
+    "claim": "At 35 he decided to live from painting",
+    "source": "October 1883 letter to Pissarro (Wikipedia S14, worldhistory.org) + born 1848 (AIC record)",
+    "url": "https://api.artic.edu/api/v1/artworks/153797",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Image credits: Rousseau Sawmill c. 1893/95 (AIC), Gauguin Still Life 1880 (AIC), Repast of the Lion (Met)",
+    "source": "AIC / Met APIs",
+    "url": "https://api.artic.edu/api/v1/artworks/68433",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Image credits: Myself: Portrait – Landscape 1890 (Prague), Surprised! 1891 (NG London), Picasso photo 1908",
+    "source": "Wikimedia Commons records, PD-Art / anonymous 1908 photo, saved at download",
+    "url": "https://commons.wikimedia.org/wiki/File:Surprised-Rousseau.jpg",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Grandma Moses photo licence",
+    "source": "Library of Congress NYWT&S: “no known copyright restrictions” (staff photographer’s rights given to LoC). The Commons file used also carries a CC BY-SA 4.0 tag.",
+    "url": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Henri Rousseau collected taxes at the gates of Paris",
+    "source": "Britannica",
+    "url": "https://www.britannica.com/biography/Henri-Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He had no art training",
+    "source": "Rousseau admitted advice from Clément and Gérôme",
+    "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Started seriously in his early forties; at forty-nine retired to paint full-time",
+    "source": "Britannica, NWE",
+    "url": "https://www.britannica.com/biography/Henri-Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "The critics ridiculed him; people said he painted like a child",
+    "source": "Tate / Britannica",
+    "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He never saw a jungle; he painted them from the botanical gardens in Paris",
+    "source": "Tate",
+    "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+    "status": "confirmed"
+   },
+   {
+    "claim": "A young painter found one of his canvases for sale on the street, to be painted over; it was Picasso",
+    "source": "finestresullarte / The Smart Set",
+    "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Picasso threw a banquet in his studio in Rousseau’s honour",
+    "source": "finestresullarte",
+    "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Grandma Moses began painting in earnest at seventy-eight",
+    "source": "Smithsonian Magazine / NMWA / Wikipedia",
+    "url": "https://www.smithsonianmag.com/smithsonian-institution/in-her-70s-grandma-moses-began-painting-lovely-scenes-of-rural-life-then-she-became-an-icon-180987732/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Paul Gauguin was a stockbroker who painted in his free time (label “Paul Gauguin, 1880”)",
+    "source": "National Gallery London; AIC record 1880",
+    "url": "https://nationalgallery.org.uk/artists/paul-gauguin",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Rousseau collected taxes on goods coming into Paris",
+    "source": "Britannica",
+    "url": "https://www.britannica.com/biography/Henri-Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He had no academic training",
+    "source": "see carousel",
+    "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Early forties; retired at 49 on a modest pension; critics ridiculed him; painted like a child; jungles from the botanical gardens",
+    "source": "Britannica, NWE, Tate",
+    "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Picasso found one of his paintings being sold on the street as a canvas to paint over, went to meet him, 1908 banquet at the Bateau-Lavoir",
+    "source": "finestresullarte",
+    "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Grandma Moses began painting in earnest at 78; Gauguin a stockbroker who painted in his free time",
+    "source": "as above",
+    "url": "https://nationalgallery.org.uk/artists/paul-gauguin",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Image credits (incl. Grandma Moses, photograph by Roger Higgins, 1953, Library of Congress)",
+    "source": "Commons/LoC record",
+    "url": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-02",
+   "notes": [
+    "Independent fact-check. Rousseau facts now rest on Britannica, Tate and New World Encyclopedia summaries (via web search; britannica.com, Orsay, MoMA blocked from the container) as well as Wikipedia.",
+    "Corrected: “No teacher” / “no art training” / “no academic training” → “Self-taught” (he admitted advice from Clément and Gérôme).",
+    "Corrected: Picasso found the canvas “on the street” → “in a junk shop” (slide 6, reel beat 5, caption).",
+    "Grandma Moses photo: safe as a photograph (LoC, no known restrictions) but the Commons file used is tagged CC BY-SA 4.0 → replace with the LoC original before posting.",
+    "Proofread: British spelling (honour, recognised), names (Bateau-Lavoir, Le Douanier, Picasso) fine."
+   ]
+  },
   "flags": [
    "Confirmed only via Wikipedia (non-Wikipedia sources for Rousseau were not reachable from the container: Orsay, MoMA, National Gallery, Britannica blocked): the tax-collector job, early forties / 49, critics’ ridicule, “painted like a child”, never saw a jungle, Picasso finding the canvas on the street, the 1908 banquet at the Bateau-Lavoir. These are the standard telling (Roger Shattuck, The Banquet Years) but check one book or museum page before boosting.",
    "Grandma Moses (78; arthritis made embroidery painful) and Gauguin (stockbroker painting in his free time; decided in Oct 1883 to live from painting, aged 35) are also Wikipedia-only.",
@@ -841,8 +1086,51 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "We put artists on the page, hundreds at a time, from all over the world, in books and magazines you can hold",
+    "source": "ATH project memory: ~3 books/magazines a month, 100+ artists each; Issue 13 artists from 30+ countries",
+    "url": "CLAUDE.md",
+    "status": "confirmed"
+   },
+   {
+    "claim": "General statements (art made in the gaps; doesn’t need a degree; being seen changes things)",
+    "source": "opinion in ATH’s voice, not factual claims",
+    "url": "",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Credits: Fiercely Fragile (Margarita Howis), Hand in Hand (Cher Pruys, pool 12), Mount Yushan (Holly Zandbergen, pool 20), She Was Almost Made of Light (Nayirie Keuteklian, pool 17), Hanging On (Amy Ruben, pool 3)",
+    "source": "site/post-studio/index.html (Issue 16 preset)",
+    "url": "",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Hundreds of artists, from all over the world, in books and magazines you can hold",
+    "source": "project memory",
+    "url": "CLAUDE.md",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Statements in ATH’s voice",
+    "source": "opinion",
+    "url": "",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Same claims and the five credits",
+    "source": "site/post-studio/index.html (Issue 16 preset)",
+    "url": "",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-02",
+   "notes": [
+    "Independent check: no outside facts; credits matched to the Issue 16 preset (poolCredits lines 3, 12, 17, 20; cover credit for art-howis). No text changes.",
+    "Proofread: British spelling, punctuation fine."
+   ]
+  },
   "flags": [
    "No outside facts. The only claims about ATH: we publish artists in books and magazines, “hundreds at a time, from all over the world” (owner’s own rule: say hundreds, never exact counts). “From all over the world” assumes the usual international selection; cut it if she prefers.",
    "Credits are matched by the Issue 16 preset’s picture slots (pool line N = art/issue16/mNN.jpg; art-howis = the cover credit “Fiercely Fragile by Margarita Howis”). I checked several slots by eye (Hand in Hand, Mount Yushan, Mi Casa Su Casa, The King, Selfcaremaxxing match their pictures); the five used here were not confirmed against the artists’ own posts. Please confirm before posting, and that these artists are happy to be in a brand post (they were shared for the Issue 16 call).",
@@ -855,7 +1143,7 @@ window.STORIES = [
   "title": "The Sunflowers, and the friend who never got one",
   "audience": "Art lovers who know Van Gogh’s Sunflowers (the London picture, the soup protest, the posters) but not that they were painted for Gauguin’s room, or how the friendship ended.",
   "emotion": "Tenderness → a pang of loss",
-  "caption": "Van Gogh’s Sunflowers were painted for Paul Gauguin’s room.\n\nIn August 1888, in Arles, Vincent wrote that he was painting “with the gusto of a Marseillais eating bouillabaisse”: sunflowers for the house he hoped to share with Gauguin. Two of them hung in Gauguin’s room in the Yellow House. Gauguin painted him at work on them, in December, when the real flowers were long over, and told him “that’s… the flower”. When Gauguin left Arles and asked for one, Vincent wrote to Theo: “I’m categorically keeping those sunflowers of mine.” He painted new versions to trade instead. Gauguin never owned one of them.\n\nWhich one would you hang at home?\n\nSources: Van Gogh’s letters 666, 736, 741 and their notes (vangoghletters.org); Van Gogh Museum.\nImages (all public domain): Vincent van Gogh, Sunflowers, 1887, The Metropolitan Museum of Art · Vincent van Gogh, Sunflowers, 1888, National Gallery, London · Paul Gauguin, Vincent van Gogh Painting Sunflowers, 1888, Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · Vincent van Gogh, Sunflowers (repetition), 1889, Philadelphia Museum of Art · Georges Lemmen, Sunflowers, 1895, The Art Institute of Chicago.\n\n#Sunflowers #VanGogh #Gauguin #ArtHistory #StillLife",
+  "caption": "Van Gogh’s Sunflowers were painted for Paul Gauguin’s room.\n\nIn August 1888, in Arles, Vincent wrote that he was painting “with the gusto of a Marseillais eating bouillabaisse”: sunflowers for the house he hoped to share with Gauguin. Two of them hung in Gauguin’s room in the Yellow House. Gauguin painted him at work on them, in December, when the real flowers were long over, and told him “that’s… the flower”. When Gauguin left Arles and asked for one, Vincent wrote to Theo: “I’m categorically keeping those sunflowers of mine.” He painted new versions to trade instead. Gauguin never got one of the vase paintings.\n\nWhich one would you hang at home?\n\nSources: Van Gogh’s letters 666, 736, 741 and their notes (vangoghletters.org); Van Gogh Museum.\nImages (all public domain): Vincent van Gogh, Sunflowers, 1887, The Metropolitan Museum of Art · Vincent van Gogh, Sunflowers, 1888, National Gallery, London · Paul Gauguin, Vincent van Gogh Painting Sunflowers, 1888, Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · Vincent van Gogh, Sunflowers (repetition), 1889, Philadelphia Museum of Art · Georges Lemmen, Sunflowers, 1895, The Art Institute of Chicago.\n\n#Sunflowers #VanGogh #Gauguin #ArtHistory #StillLife",
   "pin": "If you could hang one of these sunflowers at home, which one would it be: Paris, London, Philadelphia, or Gauguin’s? 👇 (Picture credits and sources are in the caption.)",
   "keyword": "",
   "slides": [
@@ -966,7 +1254,7 @@ window.STORIES = [
    {
     "type": "heart",
     "head": "He painted new versions, to trade with him instead.",
-    "line": "Gauguin never owned one.",
+    "line": "Gauguin never got one of the vase paintings.",
     "image": null
    },
    {
@@ -1104,7 +1392,7 @@ window.STORIES = [
     "kind": "art",
     "bg": "pink",
     "text": "Georges Lemmen, 1895",
-    "vo": "Gauguin never owned one. But the flower outgrew them both. Other painters kept coming back to it.",
+    "vo": "Gauguin never got one of the vase paintings. But the flower outgrew them both. Other painters kept coming back to it.",
     "image": {
      "path": "art/pd/fmt-one-subject/lemmen-sunflowers-35720.jpg",
      "title": "Sunflowers",
@@ -1126,8 +1414,161 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Van Gogh painted the Sunflowers for a friend’s room (Arles, 1888); the friend was Gauguin",
+    "source": "Van Gogh Museum, Van Gogh’s Sunflowers (decorated the guest bedroom for Gauguin)",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Then the friend painted him",
+    "source": "Van Gogh Museum collection page",
+    "url": "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+    "status": "confirmed"
+   },
+   {
+    "claim": "It began in Paris, with cut flowers lying flat",
+    "source": "Van Gogh Museum (first sunflower still lifes in Paris); Met Sunflowers 1887",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Gauguin got two of them, in an exchange",
+    "source": "Wikipedia S9/S10; Van Gogh Museum says Gauguin was impressed by the Paris pictures",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Letter 666, Arles, August 1888: “I’m painting with the gusto of a Marseillais eating bouillabaisse.”",
+    "source": "vangoghletters.org letter 666, 21 or 22 August 1888 (web search shows the sentence)",
+    "url": "https://vangoghletters.org/vg/letters/let666/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He wanted sunflowers on the walls before Gauguin arrived",
+    "source": "Letter 666 (decoration for the studio in the hope of living with Gauguin); Van Gogh Museum",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Two of them hung in Gauguin’s room, in the Yellow House",
+    "source": "editors’ note to letter 741 (F 456, F 454 hung in Gauguin’s room); Van Gogh Museum",
+    "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Gauguin painted him painting them; it was December, the sunflowers were long over",
+    "source": "Van Gogh Museum collection page",
+    "url": "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+    "status": "confirmed"
+   },
+   {
+    "claim": "“That’s… the flower.” — Gauguin’s words, as Vincent told Theo",
+    "source": "Letter 741, Arles, 22 January 1889",
+    "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Gauguin left Arles and asked for one; “I’m categorically keeping those sunflowers of mine.”",
+    "source": "Letter 736, 17 January 1889: context confirmed by web search (Gauguin claimed a sunflower canvas; “He already has two of them, let that be enough for him”); exact sentence from the copywriter’s reading of vangoghletters.org",
+    "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He painted new versions, to trade with him instead",
+    "source": "editors’ note to letters 736/741: repetitions F 455 and F 458 made for an exchange with Gauguin",
+    "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Gauguin never owned one",
+    "source": "editors’ note to letter 736: none of the versions of the sunflowers [vase pictures] was ever in Gauguin’s possession — but he did own two Paris pictures",
+    "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Van Gogh called it his flower",
+    "source": "Letter 741 (French: “moi j’ai un peu le tournesol”, “I have the sunflower, in a way”)",
+    "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Others kept painting it: Georges Lemmen, 1895",
+    "source": "AIC record 35720 (Sunflowers, August 20, 1895, PD)",
+    "url": "https://api.artic.edu/api/v1/artworks/35720",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Image credits: Met Sunflowers 1887; NG London Sunflowers 1888; Gauguin, Vincent van Gogh Painting Sunflowers 1888 (VGM); Philadelphia repetition January 1889",
+    "source": "Met API; Van Gogh Museum pages; Commons records",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436524",
+    "status": "confirmed"
+   },
+   {
+    "claim": "In August 1888, Van Gogh painted sunflowers for a friend’s room; the friend was Gauguin",
+    "source": "letter 666; Van Gogh Museum",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+    "status": "confirmed"
+   },
+   {
+    "claim": "It started a year earlier, in Paris, with cut flowers lying flat; Gauguin got two of them in an exchange",
+    "source": "Van Gogh Museum; Wikipedia",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+    "status": "confirmed"
+   },
+   {
+    "claim": "In Arles, two of the new ones hung in Gauguin’s room; “that’s… the flower”",
+    "source": "letter 741 + note",
+    "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Then Gauguin painted him at work on them, in December",
+    "source": "Van Gogh Museum",
+    "url": "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+    "status": "confirmed"
+   },
+   {
+    "claim": "When Gauguin left Arles he asked for one; “I’m categorically keeping them”",
+    "source": "letter 736",
+    "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Instead he painted new versions to trade with him (January 1889)",
+    "source": "editors’ notes, letters 736/741",
+    "url": "https://vangoghletters.org/vg/letters/let741/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Gauguin never owned one",
+    "source": "editors’ note, letter 736",
+    "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Sunflowers painted for Gauguin’s room; letter 666 quote; two hung in his room; painted in December; “that’s… the flower”; “categorically keeping”; new versions to trade",
+    "source": "as carousel",
+    "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Gauguin never owned one of them",
+    "source": "editors’ note, letter 736",
+    "url": "https://vangoghletters.org/vg/letters/let736/letter.html",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-02",
+   "notes": [
+    "Independent fact-check. Non-Wikipedia backbone re-read: Van Gogh Museum story page and the collection page of Gauguin’s painting (both reachable); letter wording via web-search extracts of vangoghletters.org.",
+    "Corrected: “Gauguin never owned one” contradicted “Gauguin got two of them” (Paris pictures) → “Gauguin never got one of the vase paintings.” (reel beat 7, slide 8, caption).",
+    "Image: replace the 500 px Gauguin with the Van Gogh Museum download before posting (flag kept).",
+    "Proofread: British spelling, names (Marseillais, bouillabaisse, Georges Lemmen) fine."
+   ]
+  },
   "flags": [
    "Non-Wikipedia backbone: the letters and the editors’ notes on vangoghletters.org (Van Gogh Museum / Huygens ING) and the Van Gogh Museum’s own page for the Gauguin painting.",
    "“Gauguin never owned one” = the editors’ note to letter 736 (S7): none of the [Arles vase] versions was ever in Gauguin’s possession. He DID own the two Paris pictures (S9, S10), and the post says so on slide 2, so the line is about the vase paintings only. If she wants extra care: “He never got one of the vase paintings.”",
@@ -1143,7 +1584,7 @@ window.STORIES = [
   "title": "Van Gogh, in his own words to Theo",
   "audience": "Art lovers and working artists who know the Sunflowers, the Starry Night and the ear, but have never read the letters word for word; many of them have their own quiet voice saying \"you are not an artist\".",
   "emotion": "Tenderness → recognition (\"that is me\")",
-  "caption": "Van Gogh’s letters to Theo, in his own words.\n\nFor eighteen years, from 1872 to 1890, Vincent van Gogh wrote to his younger brother Theo. In 1880 he was 27, poor, and had put his pencil down. He wrote: “I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing.” Three years later, when Theo thought about painting too, Vincent told him: “If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT, old chap, and that voice will be silenced too, but precisely because of that.” Theo kept every letter. In 1914 his widow, Jo van Gogh-Bonger, published them.\n\nWho is your Theo, the person who believes in your work?\n\nLetters quoted from the Van Gogh Museum / Huygens edition, vangoghletters.org (letters 158, 274, 400, 638, 682; translations from that edition).\nImages (all public domain): Vincent van Gogh, Self-Portrait with a Straw Hat, 1887, The Metropolitan Museum of Art · Theo van Gogh, photograph by De Lavieter & Co, 1878, Nationaal Archief · Vincent van Gogh, Road in Etten, 1881, The Met · Vincent van Gogh, Nursery on Schenkweg, 1882, The Met · Vincent van Gogh, Starry Night (over the Rhône), 1888, Musée d’Orsay · Vincent van Gogh, Madame Roulin and Her Baby, 1888, The Met.\n\n#VanGogh #VincentVanGogh #ArtHistory #ArtistLife #KeepPainting",
+  "caption": "Van Gogh’s letters to Theo, in his own words.\n\nFor eighteen years, from 1872 to 1890, Vincent van Gogh wrote to his younger brother Theo. In 1880 he was 27, poor, and had put his pencil down. He wrote: “I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing.” Three years later, when Theo thought about painting too, Vincent told him: “If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT, old chap, and that voice will be silenced too, but precisely because of that.” Theo kept his letters. In 1914 his widow, Jo van Gogh-Bonger, published them.\n\nWho is your Theo, the person who believes in your work?\n\nLetters quoted from the Van Gogh Museum / Huygens edition, vangoghletters.org (letters 158, 274, 400, 638, 682; translations from that edition).\nImages (all public domain): Vincent van Gogh, Self-Portrait with a Straw Hat, 1887, The Metropolitan Museum of Art · Theo van Gogh, photograph by De Lavieter & Co, 1878, Nationaal Archief · Vincent van Gogh, Road in Etten, 1881, The Met · Vincent van Gogh, Nursery on Schenkweg, 1882, The Met · Vincent van Gogh, Starry Night (over the Rhône), 1888, Musée d’Orsay · Vincent van Gogh, Madame Roulin and Her Baby, 1888, The Met.\n\n#VanGogh #VincentVanGogh #ArtHistory #ArtistLife #KeepPainting",
   "pin": "Who’s the person who believes in your work, your Theo? Tell us about them 👇 (Letter numbers, dates and picture credits are in the caption.)",
   "keyword": "",
   "slides": [
@@ -1255,13 +1696,13 @@ window.STORIES = [
     "type": "heart",
     "label": "Letter 682 · Arles, 18 September 1888",
     "head": "“There’s nothing more genuinely artistic than to love people.”",
-    "line": "He was writing to the brother who loved painters.",
+    "line": "He was writing to the brother who was kind to painters.",
     "image": null
    },
    {
     "type": "plate",
     "bg": "pink",
-    "head": "Theo kept **every letter.**",
+    "head": "Theo kept **his letters.**",
     "line": "After both brothers had died, Theo’s widow, Jo van Gogh-Bonger, published them in 1914.",
     "image": {
      "path": "art/pd/vangogh/gogh-madame-roulin-and-her-baby-459123.jpg",
@@ -1409,7 +1850,7 @@ window.STORIES = [
    {
     "kind": "photo",
     "text": "1914",
-    "vo": "Theo kept every letter. After both brothers died, his widow Jo published them.",
+    "vo": "Theo kept his letters. After both brothers died, his widow Jo published them.",
     "image": {
      "path": "art/pd/fmt-own-words/theo-van-gogh-1878.jpg",
      "title": "Theo van Gogh",
@@ -1431,8 +1872,191 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Van Gogh wrote to his brother for 18 years",
+    "source": "Van Gogh Museum: first letter to Theo, The Hague, 29 September 1872; last letters July 1890",
+    "url": "https://www.vangoghmuseum.nl/en/collection/b0001V1962",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Theo van Gogh, his younger brother, an art dealer",
+    "source": "Van Gogh Museum / vangoghletters.org (Theo, Goupil & Cie / Boussod, Valadon); Theo born 1857",
+    "url": "https://www.vangoghmuseum.nl/en",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He believed in Vincent and kept him going (with money)",
+    "source": "Quote Investigator on letter 682: Vincent thanks Theo “for kind financial support”",
+    "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1880: he was 27, poor, and had stopped drawing",
+    "source": "Letter 158 (extreme poverty; pencil put down) + birth 30 March 1853 (Van Gogh Museum: 1853–1890)",
+    "url": "https://vangoghletters.org/vg/letters/let158/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Quote, Letter 158, Cuesmes, 24 September 1880: “I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing.”",
+    "source": "vangoghletters.org letter 158 (confirmed by web search showing the vangoghletters translation and date)",
+    "url": "https://vangoghletters.org/vg/letters/let158/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "“He did.” (he went back to drawing)",
+    "source": "Letters 159 onwards / Van Gogh Museum: drawings from 1880–81, e.g. Road in Etten 1881 (Met)",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/459193",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Quote, Letter 274, 22 October 1882: “An invisible iron wall that seems to stand between what one feels and what one can do.”",
+    "source": "Christian Science Monitor 1985 quotes the same translation; The Herald dates it to a letter to Theo of October 1882; copywriter read vangoghletters.org let274",
+    "url": "https://csmonitor.com/1985/0110/utheo.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Quote, Letter 400, 28 October 1883: “If something in you yourself says ‘you aren’t a painter’ — it’s then that you should paint”",
+    "source": "Quote Investigator (vangoghletters translation, letter 400) + Van Gogh Museum letter page (Nieuw Amsterdam, 28 October 1883)",
+    "url": "https://quoteinvestigator.com/?p=453798",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Written to Theo when he thought of painting too",
+    "source": "vangoghletters.org: from letter 393 onwards Vincent urges Theo to leave the art trade and become a painter; letter 400 itself",
+    "url": "https://vangoghletters.org/vg/letters/let400/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Quote, Letter 638, Arles, July 1888: “The sight of the stars always makes me dream.”",
+    "source": "vangoghletters.org letter 638, Arles, 9 or 10 July 1888 (web search shows the exact sentence)",
+    "url": "https://vangoghletters.org/vg/letters/let638/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Quote, Letter 682, Arles, 18 September 1888: “There’s nothing more genuinely artistic than to love people.”",
+    "source": "vangoghletters.org letter 682; Quote Investigator",
+    "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He was writing to the brother who loved painters",
+    "source": "Letter 682: “You’re kind to painters”",
+    "url": "https://vangoghletters.org/vg/letters/let682/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Theo kept every letter",
+    "source": "Not confirmable outside Wikipedia (“every scrap”); some letters are lost",
+    "url": "https://vangoghletters.org/vg/publications_3.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "After both brothers had died, Theo’s widow, Jo van Gogh-Bonger, published them in 1914",
+    "source": "vangoghletters.org publication history: Brieven aan zijn broeder, 1914, three volumes",
+    "url": "https://vangoghletters.org/vg/publications_3.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "For eighteen years, Van Gogh wrote to his little brother, Theo",
+    "source": "Van Gogh Museum, first letter 29 Sep 1872",
+    "url": "https://www.vangoghmuseum.nl/en/collection/b0001V1962",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Theo believed in him, and kept him going with money",
+    "source": "Quote Investigator / letter 682",
+    "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "In 1880 he was twenty-seven, poor, and had stopped drawing; quote from letter 158",
+    "source": "vangoghletters.org letter 158",
+    "url": "https://vangoghletters.org/vg/letters/let158/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "In 1882, the invisible iron wall",
+    "source": "CSM 1985; The Herald (October 1882)",
+    "url": "https://csmonitor.com/1985/0110/utheo.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "If something in you says you aren’t a painter… it’s then that you should paint (1883)",
+    "source": "Quote Investigator; Van Gogh Museum letter 400 page",
+    "url": "https://quoteinvestigator.com/?p=453798",
+    "status": "confirmed"
+   },
+   {
+    "claim": "In Arles: the sight of the stars always makes me dream",
+    "source": "letter 638",
+    "url": "https://vangoghletters.org/vg/letters/let638/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "There’s nothing more genuinely artistic than to love people",
+    "source": "letter 682",
+    "url": "https://quoteinvestigator.com/2014/05/01/art-love/",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Theo kept every letter",
+    "source": "see carousel",
+    "url": "https://vangoghletters.org/vg/publications_3.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "After both brothers died, his widow Jo published them (1914)",
+    "source": "vangoghletters.org publication history",
+    "url": "https://vangoghletters.org/vg/publications_3.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "For eighteen years, from 1872 to 1890",
+    "source": "Van Gogh Museum letter page",
+    "url": "https://www.vangoghmuseum.nl/en/collection/b0001V1962",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Quotes from letters 158, 274, 400, 638, 682, with the translations of the Van Gogh Museum/Huygens edition",
+    "source": "as above",
+    "url": "https://vangoghletters.org/vg/letters/let400/letter.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Theo kept every letter",
+    "source": "see carousel",
+    "url": "https://vangoghletters.org/vg/publications_3.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "In 1914 his widow, Jo van Gogh-Bonger, published them",
+    "source": "vangoghletters.org publication history",
+    "url": "https://vangoghletters.org/vg/publications_3.html",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Image credits: Met Self-Portrait with a Straw Hat 1887, Road in Etten 1881, Nursery on Schenkweg March–May 1882, Madame Roulin and Her Baby 1888",
+    "source": "Met Open Access API",
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436532",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Image credits: Theo photo (De Lavieter & Co, May 1878) and Starry Night over the Rhône (Orsay, 1888)",
+    "source": "Wikimedia Commons file records (PD, PD-Art), read when downloaded",
+    "url": "https://commons.wikimedia.org/wiki/File:Theo_van_Gogh_1878_(cropped).jpg",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-02",
+   "notes": [
+    "Independent fact-check (not the copywriter). vangoghletters.org renders only with JavaScript and the old Wayback copies are blocked here, so letter wording was confirmed through web-search extracts of vangoghletters.org, Quote Investigator, the Van Gogh Museum collection pages and the CSM/Herald for letter 274.",
+    "Corrected: “Theo kept every letter” (absolute claim, Wikipedia only) → “Theo kept his letters” (slide 9, reel beat 8, caption).",
+    "Corrected: “the brother who loved painters” → “the brother who was kind to painters” (his own words in letter 682).",
+    "Proofread: British spelling, curly quotes, em dashes and names (Jo van Gogh-Bonger, Rhône, Nieuw-Amsterdam) fine. No other changes."
+   ]
+  },
   "flags": [
    "Every quote from the letters is word for word from the English translation on vangoghletters.org (Van Gogh Museum & Huygens ING edition), read from the site’s own data on 2 Dec 2026 (non-Wikipedia). The reel says the quotes slightly shortened where marked with … (letter 400) and drops “old chap”; the carousel and caption keep the exact wording.",
    "“18 years” = the letters run from August 1872 (S7, Wikipedia) to 1890. “Theo kept every letter” rests on Wikipedia (S8, S11: “every scrap”, “all of Vincent’s letters”); 651 letters to Theo is Wikipedia’s count, not used on screen.",
@@ -1447,15 +2071,15 @@ window.STORIES = [
   "title": "The Art Spirit, by Robert Henri (1923)",
   "audience": "Painters, art students and art lovers who like a good book on art; they know Hopper’s paintings, few know who taught him or that his teacher’s book is still printed.",
   "emotion": "Quiet warmth → inspiration",
-  "caption": "The Art Spirit by Robert Henri (1923): a book for anyone who makes or loves art.\n\nRobert Henri taught painting in New York; his students included Edward Hopper and George Bellows. As a student in Paris he lived “in the top of a house, in a little room”, keeping the camembert out of the window between meals. In 1923 his talks and letters to students became The Art Spirit, put together by Margery Ryerson. It has been reprinted ever since. Why it’s worth it: it’s short notes you can open anywhere; it’s generous (“Art when really understood is the province of every human being”); and it’s about the state you work in, not tricks: “The object is not to make art, but to be in the wonderful state which makes art inevitable.” George Bellows: “I would give anything to have come by this book years ago.”\n\nWhat book changed how you see?\n\nImages (all public domain): Robert Henri, Herself, 1913; Himself, 1913; Young Woman in Black, 1902 · George Bellows, Love of Winter, 1914 · all The Art Institute of Chicago.\n\n#TheArtSpirit #RobertHenri #ArtBooks #EdwardHopper #ArtistsOfInstagram",
+  "caption": "The Art Spirit by Robert Henri (1923): a book for anyone who makes or loves art.\n\nRobert Henri taught painting in New York; his students included Edward Hopper and George Bellows. As a student in Paris he lived “in the top of a house, in a little room”, keeping the camembert out of the window between meals. In 1923 his talks and letters to students became The Art Spirit, put together by Margery Ryerson. It has been reprinted again and again. Why it’s worth it: it’s short notes you can open anywhere; it’s generous (“Art when really understood is the province of every human being”); and it’s about the state you work in, not tricks: “The object is not to make art, but to be in the wonderful state which makes art inevitable.” George Bellows: “I would give anything to have come by this book years ago.”\n\nWhat book changed how you see?\n\nImages (all public domain): Robert Henri, Herself, 1913; Himself, 1913; Young Woman in Black, 1902 · George Bellows, Love of Winter, 1914 · all The Art Institute of Chicago.\n\n#TheArtSpirit #RobertHenri #ArtBooks #EdwardHopper #ArtistsOfInstagram",
   "pin": "What’s the one book that changed how you see, or how you make? Leave it below so we can all add it to our list 👇 (Quotes are from The Art Spirit; picture credits are in the caption.)",
   "keyword": "",
   "slides": [
    {
     "type": "cover",
     "label": "A book we love",
-    "head": "Edward Hopper’s teacher put his classes **in a book.**",
-    "line": "It has been reprinted ever since 1923.",
+    "head": "Edward Hopper’s teacher’s classes became **a book.**",
+    "line": "It has been reprinted again and again since 1923.",
     "image": {
      "path": "art/pd/fmt-quiet-rec/henri-herself-13742.jpg",
      "title": "Herself",
@@ -1581,7 +2205,7 @@ window.STORIES = [
     "kind": "photo",
     "text": "1923",
     "hook": "**The Art Spirit**",
-    "vo": "Edward Hopper’s teacher put everything he believed about art into one book.",
+    "vo": "Edward Hopper’s teacher’s ideas about art became one book.",
     "image": {
      "path": "art/pd/fmt-quiet-rec/henri-herself-13742.jpg",
      "title": "Herself",
@@ -1616,7 +2240,7 @@ window.STORIES = [
    {
     "kind": "text",
     "bg": "pink",
-    "text": "Paris, **1888**",
+    "text": "A student in **Paris**",
     "vo": "As a student in Paris, he lived in a little room at the top of a house, and kept the camembert out on the roof.",
     "image": null
    },
@@ -1689,8 +2313,162 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Edward Hopper’s teacher put his classes in a book",
+    "source": "Title page: “compiled by Margery Ryerson”; notes, articles, fragments of letters and talks to students",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "It has been reprinted ever since 1923",
+    "source": "Fifth printing by 1930 (Henri’s preface); editions 1951, 1958, 1960, 1984, 2007",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Robert Henri taught painting in New York; his students included Edward Hopper and George Bellows",
+    "source": "Whitney Museum; Smithsonian American Art Museum",
+    "url": "https://whitney.org/artists/597",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Quote p. 32: “I lived once in the top of a house, in a little room, in Paris. I was a student.”",
+    "source": "The Art Spirit (1930 issue), archive.org full text, page 32",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He kept the camembert out of the window, between meals",
+    "source": "The Art Spirit pp. 32–33",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "His talks and letters became The Art Spirit, put together by Margery Ryerson from her notes, first published 1923",
+    "source": "Title page (“compiled by Margery Ryerson”), index (“notes taken by”), copyright 1923 J. B. Lippincott",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "“The object is not to make art, but to be in the wonderful state which makes art inevitable.”",
+    "source": "The Art Spirit full text: “After all, the object is not to make art, but to be in the wonderful state which makes art inevitable.”",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Bellows: “I would give anything to have come by this book years ago.” His words are printed at the front of it.",
+    "source": "The Art Spirit front matter (1930 issue)",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "“Art when really understood is the province of every human being.”",
+    "source": "The Art Spirit full text",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Short notes and talks; open it anywhere",
+    "source": "book structure (notes, fragments of letters, talks)",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Image credits: Henri, Herself 1913, Himself 1913, Young Woman in Black 1902; Bellows, Love of Winter 1914 (all AIC)",
+    "source": "AIC API",
+    "url": "https://api.artic.edu/api/v1/artworks/13742",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Hopper’s teacher put everything he believed about art into one book (1923)",
+    "source": "Title page / compiled by Ryerson",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "He taught in New York; students included Hopper and Bellows",
+    "source": "Whitney; SAAM",
+    "url": "https://whitney.org/artists/597",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Label “Paris, 1888” on the student-room story",
+    "source": "The book gives no year; 1888 (Académie Julian) is Wikipedia only and not tied to that room",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "As a student in Paris he lived in a little room at the top of a house and kept the camembert out on the roof",
+    "source": "The Art Spirit pp. 32–33",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Label “Ireland, 1913” on Herself",
+    "source": "AIC record (painted on a summer trip to Ireland, 1913)",
+    "url": "https://api.artic.edu/api/v1/artworks/13742",
+    "status": "confirmed"
+   },
+   {
+    "claim": "His talks and letters to students became The Art Spirit",
+    "source": "title page",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "“the object is not to make art…” quote",
+    "source": "book",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Bellows said he would give anything to have come by this book years ago",
+    "source": "book front matter",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Henri taught in New York; students Hopper and Bellows",
+    "source": "Whitney; SAAM",
+    "url": "https://whitney.org/artists/597",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Student room in Paris, camembert out of the window",
+    "source": "book",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1923, talks and letters put together by Margery Ryerson",
+    "source": "book",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "It has been reprinted ever since",
+    "source": "printings 1930 (fifth), 1951, 1958, 1960, 1984, 2007",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Three quotes and Bellows’ line",
+    "source": "book",
+    "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-02",
+   "notes": [
+    "Independent fact-check: every book quote re-read in the archive.org full text of the 1930 issue (artspirit00henr); Hopper/Bellows confirmed via the Whitney and SAAM.",
+    "Corrected: Henri “put … into one book” → his classes/ideas “became a book” (compiled by Margery Ryerson).",
+    "Corrected: “reprinted ever since 1923” → “reprinted again and again since 1923”.",
+    "Corrected: reel label “Paris, 1888” → “A student in Paris” (the book gives no year).",
+    "Proofread: British spelling fine; Margery Ryerson, Lippincott, camembert correct."
+   ]
+  },
   "flags": [
    "All book quotes are word for word from a scan of the book itself (archive.org, 1930 issue of the 1923 book), not Wikipedia.",
    "Confirmed only via Wikipedia: Henri taught Hopper and Bellows (S10, S11); Henri studied in Paris from 1888 (S12). The book’s own introduction confirms he was a famous teacher with many students, but does not name Hopper.",

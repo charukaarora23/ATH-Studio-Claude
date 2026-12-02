@@ -22,7 +22,7 @@
         },
         "text": "1923",
         "hook": "**The Art Spirit**",
-        "vo": "Edward Hopper’s teacher put everything he believed about art into one book."
+        "vo": "Edward Hopper’s teacher’s ideas about art became one book."
       },
       {
         "kind": "art",
@@ -42,7 +42,7 @@
       {
         "kind": "text",
         "bg": "pink",
-        "text": "Paris, **1888**",
+        "text": "A student in **Paris**",
         "vo": "As a student in Paris, he lived in a little room at the top of a house, and kept the camembert out on the roof."
       },
       {
@@ -119,8 +119,8 @@
           "licence": "Public domain",
           "page": "https://www.artic.edu/artworks/13742"
         },
-        "head": "Edward Hopper’s teacher put his classes **in a book.**",
-        "line": "It has been reprinted ever since 1923."
+        "head": "Edward Hopper’s teacher’s classes became **a book.**",
+        "line": "It has been reprinted again and again since 1923."
       },
       {
         "type": "plate",
@@ -213,7 +213,7 @@
       }
     ]
   },
-  "caption": "The Art Spirit by Robert Henri (1923): a book for anyone who makes or loves art.\n\nRobert Henri taught painting in New York; his students included Edward Hopper and George Bellows. As a student in Paris he lived “in the top of a house, in a little room”, keeping the camembert out of the window between meals. In 1923 his talks and letters to students became The Art Spirit, put together by Margery Ryerson. It has been reprinted ever since. Why it’s worth it: it’s short notes you can open anywhere; it’s generous (“Art when really understood is the province of every human being”); and it’s about the state you work in, not tricks: “The object is not to make art, but to be in the wonderful state which makes art inevitable.” George Bellows: “I would give anything to have come by this book years ago.”\n\nWhat book changed how you see?\n\nImages (all public domain): Robert Henri, Herself, 1913; Himself, 1913; Young Woman in Black, 1902 · George Bellows, Love of Winter, 1914 · all The Art Institute of Chicago.\n\n#TheArtSpirit #RobertHenri #ArtBooks #EdwardHopper #ArtistsOfInstagram",
+  "caption": "The Art Spirit by Robert Henri (1923): a book for anyone who makes or loves art.\n\nRobert Henri taught painting in New York; his students included Edward Hopper and George Bellows. As a student in Paris he lived “in the top of a house, in a little room”, keeping the camembert out of the window between meals. In 1923 his talks and letters to students became The Art Spirit, put together by Margery Ryerson. It has been reprinted again and again. Why it’s worth it: it’s short notes you can open anywhere; it’s generous (“Art when really understood is the province of every human being”); and it’s about the state you work in, not tricks: “The object is not to make art, but to be in the wonderful state which makes art inevitable.” George Bellows: “I would give anything to have come by this book years ago.”\n\nWhat book changed how you see?\n\nImages (all public domain): Robert Henri, Herself, 1913; Himself, 1913; Young Woman in Black, 1902 · George Bellows, Love of Winter, 1914 · all The Art Institute of Chicago.\n\n#TheArtSpirit #RobertHenri #ArtBooks #EdwardHopper #ArtistsOfInstagram",
   "pin": "What’s the one book that changed how you see, or how you make? Leave it below so we can all add it to our list 👇 (Quotes are from The Art Spirit; picture credits are in the caption.)",
   "sources": [
     {
@@ -280,6 +280,21 @@
       "id": "S13",
       "url": "https://www.artic.edu/artworks/13742",
       "quote": "Robert Henri painted Himself (1924.912) and Herself (Irish terms of endearment for a husband and wife) during a summer trip to Ireland [AIC description; the paintings are dated 1913]"
+    },
+    {
+      "id": "S14",
+      "url": "https://whitney.org/artists/597",
+      "quote": "[Whitney Museum, Robert Henri] taught at the New York School of Art from 1902; his students there included Edward Hopper and Josephine Nivison [summary via web search 2 Dec 2026]"
+    },
+    {
+      "id": "S15",
+      "url": "https://americanart.si.edu/person/1653/george-bellows",
+      "quote": "[Smithsonian American Art Museum, George Bellows] a pupil of Robert Henri for about two years, he became Henri’s protégé and assistant [summary via web search]"
+    },
+    {
+      "id": "S16",
+      "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+      "quote": "All things change according to the state we are in. Nothing is fixed. I lived once in the top of a house, in a little room, in Paris. I was a student. ... I used to keep the camembert out of the window on the mansard roof between meals [re-read 2 Dec 2026 from the archive.org full text; page 32–33]"
     }
   ],
   "flags": [
@@ -289,5 +304,191 @@
     "“Put together by Margery Ryerson from her notes”: the title page says “compiled by Margery Ryerson” and the index has “notes taken by” her; the book also contains Henri’s own articles and letters.",
     "Bellows’ painting (Love of Winter, 1914) is used because his quote is on that slide; no claim is made that the book influenced that painting (it came nine years before the book).",
     "Reel beat 4 shows “Herself” with the label “Ireland, 1913” (AIC: painted on a summer trip to Ireland)."
-  ]
+  ],
+  "checks": {
+    "carousel": [
+      {
+        "claim": "Edward Hopper’s teacher put his classes in a book",
+        "source": "Title page: “compiled by Margery Ryerson”; notes, articles, fragments of letters and talks to students",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "corrected",
+        "note": "Henri did not write it alone → “Edward Hopper’s teacher’s classes became a book.”"
+      },
+      {
+        "claim": "It has been reprinted ever since 1923",
+        "source": "Fifth printing by 1930 (Henri’s preface); editions 1951, 1958, 1960, 1984, 2007",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "corrected",
+        "note": "“ever since” implies unbroken printing → “reprinted again and again since 1923”."
+      },
+      {
+        "claim": "Robert Henri taught painting in New York; his students included Edward Hopper and George Bellows",
+        "source": "Whitney Museum; Smithsonian American Art Museum",
+        "url": "https://whitney.org/artists/597",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Quote p. 32: “I lived once in the top of a house, in a little room, in Paris. I was a student.”",
+        "source": "The Art Spirit (1930 issue), archive.org full text, page 32",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": "Word for word."
+      },
+      {
+        "claim": "He kept the camembert out of the window, between meals",
+        "source": "The Art Spirit pp. 32–33",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "His talks and letters became The Art Spirit, put together by Margery Ryerson from her notes, first published 1923",
+        "source": "Title page (“compiled by Margery Ryerson”), index (“notes taken by”), copyright 1923 J. B. Lippincott",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "“The object is not to make art, but to be in the wonderful state which makes art inevitable.”",
+        "source": "The Art Spirit full text: “After all, the object is not to make art, but to be in the wonderful state which makes art inevitable.”",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": "Opening “After all,” dropped; wording otherwise exact."
+      },
+      {
+        "claim": "Bellows: “I would give anything to have come by this book years ago.” His words are printed at the front of it.",
+        "source": "The Art Spirit front matter (1930 issue)",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": "Bellows died in 1925, so the quote is in later printings, not the 1923 first."
+      },
+      {
+        "claim": "“Art when really understood is the province of every human being.”",
+        "source": "The Art Spirit full text",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Short notes and talks; open it anywhere",
+        "source": "book structure (notes, fragments of letters, talks)",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Image credits: Henri, Herself 1913, Himself 1913, Young Woman in Black 1902; Bellows, Love of Winter 1914 (all AIC)",
+        "source": "AIC API",
+        "url": "https://api.artic.edu/api/v1/artworks/13742",
+        "status": "confirmed",
+        "note": "Museum record read 2 Dec 2026: title, artist, date match; isPublicDomain true."
+      }
+    ],
+    "reel": [
+      {
+        "claim": "Hopper’s teacher put everything he believed about art into one book (1923)",
+        "source": "Title page / compiled by Ryerson",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "corrected",
+        "note": "→ “Edward Hopper’s teacher’s ideas about art became one book.”"
+      },
+      {
+        "claim": "He taught in New York; students included Hopper and Bellows",
+        "source": "Whitney; SAAM",
+        "url": "https://whitney.org/artists/597",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Label “Paris, 1888” on the student-room story",
+        "source": "The book gives no year; 1888 (Académie Julian) is Wikipedia only and not tied to that room",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "corrected",
+        "note": "Label → “A student in Paris”."
+      },
+      {
+        "claim": "As a student in Paris he lived in a little room at the top of a house and kept the camembert out on the roof",
+        "source": "The Art Spirit pp. 32–33",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": "Book: “out of the window on the mansard roof”."
+      },
+      {
+        "claim": "Label “Ireland, 1913” on Herself",
+        "source": "AIC record (painted on a summer trip to Ireland, 1913)",
+        "url": "https://api.artic.edu/api/v1/artworks/13742",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "His talks and letters to students became The Art Spirit",
+        "source": "title page",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "“the object is not to make art…” quote",
+        "source": "book",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Bellows said he would give anything to have come by this book years ago",
+        "source": "book front matter",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      }
+    ],
+    "caption": [
+      {
+        "claim": "Henri taught in New York; students Hopper and Bellows",
+        "source": "Whitney; SAAM",
+        "url": "https://whitney.org/artists/597",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Student room in Paris, camembert out of the window",
+        "source": "book",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "1923, talks and letters put together by Margery Ryerson",
+        "source": "book",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "It has been reprinted ever since",
+        "source": "printings 1930 (fifth), 1951, 1958, 1960, 1984, 2007",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "corrected",
+        "note": "→ “reprinted again and again”."
+      },
+      {
+        "claim": "Three quotes and Bellows’ line",
+        "source": "book",
+        "url": "https://archive.org/stream/artspirit00henr/artspirit00henr_djvu.txt",
+        "status": "confirmed",
+        "note": ""
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-02",
+    "notes": [
+      "Independent fact-check: every book quote re-read in the archive.org full text of the 1930 issue (artspirit00henr); Hopper/Bellows confirmed via the Whitney and SAAM.",
+      "Corrected: Henri “put … into one book” → his classes/ideas “became a book” (compiled by Margery Ryerson).",
+      "Corrected: “reprinted ever since 1923” → “reprinted again and again since 1923”.",
+      "Corrected: reel label “Paris, 1888” → “A student in Paris” (the book gives no year).",
+      "Proofread: British spelling fine; Margery Ryerson, Lippincott, camembert correct."
+    ]
+  }
 }

@@ -232,5 +232,62 @@
     "Credits are matched by the Issue 16 preset’s picture slots (pool line N = art/issue16/mNN.jpg; art-howis = the cover credit “Fiercely Fragile by Margarita Howis”). I checked several slots by eye (Hand in Hand, Mount Yushan, Mi Casa Su Casa, The King, Selfcaremaxxing match their pictures); the five used here were not confirmed against the artists’ own posts. Please confirm before posting, and that these artists are happy to be in a brand post (they were shared for the Issue 16 call).",
     "Lines are general statements in ATH’s voice, never about the specific artworks or the artists’ lives (e.g. “made in the gaps” is not said of Hand in Hand).",
     "Format reference (@noirohio) repeats caps statements over one image; here the statements alternate with our artists’ works whole, so the artists get the space. Reel can be one image + text if she prefers the chant look."
-  ]
+  ],
+  "checks": {
+    "carousel": [
+      {
+        "claim": "We put artists on the page, hundreds at a time, from all over the world, in books and magazines you can hold",
+        "source": "ATH project memory: ~3 books/magazines a month, 100+ artists each; Issue 13 artists from 30+ countries",
+        "url": "CLAUDE.md",
+        "status": "confirmed",
+        "note": "No exact counts (owner rule)."
+      },
+      {
+        "claim": "General statements (art made in the gaps; doesn’t need a degree; being seen changes things)",
+        "source": "opinion in ATH’s voice, not factual claims",
+        "url": "",
+        "status": "confirmed",
+        "note": "Not about the specific artists."
+      },
+      {
+        "claim": "Credits: Fiercely Fragile (Margarita Howis), Hand in Hand (Cher Pruys, pool 12), Mount Yushan (Holly Zandbergen, pool 20), She Was Almost Made of Light (Nayirie Keuteklian, pool 17), Hanging On (Amy Ruben, pool 3)",
+        "source": "site/post-studio/index.html (Issue 16 preset)",
+        "url": "",
+        "status": "confirmed",
+        "note": "Re-read the preset: each poolCredits line number matches art/issue16/mNN; still ask the artists before using their work in a brand post."
+      }
+    ],
+    "reel": [
+      {
+        "claim": "Hundreds of artists, from all over the world, in books and magazines you can hold",
+        "source": "project memory",
+        "url": "CLAUDE.md",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Statements in ATH’s voice",
+        "source": "opinion",
+        "url": "",
+        "status": "confirmed",
+        "note": ""
+      }
+    ],
+    "caption": [
+      {
+        "claim": "Same claims and the five credits",
+        "source": "site/post-studio/index.html (Issue 16 preset)",
+        "url": "",
+        "status": "confirmed",
+        "note": ""
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-02",
+    "notes": [
+      "Independent check: no outside facts; credits matched to the Issue 16 preset (poolCredits lines 3, 12, 17, 20; cover credit for art-howis). No text changes.",
+      "Proofread: British spelling, punctuation fine."
+    ]
+  }
 }

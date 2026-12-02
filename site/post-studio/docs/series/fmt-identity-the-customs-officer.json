@@ -37,7 +37,7 @@
           "page": "https://www.artic.edu/artworks/68433"
         },
         "text": "c. 1893",
-        "vo": "He had no art training. He started painting seriously in his early forties, and at forty-nine he retired, to paint full-time."
+        "vo": "He was self-taught. He started painting seriously in his early forties, and at forty-nine he retired, to paint full-time."
       },
       {
         "kind": "text",
@@ -72,7 +72,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908.jpg"
         },
         "text": "1908",
-        "vo": "Then a young painter found one of his canvases for sale on the street, sold to be painted over. It was Pablo Picasso."
+        "vo": "Then a young painter found one of his canvases in a junk shop, sold to be painted over. It was Pablo Picasso."
       },
       {
         "kind": "text",
@@ -88,7 +88,7 @@
           "artist": "Roger Higgins, New York World-Telegram & Sun staff photographer",
           "date": "1953",
           "source": "Library of Congress, NYWT&S Collection (via Wikimedia Commons)",
-          "licence": "No known copyright restrictions (Library of Congress: staff photographer reproduction rights transferred to LoC); marked public domain on Wikimedia Commons",
+          "licence": "No known copyright restrictions (Library of Congress, NYWT&S Collection). REPLACE before posting: this Commons file carries a CC BY-SA 4.0 tag; use the LoC original",
           "page": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg"
         },
         "text": "Age 78",
@@ -138,7 +138,7 @@
       {
         "type": "caps",
         "bg": "pink",
-        "head": "No art school. **No teacher.**",
+        "head": "No art school. **Self-taught.**",
         "line": "He said he had “no teacher other than nature”. He started painting seriously in his early forties."
       },
       {
@@ -189,7 +189,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908.jpg"
         },
         "head": "Pablo Picasso",
-        "line": "He found a Rousseau for sale on the street, sold as a canvas to paint over."
+        "line": "He found a Rousseau in a junk shop, sold as a canvas to paint over."
       },
       {
         "type": "caps",
@@ -221,7 +221,7 @@
           "artist": "Roger Higgins, New York World-Telegram & Sun staff photographer",
           "date": "1953",
           "source": "Library of Congress, NYWT&S Collection (via Wikimedia Commons)",
-          "licence": "No known copyright restrictions (Library of Congress: staff photographer reproduction rights transferred to LoC); marked public domain on Wikimedia Commons",
+          "licence": "No known copyright restrictions (Library of Congress, NYWT&S Collection). REPLACE before posting: this Commons file carries a CC BY-SA 4.0 tag; use the LoC original",
           "page": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg"
         },
         "head": "Grandma Moses",
@@ -256,7 +256,7 @@
       }
     ]
   },
-  "caption": "Henri Rousseau: the self-taught tax collector Picasso honoured.\n\nRousseau collected taxes on goods coming into Paris. He had no academic training, started painting seriously in his early forties and retired at 49 to paint full-time, on a modest pension. Critics ridiculed him; people said he painted like a child. He never saw a jungle; he painted them from the botanical gardens in Paris. Then Picasso found one of his paintings being sold on the street as a canvas to paint over, went to meet him, and in 1908 held a banquet in his honour at the Bateau-Lavoir. He is not the only one: Grandma Moses began painting in earnest at 78, and Paul Gauguin was a stockbroker who painted in his free time.\n\nWhen did you start making art? Any age counts.\n\nImages (all public domain): Henri Rousseau, Myself: Portrait – Landscape, 1890, National Gallery Prague · Henri Rousseau, Sawmill, Outskirts of Paris, c. 1893/95, The Art Institute of Chicago · Henri Rousseau, Tiger in a Tropical Storm (Surprised!), 1891, National Gallery, London · Pablo Picasso, unknown photographer, 1908 · Henri Rousseau, The Repast of the Lion, c. 1907, The Metropolitan Museum of Art · Grandma Moses, photograph by Roger Higgins, 1953, Library of Congress · Paul Gauguin, Still Life: Wood Tankard and Metal Pitcher, 1880, The Art Institute of Chicago.\n\n#HenriRousseau #SelfTaughtArtist #NeverTooLate #GrandmaMoses #ArtHistory",
+  "caption": "Henri Rousseau: the self-taught tax collector Picasso honoured.\n\nRousseau collected taxes on goods coming into Paris. He was self-taught, started painting seriously in his early forties and retired at 49 to paint full-time, on a modest pension. Critics ridiculed him; people said he painted like a child. He never saw a jungle; he painted them from the botanical gardens in Paris. Then Picasso found one of his paintings in a junk shop, sold as a canvas to paint over, went to meet him, and in 1908 held a banquet in his honour at the Bateau-Lavoir. He is not the only one: Grandma Moses began painting in earnest at 78, and Paul Gauguin was a stockbroker who painted in his free time.\n\nWhen did you start making art? Any age counts.\n\nImages (all public domain): Henri Rousseau, Myself: Portrait – Landscape, 1890, National Gallery Prague · Henri Rousseau, Sawmill, Outskirts of Paris, c. 1893/95, The Art Institute of Chicago · Henri Rousseau, Tiger in a Tropical Storm (Surprised!), 1891, National Gallery, London · Pablo Picasso, unknown photographer, 1908 · Henri Rousseau, The Repast of the Lion, c. 1907, The Metropolitan Museum of Art · Grandma Moses, photograph by Roger Higgins, 1953, Library of Congress · Paul Gauguin, Still Life: Wood Tankard and Metal Pitcher, 1880, The Art Institute of Chicago.\n\n#HenriRousseau #SelfTaughtArtist #NeverTooLate #GrandmaMoses #ArtHistory",
   "pin": "When did you start making art, and what made you begin? Tell us below 👇 Late starters very welcome. (Picture credits and sources are in the caption.)",
   "sources": [
     {
@@ -333,6 +333,36 @@
       "id": "S15",
       "url": "https://www.artic.edu/artworks/153797",
       "quote": "Still Life: Wood Tankard and Metal Pitcher | Paul Gauguin | 1880 | is_public_domain: true [AIC API record; 1880 falls in his stockbroker years (S13)]"
+    },
+    {
+      "id": "S16",
+      "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+      "quote": "Although he painted many exotic scenes, Rousseau never left France ... assembled from observations of exotic plants in the Jardin des Plantes hothouses, caged wild animals in the Paris zoo or stuffed examples found in dioramas in the Natural History Museum [Tate, Henri Rousseau: Jungles in Paris, teachers’ pack, via web search 2 Dec 2026]"
+    },
+    {
+      "id": "S17",
+      "url": "https://www.britannica.com/biography/Henri-Rousseau",
+      "quote": "[Britannica] Rousseau left the Paris toll service (octroi) in 1893 to paint full-time [summary via web search; britannica.com blocked from the container]"
+    },
+    {
+      "id": "S18",
+      "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+      "quote": "Rousseau is made to sit at the head of the table, in front of one of his paintings, the Portrait of a Woman, which Picasso had bought ... for five francs ... because the canvas was so big the shopkeeper figured you just wash off the painting and then use the canvas [banquet at the Bateau-Lavoir, November 1908]"
+    },
+    {
+      "id": "S19",
+      "url": "https://www.smithsonianmag.com/smithsonian-institution/in-her-70s-grandma-moses-began-painting-lovely-scenes-of-rural-life-then-she-became-an-icon-180987732/",
+      "quote": "In her 70s, Grandma Moses began painting lovely scenes of rural life [Smithsonian Magazine; NMWA and Britannica give the arthritis/embroidery story and the late-70s start]"
+    },
+    {
+      "id": "S20",
+      "url": "https://nationalgallery.org.uk/artists/paul-gauguin",
+      "quote": "[National Gallery, London, artist page] Gauguin worked as a stockbroker and painted in his spare time before turning to painting full-time in 1883 [summary via web search; host blocked]"
+    },
+    {
+      "id": "S21",
+      "url": "https://api.artic.edu/api/v1/artworks/153797",
+      "quote": "Still Life: Wood Tankard and Metal Pitcher | Paul Gauguin (French, 1848–1903) | 1880 | is_public_domain: true [AIC API, re-read 2 Dec 2026; birth year 1848 → 35 in October 1883]"
     }
   ],
   "flags": [
@@ -341,5 +371,254 @@
     "Wikipedia says Rousseau “started painting seriously in his early forties” and was appointed to the octroi in 1871; the post does not give a number of years in the job.",
     "Picture: the Grandma Moses photo is from the Library of Congress NYWT&S collection (“no known copyright restrictions”, staff photographer’s rights transferred to LoC). The Commons page also shows a CC BY-SA line, apparently for the cropped derivative; if she wants zero doubt, use the uncropped LoC original (loc.gov/pictures/item/2005685300 area, cph.3c15888) or drop the slide.",
     "Gauguin left his family to paint; the post deliberately does not tell that part (no moralising either way)."
-  ]
+  ],
+  "checks": {
+    "carousel": [
+      {
+        "claim": "Henri Rousseau collected taxes at the gates of Paris (octroi; “Le Douanier”)",
+        "source": "Britannica (toll service, octroi); Wikipedia S2",
+        "url": "https://www.britannica.com/biography/Henri-Rousseau",
+        "status": "confirmed",
+        "note": "The octroi was collected at the city’s toll gates."
+      },
+      {
+        "claim": "Then Picasso threw him a banquet",
+        "source": "finestresullarte; Britannica",
+        "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "No art school. No teacher.",
+        "source": "Rousseau claimed “no teacher other than nature” but admitted “some advice” from Clément and Gérôme (Wikipedia, NWE)",
+        "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+        "status": "corrected",
+        "note": "“No teacher.” → “Self-taught.” The quote line stays (it is his own claim)."
+      },
+      {
+        "claim": "He said he had “no teacher other than nature”",
+        "source": "Wikipedia S4; New World Encyclopedia; The Art Story",
+        "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+        "status": "confirmed",
+        "note": "Some sources word it “no other teacher than nature”."
+      },
+      {
+        "claim": "He started painting seriously in his early forties",
+        "source": "Wikipedia S1; New World Encyclopedia",
+        "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+        "status": "confirmed",
+        "note": "Secondary only; no museum page reachable."
+      },
+      {
+        "claim": "At 49 he retired to paint full-time, on a small pension",
+        "source": "Britannica (left in 1893); New World Encyclopedia (about 49, small pension)",
+        "url": "https://www.britannica.com/biography/Henri-Rousseau",
+        "status": "confirmed",
+        "note": "Born May 1844; 1893."
+      },
+      {
+        "claim": "The critics ridiculed him. People said he painted like a child.",
+        "source": "Britannica / Tate pack / Wikipedia S3, S5",
+        "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "He never saw a jungle; he painted them from the botanical gardens in Paris",
+        "source": "Tate teachers’ pack (never left France; Jardin des Plantes hothouses)",
+        "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Picasso found a Rousseau for sale on the street, sold as a canvas to paint over",
+        "source": "finestresullarte / The Smart Set: bought in a shop (secondhand dealer) for five francs, the dealer saying the canvas could be reused",
+        "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+        "status": "corrected",
+        "note": "“for sale on the street” → “in a junk shop” (all non-Wikipedia accounts say a dealer’s shop). Year of purchase varies (1907/1908), so no year is attached to the purchase."
+      },
+      {
+        "claim": "So Picasso threw him a banquet, in his studio at the Bateau-Lavoir, Paris, 1908",
+        "source": "finestresullarte (November 1908, Bateau-Lavoir); Britannica",
+        "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Today his jungles are in the great museums; this one is at the Met (The Repast of the Lion, ca. 1907)",
+        "source": "Met Open Access API 438822",
+        "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438822",
+        "status": "confirmed",
+        "note": "Museum record read 2 Dec 2026: title, artist, date match; isPublicDomain true."
+      },
+      {
+        "claim": "Grandma Moses started at 78",
+        "source": "Smithsonian Magazine (in her 70s), Britannica/NMWA (late 70s), Wikipedia S11 (78)",
+        "url": "https://www.smithsonianmag.com/smithsonian-institution/in-her-70s-grandma-moses-began-painting-lovely-scenes-of-rural-life-then-she-became-an-icon-180987732/",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "When arthritis made embroidery painful, she turned to painting",
+        "source": "NMWA / Sotheby’s / Wikipedia S12",
+        "url": "https://nmwa.org/art/artists/grandma-moses-anna-mary-robertson-moses/",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Paul Gauguin was a stockbroker. He painted in his free time.",
+        "source": "National Gallery London artist page; worldhistory.org",
+        "url": "https://nationalgallery.org.uk/artists/paul-gauguin",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "At 35 he decided to live from painting",
+        "source": "October 1883 letter to Pissarro (Wikipedia S14, worldhistory.org) + born 1848 (AIC record)",
+        "url": "https://api.artic.edu/api/v1/artworks/153797",
+        "status": "confirmed",
+        "note": "Some sources say he went full-time from January 1883 (still aged 34–35)."
+      },
+      {
+        "claim": "Image credits: Rousseau Sawmill c. 1893/95 (AIC), Gauguin Still Life 1880 (AIC), Repast of the Lion (Met)",
+        "source": "AIC / Met APIs",
+        "url": "https://api.artic.edu/api/v1/artworks/68433",
+        "status": "confirmed",
+        "note": "Museum record read 2 Dec 2026: title, artist, date match; isPublicDomain true."
+      },
+      {
+        "claim": "Image credits: Myself: Portrait – Landscape 1890 (Prague), Surprised! 1891 (NG London), Picasso photo 1908",
+        "source": "Wikimedia Commons records, PD-Art / anonymous 1908 photo, saved at download",
+        "url": "https://commons.wikimedia.org/wiki/File:Surprised-Rousseau.jpg",
+        "status": "confirmed",
+        "note": "Commons API rate-limited today; saved licence text = Public Domain Mark."
+      },
+      {
+        "claim": "Grandma Moses photo licence",
+        "source": "Library of Congress NYWT&S: “no known copyright restrictions” (staff photographer’s rights given to LoC). The Commons file used also carries a CC BY-SA 4.0 tag.",
+        "url": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg",
+        "status": "corrected",
+        "note": "The photograph itself is safe to use (LoC: no known restrictions). The specific Commons file carries CC BY-SA 4.0, which would require attribution + share-alike; licence field now says REPLACE: download the LoC original (loc.gov, NYWT&S collection; host blocked here) before posting. Photographer “Roger Higgins, 1953” is from the Commons record, not re-checked."
+      }
+    ],
+    "reel": [
+      {
+        "claim": "Henri Rousseau collected taxes at the gates of Paris",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/biography/Henri-Rousseau",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "He had no art training",
+        "source": "Rousseau admitted advice from Clément and Gérôme",
+        "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+        "status": "corrected",
+        "note": "→ “He was self-taught.”"
+      },
+      {
+        "claim": "Started seriously in his early forties; at forty-nine retired to paint full-time",
+        "source": "Britannica, NWE",
+        "url": "https://www.britannica.com/biography/Henri-Rousseau",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "The critics ridiculed him; people said he painted like a child",
+        "source": "Tate / Britannica",
+        "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "He never saw a jungle; he painted them from the botanical gardens in Paris",
+        "source": "Tate",
+        "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "A young painter found one of his canvases for sale on the street, to be painted over; it was Picasso",
+        "source": "finestresullarte / The Smart Set",
+        "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+        "status": "corrected",
+        "note": "“for sale on the street” → “in a junk shop”."
+      },
+      {
+        "claim": "Picasso threw a banquet in his studio in Rousseau’s honour",
+        "source": "finestresullarte",
+        "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Grandma Moses began painting in earnest at seventy-eight",
+        "source": "Smithsonian Magazine / NMWA / Wikipedia",
+        "url": "https://www.smithsonianmag.com/smithsonian-institution/in-her-70s-grandma-moses-began-painting-lovely-scenes-of-rural-life-then-she-became-an-icon-180987732/",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Paul Gauguin was a stockbroker who painted in his free time (label “Paul Gauguin, 1880”)",
+        "source": "National Gallery London; AIC record 1880",
+        "url": "https://nationalgallery.org.uk/artists/paul-gauguin",
+        "status": "confirmed",
+        "note": ""
+      }
+    ],
+    "caption": [
+      {
+        "claim": "Rousseau collected taxes on goods coming into Paris",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/biography/Henri-Rousseau",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "He had no academic training",
+        "source": "see carousel",
+        "url": "https://www.newworldencyclopedia.org/entry/Henri_Rousseau",
+        "status": "corrected",
+        "note": "→ “He was self-taught”."
+      },
+      {
+        "claim": "Early forties; retired at 49 on a modest pension; critics ridiculed him; painted like a child; jungles from the botanical gardens",
+        "source": "Britannica, NWE, Tate",
+        "url": "https://www.tate.org.uk/file/henri-rousseau-jungles-paris-teachers-pack",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Picasso found one of his paintings being sold on the street as a canvas to paint over, went to meet him, 1908 banquet at the Bateau-Lavoir",
+        "source": "finestresullarte",
+        "url": "https://www.finestresullarte.info/en/works-and-artists/picasso-and-rousseau-november-1908-a-memorable-dinner",
+        "status": "corrected",
+        "note": "“being sold on the street” → “in a junk shop, sold as a canvas to paint over”."
+      },
+      {
+        "claim": "Grandma Moses began painting in earnest at 78; Gauguin a stockbroker who painted in his free time",
+        "source": "as above",
+        "url": "https://nationalgallery.org.uk/artists/paul-gauguin",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Image credits (incl. Grandma Moses, photograph by Roger Higgins, 1953, Library of Congress)",
+        "source": "Commons/LoC record",
+        "url": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg",
+        "status": "confirmed",
+        "note": "Credit fine; replace the file with the LoC original (see carousel)."
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-02",
+    "notes": [
+      "Independent fact-check. Rousseau facts now rest on Britannica, Tate and New World Encyclopedia summaries (via web search; britannica.com, Orsay, MoMA blocked from the container) as well as Wikipedia.",
+      "Corrected: “No teacher” / “no art training” / “no academic training” → “Self-taught” (he admitted advice from Clément and Gérôme).",
+      "Corrected: Picasso found the canvas “on the street” → “in a junk shop” (slide 6, reel beat 5, caption).",
+      "Grandma Moses photo: safe as a photograph (LoC, no known restrictions) but the Commons file used is tagged CC BY-SA 4.0 → replace with the LoC original before posting.",
+      "Proofread: British spelling (honour, recognised), names (Bateau-Lavoir, Le Douanier, Picasso) fine."
+    ]
+  }
 }
