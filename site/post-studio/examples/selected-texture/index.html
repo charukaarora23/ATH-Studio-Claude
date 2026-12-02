@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Example: Selected artists · 101 Art Book Texture Edition</title>
+<style>
+  :root { --burgundy:#6A0620; --rose:#FFA1C2; --pink:#FAD2E1; --ink:#1C1310; --muted:#6b5b55; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#fff; color:var(--ink); }
+  header { padding:48px 32px 24px; background:var(--pink); }
+  .kicker { font: 600 12px/1 system-ui, sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--burgundy); }
+  h1 { margin:14px 0 8px; font-size:44px; font-weight:400; color:var(--burgundy); }
+  .stats { display:flex; gap:32px; margin-top:20px; flex-wrap:wrap; }
+  .stats div { font: 14px/1.4 system-ui, sans-serif; color:var(--muted); }
+  .stats b { display:block; font: 500 34px/1 Georgia, serif; color:var(--burgundy); }
+  .note { margin:16px 0 0; font: 13px/1.5 system-ui, sans-serif; color:var(--muted); }
+  main { padding:32px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:24px; }
+  figure { margin:0; }
+  .frame { aspect-ratio:4/5; background:#f6f1ee; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .frame img { max-width:100%; max-height:100%; object-fit:contain; }
+  figcaption { margin-top:10px; font: 14px/1.4 system-ui, sans-serif; }
+  figcaption .t { font-style:italic; color:var(--ink); }
+  figcaption .m { color:var(--muted); font-size:12px; }
+  .more { display:block; margin:32px auto 0; padding:12px 24px; border:1px solid var(--burgundy); background:#fff; color:var(--burgundy); font:600 14px system-ui, sans-serif; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Selected artists · example</div>
+  <h1>101 Art Book: Texture Edition</h1>
+  <div class="stats">
+    <div><b id="artists">–</b>artists selected</div>
+    <div><b id="works">–</b>works in the book</div>
+  </div>
+  <p class="note">Example built from the Selected tab. Artist names, emails, Instagram handles and payment details are left out. Each artist appears as a placeholder.</p>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" type="button">Show more</button>
+</main>
+<script>
+  const PAGE = 48;
+  let shown = 0, items = [];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function render() {
+    const grid = document.getElementById('grid');
+    const next = items.slice(shown, shown + PAGE);
+    grid.insertAdjacentHTML('beforeend', next.map(it => `
+      <figure>
+        <div class="frame"><img loading="lazy" src="${esc(it.image)}" alt="${esc(it.title)}"></div>
+        <figcaption>
+          <div class="t">${esc(it.title || 'Untitled')}</div>
+          <div class="m">${esc(it.artist)} · ${esc(it.medium)}${it.year ? ' · ' + esc(it.year) : ''}</div>
+        </figcaption>
+      </figure>`).join(''));
+    shown += next.length;
+    document.getElementById('more').hidden = shown >= items.length;
+  }
+  fetch('data.json').then(r => r.json()).then(d => {
+    items = d.items;
+    document.getElementById('artists').textContent = d.artists;
+    document.getElementById('works').textContent = d.works;
+    render();
+  });
+  document.getElementById('more').addEventListener('click', render);
+</script>
+</body>
+</html>
