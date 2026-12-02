@@ -2,7 +2,7 @@
 // Each file lives at one fixed path and is overwritten on save; reads fetch its public URL directly
 // (no list(), no head()). Only saving counts as an operation. Older builds kept a new file per save
 // and listed the store on every page load, which used up the plan's operations (Nov 2026).
-import { put, list } from '@vercel/blob';
+import { put, list, get } from '@vercel/blob';
 
 let BASE = '';   // learned from the first save if the token-derived address ever differs
 export function blobUrl(path){
@@ -19,11 +19,20 @@ const clone = d => d == null ? d : JSON.parse(JSON.stringify(d));
 // fresh=true skips the CDN copy so a save made a moment ago on another function is seen
 export async function readJSON(path, {fresh = true} = {}){
   const u = blobUrl(path); if (!u) throw new Error('Blob storage is not connected (BLOB_READ_WRITE_TOKEN missing).');
-  const r = await fetch(fresh ? u + '?v=' + Date.now() : u, {cache: 'no-store'});
-  let data = null;
-  if (r.status !== 404) {
-    if (!r.ok) throw new Error(`Saved data could not be read (storage answered ${r.status}). If Vercel Blob is over its plan limit, the store is paused.`);
-    data = await r.json();
+  let data = null, done = false;
+  // fresh reads come straight from storage (useCache:false): the public CDN copy was seen to lag for minutes after a save
+  if (fresh) {
+    try { const g = await get(path, {access: 'public', useCache: false});
+      if (g === null) done = true;
+      else if (g.statusCode === 200) { data = JSON.parse(await new Response(g.stream).text()); done = true; } }
+    catch (e) { if (/not.?found/i.test(String(e && e.message))) done = true; }
+  }
+  if (!done) {
+    const r = await fetch(fresh ? u + '?v=' + Date.now() : u, {cache: 'no-store'});
+    if (r.status !== 404) {
+      if (!r.ok) throw new Error(`Saved data could not be read (storage answered ${r.status}). If Vercel Blob is over its plan limit, the store is paused.`);
+      data = await r.json();
+    }
   }
   const m = MEM.get(path);
   if (m && (!data || typeof data !== 'object' || (data._w || 0) < m._w)) return clone(m.data);
