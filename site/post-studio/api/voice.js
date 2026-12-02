@@ -61,7 +61,7 @@ export default async function handler(req, res){
       if (b.choose) { const c = b.choose; let id = c.voice_id;
         // a public library voice must be added to the account before it can speak
         if (c.public_owner_id) { try { const j = await (await el(`/voices/add/${encodeURIComponent(c.public_owner_id)}/${encodeURIComponent(c.voice_id)}`, {method: 'POST', body: JSON.stringify({new_name: 'ATH · ' + String(c.name || 'voice').slice(0, 40)})})).json(); id = j.voice_id || id; }
-          catch (e) { if (!/already|exist/i.test(e.message)) throw e; } }
+          catch (e) { if (!/already|exist|voices_write|missing_permissions/i.test(e.message)) throw e; } }   // without Voices: Write the library voice is still saved; speaking it is tried directly
         cfg.voice = {voice_id: id, name: String(c.name || '').slice(0, 80), preview_url: c.preview_url || '', at: Date.now()}; }
       if (b.settings) { const s = b.settings, n = (v, lo, hi, d) => Number.isFinite(+v) ? Math.min(hi, Math.max(lo, +v)) : d;
         cfg.settings = {stability: n(s.stability, 0, 1, DEF.stability), similarity: n(s.similarity, 0, 1, DEF.similarity), style: n(s.style, 0, 1, DEF.style), speed: n(s.speed, .7, 1.2, DEF.speed)}; }
