@@ -90,16 +90,16 @@ const fmMicro = (w, dark, style = '') => { w = fmWork(w); return `<p class="a" s
 
 // ---------- the left drawer ----------
 let FMTLIB = null;
-const FMT_ORDER = ['one-word-reel', 'themed-artists', 'buyer-profile', 'own-words', 'identity', 'one-subject', 'manifesto', 'quiet-rec'];
+const FMT_ORDER = ['story', 'one-word-reel', 'themed-artists', 'buyer-profile', 'own-words', 'identity', 'one-subject', 'manifesto', 'quiet-rec'];
 async function formatsRender(){
   const el = document.getElementById('formats'); if (!el) return;
   if (!FMTLIB) { try { const r = await fetch('/api/growth?part=formats', {cache: 'no-store'}); FMTLIB = (await r.json()).formats || []; } catch { FMTLIB = []; } }
   const byId = Object.fromEntries(FMTLIB.map(f => [f.id, f]));
   // v2 posts carry a fact-check (checks/proof); the v1 posts she rejected on Dec 2 sit in a collapsed 'earlier drafts' list until rebuilt
-  const isV2 = p => !!(p.checks || p.proof);
+  const isV2 = p => !!(p.checks || p.proof || p.story);
   const ids = [...new Set([...FMT_ORDER, ...FMTLIB.map(f => f.id), ...FMT_POSTS.map(p => p.format)])];
   el.innerHTML = `<div class="bk-top"><div><h1>Formats</h1><p class="meta">Your reference formats, made into real posts in the ATH brand, several options each. Open one: it appears on the right, ready to edit and download. Click any text to change it, drag to move, click a picture to swap it. Edits are saved for the team.</p></div></div>
-    ${ids.map(id => { const f = byId[id] || {name: id}, all = FMT_POSTS.filter(p => p.format === id), posts = all.filter(isV2), old = all.filter(p => !isV2(p)); return `<section class="bk-detail" style="margin-bottom:12px"><h2 style="font-size:17px;margin:0 0 4px">${bkEsc(f.name)}</h2>
+    ${ids.map(id => { const f = byId[id] || {name: id === 'story' ? 'Stories (script approved as words → carousel + voiced reel)' : id}, all = FMT_POSTS.filter(p => p.format === id), posts = all.filter(isV2), old = all.filter(p => !isV2(p)); return `<section class="bk-detail" style="margin-bottom:12px"><h2 style="font-size:17px;margin:0 0 4px">${bkEsc(f.name)}</h2>
       ${(f.refs || []).length ? `<p class="meta">From ${bkEsc(f.refs.map(r => r.handle).join(', '))}${f.refs[0].numbers ? ' · ' + bkEsc(f.refs[0].numbers) : ''}</p>` : ''}
       ${posts.length ? `<div class="bk-plan">${posts.map((p, i) => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">${(p.reel || p.frames) && !p.slides ? 'Reel' : p.reel ? 'Post + reel' : 'Post ' + (i + 1)}</span><div><b>${bkEsc(p.title)}</b><p class="meta">${bkEsc(p.what || '')}</p><p class="meta" style="color:${/NOT/.test(fmCheckLine(p)) ? '#9b1c1c' : '#1f6b3a'}">${bkEsc(fmCheckLine(p))}</p>${p.video ? `<p class="meta"><a href="${p.video}" download>Download the reel (MP4)</a></p>` : ''}</div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div>`
         : '<p class="meta">Being rebuilt to the new standard (v2).</p>'}${old.length ? `<details class="meta" style="margin-top:8px"><summary>Earlier drafts (v1, rejected, being rebuilt): ${old.length}</summary><div class="bk-plan">${old.map(p => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">v1</span><div><b>${bkEsc(p.title)}</b></div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div></details>` : ''}</section>`; }).join('')}
