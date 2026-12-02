@@ -97,6 +97,6 @@ function stBeats(S){
 (window.STORIES || []).forEach(S => fmtPost({
   id: S.id, format: 'story', story: true, title: S.title, keyword: S.keyword || '',
   what: `${S.audience ? 'For ' + S.audience.replace(/^For /i, '') + '. ' : ''}${S.emotion ? 'Emotion: ' + S.emotion + '.' : ''}`,
-  cap: S.caption || '', checks: S.checks && S.checks.length ? S.checks : undefined, proof: S.proof || undefined,
+  cap: S.caption || '', pin: S.pin || '', question: ((S.slides || []).filter(x => /\?/.test(x.head || '')).pop() || {}).head || '', checks: S.checks && S.checks.length ? S.checks : undefined, proof: S.proof || undefined,
   slides: () => stSlides(S), reel: () => stBeats(S)
 }));

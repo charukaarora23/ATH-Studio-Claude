@@ -55,7 +55,7 @@ for f in sorted(glob.glob(os.path.join(HERE, 'docs/series/*.json'))):
     slides = [{**{k: v for k, v in s.items() if k not in ('image', 'sources')}, 'image': pic(s.get('image'))} for s in d['carousel'].get('slides', [])]
     beats = [{**{k: v for k, v in b.items() if k not in ('image', 'sources')}, 'image': pic(b.get('image'))} for b in d['reel'].get('beats', [])]
     stories.append({'id': sid, 'title': d.get('title', sid), 'audience': d.get('audience', ''), 'emotion': d.get('emotion', ''),
-                    'caption': d.get('caption', ''), 'keyword': d.get('keyword', ''), 'slides': slides, 'beats': beats,
+                    'caption': d.get('caption', ''), 'pin': d.get('pin', ''), 'keyword': d.get('keyword', ''), 'slides': slides, 'beats': beats,
                     'checks': checks(d), 'proof': d.get('proof') or None, 'flags': d.get('flags', [])})
 
 with open(OUT, 'w') as o:

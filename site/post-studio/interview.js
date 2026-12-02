@@ -240,7 +240,7 @@ DPACK.interview = p => {
   const dm = `Hi ${name.split(' ')[0]}, your interview is live on Arts to Hearts Project and on our Instagram today. We made this story frame for you: share it and tag @artstoheartsproject and we'll reshare it to our community. Thank you for the conversation.`;
   return [
     {title: `${p.date} · Interview carousel`, meta: `${S.length - 1} slides plus a second cover to choose from · keyword ${key}`, slides: S.map((s, j) => ({...s, title: 'interview-' + (j + 1)})), cap: capMain, pin: `Comment ${key} and we'll send you the full interview.`},
-    ...(QC.length ? [{title: `${p.date} · Interview quote cards`, meta: `${QC.length} singles · post one in a later week to bring people back`, slides: QC.map((s, j) => ({...s, title: 'quote-card-' + (j + 1), label: 'Quote card ' + (j + 1)})), cap: capQuote, pin: ''}] : []),
+    ...(QC.length ? [{title: `${p.date} · Interview quote cards`, meta: `${QC.length} singles · post one in a later week to bring people back`, slides: QC.map((s, j) => ({...s, title: 'quote-card-' + (j + 1), label: 'Quote card ' + (j + 1)})), cap: capQuote, pin: `Comment ${key} and we'll send you the full interview.`}] : []),
     {title: `${p.date} · Interview stories`, meta: '3 frames, with two options for the first · same day as the carousel · add the stickers in Instagram', slides: ST.map((s, j) => ({...s, title: 'interview-story-' + (j + 1)})), story: true},
     {title: `${p.date} · Artist share kit`, meta: 'Send this frame to the artist so they reshare it: their audience reaches us', slides: KIT.map((s, j) => ({...s, title: 'artist-share-' + (j + 1), label: 'For the artist'})), story: true, cap: dm, pin: ''},
   ];

@@ -63,14 +63,19 @@ function formatsGroups(){
   const v = FMTVIEW; if (!v) return []; const P = FMT_POSTS.find(x => x.id === v.id); if (!P) return [];
   const out = [], kw = P.keyword ? `keyword ${P.keyword}` : 'no keyword', chk = fmCheckLine(P);
   if (P.slides) { const slides = P.slides().map((s, j) => ({...s, title: `format-${P.id}-${j + 1}`}));
-    out.push({book: true, credits: {}, title: P.title, meta: `${slides.length} slides · ${kw} · ${chk}${P.note ? ' · ' + P.note : ''}`, cap: P.cap || '', pin: '', slides, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id}); }
+    out.push({book: true, credits: {}, title: P.title, meta: `${slides.length} slides · ${kw} · ${chk}${P.note ? ' · ' + P.note : ''}`, cap: P.cap || '', pin: fmPin(P), slides, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id}); }
   // a reel: beats play in the studio's reel engine (Preview, Music, Make video = MP4 in the browser); text editable like any slide
   if (P.reel) { const beats = P.reel().map((s, j) => ({h: 1920, ...s, reel: P.id, label: s.label || 'Beat ' + (j + 1), title: `reel-${P.id}-${j + 1}`, dur: (state.durs || {})[s.photoKey || ('end-' + P.id)] || s.dur || 2.4}));
     const secs = beats.reduce((a, b) => a + b.dur, 0);
-    out.push({book: true, story: true, credits: {}, reel: P.id, title: P.title + (P.slides ? ' · Reel' : ''), meta: `Reel · ${beats.length} beats · ${secs.toFixed(1)} s · 1080×1920 · edit any text, change a beat's length, add music, then Download video${!P.slides ? ' · ' + kw + ' · ' + chk : ''}`, cap: P.reelCap || (P.slides ? '' : P.cap || ''), pin: '', slides: beats, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id + ':reel'}); }
+    out.push({book: true, story: true, credits: {}, reel: P.id, title: P.title + (P.slides ? ' · Reel' : ''), meta: `Reel · ${beats.length} beats · ${secs.toFixed(1)} s · 1080×1920 · edit any text, change a beat's length, add music, then Download video${!P.slides ? ' · ' + kw + ' · ' + chk : ''}`, cap: P.reelCap || P.cap || '', pin: fmPin(P), slides: beats, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id + ':reel'}); }
   if (P.frames) { const fr = P.frames().map((s, j) => ({h: 1920, ...s, label: s.label || 'Frame ' + (j + 1), title: `format-${P.id}-frame-${j + 1}`}));
     out.push({book: true, story: true, credits: {}, title: P.title + (P.slides ? ' · Reel / story frames' : ''), meta: `${fr.length} frames (1080×1920)${P.video ? ' · ready MP4 below' : ''}${!P.slides ? ' · ' + kw : ''}${!P.slides && P.note ? ' · ' + P.note : ''}`, cap: P.slides ? '' : (P.cap || ''), pin: '', slides: fr, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id + ':frames'}); }
   return out;
+}
+// the pinned comment: the post's own (P.pin), else the keyword action, else its closing question as a conversation starter
+function fmPin(P){
+  if (P.pin) return P.pin; if (P.keyword) return `Comment ${P.keyword} and we'll send it to you.`;
+  const q = String(P.question || '').replace(/\*\*/g, '').trim(); return q ? `${q} Tell us below 👇` : 'Which one stayed with you? Tell us below 👇';
 }
 // fact-check status: a post carries checks [{claim, source, url, status:'confirmed'|'unconfirmed'}] and proof:{by, at}
 function fmCheckLine(P){

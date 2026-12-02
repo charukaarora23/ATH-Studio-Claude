@@ -174,7 +174,7 @@ DPACK.heartlist = p => {
   ];
   return [
     {title: `${p.date} · Heart List carousel`, meta: `${S.length} slides · tag ${handles.length} artist${handles.length === 1 ? '' : 's'} in the image · keyword ${key}`, slides: S.map((s, j) => ({...s, title: 'heartlist-' + (j + 1)})), cap, pin: `Comment ${key} and we'll send you the full Heart List, with more about every artist.`},
-    ...(SINGLES.length ? [{title: `${p.date} · Heart List singles`, meta: `${SINGLES.length} single posts for later weeks, one artist each`, slides: SINGLES.map((s, j) => ({...s, title: 'heartlist-single-' + (j + 1)})), cap: works[0] ? `${works[0].title} by ${works[0].artist}${works[0].handle ? ' ' + works[0].handle : ''}\n\n${works[0].line}\n\nOn our Heart List this week. Go give them a follow.\n\nComment ${key} and we'll send you the full Heart List.\n\n${tags}` : '', pin: ''}] : []),
+    ...(SINGLES.length ? [{title: `${p.date} · Heart List singles`, meta: `${SINGLES.length} single posts for later weeks, one artist each`, slides: SINGLES.map((s, j) => ({...s, title: 'heartlist-single-' + (j + 1)})), cap: works[0] ? `${works[0].title} by ${works[0].artist}${works[0].handle ? ' ' + works[0].handle : ''}\n\n${works[0].line}\n\nOn our Heart List this week. Go give them a follow.\n\nComment ${key} and we'll send you the full Heart List.\n\n${tags}` : '', pin: works[0] ? `Tell ${works[0].artist} what you love about this piece 👇` : 'Tell the artist what you love about this piece 👇'}] : []),
     {title: `${p.date} · Heart List stories`, meta: 'Same day as the carousel · add the stickers in Instagram', slides: ST.map((s, j) => ({...s, title: 'heartlist-story-' + (j + 1)})), story: true},
   ];
 };

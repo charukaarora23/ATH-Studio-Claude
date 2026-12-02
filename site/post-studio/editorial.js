@@ -226,7 +226,7 @@ DPACK.editorial = p => {
     ...(keep.length ? [{...IV.story({dark: true, label: 'In the article', text: esc(keep[0]), sub: `Comment ${esc(key)} on the post and we’ll send you the link.`, zone: 'Link sticker: the article'}), label: 'Story ' + (give.length + 1)}] : [])];
   return [
     {title: `${p.date} · Editorial carousel`, meta: `${S.length} slides · keyword ${key}`, slides: S.map((s, j) => ({...s, title: 'editorial-' + (j + 1)})), cap, pin: `Comment ${key} and we'll send you the full article.`},
-    ...(SINGLES.length ? [{title: `${p.date} · Editorial singles`, meta: `${SINGLES.length} single posts for later weeks, one piece of advice each, all sending people back to the article`, slides: SINGLES.map((s, j) => ({...s, title: 'single-' + (j + 1)})), cap: steps[0] ? `${steps[0].title}.\n\n${steps[0].how}\n\nFrom our article "${q}". Comment ${key} and we'll send you the link.\n\n${tags}` : '', pin: ''}] : []),
+    ...(SINGLES.length ? [{title: `${p.date} · Editorial singles`, meta: `${SINGLES.length} single posts for later weeks, one piece of advice each, all sending people back to the article`, slides: SINGLES.map((s, j) => ({...s, title: 'single-' + (j + 1)})), cap: steps[0] ? `${steps[0].title}.\n\n${steps[0].how}\n\nFrom our article "${q}". Comment ${key} and we'll send you the link.\n\n${tags}` : '', pin: `Comment ${key} and we'll send you the full article.`}] : []),
     {title: `${p.date} · Editorial stories`, meta: 'Same day as the carousel · add the stickers in Instagram', slides: ST.map((s, j) => ({...s, title: 'editorial-story-' + (j + 1)})), story: true},
   ];
 };
