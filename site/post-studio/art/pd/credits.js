@@ -275,6 +275,61 @@ window.PD = {
 "title": "A Sunday on La Grande Jatte — 1884",
 "w": 1400
 },
+"art/pd/monalisa/apollinaire-1914.jpg": {
+"artist": "Unknown photographer (Biofix photo booth)",
+"commons_licence": "Public domain",
+"date": "1914",
+"h": 562,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Guillaume_Apollinaire_1914.jpg",
+"museum": "Wikimedia Commons",
+"title": "Guillaume Apollinaire",
+"w": 401
+},
+"art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg": {
+"artist": "Louis Béroud",
+"commons_licence": "Public domain",
+"date": "1911",
+"h": 636,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Louis_Beroud_-_Mona_Lisa_au_Louvre_1911.jpg",
+"museum": "Wikimedia Commons",
+"title": "Mona Lisa au Louvre",
+"w": 800
+},
+"art/pd/monalisa/empty-wall-1911.jpg": {
+"artist": "Unknown photographer",
+"commons_licence": "Public domain",
+"date": "1911",
+"h": 887,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg",
+"museum": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+"title": "The empty wall in the Salon Carré after the theft",
+"w": 640
+},
+"art/pd/monalisa/peruggia-1909.jpg": {
+"artist": "Paris police (unknown photographer)",
+"commons_licence": "Public domain",
+"date": "1909",
+"h": 875,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg",
+"museum": "Wikimedia Commons",
+"title": "Police photograph of Vincenzo Peruggia",
+"w": 798
+},
+"art/pd/monalisa/picasso-1908.jpg": {
+"artist": "Unknown photographer",
+"commons_licence": "Public domain",
+"date": "1908",
+"h": 619,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908.jpg",
+"museum": "RMN-Grand Palais (via Wikimedia Commons)",
+"title": "Pablo Picasso",
+"w": 446
+},
 "art/pd/monet/monet-apples-and-grapes-16549.jpg": {
 "artist": "Claude Monet",
 "date": "1880",
