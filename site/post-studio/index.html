@@ -796,7 +796,7 @@ async function prepareReel(id, opt, progress, forRecord){
   // every beat has a line: ONE continuous take with word timings (natural voice, beats cut on the voice, subtitles on the words)
   if (useVoice && ac && vos.every(Boolean)) { progress && progress('Making the voice…');
     try { const r = await fetch('api/voice', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({narrate: vos, speed: pace})}); const j = await r.json();
-      if (!r.ok) { const m = String(j.message || j.error || ''); voiceNote = /paid_plan|Free users/i.test(m) ? 'This voice needs a paid ElevenLabs plan. Upgrade ElevenLabs, or choose a voice marked "works on the free plan" (Formats → The ATH voice).' : (m || 'The voice is not available.'); }
+      if (!r.ok) { const m = String(j.message || j.error || ''); voiceNote = /quota_exceeded|exceeds your quota/i.test(m) ? 'ElevenLabs has run out of voice credits for this month (the free plan gives 10,000). Upgrade the ElevenLabs plan, or wait until the credits reset. Voices already made still play.' : /paid_plan|Free users/i.test(m) ? 'This voice needs a paid ElevenLabs plan. Upgrade ElevenLabs, or choose a voice marked "works on the free plan" (Formats → The ATH voice).' : (m || 'The voice is not available.'); }
       else { const buf = await ac.decodeAudioData(await (await fetch(j.url)).arrayBuffer()), L = .35, n = beats.length;
         const st = j.lines.map((x, i) => i === 0 ? 0 : Math.max(0, (x.start ?? 0) + L - .15));
         beats.forEach((b, i) => { b.t0 = st[i]; b.dur = Math.max(1.2, +((i < n - 1 ? st[i + 1] : buf.duration + L + 1.2) - st[i]).toFixed(2));
@@ -806,7 +806,7 @@ async function prepareReel(id, opt, progress, forRecord){
   else if (useVoice && ac) { let made = 0;
     for (let i = 0; i < beats.length; i++) { if (!vos[i]) continue; progress && progress(`Voice ${++made}/${vos.filter(Boolean).length}…`);
       try { const r = await fetch('api/voice', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({say: vos[i], prev: vos[i - 1] || '', next: vos[i + 1] || '', speed: pace})});
-        const j = await r.json(); if (!r.ok) { const m = String(j.message || j.error || ''); voiceNote = /paid_plan|Free users/i.test(m) ? 'This voice needs a paid ElevenLabs plan. Upgrade ElevenLabs, or choose a voice marked "works on the free plan" (Formats → The ATH voice).' : (m || 'The voice is not available.'); break; }
+        const j = await r.json(); if (!r.ok) { const m = String(j.message || j.error || ''); voiceNote = /quota_exceeded|exceeds your quota/i.test(m) ? 'ElevenLabs has run out of voice credits for this month (the free plan gives 10,000). Upgrade the ElevenLabs plan, or wait until the credits reset. Voices already made still play.' : /paid_plan|Free users/i.test(m) ? 'This voice needs a paid ElevenLabs plan. Upgrade ElevenLabs, or choose a voice marked "works on the free plan" (Formats → The ATH voice).' : (m || 'The voice is not available.'); break; }
         const buf = await ac.decodeAudioData(await (await fetch(j.url)).arrayBuffer());
         // the beat lasts as long as its line: a breath before, a pause after (never faster than the voice)
         beats[i].voice = buf; beats[i].dur = Math.max(beats[i].dur, +(VO_LEAD + buf.duration + VO_TAIL).toFixed(2)); }
