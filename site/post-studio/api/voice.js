@@ -39,7 +39,8 @@ async function shortlist(){
       .forEach(v => add({voice_id: v.voice_id, name: v.name, preview_url: v.preview_url, about: [(v.labels || {}).age, (v.labels || {}).description, (v.labels || {}).use_case].filter(Boolean).join(' · ').replace(/_/g, ' '),
         description: (v.description || '').slice(0, 220), used: 0, library: 'account'})); } catch {}
   // warm + storytelling first; then the most used
-  const score = v => (/warm|soft|calm|gentle|soothing|velvet|storytell|narrat/i.test(v.about + ' ' + v.description + ' ' + v.name) ? 1e13 : 0) + (v.used || 0);
+  const txt = v => v.about + ' ' + v.description + ' ' + v.name;
+  const score = v => (/warm|soft|calm|gentle|soothing|velvet|storytell|narrat/i.test(txt(v)) ? 1e13 : 0) - (/enthusias|upbeat|energetic|casual|children|bright|corporate|customer/i.test(txt(v)) ? 2e13 : 0) + (v.used || 0);
   out.sort((a, b) => score(b) - score(a));
   return out.slice(0, 12).map((v, i) => ({...v, pick: i < 3}));
 }
