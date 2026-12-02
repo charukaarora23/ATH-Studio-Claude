@@ -67,10 +67,10 @@ fmtPost({id: 'tha-studios', format: 'themed-artists', keyword: 'NEWSLETTER',
     const s = 'fm_tha-studios_', S = THA_ST;
     return [
       thaCover(FC.black, S.cover, s + '1', `Artists and ${thaIt('their studios', FC.rose)}`, 'Five painters let us into the room.', FC.white, THA_GREY, 'white'),
-      thaPoint(FC.black, `A studio is a portrait of the artist. Look at the light, the clutter, and ${fmIt('who is allowed in.')}`, FC.white, FC.rose),
+      thaPoint(FC.black, `A studio is a portrait of the artist. Look at the light, the clutter, and ${fmIt('who is allowed&nbsp;in.')}`, FC.white, FC.rose),
       thaFramed(S.labille, s + '3', 'Adélaïde Labille-Guiard', 'She painted herself at the easel with two of her pupils, and showed it at the Salon of 1785.'),
       thaFramed(S.lemoine, s + '4', 'Marie Victoire Lemoine', 'A painter at her easel, a pupil drawing at her feet. Women at work, painted by a woman, Paris, 1789.'),
-      thaFramed(S.bazille, s + '5', 'Frédéric Bazille', 'Palette in hand, in his mid-twenties. He died in 1870, aged 28.'),
+      thaFramed(S.bazille, s + '5', 'Frédéric Bazille', 'Palette in hand, in his mid-twenties. He died in 1870, aged&nbsp;28.'),
       thaFramed(S.whistler, s + '6', 'James McNeill Whistler', 'Whistler and two models in his studio. He planned a much larger version and never finished it.'),
       thaFramed(S.bening, s + '7', 'Simon Bening', 'A book painter at his table, painted by himself at 75. The picture is smaller than a postcard.'),
       fmEnd({bg: 'black', head: 'More artists and their stories, in your inbox.', sub: thaNews, kw: 'NEWSLETTER'})
@@ -158,7 +158,7 @@ fmtPost({id: 'tha-each-other', format: 'themed-artists', keyword: 'NEWSLETTER',
     const s = 'fm_tha-each-other_', F = THA_FR;
     return [
       thaCover(FC.black, F.cover, s + '1', `Artists painting ${thaIt('each other', FC.rose)}`, 'Some of the best portraits came from friends.', FC.white, THA_GREY, 'white'),
-      thaPoint(FC.black, `Painting a friend is a different kind of looking. ${fmIt('They knew these faces by heart.')}`, FC.white, FC.rose),
+      thaPoint(FC.black, `Painting a friend is a different kind of looking. ${fmIt('They knew these faces by&nbsp;heart.')}`, FC.white, FC.rose),
       thaDialogue(F.fantin, F.degasManet, s + '2', `Two friends, ${thaIt('one Manet', FC.rose)}`, 'Fantin-Latour painted him in a top hat in 1867. Degas drew him a year or so later, hat in hand.'),
       thaSitter(F.morisot, s + '4', 'Édouard Manet', 'etched', 'Berthe Morisot', 'Manet painted and drew Morisot many times. She later married his brother Eugène.'),
       thaSitter(F.cezanne, s + '5', 'Camille Pissarro', 'etched', 'Paul Cézanne', 'They painted side by side around Pontoise. Years later Cézanne still called himself Pissarro\'s pupil.'),
