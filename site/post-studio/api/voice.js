@@ -50,6 +50,12 @@ export default async function handler(req, res){
   try {
     const cfg = (await readJSON(PATH).catch(() => null)) || {};
     if (req.method === 'GET') {
+      // ?test=1: speak one short line with the chosen voice (checks the key, the voice and the storage end to end)
+      if (req.query.test) { const vid = (cfg.voice || {}).voice_id; if (!vid) return res.status(200).json({error: 'novoice'});
+        try { const r = await el(`/text-to-speech/${encodeURIComponent(vid)}?output_format=mp3_44100_128`, {method: 'POST', headers: {Accept: 'audio/mpeg'}, body: JSON.stringify({text: 'Hello from Arts to Hearts.', model_id: MODEL})});
+          const buf = Buffer.from(await r.arrayBuffer()); const saved = await put('voice/test.mp3', buf, {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'audio/mpeg'});
+          const h = await fetch(saved.url, {method: 'HEAD'}); return res.status(200).json({ok: true, bytes: buf.length, url: saved.url, head: h.status, cors: h.headers.get('access-control-allow-origin')}); }
+        catch (e) { return res.status(200).json({error: String(e.message || e)}); } }
       if (req.query.shortlist) { if (!key()) return res.status(200).json({error: 'nokey', voices: []}); return res.status(200).json({voices: await shortlist(), voice: cfg.voice || null}); }
       return res.status(200).json({ok: !!key(), voice: cfg.voice || null, settings: {...DEF, ...(cfg.settings || {})}, model: MODEL});
     }
