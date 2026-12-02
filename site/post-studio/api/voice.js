@@ -12,7 +12,7 @@ import { readJSON, writeJSON, blobUrl } from './_store.js';
 const EL = 'https://api.elevenlabs.io/v1';
 const PATH = 'studio/voice.json';
 const MODEL = 'eleven_multilingual_v2';            // the most natural long-form narration model
-const DEF = {stability: .55, similarity: .78, style: .18, speed: .9};   // calm, a little slower than default
+const DEF = {stability: .38, similarity: .8, style: .32, speed: .97};   // warm and lively (Dec 2: the owner found the steadier settings robotic)
 
 const key = () => process.env.ELEVENLABS_API_KEY || '';
 const hdr = () => ({'xi-api-key': key(), 'Content-Type': 'application/json'});
@@ -51,7 +51,7 @@ export default async function handler(req, res){
   res.setHeader('Cache-Control', 'no-store');
   try {
     const cfg = (await readJSON(PATH).catch(() => null)) || {};
-    if (req.method === 'GET') {
+    if (req.method === 'GET' && !req.query.narrtest) {
       // owner shortcut: ?choose=<account voice id>&name=&pin= (voices already in the ElevenLabs account, e.g. the free-plan Alice/Lily)
       if (req.query.choose) { if (!owner(req.query.pin)) return res.status(403).json({error: 'owner PIN'});
         cfg.voice = {voice_id: String(req.query.choose), name: String(req.query.name || 'voice').slice(0, 80), preview_url: '', at: Date.now()}; await writeJSON(PATH, cfg); return res.status(200).json({voice: cfg.voice}); }
@@ -61,11 +61,24 @@ export default async function handler(req, res){
           const buf = Buffer.from(await r.arrayBuffer()); const saved = await put('voice/test.mp3', buf, {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'audio/mpeg'});
           const h = await fetch(saved.url, {method: 'HEAD'}); return res.status(200).json({ok: true, bytes: buf.length, url: saved.url, head: h.status, cors: h.headers.get('access-control-allow-origin')}); }
         catch (e) { return res.status(200).json({error: String(e.message || e)}); } }
+      // ?sfx=bed|whoosh|hit: a music bed and transition sounds for the reels (ElevenLabs sound generation), made once and kept
+      if (req.query.sfx) { const SFX = {
+          bed: {text: 'Soft cinematic underscore, slow mysterious piano notes over warm low strings, gentle and elegant, no drums, seamless loop', duration_seconds: 22, loop: true},
+          whoosh: {text: 'Very soft short cinematic whoosh transition, airy, subtle', duration_seconds: 1},
+          hit: {text: 'Soft low cinematic boom with a gentle tail, subtle', duration_seconds: 2}};
+        const n = String(req.query.sfx), spec = SFX[n]; if (!spec) return res.status(400).json({error: 'unknown sound'});
+        const path = `sfx/${n}-v1.mp3`, u = blobUrl(path);
+        if (u) { const r = await fetch(u, {method: 'HEAD'}).catch(() => null); if (r && r.ok) return res.status(200).json({url: u, cached: true}); }
+        if (!key()) return res.status(200).json({error: 'nokey'});
+        let r; try { r = await el('/sound-generation', {method: 'POST', headers: {Accept: 'audio/mpeg'}, body: JSON.stringify({...spec, prompt_influence: .5})}); }
+        catch (e) { if (!spec.loop) throw e; const {loop, ...rest} = spec; r = await el('/sound-generation', {method: 'POST', headers: {Accept: 'audio/mpeg'}, body: JSON.stringify({...rest, prompt_influence: .5})}); }
+        const buf = Buffer.from(await r.arrayBuffer()); const saved = await put(path, buf, {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'audio/mpeg', cacheControlMaxAge: 31536000});
+        return res.status(200).json({url: saved.url, cached: false}); }
       if (req.query.shortlist) { if (!key()) return res.status(200).json({error: 'nokey', voices: []}); return res.status(200).json({voices: await shortlist(), voice: cfg.voice || null}); }
       return res.status(200).json({ok: !!key(), voice: cfg.voice || null, settings: {...DEF, ...(cfg.settings || {})}, model: MODEL});
     }
-    if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({error: 'method not allowed'}); }
-    const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    if (req.method !== 'POST' && !req.query.narrtest) { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({error: 'method not allowed'}); }
+    const b = req.method === 'GET' && req.query.narrtest ? {narrate: ['In 1911, someone walked out of the Louvre with the Mona Lisa.', 'For more than a day, nobody even noticed.']} : (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}));
 
     if (b.choose || b.settings) {
       if (!owner(b.pin)) return res.status(403).json({error: 'Only the owner can change the signature voice (PIN).'});
@@ -79,6 +92,30 @@ export default async function handler(req, res){
       await writeJSON(PATH, cfg); return res.status(200).json({voice: cfg.voice, settings: {...DEF, ...(cfg.settings || {})}});
     }
 
+    // a whole narration in ONE take (natural flow, no robotic restarts between beats), with the time of every word,
+    // so beats are cut on the voice and subtitles land on the words. {narrate: [line per beat]} -> {url, lines:[{start,end}], words:[{w,s,e}]}
+    if (Array.isArray(b.narrate)) {
+      if (!key()) return res.status(400).json({error: 'nokey', message: 'Add ELEVENLABS_API_KEY in Vercel (Production) to use the voice.'});
+      const lines = b.narrate.map(x => String(x || '').replace(/\s+/g, ' ').trim()).slice(0, 40), text = lines.filter(Boolean).join(' ');
+      if (!text) return res.status(400).json({error: 'empty'}); if (text.length > 2400) return res.status(400).json({error: 'too long', message: 'Keep the narration under about 2,400 letters (a minute).'});
+      const vid = String(b.voice || (cfg.voice || {}).voice_id || ''); if (!vid) return res.status(400).json({error: 'novoice', message: 'Choose the signature voice first (Formats → The ATH voice).'});
+      const st = {...DEF, ...(cfg.settings || {})}, h = createHash('sha1').update(JSON.stringify(['n1', lines, vid, MODEL, st])).digest('hex').slice(0, 24);
+      const jpath = `voice/n-${h}.json`, ju = blobUrl(jpath);
+      if (ju) { const r = await fetch(ju, {cache: 'no-store'}).catch(() => null); if (r && r.ok) return res.status(200).json({...(await r.json()), cached: true}); }
+      const r = await el(`/text-to-speech/${encodeURIComponent(vid)}/with-timestamps?output_format=mp3_44100_128`, {method: 'POST',
+        body: JSON.stringify({text, model_id: MODEL, voice_settings: {stability: st.stability, similarity_boost: st.similarity, style: st.style, use_speaker_boost: true, speed: st.speed}})});
+      const j = await r.json(), al = j.alignment || j.normalized_alignment || {}, ch = al.characters || [], cs = al.character_start_times_seconds || [], ce = al.character_end_times_seconds || [];
+      // words with times
+      const words = []; let w = '', ws = 0, we = 0;
+      ch.forEach((c, i) => { if (/\s/.test(c)) { if (w) words.push({w, s: ws, e: we}); w = ''; } else { if (!w) ws = cs[i]; w += c; we = ce[i]; } }); if (w) words.push({w, s: ws, e: we});
+      // each beat's line -> its first and last word
+      let k = 0; const out = lines.map(line => { const n = line ? line.split(' ').length : 0; if (!n) return {start: null, end: null, from: k, to: k};
+        const a = words[k], z = words[Math.min(words.length - 1, k + n - 1)]; const o = {start: a ? a.s : 0, end: z ? z.e : 0, from: k, to: k + n}; k += n; return o; });
+      const audio = Buffer.from(j.audio_base64 || '', 'base64'); if (audio.length < 500) return res.status(502).json({error: 'empty audio', message: 'ElevenLabs sent back no sound.'});
+      const mp = await put(`voice/n-${h}.mp3`, audio, {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'audio/mpeg', cacheControlMaxAge: 31536000});
+      const data = {url: mp.url, lines: out, words}; await put(jpath, JSON.stringify(data), {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 31536000});
+      return res.status(200).json({...data, cached: false});
+    }
     if (b.say) {
       if (!key()) return res.status(400).json({error: 'nokey', message: 'Add ELEVENLABS_API_KEY in Vercel (Production) to use the voice.'});
       const text = String(b.say).replace(/\s+/g, ' ').trim().slice(0, 900); if (!text) return res.status(400).json({error: 'empty'});

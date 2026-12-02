@@ -781,7 +781,7 @@ async function prepareReel(id, opt, progress, forRecord){
   let ac = null, dest = null; if ((forRecord && opt.sound) || mus || useVoice) { ac = new (window.AudioContext || window.webkitAudioContext)(); if (forRecord) dest = ac.createMediaStreamDestination(); }
   const beats = [];
   for (let i = 0; i < items.length; i++) { progress && progress(`Preparing ${i + 1}/${items.length}…`); const s = items[i].s;
-    const t = document.createElement('template'); t.innerHTML = s.html; const subEl = t.content.querySelector('[data-sub]'); if (subEl) subEl.remove(); const ph = t.content.querySelector('[data-slot^="r"]'); let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
+    const t = document.createElement('template'); t.innerHTML = s.html; const subEl = t.content.querySelector('[data-sub]'); const subY = subEl ? (parseInt(subEl.style.top) || 1300) + 60 : 1360, subInk = !!(subEl && subEl.dataset.sub === 'ink'); if (subEl) subEl.remove(); const ph = t.content.querySelector('[data-slot^="r"]'); let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
     let fit = false, box = null;
     if (ph) { const bp = parsePos(ph.style.backgroundPosition); fx = bp.x; fy = bp.y; const vm = (state.vids || {})[s.photoKey];
       if (ph.dataset.fit === 'contain') { fit = true; box = (ph.dataset.box || '0,0,1080,1920').split(',').map(Number); }
@@ -790,9 +790,19 @@ async function prepareReel(id, opt, progress, forRecord){
         if (ac && dest && opt.sound) ac.createMediaElementSource(vid).connect(dest); }
       else { const u = (ph.getAttribute('style').match(/url\(([^)]*)\)/) || [])[1]; img = await loadImg((u || '').replace(/^["']|["']$/g, '')); }
       ph.remove(); }
-    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
-  let voiceNote = '';
-  if (useVoice && ac) { let made = 0;
+    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subY, subInk, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
+  let voiceNote = '', narr = null;
+  // every beat has a line: ONE continuous take with word timings (natural voice, beats cut on the voice, subtitles on the words)
+  if (useVoice && ac && vos.every(Boolean)) { progress && progress('Making the voice…');
+    try { const r = await fetch('api/voice', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({narrate: vos})}); const j = await r.json();
+      if (!r.ok) { const m = String(j.message || j.error || ''); voiceNote = /paid_plan|Free users/i.test(m) ? 'This voice needs a paid ElevenLabs plan. Upgrade ElevenLabs, or choose a voice marked "works on the free plan" (Formats → The ATH voice).' : (m || 'The voice is not available.'); }
+      else { const buf = await ac.decodeAudioData(await (await fetch(j.url)).arrayBuffer()), L = .35, n = beats.length;
+        const st = j.lines.map((x, i) => i === 0 ? 0 : Math.max(0, (x.start ?? 0) + L - .15));
+        beats.forEach((b, i) => { b.t0 = st[i]; b.dur = Math.max(1.2, +((i < n - 1 ? st[i + 1] : buf.duration + L + 1.2) - st[i]).toFixed(2));
+          if (b.subs) { const ln = j.lines[i]; b.subs = wordPhrases(j.words.slice(ln.from, ln.to)).map(x => ({t: x.t, s: x.s + L - st[i], e: x.e + L - st[i]})); } });
+        narr = {buf, L}; } }
+    catch (e) { voiceNote = 'The voice could not be made: ' + (e && e.message || e); } }
+  else if (useVoice && ac) { let made = 0;
     for (let i = 0; i < beats.length; i++) { if (!vos[i]) continue; progress && progress(`Voice ${++made}/${vos.filter(Boolean).length}…`);
       try { const r = await fetch('api/voice', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({say: vos[i], prev: vos[i - 1] || '', next: vos[i + 1] || ''})});
         const j = await r.json(); if (!r.ok) { const m = String(j.message || j.error || ''); voiceNote = /paid_plan|Free users/i.test(m) ? 'This voice needs a paid ElevenLabs plan. Upgrade ElevenLabs, or choose a voice marked "works on the free plan" (Formats → The ATH voice).' : (m || 'The voice is not available.'); break; }
@@ -801,9 +811,16 @@ async function prepareReel(id, opt, progress, forRecord){
         beats[i].voice = buf; beats[i].dur = Math.max(beats[i].dur, +(VO_LEAD + buf.duration + VO_TAIL).toFixed(2)); }
       catch (e) { voiceNote = 'The voice could not be made: ' + (e && e.message || e); break; } }
     if (voiceNote) beats.forEach(b => { delete b.voice; }); }
+  // subtitles still timed as shares of the line (per-beat voice or no voice): turn them into seconds within the beat
+  beats.forEach(b => { if (!b.subs || !b.subs.length || b.subs[0].s !== undefined) return; const s0 = b.voice ? VO_LEAD : .15, len = b.voice ? b.voice.duration : Math.max(.5, b.dur - .4); b.subs = b.subs.map(x => ({t: x.t, s: s0 + x.a * len, e: s0 + x.b * len})); });
   let music = null; if (mus && ac) { progress && progress('Preparing the music…'); try { music = await ac.decodeAudioData(await (await fetch(mus.url)).arrayBuffer()); } catch { throw new Error('The music file could not be read. Try an MP3 or M4A.'); } }
-  return {beats, ac, dest, music, voiceNote, vol: mus ? (mus.vol ?? (beats.some(b => b.voice) ? .45 : .8)) : 0, total: beats.reduce((a, b) => a + b.dur, 0)};
+  // voiced reels with no music of their own get the ATH music bed and soft transition sounds (made once with ElevenLabs, kept)
+  let bed = false, whoosh = null; const voiced = !!narr || beats.some(b => b.voice);
+  if (ac && voiced && !opt.nosfx) { const sfx = async n => { try { const j = await (await fetch('api/voice?sfx=' + n)).json(); return j.url ? await ac.decodeAudioData(await (await fetch(j.url)).arrayBuffer()) : null; } catch { return null; } };
+    progress && progress('Adding the sound…'); if (!music) { music = await sfx('bed'); bed = !!music; } whoosh = await sfx('whoosh'); }
+  return {beats, ac, dest, music, narr, whoosh, voiceNote, vol: mus ? (mus.vol ?? (voiced ? .45 : .8)) : bed ? .55 : 0, total: beats.reduce((a, b) => a + b.dur, 0)};
 }
+function wordPhrases(ws){ const out = []; let cur = []; ws.forEach((w, k) => { cur.push(w); if (/[.,?!;:…]["”’]?$/.test(w.w) || cur.length >= 6 || k === ws.length - 1) { out.push({t: cur.map(x => x.w).join(' '), s: cur[0].s, e: cur[cur.length - 1].e}); cur = []; } }); return out; }
 const VO_LEAD = .2, VO_TAIL = .4, VO_DUCK = .3;
 // subtitles: the voice line cut into short phrases (at punctuation, at most ~6 words), each timed by its share of the letters
 function reelSubs(t){
@@ -811,11 +828,12 @@ function reelSubs(t){
   const tot = out.reduce((a, x) => a + x.length + 4, 0); let acc = 0; return out.map(x => { const a = acc / tot; acc += x.length + 4; return {t: x, a, b: acc / tot}; });
 }
 function drawSub(ctx, b, lt){
-  if (!b.subs || !b.subs.length) return; const s0 = b.voice ? VO_LEAD : .15, len = b.voice ? b.voice.duration : Math.max(.5, b.dur - .4), f = (lt - s0) / len;
-  if (f < 0 || f > 1.02) return; const cur = b.subs.find(x => f >= x.a && f < x.b) || b.subs[b.subs.length - 1];
+  if (!b.subs || !b.subs.length || b.subs[0].s === undefined) return; const k = b.subs.findIndex((x, i) => lt >= x.s - .05 && lt < (b.subs[i + 1] ? b.subs[i + 1].s - .05 : x.e + .6)); if (k < 0) return; const cur = b.subs[k];
   ctx.save(); ctx.font = '600 60px "ATH Tight", "Inter Tight", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   const words = cur.t.split(' '), lines = []; let ln = ''; words.forEach(w => { const tt = ln ? ln + ' ' + w : w; if (ctx.measureText(tt).width > 940 && ln) { lines.push(ln); ln = w; } else ln = tt; }); if (ln) lines.push(ln);
-  lines.forEach((l, k) => { const y = 1360 + (k - (lines.length - 1)) * 74; ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 22; ctx.fillStyle = '#ffffff'; ctx.fillText(l, 540, y); ctx.shadowBlur = 4; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.fillText(l, 540, y); });
+  lines.forEach((l, k) => { const y = (b.subY || 1360) + (b.subInk ? k : k - (lines.length - 1)) * 74;
+    if (b.subInk) { ctx.shadowBlur = 0; ctx.fillStyle = '#1C1310'; ctx.fillText(l, 540, y); }
+    else { ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 22; ctx.fillStyle = '#ffffff'; ctx.fillText(l, 540, y); ctx.shadowBlur = 4; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.fillText(l, 540, y); } });
   ctx.restore();
 }
 function playReel(prep, cv, opt, onProgress, stopFlag){
@@ -837,11 +855,15 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
   if (prep.ac) { prep.ac.resume && prep.ac.resume(); }
   const a0 = prep.ac ? prep.ac.currentTime + .05 : 0;
   // voiceover: each line starts a breath into its beat
-  if (prep.ac) beats.forEach((b, i) => { if (!b.voice) return; const v = prep.ac.createBufferSource(); v.buffer = b.voice; v.connect(prep.dest || prep.ac.destination); v.start(a0 + starts[i] + VO_LEAD); vsrcs.push(v); });
+  const out = prep.ac ? (prep.dest || prep.ac.destination) : null;
+  if (prep.ac && prep.narr) { const v = prep.ac.createBufferSource(); v.buffer = prep.narr.buf; v.connect(out); v.start(a0 + prep.narr.L); vsrcs.push(v); }
+  else if (prep.ac) beats.forEach((b, i) => { if (!b.voice) return; const v = prep.ac.createBufferSource(); v.buffer = b.voice; v.connect(out); v.start(a0 + starts[i] + VO_LEAD); vsrcs.push(v); });
+  // a soft whoosh on every cut
+  if (prep.ac && prep.whoosh) beats.forEach((b, i) => { if (!i) return; const v = prep.ac.createBufferSource(), g = prep.ac.createGain(); g.gain.value = .32; v.buffer = prep.whoosh; v.connect(g); g.connect(out); v.start(a0 + Math.max(0, starts[i] - .22)); vsrcs.push(v); });
   if (prep.music && prep.ac) { msrc = prep.ac.createBufferSource(); msrc.buffer = prep.music; msrc.loop = prep.music.duration < total; const g = prep.ac.createGain(), V = prep.vol, low = V * VO_DUCK;
     // music fades in, dips under every spoken line, comes back between lines, fades out at the end
-    const pts = [[0, 0], [.4, V]];
-    beats.forEach((b, i) => { if (!b.voice) return; const t1 = starts[i] + VO_LEAD - .3, t2 = starts[i] + VO_LEAD + b.voice.duration + .1, last = pts[pts.length - 1][0];
+    const pts = prep.narr ? [[0, 0], [.4, V], [prep.narr.L - .05, low]] : [[0, 0], [.4, V]];
+    if (!prep.narr) beats.forEach((b, i) => { if (!b.voice) return; const t1 = starts[i] + VO_LEAD - .3, t2 = starts[i] + VO_LEAD + b.voice.duration + .1, last = pts[pts.length - 1][0];
       if (t1 <= last) { pts[pts.length - 1] = [last, low]; } else { pts.push([t1, V], [t1 + .3, low]); } pts.push([t2, low], [t2 + .45, V]); });
     const at = t => { let v = 0; for (let k = 0; k < pts.length; k++) { const [x, y] = pts[k]; if (x > t) { const [px, py] = pts[k - 1]; return py + (y - py) * (t - px) / Math.max(.001, x - px); } v = y; } return v; };
     const fo = Math.max(.5, total - 1.5), keep = pts.filter(([x]) => x < fo); keep.push([fo, at(fo)], [total, 0]);
