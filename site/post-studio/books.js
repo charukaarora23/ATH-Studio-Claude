@@ -19,8 +19,8 @@ let BOOKVIEW = null;   // {book: index, kind: 'announce' | 'features' | 'kits', 
 const bkSize = (u, w) => u && u.startsWith('/api/img?') && !u.includes('&w=') ? u + '&w=' + w : u;   // a smaller copy: the originals are often several MB
 const bkImg = u => u ? (/^https:\/\/(media\.artstoheartsproject\.com|cdn\.shopify\.com|[a-z0-9]+\.public\.blob\.vercel-storage\.com)\//.test(u) ? '/api/img?u=' + encodeURIComponent(u) : u) : '';
 const bkShort = n => String(n || '').replace(/^101 ArtBook\s*-\s*/i, '101 Art Book: ').replace(/\s+/g, ' ').trim();
-const bkTitle = d => String(d || '').split(/,\s*/)[0].trim();          // "I SEE You, 50x70 cm, oil…" → "I SEE You"
-const bkName = n => String(n || '').replace(/\s+/g, ' ').trim().split(' ').map(w => w.length > 2 && w === w.toUpperCase() && /\p{Lu}{2}/u.test(w) ? w.toLowerCase().replace(/(^|['’-])(\p{L})/gu, (m, a, c) => a + c.toUpperCase()) : w).join(' ');
+const bkTitle = d => { const t = String(d || '').split(/,\s*/)[0].trim(); return BK_MED.test(t) ? '' : t; };   /* a medium ("acrylic on canvas") is never a title */          // "I SEE You, 50x70 cm, oil…" → "I SEE You"
+const bkName = n => { const t = String(n || '').replace(/\s+/g, ' ').trim(); const low = t === t.toLowerCase(); return t.split(' ').map(w => (low && w.length > 1) || (w.length > 2 && w === w.toUpperCase() && /\p{Lu}{2}/u.test(w)) ? w.toLowerCase().replace(/(^|['’-])(\p{L})/gu, (m, a, c) => a + c.toUpperCase()) : w).join(' '); };   /* "SAMANTHA LEE" and "samantha lee" both read Samantha Lee */
 const bkHandle = h => /^@(https?|www|instagram)$/i.test(h || '') ? '' : (h || '');
 const bkWork = a => { const w = (a.works || [])[0] || {}; return {artist: bkName(a.name), handle: bkHandle(a.handle), title: bkTitle(w.details), img: bkImg(w.img), line: bkLine(a.line || a.place)}; };
 const bkLine = t => (String(t || '').replace(/\s+/g, ' ').replace(/(https?:\/\/)?\S+\.(com|net|org|art|co|io|shop|studio|uk|de|fr|es|it|me|info|gallery)(\/\S*)?/gi, '').match(/[^.!?]+[.!?]*/g) || []).map(x => x.trim()).filter(x => x.split(' ').length > 2 && !/instagram|website|www|https?|myshopify|@\w|find (his|her|their) work|can be found|discover more|follow (him|her|them)/i.test(x)).join(' ').replace(/\s+([.,])/g, '$1').trim();
@@ -95,7 +95,7 @@ const BKT = {
     <div class="a" style="left:${w.face ? 222 : 64}px;right:64px;top:${o.line ? 1046 : 1140}px;display:flex;flex-direction:column;gap:4px">
       <p style="${T_MED};font-size:42px;line-height:1.1;letter-spacing:-.01em;color:${HL.ink}">${esc(w.artist)}</p>
       <p style="${T_REG};font-size:28px;color:${HL.burg}">${esc(w.handle || '')}</p>
-      ${w.title ? `<p style="${BASK};font-style:italic;font-size:26px;color:${HL.soft}">${esc(w.title)}${w.medium ? ', ' + esc(w.medium.toLowerCase()) : ''}</p>` : ''}</div>
+      ${w.title || w.medium ? `<p style="${BASK};font-style:italic;font-size:26px;color:${HL.soft}">${w.title ? esc(w.title) + (w.medium ? ', ' : '') : ''}${w.medium ? esc(bkCut(w.medium, 70).toLowerCase()) : ''}</p>` : ''}</div>
     ${o.line ? `<p class="a" style="left:64px;right:64px;top:1210px;${BASK};font-size:26px;line-height:1.36;color:${HL.ink}">${esc(o.line)}</p>` : ''}`}; },
   // quote on white with the speaker's face small
   quote(o){ const q = String(o.q || ''); const sz = q.length > 300 ? 42 : q.length > 200 ? 48 : q.length > 120 ? 56 : 64;
@@ -211,7 +211,7 @@ function bkPlan(b){
 }
 
 // ---------- the book's keyword: one word people comment to get a look inside (set the same word in ManyChat) ----------
-const BK_STOP = /^(the|a|an|of|and|for|in|on|to|we|our|my|your|book|big|art|arts|artist|artists|edition|ed|magazine|mag|ath|vol|volume|issue|emerging|rise|top|best|new|\d+)$/i;
+const BK_STOP = /^(the|a|an|of|and|for|in|on|to|we|our|my|your|book|artbook|big|art|arts|artist|artists|edition|ed|magazine|mag|ath|vol|volume|issue|emerging|rise|top|best|new|\d+)$/i;
 function bkKeyword(b){ let o = ''; try { o = localStorage.getItem('bkkw:' + b.name) || ''; } catch {} if (o) return o.toUpperCase();
   if (b.keyword) return String(b.keyword).toUpperCase().replace(/[^A-Z0-9]/g, '');
   const th = (b.inside && b.inside.theme && b.inside.theme.title) || ''; const pick = t => String(t).split(/[^A-Za-z]+/).find(w => w.length > 3 && !BK_STOP.test(w));
@@ -375,7 +375,7 @@ function bkCountries(text){ const t = String(text || ''); const out = new Set();
 const bkPronoun = bio => { const t = ' ' + String(bio || '').toLowerCase() + ' '; const she = (t.match(/\b(she|her|hers|herself)\b/g) || []).length, he = (t.match(/\b(he|his|him|himself)\b/g) || []).length; return she > he ? 'she' : he > she ? 'he' : ''; };
 const bkRound = n => n >= 50 ? Math.floor(n / 10) * 10 + '+' : n >= 10 ? Math.floor(n / 5) * 5 + '+' : String(n);
 function bkSelection(D){
-  const W = D.works; const all = W.map(w => w.line + ' ' + (w.medium || '')); const C = new Set(); W.forEach(w => bkCountries(w.line + ' ' + (w.bio || '')).forEach(c => C.add(c)));
+  const W = D.works; const all = W.map(w => w.line + ' ' + (w.medium || '')); const C = new Set(); W.forEach(w => { const c = bkCountries(w.line + ' ' + (w.bio || '')); (c.length ? c : [bkPlaceOf(w)].filter(Boolean)).forEach(x => C.add(x)); });
   const count = re => all.filter(t => re.test(t)).length; const she = W.filter(w => bkPronoun(w.bio) === 'she').length, known = W.filter(w => bkPronoun(w.bio)).length;
   const rows = [];
   const painters = count(/paint|oil|acrylic|watercolou?r|gouache/i); if (painters >= 5) rows.push([bkRound(painters), 'painters, in oil, acrylic and watercolour']);
@@ -508,7 +508,7 @@ Object.assign(BKT, {
       <p style="${BASK};font-size:${sz}px;line-height:1.14;color:${HL.white}">&ldquo;${bkWhole(esc(q))}&rdquo;</p>
       <p style="${T_MED};font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:${HL.white}">${esc(o.name)}</p></div>`}; },
 });
-const bkPlaceOf = w => { const c = bkCountries(w.line + ' ' + (w.bio || '')); return c.length ? c[0] : ''; };
+const bkPlaceOf = w => { const c = bkCountries(w.line + ' ' + (w.bio || '')); return c.length ? c[0] : bkCountries(w.place || '')[0] || String(w.place || '').trim(); };   /* the sheet's own Country column when the bio does not say */
 const bkSay = w => { const s = String(w.line || ''); const m = s.match(/^\s*I(?:'m| am)\b[^.!?]{20,150}[.!?]?/); return m ? m[0].trim().replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ') : ''; };   // their own first-person words
 
 // a few of the artists' own titles that carry the book's theme (memory, summer, home, light ...), read from the work itself
@@ -527,6 +527,12 @@ function bkThemeTitles(D, themeText, k = 7){
 
 // Selected artists (v9, from the templates the user liked): faces-mosaic tabbed cards for the cover, congratulations and the names;
 // six artists each shown as artwork whole + face circle + credit (the award winner and interviewees first, quoted over their photo); the Burgundy book card with the pre-order pill.
+// the materials a book's artists work in, most used first ("acrylic, oil, mixed media and textile"), from their own artwork details
+function bkMaterials(W){
+  const M = [['acrylic', /acrylic/], ['oil', /\boil/], ['mixed media', /mixed media|mixed-media/], ['textile', /textile|fabric|fib(er|re)|thread|yarn|embroider|wool/], ['watercolour', /watercolou?r/],
+    ['collage', /collage/], ['sculpture', /sculpt|bronze|clay|ceramic|porcelain/], ['glass', /glass/], ['resin', /resin/], ['photography', /photograph/], ['paper', /paper(?! \w*canvas)/], ['wood', /\bwood/]];
+  const n = M.map(([l, re]) => [l, W.filter(w => re.test(String((w.medium || '') + ' ' + (w.details || '')).toLowerCase())).length]).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+  return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0] || 'many different materials'; }
 function bkSelectedPost(b, D, coverKind){
   const I = bkIssue(b), proper = bkProper(b), short = bkShort(b.name), th = (b.inside && b.inside.theme) || {}; const theme = bkTitleCase(th.title || ''); const KW = bkKeyword(b);
   const ed = I.issue || 'this book', sel = bkSelection(D), sale = bkSale(b); const big = I.issue ? `Arts to Hearts\nMagazine, ${I.issue}` : short;
@@ -556,11 +562,11 @@ function bkSelectedPost(b, D, coverKind){
     BKT.card({faces, tab: 'Artists', serif: 'Congratulations', big, sub: 'to every artist selected. Your work is going into print, and we are celebrating it with you.'}),
     // each card of names is followed by an artist and their words, so the carousel never runs text after text
     ...Array.from({length: pages}, (_, p) => [names(p), feat(p), said(p)]).flat(),
-    BKT.card({faces, tab: 'Artists', label: 'The selection', body: `We received hundreds of submissions from artists all over the world. From them, we found ${sel.painters >= sel.n * .5 ? `${over(sel.painters)} talented painters, alongside artists in photography, collage and mixed media` : `${over(sel.n)} talented artists`}. We are so excited to welcome ${over(sel.n)} creators into ${ed}${sel.countries.length >= 5 ? `, from ${over(sel.countries.length)} countries` : ''}.`}),
+    BKT.card({faces, tab: 'Artists', label: 'The selection', body: `We received hundreds of submissions from artists all over the world. From them, we found ${sel.painters >= sel.n * .5 ? `${over(sel.painters)} talented painters, alongside artists in photography, collage and mixed media` : `talented artists working in ${bkMaterials(D.works)}`}. We are so excited to welcome ${over(sel.n)} creators into ${ed}${sel.countries.length >= 5 ? `, from ${over(sel.countries.length)} countries` : ''}.`}),
     feat(pages),
     BKT.card({tab: 'Inside', big, sub: `${(s => s[0].toUpperCase() + s.slice(1))(over(sel.n))} artists, one ${I.issue ? 'magazine' : 'book'}. Every one of them will be featured here, one by one.`, pill: sale.open ? sale.verb + ' · link in bio' : 'Pre-order opens soon'}),
     feat(pages + 1),
-    BKT.keyEnd({head: `Congratulations to every artist in ${ed}.`, key: KW, offer: `Comment ${KW} and we'll send you the full list.`})].filter(Boolean);
+    BKT.keyEnd({head: `Congratulations to every artist in ${I.issue || short}.`, key: KW, offer: `Comment ${KW} and we'll send you the full list.`})].filter(Boolean);
   if (S.length > 20) S.splice(19, S.length - 20);
   const cap = `Introducing the artists of ${proper}${theme ? ': ' + theme : ''}.\n\nWe received hundreds of submissions from artists all over the world, and we are so excited to welcome ${over(sel.n)} creators into this ${I.issue ? 'issue' : 'book'}${sel.countries.length >= 5 ? `, from ${over(sel.countries.length)} countries` : ''}. Congratulations to every artist selected. Your work is going into print, and over the coming weeks each of you will be featured here.\n\nComment ${KW} and we'll send you the full list.\n\nTo everyone who applied: thank you for trusting us with your work. Please keep going, and we hope to see you in our next call.`;
   return {S, cap};

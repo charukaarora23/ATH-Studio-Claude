@@ -128,15 +128,15 @@ async function readInsides(token, books, deadline){
 
 // ---------- each book's artist tab ----------
 function parseArtists(values){
-  const hi = values.findIndex(r => r.some(c => norm(c) === 'name') && r.some(c => /instagram/i.test(c)));
+  const hi = values.findIndex(r => r.some(c => /^(full ?name|name)$/.test(norm(c))) && r.some(c => /instagram/i.test(c)));   /* "Name" or "FullName" layouts */
   if (hi < 0) return [];
   const head = values[hi].map(norm); const find = re => head.findIndex(h => re.test(h));
-  const C = {name: find(/^name$/), web: find(/^website/), ig: find(/^instagram/), line: find(/^1 liner|^one liner|^issue$/), bio: find(/bio|statement/), place: find(/country/), head: find(/^artist image|headshot/)};
-  const works = head.map((h, i) => /^artwork \d+$/.test(h) ? i : -1).filter(i => i >= 0);
+  const C = {name: find(/^(full ?name|name)$/), web: find(/^website/), ig: find(/^instagram/), line: find(/^1 liner|^one liner|^issue$/), bio: find(/bio|statement/), place: find(/country/), head: find(/^artist image|headshot/)};
+  const works = head.map((h, i) => /^(artwork|image url) \d+$/.test(h) ? i : -1).filter(i => i >= 0);   /* "Artwork 1" or "image_url_1" */
   return values.slice(hi + 1).map(r => { const g = i => i >= 0 ? String(r[i] || '').trim() : '';
     const name = g(C.name); if (!name || /^total /i.test(name)) return null;
     return {name, handle: handleOf(g(C.ig)), website: url(g(C.web)), line: g(C.line), place: g(C.place), bio: g(C.bio), headshot: url(g(C.head)),
-      works: works.map(i => ({img: url(g(i)), details: head[i + 1] && /details/.test(head[i + 1]) ? g(i + 1) : ''})).filter(w => w.img)};
+      works: works.map(i => ({img: url(g(i)), details: head[i + 1] && /details|material/.test(head[i + 1]) ? g(i + 1) : ''})).filter(w => w.img)};
   }).filter(Boolean);
 }
 async function readArtistSheets(token, books){
