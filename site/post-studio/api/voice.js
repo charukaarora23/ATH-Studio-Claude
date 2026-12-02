@@ -99,7 +99,7 @@ export default async function handler(req, res){
       const lines = b.narrate.map(x => String(x || '').replace(/\s+/g, ' ').trim()).slice(0, 40), text = lines.filter(Boolean).join(' ');
       if (!text) return res.status(400).json({error: 'empty'}); if (text.length > 2400) return res.status(400).json({error: 'too long', message: 'Keep the narration under about 2,400 letters (a minute).'});
       const vid = String(b.voice || (cfg.voice || {}).voice_id || ''); if (!vid) return res.status(400).json({error: 'novoice', message: 'Choose the signature voice first (Formats → The ATH voice).'});
-      const st = {...DEF, ...(cfg.settings || {})}, h = createHash('sha1').update(JSON.stringify(['n1', lines, vid, MODEL, st])).digest('hex').slice(0, 24);
+      const st0 = {...DEF, ...(cfg.settings || {})}, st = {...st0, speed: Math.min(1.2, Math.max(.7, st0.speed * (Number(b.speed) || 1)))}, h = createHash('sha1').update(JSON.stringify(['n1', lines, vid, MODEL, st])).digest('hex').slice(0, 24);
       const jpath = `voice/n-${h}.json`, ju = blobUrl(jpath);
       if (ju) { const r = await fetch(ju, {cache: 'no-store'}).catch(() => null); if (r && r.ok) return res.status(200).json({...(await r.json()), cached: true}); }
       const r = await el(`/text-to-speech/${encodeURIComponent(vid)}/with-timestamps?output_format=mp3_44100_128`, {method: 'POST',
@@ -120,7 +120,7 @@ export default async function handler(req, res){
       if (!key()) return res.status(400).json({error: 'nokey', message: 'Add ELEVENLABS_API_KEY in Vercel (Production) to use the voice.'});
       const text = String(b.say).replace(/\s+/g, ' ').trim().slice(0, 900); if (!text) return res.status(400).json({error: 'empty'});
       const vid = String(b.voice || (cfg.voice || {}).voice_id || ''); if (!vid) return res.status(400).json({error: 'novoice', message: 'Choose the signature voice first (Formats → Voice).'});
-      const st = {...DEF, ...(cfg.settings || {})}, prev = String(b.prev || '').slice(-400), next = String(b.next || '').slice(0, 400);
+      const st0 = {...DEF, ...(cfg.settings || {})}, st = {...st0, speed: Math.min(1.2, Math.max(.7, st0.speed * (Number(b.speed) || 1)))}, prev = String(b.prev || '').slice(-400), next = String(b.next || '').slice(0, 400);
       const h = createHash('sha1').update(JSON.stringify([text, vid, MODEL, st, prev, next])).digest('hex').slice(0, 24), path = `voice/${h}.mp3`, url = blobUrl(path);
       // already made? (a plain CDN request, not a store operation)
       if (url) { const r = await fetch(url, {method: 'HEAD'}).catch(() => null); if (r && r.ok) return res.status(200).json({url, cached: true}); }

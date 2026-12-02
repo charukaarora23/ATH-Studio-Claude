@@ -10,9 +10,9 @@ window.STORIES = [
   "slides": [
    {
     "type": "cover",
-    "label": "Art history",
-    "head": "In 1911, someone walked out of the Louvre with the Mona Lisa.",
-    "line": "And the police questioned Picasso.",
+    "label": "Paris, 1911",
+    "head": "Someone walked out of the Louvre with the **Mona Lisa.**",
+    "line": "Then the police questioned **Picasso.**",
     "image": {
      "path": "art/pd/monalisa/empty-wall-1911.jpg",
      "title": "The empty wall in the Salon Carré after the theft",
@@ -29,8 +29,8 @@ window.STORIES = [
    {
     "type": "plate",
     "bg": "white",
-    "head": "For more than a day, nobody noticed.",
-    "line": "A painter came to copy her. He found four iron hooks.",
+    "head": "For more than a day, **nobody noticed.**",
+    "line": "A painter came to copy her. He found four iron hooks, and a bare wall.",
     "image": {
      "path": "art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg",
      "title": "Mona Lisa au Louvre",
@@ -48,14 +48,14 @@ window.STORIES = [
     "type": "caps",
     "bg": "pink",
     "head": "The Louvre shut for a **week.**",
-    "line": "Sixty police searched the building.",
+    "line": "Sixty police searched the building. Then they arrested a poet.",
     "image": null
    },
    {
     "type": "face",
     "label": "Suspect no. 1",
     "head": "Guillaume Apollinaire",
-    "line": "A poet. Arrested, held for nearly a week, then cleared.",
+    "line": "A poet. Held for nearly a week. And he gave them a friend’s name.",
     "image": {
      "path": "art/pd/monalisa/apollinaire-1914.jpg",
      "title": "Guillaume Apollinaire",
@@ -73,7 +73,7 @@ window.STORIES = [
     "type": "face",
     "label": "Suspect no. 2",
     "head": "Pablo Picasso",
-    "line": "His friend. Questioned, then cleared.",
+    "line": "Questioned, then cleared. The trail went cold.",
     "image": {
      "path": "art/pd/monalisa/picasso-1908.jpg",
      "title": "Pablo Picasso",
@@ -114,7 +114,7 @@ window.STORIES = [
    {
     "type": "photo",
     "label": "Florence, 1913",
-    "head": "He tried to sell her. He was caught.",
+    "head": "He tried to sell her. **He was caught.**",
     "line": "",
     "image": {
      "path": "art/pd/monalisa/uffizi-1913.jpg",
@@ -132,7 +132,7 @@ window.STORIES = [
    {
     "type": "plate",
     "bg": "pink",
-    "head": "“The Mona Lisa is found.”",
+    "head": "“The Mona Lisa is **found.**”",
     "line": "The story ran in newspapers around the world.",
     "image": {
      "path": "art/pd/monalisa/petit-parisien-1913-12-13.jpg",
@@ -167,9 +167,9 @@ window.STORIES = [
    },
    {
     "type": "caps",
-    "bg": "burg",
-    "head": "Thief, or the man who made her **famous?**",
-    "line": "Tell us in the comments.",
+    "bg": "pink",
+    "head": "Have you seen her **in person?**",
+    "line": "Tell us below, and save this for your next museum visit.",
     "image": null
    },
    {
@@ -184,7 +184,7 @@ window.STORIES = [
    {
     "kind": "photo",
     "text": "Paris, 1911",
-    "hook": "The day the Mona Lisa vanished",
+    "hook": "The day the Mona Lisa **vanished**",
     "vo": "In 1911, someone walked out of the Louvre with the Mona Lisa.",
     "image": {
      "path": "art/pd/monalisa/empty-wall-1911.jpg",
@@ -336,9 +336,9 @@ window.STORIES = [
    },
    {
     "kind": "text",
-    "bg": "white",
-    "text": "Thief, or the man who made her **famous?**",
-    "vo": "So, was he a thief, or the man who made her famous? Tell us below, and follow for more.",
+    "bg": "pink",
+    "text": "Have you seen her **in person?**",
+    "vo": "Have you seen her in person? Tell us below, and follow for more stories like this.",
     "image": null
    }
   ],
@@ -650,7 +650,8 @@ window.STORIES = [
    "IMAGES NOT YET SAVED: uffizi-1913.jpg, mona-lisa.jpg and petit-parisien-1913-12-13.jpg. Licences checked (all 'Public domain' on Commons) but upload.wikimedia.org rate-limited this container (HTTP 429 for 30+ minutes). Run `python3 tools/monalisa-images.py` later (skips files already saved, asserts the licence, writes the JSON credit), then `python3 tools/pd.py index`.",
    "FACT-CHECK 2 Dec 2026 (independent): non-Wikipedia pages (Smithsonian, History.com, NPR, Sortiraparis, Museo Galileo, NYT headline) were reached only through web-search summaries; every direct fetch to those hosts was blocked (DNS). Corrections applied: ocean liner line, Picasso fame, trunk \"room\", \"Not just because\", Apollinaire \"nearly a week\", caption timing/crowds. See \"checks\".",
    "Dec 2 rework (owner feedback): shorter, simpler lines from the already-checked facts only; nothing new claimed. Reel under a minute; v1 kept as reel_v1 / carousel_v1.",
-   "Dec 2 v3: new hook and follow end; house styles; same checked facts."
+   "Dec 2 v3: new hook and follow end; house styles; same checked facts.",
+   "Dec 2 v3.1: ending question changed to an easy one (have you seen her in person); hand-off lines added from checked facts (gave a friend’s name; the trail went cold)."
   ]
  }
 ];

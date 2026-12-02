@@ -19,6 +19,8 @@ function stH(html, w){
   STM.innerHTML = `<div style="width:${w}px">${html}</div>`; return STM.firstElementChild.offsetHeight;
 }
 const stNW = t => esc(String(t || '')).replace(/ (\S+)\s*$/, '&nbsp;$1');
+// **phrase** -> Baskerville italic in the accent colour (lower case even inside a caps line: Baskerville is never set in capitals)
+const stEm = (t, c) => stNW(String(t || '')).replace(/\*\*(.+?)\*\*/g, (m, x) => `<span style="${BASK};font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;font-size:1.06em;color:${c}">${x}</span>`);
 const stCred = (im, c, style) => im ? `<p class="a" style="${style};${T_REG};font-size:17px;line-height:1.3;color:${c}">${esc(im.artist || '')}${im.title ? ', ' + fmIt(esc(im.title)) : ''}${im.date ? ', ' + esc(im.date) : ''}</p>` : '';
 function stFit(im, slot, box){
   const u = bkPic(slot, im.path), b = im.w ? bkFitBox({w: im.w, h: im.h}, box.w, box.h) : fmFit(u, box.w, box.h);
@@ -28,8 +30,8 @@ function stFit(im, slot, box){
 // caps statement (Creative Fund wall), with **phrase** emphasis
 function stCaps(words, sub, g){
   const dk = g === 'burg', ink = dk ? FC.white : FC.ink, em = dk ? FC.rose : FC.burg, n = words.length, fs = n > 60 ? 92 : n > 40 ? 104 : 118;
-  const head = `<p style="${T_MED};font-size:${fs}px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:${ink}">${fdEm(words, em)}</p>`, hH = stH(head, 960);
-  const s2 = sub ? `<p style="${BASK};font-size:40px;line-height:1.35;color:${ink}">${fdEm(sub, em)}</p>` : '', sH = s2 ? stH(s2, 880) : 0;
+  const head = `<p style="${T_MED};font-size:${fs}px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:${ink}">${stEm(words, em)}</p>`, hH = stH(head, 960);
+  const s2 = sub ? `<p style="${BASK};font-size:40px;line-height:1.35;color:${ink}">${stEm(sub, em)}</p>` : '', sH = s2 ? stH(s2, 880) : 0;
   const top = Math.round((1350 - hH - (sH ? 48 + sH : 0)) / 2) - 20;
   return {bg: ST_G[g], html: `${fdBrand(dk ? FC.white : FC.burg)}<div class="a" style="left:56px;width:960px;top:${top}px">${head}</div>
     ${sH ? `<div class="a" style="left:60px;width:880px;top:${top + hH + 48}px">${s2}</div>` : ''}${dk ? fdFoot(FC.white, FC.white, FC.burg) : fdFoot()}`};
@@ -39,17 +41,21 @@ function stCaps(words, sub, g){
 function stSlide(S, s, j){
   const slot = `st_${S.id}_${j}`, im = s.image;
   switch (s.type) {
-    case 'cover': return BKT.hcover({img: im.path, slot, label: s.label || 'Art history', head: s.head, sub: s.line});
+    case 'cover': { const plain = String(s.head || '').replace(/\*\*/g, ''), sz = plain.length > 60 ? 84 : plain.length > 44 ? 96 : 112;
+      return {bg: FC.ink, html: `${ivArt(bkPic(slot, im.path), 'inset:0', slot, 'cover')}<div class="a" style="inset:0;background:rgba(20,9,12,.34)"></div>${ivCorners({mono: true}, '#FFFFFF', FC.burg)}
+        <div class="a" style="left:72px;right:72px;bottom:140px;display:flex;flex-direction:column;gap:22px"><p class="cn" style="color:#FFFFFF">${esc(s.label || 'Art history')}</p>
+          <p style="${T_MED};font-size:${sz}px;line-height:.98;letter-spacing:-.035em;color:#FFFFFF">${stEm(s.head, FC.pink)}</p>
+          ${s.line ? `<p style="${T_REG};font-size:34px;line-height:1.35;color:#FFFFFF;margin-top:6px">${stEm(s.line, FC.pink)}</p>` : ''}</div>`}; }
     case 'face': return BKT.hface({face: im.path, slot, label: s.label || '', name: s.head, line: s.line});
     case 'photo': { const sz = (s.head || '').length > 44 ? 80 : 92;
       return {bg: FC.ink, html: `${ivArt(bkPic(slot, im.path), 'inset:0', slot, 'cover')}<div class="a" style="inset:0;background:rgba(20,9,12,.3)"></div>${ivCorners({}, '#FFFFFF', FC.burg)}
         <div class="a" style="left:72px;right:72px;bottom:140px;display:flex;flex-direction:column;gap:20px">${s.label ? `<p class="cn" style="color:#FFFFFF">${esc(s.label)}</p>` : ''}
-          <p style="${T_MED};font-size:${sz}px;line-height:.98;letter-spacing:-.035em;color:#FFFFFF">${stNW(s.head)}</p>${s.line ? `<p style="${T_REG};font-size:32px;line-height:1.35;color:#FFFFFF">${stNW(s.line)}</p>` : ''}</div>`}; }
+          <p style="${T_MED};font-size:${sz}px;line-height:.98;letter-spacing:-.035em;color:#FFFFFF">${stEm(s.head, FC.pink)}</p>${s.line ? `<p style="${T_REG};font-size:32px;line-height:1.35;color:#FFFFFF">${stNW(s.line)}</p>` : ''}</div>`}; }
     case 'caps': return stCaps(s.head, s.line, s.bg || 'pink');
     case 'heart': return BKT.htext({text: [s.head, s.line].filter(Boolean).join(' '), label: s.label || ''});
     case 'end': return BKT.keyEnd({head: s.head, key: s.key || 'FOLLOW', offer: s.line || '@artstoheartsproject'});
     default: { // plate: the artwork whole and big, its credit, a bold line under it (White or Pink)
-      const g = s.bg || 'white', head = `<p style="${T_MED};font-size:60px;line-height:1.04;letter-spacing:-.03em;color:${FC.ink}">${stNW(s.head)}</p>`, hH = s.head ? stH(head, 936) : 0;
+      const g = s.bg || 'white', head = `<p style="${T_MED};font-size:64px;line-height:1.04;letter-spacing:-.03em;color:${FC.ink}">${stEm(s.head, FC.burg)}</p>`, hH = s.head ? stH(head, 936) : 0;
       const line = s.line ? `<p style="${T_REG};font-size:32px;line-height:1.38;color:rgba(28,19,16,.78)">${stNW(s.line)}</p>` : '', lH = line ? stH(line, 900) : 0;
       const lineTop = 1350 - 130 - lH, headTop = lineTop - (lH && hH ? 18 : 0) - hH;
       const p = stFit(im, slot, {x: 72, y: 120, w: 936, h: headTop - 40 - 26 - 120, ay: 1});
@@ -67,7 +73,7 @@ function stBeats(S){
     const key = `rfm_${S.id}_${j}`, kind = b.kind || (b.image ? 'photo' : 'text'), label = j === 0 ? 'Hook' : j === n - 1 ? 'End' : undefined, last = j === n - 1;
     if (kind === 'text' || !b.image) {   // a caps beat (Creative Fund style) on Pink, Burgundy or White
       const g = b.bg || 'pink', dk = g === 'burg', ink = dk ? FC.white : FC.ink, em = dk ? FC.rose : FC.burg, words = b.text || b.vo;
-      const t = `<p style="${T_MED};font-size:${words.length > 40 ? 104 : 124}px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:${ink}">${fdEm(words, em)}</p>`, tH = stH(t, 960);
+      const t = `<p style="${T_MED};font-size:${words.length > 40 ? 104 : 124}px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:${ink}">${stEm(words, em)}</p>`, tH = stH(t, 960);
       const top = Math.round((1920 - tH) / 2) - (last ? 60 : 0);
       return {h: 1920, bg: ST_G[g], photoKey: key, vo: b.vo || '', dur: 2.4, label,
         html: `${last ? ivMono(dk ? 'peony' : 'burgundy', 'left:430px;width:220px;top:300px;height:124px') : fdBrand(dk ? FC.white : FC.burg).replace('top:48px', 'top:250px')}
@@ -75,7 +81,7 @@ function stBeats(S){
           ${last ? `<p class="a" style="left:60px;width:960px;top:${top + tH + 60}px;${T_MED};font-size:44px;color:${em}">Follow @artstoheartsproject</p>` : ''}`};
     }
     const tag = b.text ? `<p class="a cn" style="left:60px;top:250px;font-size:30px;color:#FFFFFF;${ST_SHADOW}">${esc(b.text)}</p>` : '';
-    const hook = b.hook ? `<p class="a" style="left:60px;width:960px;top:330px;${T_MED};font-size:112px;line-height:.98;letter-spacing:-.035em;text-transform:uppercase;color:#FFFFFF;${ST_SHADOW}">${stNW(b.hook)}</p>` : '';
+    const hook = b.hook ? `<p class="a" style="left:60px;width:960px;top:330px;${T_MED};font-size:112px;line-height:.98;letter-spacing:-.035em;text-transform:uppercase;color:#FFFFFF;${ST_SHADOW}">${stEm(b.hook, FC.pink)}</p>` : '';
     if (kind === 'art') {   // the artwork whole and as big as the frame allows, on White or Pink
       const g = b.bg || 'white', u = bkPic(key, b.image.path), nn = b.image.w ? bkFitBox({w: b.image.w, h: b.image.h}, 1000, 1240) : fmFit(u, 1000, 1240);
       const x = Math.round((1080 - nn.w) / 2), y = Math.round(220 + (1240 - nn.h) / 2);
