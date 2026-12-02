@@ -2,7 +2,7 @@
 window.STORIES = [
  {
   "id": "story-mona-lisa",
-  "title": "The two years the Mona Lisa disappeared",
+  "title": "Someone stole the Mona Lisa",
   "audience": "Art lovers who think they already know the Mona Lisa: they know the smile, the queue and the glass; most don't know the wall stood empty for two years, that Picasso was questioned, or that the thief had built her case.",
   "emotion": "Suspense → wonder",
   "caption": "The Mona Lisa was stolen from the Louvre in 1911. The theft is what made her famous.\n\nOn Tuesday 22 August 1911, the painter Louis Béroud came to paint her and found four iron pegs on a bare wall. The guards thought she was off being photographed. The Louvre shut for a week; within three weeks a poet was in prison and Picasso was being questioned. Crowds came to stare at the empty space, while for two years she lay in a trunk in a workman's room in Paris. The man who took her, Vincenzo Peruggia, had helped build her glass case. He was caught in Florence in December 1913, when he offered her to a dealer who brought in the director of the Uffizi. She had been admired before. After the theft, the whole world knew her face.\n\nSo: was Peruggia a thief, or the man who made her immortal?\n\nImages (all public domain): The empty wall in the Salon Carré, unknown photographer, 1911, published in The Century Magazine, 1914 (Wikimedia Commons) · Louis Béroud, Mona Lisa au Louvre, 1911 (Wikimedia Commons) · Guillaume Apollinaire, unknown photographer, 1914 (Wikimedia Commons) · Pablo Picasso, unknown photographer, 1908 (RMN-Grand Palais, via Wikimedia Commons) · Police photograph of Vincenzo Peruggia, 1909 (Wikimedia Commons) · The Mona Lisa at the Uffizi with Giovanni Poggi, unknown photographer, 1913 (Wikimedia Commons) · Le Petit Parisien, front page, 13 December 1913 (Gallica, BnF) · Leonardo da Vinci, Mona Lisa, c. 1503–19, Musée du Louvre.\n\n#MonaLisa #ArtHistory #Louvre #LeonardoDaVinci #ArtHeist",
@@ -10,25 +10,25 @@ window.STORIES = [
   "slides": [
    {
     "type": "cover",
-    "head": "Paris, 22 August 1911. The wall was bare.",
-    "line": "Four iron pegs. No painting.",
+    "head": "Someone stole the Mona Lisa.",
+    "line": "Paris, 1911. This is the wall she hung on.",
     "image": {
      "path": "art/pd/monalisa/empty-wall-1911.jpg",
      "title": "The empty wall in the Salon Carré after the theft",
      "artist": "Unknown photographer",
      "date": "1911",
-     "source": "Published in The Century Magazine, Feb. 1914; Wikimedia Commons",
+     "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg",
+     "page": "",
      "w": 640,
      "h": 887
     }
    },
    {
-    "type": "scene",
-    "head": "This is where she should have been.",
-    "line": "The painter Louis Béroud had come to paint her. The guards told him she was being photographed. Hours went by.",
+    "type": "art",
+    "head": "For more than a day, nobody noticed.",
+    "line": "A painter came to copy her and found four iron hooks.",
     "image": {
      "path": "art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg",
      "title": "Mona Lisa au Louvre",
@@ -37,15 +37,22 @@ window.STORIES = [
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Louis_Beroud_-_Mona_Lisa_au_Louvre_1911.jpg",
+     "page": "",
      "w": 800,
      "h": 636
     }
    },
    {
+    "type": "text",
+    "bg": "black",
+    "head": "The Louvre shut for a week.",
+    "line": "Sixty police searched the building.",
+    "image": null
+   },
+   {
     "type": "photo",
     "head": "The police arrested a poet.",
-    "line": "Guillaume Apollinaire spent nearly a week in prison. And he gave them a friend's name.",
+    "line": "Guillaume Apollinaire spent nearly a week in prison.",
     "image": {
      "path": "art/pd/monalisa/apollinaire-1914.jpg",
      "title": "Guillaume Apollinaire",
@@ -54,75 +61,59 @@ window.STORIES = [
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Guillaume_Apollinaire_1914.jpg",
+     "page": "",
      "w": 401,
      "h": 562
     }
    },
    {
     "type": "photo",
-    "head": "A young Spanish painter, his greatest fame still ahead of him.",
-    "line": "Pablo Picasso was questioned too. Both men were cleared. The trail went cold.",
+    "head": "Then they questioned his friend.",
+    "line": "Pablo Picasso. Both men were cleared.",
     "image": {
      "path": "art/pd/monalisa/picasso-1908.jpg",
      "title": "Pablo Picasso",
      "artist": "Unknown photographer",
      "date": "1908",
-     "source": "RMN-Grand Palais, via Wikimedia Commons",
+     "source": "RMN-Grand Palais (via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908.jpg",
+     "page": "",
      "w": 446,
      "h": 619
     }
    },
    {
-    "type": "photo",
-    "head": "So people came to look at nothing.",
-    "line": "Crowds stood and stared at the empty wall. For two years, no one knew where she was.",
-    "image": {
-     "path": "art/pd/monalisa/empty-wall-1911.jpg",
-     "title": "The empty wall in the Salon Carré after the theft",
-     "artist": "Unknown photographer",
-     "date": "1911",
-     "source": "Published in The Century Magazine, Feb. 1914; Wikimedia Commons",
-     "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg",
-     "w": 640,
-     "h": 887
-    }
-   },
-   {
     "type": "text",
-    "head": "She never left Paris.",
-    "line": "She was in a trunk, in a workman's room. The police even called on him there. They didn't see her.",
+    "bg": "burg",
+    "head": "For two years, nobody knew where she was.",
+    "line": "",
     "image": null
    },
    {
     "type": "photo",
-    "head": "Vincenzo Peruggia had worked at the Louvre.",
-    "line": "He helped build her glass case. On a Monday, when the museum was shut, he walked in wearing a white smock… and out through a service door a plumber opened for him.",
+    "head": "She was in a trunk in this man’s room.",
+    "line": "Vincenzo Peruggia had worked at the Louvre.",
     "image": {
      "path": "art/pd/monalisa/peruggia-1909.jpg",
      "title": "Police photograph of Vincenzo Peruggia",
-     "artist": "Paris police, unknown photographer",
+     "artist": "Paris police (unknown photographer)",
      "date": "1909",
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg",
+     "page": "",
      "w": 798,
      "h": 875
     }
    },
    {
     "type": "photo",
-    "head": "Florence, December 1913.",
-    "line": "He offered her to a dealer, Alfredo Geri. Geri brought the director of the Uffizi to see her. Then they called the police.",
+    "head": "In 1913, he tried to sell her in Florence.",
+    "line": "He was caught.",
     "image": {
      "path": "art/pd/monalisa/uffizi-1913.jpg",
-     "title": "The Mona Lisa at the Uffizi; director Giovanni Poggi on the right",
+     "title": "The Mona Lisa at the Uffizi, with director Giovanni Poggi (right)",
      "artist": "Unknown photographer",
      "date": "December 1913",
      "source": "Wikimedia Commons",
@@ -134,32 +125,32 @@ window.STORIES = [
     }
    },
    {
-    "type": "photo",
-    "head": "“La Joconde est retrouvée.”",
-    "line": "The Mona Lisa is found. The story ran in newspapers around the world.",
+    "type": "art",
+    "head": "“The Mona Lisa is found.”",
+    "line": "The story ran in newspapers around the world.",
     "image": {
      "path": "art/pd/monalisa/petit-parisien-1913-12-13.jpg",
-     "title": "“La Joconde est retrouvée”, front page",
-     "artist": "Le Petit Parisien, no. 13559",
+     "title": "“La Joconde est retrouvée”, Le Petit Parisien, front page",
+     "artist": "Le Petit Parisien",
      "date": "13 December 1913",
-     "source": "Gallica, BnF, via Wikimedia Commons",
+     "source": "Gallica, BnF (via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_Found,_La_Joconde_est_Retrouv%C3%A9e,_Le_Petit_Parisien,_Num%C3%A9ro_13559,_13_December_1913.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_Found,_La_Joconde_est_Retrouvée,_Le_Petit_Parisien,_Numéro_13559,_13_December_1913.jpg",
      "w": 960,
      "h": 1328
     }
    },
    {
-    "type": "plate",
+    "type": "art",
     "head": "Before the theft, she was a masterpiece.",
-    "line": "After it, she became the most famous painting in the world. Because of the two years everyone spent missing her.",
+    "line": "After it, she became the most famous painting in the world.",
     "image": {
      "path": "art/pd/monalisa/mona-lisa.jpg",
      "title": "Mona Lisa",
      "artist": "Leonardo da Vinci",
      "date": "c. 1503–19",
-     "source": "Musée du Louvre (reproduction C2RMF, via Wikimedia Commons)",
+     "source": "Musée du Louvre (reproduction: C2RMF, via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
@@ -169,33 +160,41 @@ window.STORIES = [
    },
    {
     "type": "question",
+    "bg": "pink",
     "head": "Thief, or the man who made her famous?",
-    "line": "Tell us which side you're on.",
+    "line": "Tell us in the comments.",
     "image": null
    }
   ],
   "beats": [
    {
-    "vo": "On a Tuesday morning in 1911, a painter walked into the Louvre to copy the Mona Lisa. He found four iron hooks… and a bare wall.",
+    "kind": "photo",
     "text": "Paris, 1911",
-    "seconds": 7,
+    "vo": "In 1911, someone stole the Mona Lisa.",
     "image": {
      "path": "art/pd/monalisa/empty-wall-1911.jpg",
      "title": "The empty wall in the Salon Carré after the theft",
      "artist": "Unknown photographer",
      "date": "1911",
-     "source": "Published in The Century Magazine, Feb. 1914; Wikimedia Commons",
+     "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg",
+     "page": "",
      "w": 640,
      "h": 887
     }
    },
    {
-    "vo": "At first, the guards weren't worried. They thought she'd been taken away to be photographed. It took them hours to admit the truth. She was gone.",
+    "kind": "text",
+    "bg": "black",
+    "text": "Nobody noticed for more than a day.",
+    "vo": "And for more than a day, nobody noticed.",
+    "image": null
+   },
+   {
+    "kind": "art",
     "text": "",
-    "seconds": 7,
+    "vo": "A painter came to copy her. He found four iron hooks, and a bare wall.",
     "image": {
      "path": "art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg",
      "title": "Mona Lisa au Louvre",
@@ -204,15 +203,32 @@ window.STORIES = [
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Louis_Beroud_-_Mona_Lisa_au_Louvre_1911.jpg",
+     "page": "",
      "w": 800,
      "h": 636
     }
    },
    {
-    "vo": "The museum closed for a week. Sixty police officers searched the building. Even an ocean liner was checked. And then the police found a suspect… a poet.",
-    "text": "7 September 1911",
-    "seconds": 8,
+    "kind": "photo",
+    "text": "",
+    "vo": "The Louvre shut for a week. Sixty police searched the building.",
+    "image": {
+     "path": "art/pd/monalisa/empty-wall-1911.jpg",
+     "title": "The empty wall in the Salon Carré after the theft",
+     "artist": "Unknown photographer",
+     "date": "1911",
+     "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "",
+     "w": 640,
+     "h": 887
+    }
+   },
+   {
+    "kind": "photo",
+    "text": "Suspect no. 1",
+    "vo": "They arrested a poet, Guillaume Apollinaire.",
     "image": {
      "path": "art/pd/monalisa/apollinaire-1914.jpg",
      "title": "Guillaume Apollinaire",
@@ -221,86 +237,59 @@ window.STORIES = [
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Guillaume_Apollinaire_1914.jpg",
+     "page": "",
      "w": 401,
      "h": 562
     }
    },
    {
-    "vo": "Guillaume Apollinaire went to prison. His friend was brought in for questioning, a young Spanish painter whose greatest fame was still ahead of him. His name was Pablo Picasso.",
-    "text": "Picasso, questioned",
-    "seconds": 7,
+    "kind": "photo",
+    "text": "Suspect no. 2",
+    "vo": "Then they questioned his friend. Pablo Picasso.",
     "image": {
      "path": "art/pd/monalisa/picasso-1908.jpg",
      "title": "Pablo Picasso",
      "artist": "Unknown photographer",
      "date": "1908",
-     "source": "RMN-Grand Palais, via Wikimedia Commons",
+     "source": "RMN-Grand Palais (via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908.jpg",
+     "page": "",
      "w": 446,
      "h": 619
     }
    },
    {
-    "vo": "Meanwhile, something strange happened. People came, in crowds, just to stare at the empty wall.",
-    "text": "",
-    "seconds": 5,
-    "image": {
-     "path": "art/pd/monalisa/empty-wall-1911.jpg",
-     "title": "The empty wall in the Salon Carré after the theft",
-     "artist": "Unknown photographer",
-     "date": "1911",
-     "source": "Published in The Century Magazine, Feb. 1914; Wikimedia Commons",
-     "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg",
-     "w": 640,
-     "h": 887
-    }
+    "kind": "text",
+    "bg": "burg",
+    "text": "For two years, she was gone.",
+    "vo": "For two years, nobody knew where she was.",
+    "image": null
    },
    {
-    "vo": "For two years, nobody knew where she was. She never left Paris. In a trunk. In his room.",
-    "text": "",
-    "seconds": 6,
-    "image": {
-     "path": "art/pd/monalisa/mona-lisa.jpg",
-     "title": "Mona Lisa",
-     "artist": "Leonardo da Vinci",
-     "date": "c. 1503–19",
-     "source": "Musée du Louvre (reproduction C2RMF, via Wikimedia Commons)",
-     "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
-     "w": 1342,
-     "h": 2000
-    }
-   },
-   {
-    "vo": "The man who took her had worked at the Louvre. He'd helped build the glass case she hung in. He walked in wearing a worker's white smock… and walked out through a service door. A plumber opened it for him.",
+    "kind": "photo",
     "text": "Vincenzo Peruggia",
-    "seconds": 9,
+    "vo": "She was in a trunk, in the room of a man who had worked at the Louvre.",
     "image": {
      "path": "art/pd/monalisa/peruggia-1909.jpg",
      "title": "Police photograph of Vincenzo Peruggia",
-     "artist": "Paris police, unknown photographer",
+     "artist": "Paris police (unknown photographer)",
      "date": "1909",
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg",
+     "page": "",
      "w": 798,
      "h": 875
     }
    },
    {
-    "vo": "In 1913 he took her home to Italy and tried to sell her to a dealer in Florence. The dealer asked to see her… brought in the director of the Uffizi… and called the police.",
-    "text": "Florence, December 1913",
-    "seconds": 8,
+    "kind": "photo",
+    "text": "Florence, 1913",
+    "vo": "In 1913, he tried to sell her in Florence. He was caught.",
     "image": {
      "path": "art/pd/monalisa/uffizi-1913.jpg",
-     "title": "The Mona Lisa at the Uffizi; director Giovanni Poggi on the right",
+     "title": "The Mona Lisa at the Uffizi, with director Giovanni Poggi (right)",
      "artist": "Unknown photographer",
      "date": "December 1913",
      "source": "Wikimedia Commons",
@@ -312,15 +301,15 @@ window.STORIES = [
     }
    },
    {
-    "vo": "Before the theft, she was a masterpiece. After it, she became the most famous painting in the world. Not just because of what she showed. Because of the two years everyone spent missing her.",
+    "kind": "art",
     "text": "",
-    "seconds": 8,
+    "vo": "Before the theft, she was a masterpiece. After it, she became the most famous painting in the world.",
     "image": {
      "path": "art/pd/monalisa/mona-lisa.jpg",
      "title": "Mona Lisa",
      "artist": "Leonardo da Vinci",
      "date": "c. 1503–19",
-     "source": "Musée du Louvre (reproduction C2RMF, via Wikimedia Commons)",
+     "source": "Musée du Louvre (reproduction: C2RMF, via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
@@ -329,9 +318,10 @@ window.STORIES = [
     }
    },
    {
-    "vo": "So here's what I keep wondering. Was he a thief, or did he make her immortal?",
+    "kind": "text",
+    "bg": "pink",
     "text": "Thief, or the man who made her famous?",
-    "seconds": 5,
+    "vo": "So was he a thief, or the man who made her famous?",
     "image": null
    }
   ],
@@ -641,7 +631,8 @@ window.STORIES = [
    "Carousel-only additions (all sourced): the police visited Peruggia's apartment and missed the painting (S11); Le Petit Parisien front page 'La Joconde est retrouvée' (13 Dec 1913).",
    "Caption line 1 changed from the brief's example ('Here's why…' is on the banned list) to 'The Mona Lisa was stolen from the Louvre in 1911. The theft is what made her famous.'",
    "IMAGES NOT YET SAVED: uffizi-1913.jpg, mona-lisa.jpg and petit-parisien-1913-12-13.jpg. Licences checked (all 'Public domain' on Commons) but upload.wikimedia.org rate-limited this container (HTTP 429 for 30+ minutes). Run `python3 tools/monalisa-images.py` later (skips files already saved, asserts the licence, writes the JSON credit), then `python3 tools/pd.py index`.",
-   "FACT-CHECK 2 Dec 2026 (independent): non-Wikipedia pages (Smithsonian, History.com, NPR, Sortiraparis, Museo Galileo, NYT headline) were reached only through web-search summaries; every direct fetch to those hosts was blocked (DNS). Corrections applied: ocean liner line, Picasso fame, trunk \"room\", \"Not just because\", Apollinaire \"nearly a week\", caption timing/crowds. See \"checks\"."
+   "FACT-CHECK 2 Dec 2026 (independent): non-Wikipedia pages (Smithsonian, History.com, NPR, Sortiraparis, Museo Galileo, NYT headline) were reached only through web-search summaries; every direct fetch to those hosts was blocked (DNS). Corrections applied: ocean liner line, Picasso fame, trunk \"room\", \"Not just because\", Apollinaire \"nearly a week\", caption timing/crowds. See \"checks\".",
+   "Dec 2 rework (owner feedback): shorter, simpler lines from the already-checked facts only; nothing new claimed. Reel under a minute; v1 kept as reel_v1 / carousel_v1."
   ]
  }
 ];

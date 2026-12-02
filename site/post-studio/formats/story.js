@@ -1,94 +1,83 @@
-/* ATH Post Studio · FORMATS · the reusable STORY template (Dec 2 2026).
-   Any story script in docs/series/<name>.json (schema: mona-lisa.json; written to docs/storytelling.md, approved by the owner
-   as words, fact-checked) becomes a feed carousel + a voiced reel with no new code: run `python3 tools/story-data.py`.
-   Package (docs/formats-design.md v2): White / Pink / Burgundy only, Inter Tight + Libre Baskerville, brand line top-left,
-   monogram on cover + end only, pictures whole and big with a quiet credit, text short and on solid ground, never on the picture.
-   Reel: the voice tells the story (beat.vo, ATH voice), the screen shows only beat.text (a few words) + the picture.
-   Helpers prefixed st. */
+/* ATH Post Studio · FORMATS · the reusable STORY template (v2, Dec 2 2026, after the owner's feedback on v1).
+   Any story script in docs/series/<name>.json becomes a feed carousel + a voiced reel with no new code (python3 tools/story-data.py).
+   Her rules for this template:
+   - pictures LARGE: photos full bleed; paintings whole and as big as the frame allows on black (never cropped)
+   - text short, direct, simple, with the words people search for; the hook is one plain sentence
+   - text sits over the pictures like subtitles (white, soft shadow, no bands, no gradients)
+   - punchy text-only slides on Black, Maroon or Pink between the pictures to keep people swiping
+   - reels under a minute; the narration (ATH voice) is shown as subtitles over the pictures, phrase by phrase
+   Slide types: cover | photo (full bleed) | art (whole on black) | text (bg black|burg|pink) | question.
+   Reel beat kinds: photo (full bleed, subtitles) | art (whole on black, subtitles) | text (big words on black|burg|pink, voiced). */
 
-const ST_X = 72, ST_W = 936;
+const ST_BG = {black: FC.black, burg: FC.burg, pink: FC.pink};
+const ST_FG = {black: FC.white, burg: FC.white, pink: FC.burg};
+const ST_SHADOW = 'text-shadow:0 2px 3px rgba(0,0,0,.35),0 0 28px rgba(0,0,0,.55)';
 let STM = null;
 function stH(html, w){
   if (!STM) { STM = document.createElement('div'); STM.className = 'post'; STM.setAttribute('aria-hidden', 'true'); STM.style.cssText = 'position:absolute;left:-30000px;top:0;height:auto;visibility:hidden;pointer-events:none'; document.body.appendChild(STM); }
   STM.innerHTML = `<div style="width:${w}px">${html}</div>`; return STM.firstElementChild.offsetHeight;
 }
-const stNW = t => String(t || '').replace(/ (\S+)\s*$/, '&nbsp;$1');   // no lonely last word
-const stP = (style, t) => `<p style="${style}">${stNW(esc(t))}</p>`;
-const stHead = (fs, c) => `${T_MED};font-size:${fs}px;line-height:1.04;letter-spacing:-.03em;color:${c}`;
-const stBody = (fs, c) => `${T_REG};font-size:${fs}px;line-height:1.38;color:${c}`;
-const stBask = (fs, c) => `${BASK};font-size:${fs}px;line-height:1.28;letter-spacing:-.01em;color:${c}`;
-// the picture's credit object for fmMicro
-const stWork = im => im ? {img: im.path, artist: im.artist || '', title: im.title || '', date: im.date || '', museum: (im.museum || im.source || '').replace(/;.*$/, '').replace(/^Published in /, '')} : null;
-// a picture whole inside a box (anchor ax/ay 0..1); natural size from the data so it never waits
-function stPic(im, slot, box){
-  const u = bkPic(slot, im.path), n = im.w ? {w: im.w, h: im.h} : null, b = n ? bkFitBox(n, box.w, box.h) : fmFit(u, box.w, box.h);
-  const x = Math.round(box.x + (box.w - b.w) * (box.ax ?? .5)), y = Math.round(box.y + (box.h - b.h) * (box.ay ?? .5));
+const stNW = t => esc(String(t || '')).replace(/ (\S+)\s*$/, '&nbsp;$1');
+const stTxt = (fs, c, extra = '') => `${T_MED};font-size:${fs}px;line-height:1.06;letter-spacing:-.03em;color:${c};${extra}`;
+const stSub = (fs, c, extra = '') => `${T_REG};font-size:${fs}px;line-height:1.35;color:${c};${extra}`;
+const stWork = im => im ? {img: im.path, artist: im.artist || '', title: im.title || '', date: im.date || '', museum: (im.museum || im.source || '').replace(/ \(via .*$/, '').replace(/;.*$/, '').replace(/^Published in /, '')} : null;
+const stCred = (im, style) => im ? `<p class="a" style="${style};${T_REG};font-size:16px;line-height:1.3;color:rgba(255,255,255,.6)">${esc(im.artist || '')}${im.title ? ', ' + fmIt(esc(im.title)) : ''}${im.date ? ', ' + esc(im.date) : ''}</p>` : '';
+const stBleedDiv = (slot, path) => `<div class="a img" data-slot="${slot}" data-nolabel style="inset:0;background-image:url(${bkPic(slot, path)});background-size:cover;background-position:center"></div>`;
+function stWhole(im, slot, box){   // a painting whole inside a box
+  const u = bkPic(slot, im.path), b = im.w ? bkFitBox({w: im.w, h: im.h}, box.w, box.h) : fmFit(u, box.w, box.h);
+  const x = Math.round(box.x + (box.w - b.w) / 2), y = Math.round(box.y + (box.h - b.h) * (box.ay ?? .5));
   return {x, y, w: b.w, h: b.h, html: ivArt(u, `left:${x}px;top:${y}px;width:${b.w}px;height:${b.h}px`, slot)};
 }
-
-/* ---------- carousel layouts ---------- */
-// COVER (Burgundy): the picture whole and big, the scene line large in Pink under it, the second line in Cream
-function stCover(S, s, slot){
-  const head = stP(stHead(84, FC.pink), s.head), hH = stH(head, ST_W), line = s.line ? stP(stBody(34, FC.cream), s.line) : '', lH = line ? stH(line, 860) : 0;
-  const lineTop = 1350 - 70 - lH, headTop = lineTop - (lH ? 26 : 0) - hH;
-  const p = s.image ? stPic(s.image, `st_${S.id}_0`, {x: ST_X, y: 140, w: ST_W, h: headTop - 56 - 140, ay: 1}) : {html: ''};
-  return {bg: FC.burg, html: `${fmBrand(FC.pink)}${fmMonoCover('peony')}${p.html}
-    <div class="a" style="left:${ST_X}px;width:${ST_W}px;top:${headTop}px">${head}</div>
-    ${lH ? `<div class="a" style="left:${ST_X}px;width:860px;top:${lineTop}px">${line}</div>` : ''}`};
-}
-// PICTURE (White or Pink): the picture as large as the slide allows, its credit, then the headline and the line at the foot
-function stPicture(S, s, j, g){
-  const bg = g === 'pink' ? FC.pink : FC.white;
-  const head = s.head ? stP(stHead(58, FC.ink), s.head) : '', hH = head ? stH(head, ST_W) : 0;
-  const line = s.line ? stP(stBody(31, 'rgba(28,19,16,.78)'), s.line) : '', lH = line ? stH(line, 880) : 0;
-  const lineTop = 1350 - 64 - lH, headTop = lineTop - (lH && hH ? 20 : 0) - hH;
-  const p = stPic(s.image, `st_${S.id}_${j}`, {x: ST_X, y: 126, w: ST_W, h: headTop - 44 - 30 - 126, ay: 1});
-  return {bg, html: `${fmBrand(FC.burg)}${p.html}
-    ${fmMicro(stWork(s.image), false, `left:${p.x}px;width:${ST_W - (p.x - ST_X)}px;top:${p.y + p.h + 12}px`)}
-    ${hH ? `<div class="a" style="left:${ST_X}px;width:${ST_W}px;top:${headTop}px">${head}</div>` : ''}
-    ${lH ? `<div class="a" style="left:${ST_X}px;width:880px;top:${lineTop}px">${line}</div>` : ''}`};
-}
-// TEXT (White): headline + Baskerville paragraph, centred block
-function stText(S, s){
-  const head = stP(stHead(74, FC.ink), s.head || ''), hH = stH(head, ST_W);
-  let fs = 52, body = s.line ? stP(stBask(fs, FC.ink), s.line) : '', bH = body ? stH(body, ST_W) : 0;
-  while (bH && hH + 44 + bH > 1050 && fs > 42) { fs -= 2; body = stP(stBask(fs, FC.ink), s.line); bH = stH(body, ST_W); }
-  const top = Math.round(Math.max(160, (1350 - hH - (bH ? 44 + bH : 0)) / 2));
-  return {bg: FC.white, html: `${fmBrand(FC.burg)}
-    <div class="a" style="left:${ST_X}px;width:${ST_W}px;top:${top}px">${head}</div>
-    ${bH ? `<div class="a" style="left:${ST_X}px;width:${ST_W}px;top:${top + hH + 44}px">${body}</div>` : ''}`};
-}
-// QUESTION (Pink): the two-sided question large, the prompt in Burgundy; a picture whole above it when given
-function stQuestion(S, s, j){
-  const head = stP(stHead(80, FC.ink), s.head || ''), hH = stH(head, ST_W), line = s.line ? stP(`${T_MED};font-size:34px;line-height:1.35;color:${FC.burg}`, s.line) : '', lH = line ? stH(line, ST_W) : 0;
-  const lineTop = 1350 - 80 - lH, headTop = lineTop - (lH ? 30 : 0) - hH;
-  const p = s.image ? stPic(s.image, `st_${S.id}_${j}`, {x: ST_X, y: 126, w: ST_W, h: headTop - 60 - 30 - 126, ay: 1}) : null;
-  return {bg: FC.pink, html: `${fmBrand(FC.burg)}${p ? p.html + fmMicro(stWork(s.image), false, `left:${p.x}px;width:${ST_W - (p.x - ST_X)}px;top:${p.y + p.h + 12}px`) : ''}
-    <div class="a" style="left:${ST_X}px;width:${ST_W}px;top:${p ? headTop : Math.round((1350 - hH - lH - 30) / 2)}px">${head}</div>
-    ${lH ? `<div class="a" style="left:${ST_X}px;width:${ST_W}px;top:${p ? lineTop : Math.round((1350 - hH - lH - 30) / 2) + hH + 30}px">${line}</div>` : ''}`};
-}
-function stSlides(S){
-  let pics = 0;
-  return S.slides.map((s, j) => {
-    if (s.type === 'cover' || j === 0) return stCover(S, s, `st_${S.id}_0`);
-    if (s.type === 'end') return fmEnd({bg: 'burg', head: esc(s.head || ''), sub: esc(s.line || ''), kw: S.keyword || ''});
-    if (s.type === 'question') return stQuestion(S, s, j);
-    if (s.image) return stPicture(S, s, j, (pics++ % 3 === 2) ? 'pink' : 'white');
-    return stText(S, s);
-  });
+// headline + line stacked from the bottom (over a photo: white with a soft shadow)
+function stFoot(s, o){
+  const W = o.w || 940, head = s.head ? `<p style="${stTxt(o.fs || 76, o.c, o.sh ? ST_SHADOW : '')}">${stNW(s.head)}</p>` : '', hH = head ? stH(head, W) : 0;
+  const line = s.line ? `<p style="${stSub(o.ls || 36, o.c2 || o.c, o.sh ? ST_SHADOW : '')}">${stNW(s.line)}</p>` : '', lH = line ? stH(line, W) : 0;
+  const lineTop = (o.bottom || 1350 - 92) - lH, headTop = lineTop - (lH && hH ? 22 : 0) - hH;
+  return {top: headTop, html: `${hH ? `<div class="a" style="left:70px;width:${W}px;top:${headTop}px">${head}</div>` : ''}${lH ? `<div class="a" style="left:70px;width:${W}px;top:${lineTop}px">${line}</div>` : ''}`};
 }
 
-/* ---------- the reel: picture whole and big, a few words on screen, the ATH voice tells the story ---------- */
+/* ---------- carousel ---------- */
+function stSlide(S, s, j){
+  const slot = `st_${S.id}_${j}`;
+  if (s.type === 'text' || s.type === 'question' || !s.image) {
+    const g = s.bg || (s.type === 'question' ? 'pink' : 'black'), c = ST_FG[g];
+    const head = `<p style="${stTxt(s.type === 'question' ? 100 : 104, c)}">${stNW(s.head)}</p>`, hH = stH(head, 940);
+    const line = s.line ? `<p style="${stSub(38, g === 'pink' ? FC.ink : 'rgba(255,255,255,.82)')}">${stNW(s.line)}</p>` : '', lH = line ? stH(line, 940) : 0;
+    const top = Math.round((1350 - hH - (lH ? 36 + lH : 0)) / 2);
+    return {bg: ST_BG[g], html: `${fmBrand(g === 'pink' ? FC.burg : FC.pink)}<div class="a" style="left:70px;width:940px;top:${top}px">${head}</div>
+      ${lH ? `<div class="a" style="left:70px;width:940px;top:${top + hH + 36}px">${line}</div>` : ''}`};
+  }
+  if (s.type === 'art') {   // the painting whole and big on black, the words under it
+    const f = stFoot(s, {c: FC.white, c2: 'rgba(255,255,255,.8)', fs: 62, ls: 34});
+    const p = stWhole(s.image, slot, {x: 40, y: 110, w: 1000, h: f.top - 40 - 30 - 110, ay: 1});
+    return {bg: FC.black, html: `${fmBrand(FC.pink)}${p.html}${stCred(s.image, `left:${p.x}px;width:${1000 - (p.x - 40)}px;top:${p.y + p.h + 10}px`)}${f.html}`};
+  }
+  // cover / photo: the photo full bleed, the words over it like subtitles
+  const cover = s.type === 'cover' || j === 0, f = stFoot(s, {c: FC.white, sh: true, fs: cover ? 104 : 74, ls: cover ? 40 : 36});
+  return {bg: FC.black, html: `${stBleedDiv(slot, s.image.path)}${fmBrand(FC.white)}${cover ? fmMonoCover('white') : stCred(s.image, 'right:40px;top:52px;text-align:right;width:600px')}${f.html}`};
+}
+const stSlides = S => S.slides.map((s, j) => stSlide(S, s, j));
+
+/* ---------- reel: under a minute, narration as subtitles ---------- */
+// static preview of the subtitle (the reel engine removes [data-sub] and animates the phrases in time with the voice)
+const stSubPreview = vo => vo ? `<div class="a" data-sub style="left:60px;width:960px;top:1300px;text-align:center"><p style="${T_MED};font-size:58px;line-height:1.18;letter-spacing:-.01em;color:#fff;${ST_SHADOW}">${stNW(vo.split(/(?<=[.,?!])\s+/)[0])}</p></div>` : '';
 function stBeats(S){
-  const n = S.beats.length;
   return S.beats.map((b, j) => {
-    const ends = j === 0 || j === n - 1, bg = ends ? FC.burg : (j % 2 ? FC.white : FC.pink), tc = ends ? FC.pink : FC.ink;
-    const txt = b.text ? stP(`${T_MED};font-size:${ends ? 78 : 66}px;line-height:1.05;letter-spacing:-.03em;color:${tc}`, b.text) : '', tH = txt ? stH(txt, 940) : 0;
-    const top = 270, boxY = tH ? top + tH + 60 : 300, boxH = 1580 - 40 - boxY;
-    const html = `${j === 0 ? fmMonoCover('peony') : ''}${tH ? `<div class="a" style="left:70px;width:940px;top:${top}px">${txt}</div>` : ''}
-      ${b.image ? fmMicro(stWork(b.image), ends, `left:70px;width:940px;top:1600px`) : ''}`;
-    const img = b.image ? {img: b.image.path, artist: b.image.artist, title: b.image.title, date: b.image.date, museum: ''} : null;
-    return fmReelBeat({post: S.id, n: j, img, bg, box: [70, boxY, 940, boxH], vo: b.vo || '', dur: Math.max(4, +b.seconds || 5), label: j === 0 ? 'Hook' : j === n - 1 ? 'End' : undefined, html});
+    const key = `rfm_${S.id}_${j}`, kind = b.kind || (b.image ? 'photo' : 'text'), label = j === 0 ? 'Hook' : j === S.beats.length - 1 ? 'End' : undefined;
+    if (kind === 'text' || !b.image) {
+      const g = b.bg || 'black', c = ST_FG[g], t = `<p style="${stTxt(118, c)}">${stNW(b.text || b.vo)}</p>`, tH = stH(t, 940);
+      return {h: 1920, bg: ST_BG[g], photoKey: key, vo: b.vo || '', dur: 2.4, label,
+        html: `${j === S.beats.length - 1 ? fmMonoEnd(g === 'pink' ? 'burgundy' : 'white', 260) : ''}<div class="a" style="left:70px;width:940px;top:${Math.round((1920 - tH) / 2)}px">${t}</div>`};
+    }
+    const tag = b.text ? `<p class="a" style="left:60px;top:240px;${T_MED};font-size:40px;letter-spacing:.01em;color:#fff;${ST_SHADOW}">${esc(b.text)}</p>` : '';
+    if (kind === 'art') {   // painting whole, as big as the frame allows, on black
+      const u = bkPic(key, b.image.path), n = b.image.w ? bkFitBox({w: b.image.w, h: b.image.h}, 1080, 1500) : fmFit(u, 1080, 1500);
+      const x = Math.round((1080 - n.w) / 2), y = Math.round(200 + (1500 - n.h) / 2);
+      return {h: 1920, bg: FC.black, photoKey: key, vo: b.vo || '', dur: 3, label,
+        html: `<div class="a img" data-slot="${key}" data-fit="contain" data-box="0,200,1080,1500" style="left:${x}px;top:${y}px;width:${n.w}px;height:${n.h}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>${tag}${stSubPreview(b.vo)}${stCred(b.image, 'left:60px;width:960px;top:1760px')}`};
+    }
+    return {h: 1920, bg: FC.black, photoKey: key, vo: b.vo || '', dur: 3, label,
+      html: `${stBleedDiv(key, b.image.path)}${j === 0 ? fmMonoCover('white') : ''}${tag}${stSubPreview(b.vo)}${stCred(b.image, 'left:60px;width:960px;top:1760px')}`};
   });
 }
 
@@ -96,6 +85,5 @@ function stBeats(S){
   id: S.id, format: 'story', story: true, title: S.title, keyword: S.keyword || '',
   what: `${S.audience ? 'For ' + S.audience.replace(/^For /i, '') + '. ' : ''}${S.emotion ? 'Emotion: ' + S.emotion + '.' : ''}`,
   cap: S.caption || '', checks: S.checks && S.checks.length ? S.checks : undefined, proof: S.proof || undefined,
-  note: (S.flags || []).length ? 'Changed from the approved words: ' + S.flags.length + ' (see the script notes)' : '',
   slides: () => stSlides(S), reel: () => stBeats(S)
 }));

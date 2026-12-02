@@ -781,7 +781,7 @@ async function prepareReel(id, opt, progress, forRecord){
   let ac = null, dest = null; if ((forRecord && opt.sound) || mus || useVoice) { ac = new (window.AudioContext || window.webkitAudioContext)(); if (forRecord) dest = ac.createMediaStreamDestination(); }
   const beats = [];
   for (let i = 0; i < items.length; i++) { progress && progress(`Preparing ${i + 1}/${items.length}…`); const s = items[i].s;
-    const t = document.createElement('template'); t.innerHTML = s.html; const ph = t.content.querySelector('[data-slot^="r"]'); let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
+    const t = document.createElement('template'); t.innerHTML = s.html; const subEl = t.content.querySelector('[data-sub]'); if (subEl) subEl.remove(); const ph = t.content.querySelector('[data-slot^="r"]'); let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
     let fit = false, box = null;
     if (ph) { const bp = parsePos(ph.style.backgroundPosition); fx = bp.x; fy = bp.y; const vm = (state.vids || {})[s.photoKey];
       if (ph.dataset.fit === 'contain') { fit = true; box = (ph.dataset.box || '0,0,1080,1920').split(',').map(Number); }
@@ -790,7 +790,7 @@ async function prepareReel(id, opt, progress, forRecord){
         if (ac && dest && opt.sound) ac.createMediaElementSource(vid).connect(dest); }
       else { const u = (ph.getAttribute('style').match(/url\(([^)]*)\)/) || [])[1]; img = await loadImg((u || '').replace(/^["']|["']$/g, '')); }
       ph.remove(); }
-    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg}); }
+    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
   let voiceNote = '';
   if (useVoice && ac) { let made = 0;
     for (let i = 0; i < beats.length; i++) { if (!vos[i]) continue; progress && progress(`Voice ${++made}/${vos.filter(Boolean).length}…`);
@@ -804,7 +804,20 @@ async function prepareReel(id, opt, progress, forRecord){
   let music = null; if (mus && ac) { progress && progress('Preparing the music…'); try { music = await ac.decodeAudioData(await (await fetch(mus.url)).arrayBuffer()); } catch { throw new Error('The music file could not be read. Try an MP3 or M4A.'); } }
   return {beats, ac, dest, music, voiceNote, vol: mus ? (mus.vol ?? (beats.some(b => b.voice) ? .45 : .8)) : 0, total: beats.reduce((a, b) => a + b.dur, 0)};
 }
-const VO_LEAD = .45, VO_TAIL = .75, VO_DUCK = .3;
+const VO_LEAD = .2, VO_TAIL = .4, VO_DUCK = .3;
+// subtitles: the voice line cut into short phrases (at punctuation, at most ~6 words), each timed by its share of the letters
+function reelSubs(t){
+  const out = []; String(t).replace(/\s+/g, ' ').trim().split(/(?<=[.,?!;:…])\s+/).forEach(part => { const w = part.split(' '); while (w.length > 7) out.push(w.splice(0, Math.ceil(w.length / Math.ceil(w.length / 6))).join(' ')); if (w.length) out.push(w.join(' ')); });
+  const tot = out.reduce((a, x) => a + x.length + 4, 0); let acc = 0; return out.map(x => { const a = acc / tot; acc += x.length + 4; return {t: x, a, b: acc / tot}; });
+}
+function drawSub(ctx, b, lt){
+  if (!b.subs || !b.subs.length) return; const s0 = b.voice ? VO_LEAD : .15, len = b.voice ? b.voice.duration : Math.max(.5, b.dur - .4), f = (lt - s0) / len;
+  if (f < 0 || f > 1.02) return; const cur = b.subs.find(x => f >= x.a && f < x.b) || b.subs[b.subs.length - 1];
+  ctx.save(); ctx.font = '600 60px "ATH Tight", "Inter Tight", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  const words = cur.t.split(' '), lines = []; let ln = ''; words.forEach(w => { const tt = ln ? ln + ' ' + w : w; if (ctx.measureText(tt).width > 940 && ln) { lines.push(ln); ln = w; } else ln = tt; }); if (ln) lines.push(ln);
+  lines.forEach((l, k) => { const y = 1360 + (k - (lines.length - 1)) * 74; ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 22; ctx.fillStyle = '#ffffff'; ctx.fillText(l, 540, y); ctx.shadowBlur = 4; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.fillText(l, 540, y); });
+  ctx.restore();
+}
 function playReel(prep, cv, opt, onProgress, stopFlag){
   const W = 1080, H = 1920, ctx = cv.getContext('2d'), beats = prep.beats, total = prep.total, XF = .35;
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
@@ -812,11 +825,11 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
   const draw = (b, lt, i, alpha) => { ctx.globalAlpha = alpha; const p = Math.min(1, lt / b.dur);
     if (b.fit && (b.img || b.vid)) { ctx.fillStyle = b.bg || '#FFFFFF'; ctx.fillRect(0, 0, W, H); const src = b.img || b.vid, sw = src.width || src.videoWidth, sh = src.height || src.videoHeight;
       const [bx, by, bw, bh] = b.box, z = 1 + .035 * p, sc = Math.min(bw / sw, bh / sh) * z, iw = sw * sc, ih = sh * sc; ctx.drawImage(src, bx + (bw - iw) / 2, by + (bh - ih) / 2, iw, ih);
-      const e = ease(lt / .5); ctx.globalAlpha = alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 30, W, H); }
+      const e = ease(lt / .5); ctx.globalAlpha = alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 30, W, H); ctx.globalAlpha = alpha; drawSub(ctx, b, lt); }
     else if (b.vid || b.img) { ctx.fillStyle = '#14090c'; ctx.fillRect(0, 0, W, H);
       if (b.vid) cover(b.vid, b.vid.videoWidth || W, b.vid.videoHeight || H, 1.02 + .03 * p, b.fx, b.fy, 0);
       else { const z = i % 2 ? 1.12 - .08 * p : 1.04 + .08 * p; cover(b.img, b.img.width, b.img.height, z, b.fx, b.fy, (i % 2 ? -1 : 1) * 12 * p); }
-      const e = ease(lt / .5); ctx.globalAlpha = alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 46, W, H); }
+      const e = ease(lt / .5); ctx.globalAlpha = alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 46, W, H); ctx.globalAlpha = alpha; drawSub(ctx, b, lt); }
     else { const e = ease(lt / .4); ctx.drawImage(b.over, 0, 0, W, H); if (e < 1) { ctx.globalAlpha = alpha * (1 - e); ctx.fillStyle = '#14090c'; ctx.fillRect(0, 0, W, H); } }
     ctx.globalAlpha = 1; };
   const starts = []; beats.reduce((a, b, i) => (starts[i] = a, a + b.dur), 0);
