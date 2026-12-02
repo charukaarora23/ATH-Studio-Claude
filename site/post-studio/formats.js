@@ -109,8 +109,9 @@ async function formatsRender(){
       ${posts.length ? `<div class="bk-plan">${posts.map((p, i) => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">${(p.reel || p.frames) && !p.slides ? 'Reel' : p.reel ? 'Post + reel' : 'Post ' + (i + 1)}</span><div><b>${bkEsc(p.title)}</b><p class="meta">${bkEsc(p.what || '')}</p><p class="meta" style="color:${/NOT/.test(fmCheckLine(p)) ? '#9b1c1c' : '#1f6b3a'}">${bkEsc(fmCheckLine(p))}</p>${p.video ? `<p class="meta"><a href="${p.video}" download>Download the reel (MP4)</a></p>` : ''}</div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div>`
         : '<p class="meta">Being rebuilt to the new standard (v2).</p>'}${old.length ? `<details class="meta" style="margin-top:8px"><summary>Earlier drafts (v1, rejected, being rebuilt): ${old.length}</summary><div class="bk-plan">${old.map(p => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">v1</span><div><b>${bkEsc(p.title)}</b></div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div></details>` : ''}</section>`; }).join('')}
     ${FMTVIEW ? '<p class="meta bk-close"><button type="button" class="btn ghost" id="fmclose">Close the post</button></p>' : ''}
+    <section class="bk-detail" id="fmstories" style="margin-top:12px"></section>
     <section class="bk-detail" id="fmvoice" style="margin-top:12px"><h2 style="font-size:17px;margin:0 0 4px">The ATH voice</h2><p class="meta">Loading…</p></section>`;
-  fmVoice();
+  fmVoice(); { const sx = document.getElementById('fmstories'); if (sx && typeof stDrawer === 'function') stDrawer(sx); }
   el.querySelectorAll('[data-fmopen]').forEach(x => x.onclick = () => { FMTVIEW = {id: x.dataset.fmopen}; formatsRender(); render(); const o = document.getElementById('out'); if (o) o.scrollIntoView({behavior: 'smooth'}); });
   const c = el.querySelector('#fmclose'); if (c) c.onclick = () => { FMTVIEW = null; formatsRender(); render(); };
 }

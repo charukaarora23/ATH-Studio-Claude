@@ -94,9 +94,52 @@ function stBeats(S){
   });
 }
 
-(window.STORIES || []).forEach(S => fmtPost({
-  id: S.id, format: 'story', story: true, title: S.title, keyword: S.keyword || '',
+function stRegister(S){ fmtPost({
+  id: S.id, format: 'story', story: true, title: (S.draft ? 'DRAFT · ' : '') + S.title, keyword: S.keyword || '',
   what: `${S.audience ? 'For ' + S.audience.replace(/^For /i, '') + '. ' : ''}${S.emotion ? 'Emotion: ' + S.emotion + '.' : ''}`,
   cap: S.caption || '', pin: S.pin || '', question: ((S.slides || []).filter(x => /\?/.test(x.head || '')).pop() || {}).head || '', checks: S.checks && S.checks.length ? S.checks : undefined, proof: S.proof || undefined,
+  note: S.draft ? 'Drafted in the studio: check every fact against its source before posting' : '',
   slides: () => stSlides(S), reel: () => stBeats(S)
-}));
+}); }
+(window.STORIES || []).forEach(stRegister);
+
+/* ---------- New story + posted-story tracking (Formats drawer) ---------- */
+let STX = {drafts: {}, links: {}, results: {}, busy: false, msg: ''};
+async function stLoad(){
+  try { const j = await (await fetch('api/stories', {cache: 'no-store'})).json(); STX.drafts = j.drafts || {}; STX.links = j.links || {}; } catch {}
+  Object.values(STX.drafts).forEach(stRegister);
+  try { STX.results = (await (await fetch('api/stories?results=1', {cache: 'no-store'})).json()).results || {}; } catch {}
+  if (document.body.dataset.seg === 'formats') { formatsRender(); }
+}
+stLoad();
+const stN = v => v == null ? '–' : (typeof rvN === 'function' ? rvN(v) : String(v));
+function stResultLine(id){
+  const l = STX.links[id], r = STX.results[id]; if (!l) return '';
+  if (!r || r.waiting) return `<p class="meta">Posted: <a href="${bkEsc(l.url)}" target="_blank" rel="noopener">link</a> · numbers appear after the next Review sync (every 4 hours).</p>`;
+  const snap = r.d7 || r.h48 || r.now || {}, when = r.d7 ? '7 days' : r.h48 ? '48 hours' : 'so far';
+  const vs = r.median && snap.shares != null ? ` (${snap.shares >= r.median ? '▲' : '▼'} page median ${stN(r.median)})` : '';
+  return `<p class="meta">Posted · ${when}: reach <b>${stN(snap.reach)}</b> · shares <b>${stN(snap.shares)}</b>${vs} · saves <b>${stN(snap.saves)}</b> · comments <b>${stN(snap.comments)}</b> · <a href="${bkEsc(l.url)}" target="_blank" rel="noopener">post</a></p>`;
+}
+function stDrawer(el){
+  const all = FMT_POSTS.filter(p => p.format === 'story');
+  el.innerHTML = `<h2 style="font-size:17px;margin:0 0 4px">New story</h2>
+    <p class="meta">Type a famous artwork, artist or moment. The studio researches it on the web, writes the carousel and reel in the approved recipe, finds public-domain pictures, and adds it here as a DRAFT (about 1–2 minutes). Check the facts before posting.</p>
+    <div class="f"><input id="stTopic" placeholder="e.g. Why Van Gogh cut his ear" style="width:100%"></div>
+    <div class="f"><textarea id="stNotes" rows="2" placeholder="Optional notes: the angle you want, a fact to include, a picture you like" style="width:100%"></textarea></div>
+    <p><button type="button" class="btn" id="stGo" ${STX.busy ? 'disabled' : ''}>${STX.busy ? 'Writing… (1–2 min)' : 'Write the story'}</button> <span class="meta">${bkEsc(STX.msg)}</span></p>
+    <h2 style="font-size:17px;margin:14px 0 4px">Posted stories</h2>
+    <p class="meta">After posting, paste the Instagram link: the studio shows its numbers at 48 hours and 7 days against the page median.</p>
+    ${all.map(p => `<div class="bk-row" style="align-items:center"><div style="flex:1"><b>${bkEsc(p.title)}</b>
+      <div style="display:flex;gap:6px;margin-top:4px"><input data-stlink="${bkEsc(p.id)}" value="${bkEsc((STX.links[p.id] || {}).url || '')}" placeholder="Instagram link once posted" style="flex:1">
+      ${STX.drafts[p.id] ? `<button type="button" class="btn ghost" data-stdel="${bkEsc(p.id)}" title="Delete this draft">Delete</button>` : ''}</div>${stResultLine(p.id)}</div></div>`).join('')}`;
+  el.querySelector('#stGo').onclick = async () => { const topic = el.querySelector('#stTopic').value.trim(), notes = el.querySelector('#stNotes').value.trim(); if (!topic) { STX.msg = 'Give it a topic first.'; return stDrawer(el); }
+    STX.busy = true; STX.msg = ''; stDrawer(el);
+    try { const r = await fetch('api/stories', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({draft: {topic, notes}})}); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'failed');
+      STX.drafts[j.story.id] = j.story; stRegister(j.story); STX.msg = 'Done: open "DRAFT · ' + j.story.title + '" above.'; FMTVIEW = {id: j.story.id}; formatsRender(); render(); }
+    catch (e) { STX.msg = 'Could not write it: ' + (e.message || e); }
+    STX.busy = false; const box = document.getElementById('fmstories'); if (box) stDrawer(box); };
+  el.querySelectorAll('[data-stlink]').forEach(i => i.onchange = async () => { const r = await fetch('api/stories', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({link: {id: i.dataset.stlink, url: i.value.trim()}})}); const j = await r.json();
+    if (!r.ok) { alert(j.error || 'Could not save the link.'); return; } STX.links = j.links; status('Link saved. Numbers appear after the next Review sync.'); stDrawer(el); });
+  el.querySelectorAll('[data-stdel]').forEach(b => b.onclick = async () => { if (!confirm('Delete this draft?')) return; await fetch('api/stories', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({remove: b.dataset.stdel})});
+    delete STX.drafts[b.dataset.stdel]; const k = FMT_POSTS.findIndex(p => p.id === b.dataset.stdel); if (k >= 0) FMT_POSTS.splice(k, 1); if (FMTVIEW && FMTVIEW.id === b.dataset.stdel) FMTVIEW = null; formatsRender(); render(); });
+}
