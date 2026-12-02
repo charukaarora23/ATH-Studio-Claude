@@ -1188,6 +1188,17 @@ window.PD = {
 "title": "The Letter",
 "w": 965
 },
+"art/pd/pairs/cezanne-auvers-panoramic-view-14556-2000.jpg": {
+"artist": "Paul Cezanne",
+"date": "1873–75",
+"h": 2064,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/14556",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Auvers, Panoramic View",
+"w": 2600
+},
 "art/pd/pairs/cezanne-auvers-panoramic-view-14556.jpg": {
 "artist": "Paul Cezanne",
 "date": "1873–75",
@@ -1221,6 +1232,17 @@ window.PD = {
 "title": "Self-Portrait",
 "w": 1084
 },
+"art/pd/pairs/degas-douard-manet-seated-holding-his-hat-333813-2000.jpg": {
+"artist": "Edgar Degas",
+"date": "ca. 1868",
+"h": 1800,
+"license": "Public domain",
+"link": "https://www.metmuseum.org/art/collection/search/333813",
+"medium": "Graphite and black chalk",
+"museum": "The Metropolitan Museum of Art",
+"title": "Édouard Manet, Seated, Holding His Hat",
+"w": 1248
+},
 "art/pd/pairs/degas-douard-manet-seated-holding-his-hat-333813.jpg": {
 "artist": "Edgar Degas",
 "date": "ca. 1868",
@@ -1232,6 +1254,17 @@ window.PD = {
 "title": "Édouard Manet, Seated, Holding His Hat",
 "w": 971
 },
+"art/pd/pairs/degas-mary-cassatt-at-the-louvre-the-etruscan-gallery-80857-2000.jpg": {
+"artist": "Hilaire Germain Edgar Degas",
+"date": "1879–80",
+"h": 1686,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/80857",
+"medium": "Soft ground etching, drypoint, aquatint, and etching, with reddish-brown pastel, on ivory Japanese paper",
+"museum": "The Art Institute of Chicago",
+"title": "Mary Cassatt at the Louvre: The Etruscan Gallery",
+"w": 1292
+},
 "art/pd/pairs/degas-mary-cassatt-at-the-louvre-the-etruscan-gallery-80857.jpg": {
 "artist": "Hilaire Germain Edgar Degas",
 "date": "1879–80",
@@ -1242,6 +1275,17 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Mary Cassatt at the Louvre: The Etruscan Gallery",
 "w": 843
+},
+"art/pd/pairs/degas-mary-cassatt-at-the-louvre-the-paintings-gallery-111902-2000.jpg": {
+"artist": "Hilaire Germain Edgar Degas",
+"date": "1885",
+"h": 1686,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/111902",
+"medium": "Pastel, over etching, aquatint, drypoint, and crayon électrique on tan wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "Mary Cassatt at the Louvre: The Paintings Gallery",
+"w": 697
 },
 "art/pd/pairs/degas-mary-cassatt-at-the-louvre-the-paintings-gallery-111902.jpg": {
 "artist": "Hilaire Germain Edgar Degas",
@@ -1265,6 +1309,17 @@ window.PD = {
 "title": "Mary Cassatt at the Louvre: The Paintings Gallery",
 "w": 632
 },
+"art/pd/pairs/fantin-latour-douard-manet-87467-2000.jpg": {
+"artist": "Henri Fantin-Latour",
+"date": "1867",
+"h": 1686,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/87467",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Édouard Manet",
+"w": 1265
+},
 "art/pd/pairs/fantin-latour-douard-manet-87467.jpg": {
 "artist": "Henri Fantin-Latour",
 "date": "1867",
@@ -1286,6 +1341,17 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Portrait of Édouard Manet",
 "w": 843
+},
+"art/pd/pairs/fantin-latour-self-portrait-223042-2000.jpg": {
+"artist": "Henri Fantin-Latour",
+"date": "1857",
+"h": 1686,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/223042",
+"medium": "Black chalk, with charcoal and stumping, on blue laid paper, laid down on cream laid paper, perimeter mounted to gray board",
+"museum": "The Art Institute of Chicago",
+"title": "Self-Portrait",
+"w": 1429
 },
 "art/pd/pairs/fantin-latour-self-portrait-223042.jpg": {
 "artist": "Henri Fantin-Latour",
@@ -1309,6 +1375,17 @@ window.PD = {
 "title": "Still Life: Corner of a Table",
 "w": 1400
 },
+"art/pd/pairs/manet-berthe-morisot-337557-2000.jpg": {
+"artist": "Edouard Manet",
+"date": "1872",
+"h": 1800,
+"license": "Public domain",
+"link": "https://www.metmuseum.org/art/collection/search/337557",
+"medium": "Etching and drypoint; first state of three",
+"museum": "The Metropolitan Museum of Art",
+"title": "Berthe Morisot",
+"w": 1250
+},
 "art/pd/pairs/manet-berthe-morisot-337557.jpg": {
 "artist": "Edouard Manet",
 "date": "1872",
@@ -1319,6 +1396,17 @@ window.PD = {
 "museum": "The Metropolitan Museum of Art",
 "title": "Berthe Morisot",
 "w": 972
+},
+"art/pd/pairs/manet-berthe-morisot-in-black-46792-2000.jpg": {
+"artist": "Édouard Manet",
+"date": "1872–74",
+"h": 1686,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/46792",
+"medium": "Lithograph in black, with scraping, on off-white chine, laid down on ivory wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "Berthe Morisot in Black",
+"w": 1262
 },
 "art/pd/pairs/manet-berthe-morisot-in-black-46792.jpg": {
 "artist": "Édouard Manet",
@@ -1342,6 +1430,17 @@ window.PD = {
 "title": "Jesus Mocked by the Soldiers",
 "w": 1090
 },
+"art/pd/pairs/manet-portrait-of-berthe-morisot-with-a-fan-18667-2000.jpg": {
+"artist": "Édouard Manet",
+"date": "1874",
+"h": 1686,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/18667",
+"medium": "Watercolor over traces of graphite on cream wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "Portrait of Berthe Morisot with a Fan",
+"w": 1392
+},
 "art/pd/pairs/manet-portrait-of-berthe-morisot-with-a-fan-18667.jpg": {
 "artist": "Édouard Manet",
 "date": "1874",
@@ -1352,6 +1451,17 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Portrait of Berthe Morisot with a Fan",
 "w": 843
+},
+"art/pd/pairs/morisot-self-portrait-113714-2000.jpg": {
+"artist": "Berthe Morisot",
+"date": "c. 1885",
+"h": 1686,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/113714",
+"medium": "Pastel, with stumping, on gray laid paper with blue fibers",
+"museum": "The Art Institute of Chicago",
+"title": "Self-Portrait",
+"w": 1365
 },
 "art/pd/pairs/morisot-self-portrait-113714.jpg": {
 "artist": "Berthe Morisot",
@@ -1364,6 +1474,17 @@ window.PD = {
 "title": "Self-Portrait",
 "w": 843
 },
+"art/pd/pairs/morisot-woman-at-her-toilette-11723-2000.jpg": {
+"artist": "Berthe Morisot",
+"date": "1875–80",
+"h": 1852,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/11723",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Woman at Her Toilette",
+"w": 2473
+},
 "art/pd/pairs/morisot-woman-at-her-toilette-11723.jpg": {
 "artist": "Berthe Morisot",
 "date": "1875–80",
@@ -1374,6 +1495,17 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Woman at Her Toilette",
 "w": 1400
+},
+"art/pd/pairs/morisot-woman-in-a-garden-153798-2000.jpg": {
+"artist": "Berthe Morisot",
+"date": "1882–83",
+"h": 1686,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/153798",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Woman in a Garden",
+"w": 1260
 },
 "art/pd/pairs/morisot-woman-in-a-garden-153798.jpg": {
 "artist": "Berthe Morisot",
@@ -1396,6 +1528,17 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Camille Pissarro, A Self-Portrait",
 "w": 843
+},
+"art/pd/pairs/pissarro-portrait-of-paul-c-zanne-358711-2000.jpg": {
+"artist": "Camille Pissarro",
+"date": "1874",
+"h": 1800,
+"license": "Public domain",
+"link": "https://www.metmuseum.org/art/collection/search/358711",
+"medium": "Etching on laid paper; only state",
+"museum": "The Metropolitan Museum of Art",
+"title": "Portrait of Paul Cézanne",
+"w": 1379
 },
 "art/pd/pairs/pissarro-portrait-of-paul-c-zanne-358711.jpg": {
 "artist": "Camille Pissarro",
