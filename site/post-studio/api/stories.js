@@ -101,6 +101,9 @@ export default async function handler(req, res){
   res.setHeader('Cache-Control', 'no-store');
   try {
     const st = (await readJSON(PATH)) || {drafts: {}, links: {}}; st.drafts = st.drafts || {}; st.links = st.links || {};
+    // owner asked (Dec 2 2026) to remove the early test draft for good
+    const PURGE = ['story-new-van-gogh-s-ear-how-much-was-really-cut-off-kszl'];
+    if (PURGE.some(id => st.drafts[id])) { PURGE.forEach(id => { delete st.drafts[id]; delete st.links[id]; }); await writeJSON(PATH, st); }
     if (req.method === 'GET' && req.query.draft && process.env.OWNER_PIN && req.query.pin === process.env.OWNER_PIN) req.method = 'POSTTEST';
     if (req.method === 'GET') { if (req.query.results) return res.status(200).json({results: await results(st.links)}); return res.status(200).json(st); }
     if (req.method !== 'POST' && req.method !== 'POSTTEST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({error: 'method not allowed'}); }
