@@ -55,8 +55,8 @@ function fmPlate(w, slot, box, o = {}){
 }
 // a full-bleed picture (only for covers and reel beats); credit goes in the caption
 const fmBleed = (w, slot, pos = 'center') => { w = fmWork(w); const u = bkPic(slot, w.img); return `<div class="a img" data-slot="${slot}" data-nolabel style="inset:0;background-image:url(${u});background-size:cover;background-position:${pos}"></div>`; };
-// caption credit lines
-const fmCapCredit = list => list.map(fmWork).map(w => w.pd ? `${w.title}${w.date ? ' (' + w.date + ')' : ''} by ${w.artist}, ${w.museum}. Public domain.` : `${w.title} by ${w.artist}${w.handle ? ' ' + w.handle : ''}`).join('\n');
+// caption credit lines (no Instagram handles in captions: the owner's rule; tag the artists in the post instead)
+const fmCapCredit = list => list.map(fmWork).map(w => w.pd ? `${w.title}${w.date ? ' (' + w.date + ')' : ''} by ${w.artist}, ${w.museum}. Public domain.` : `${w.title} by ${w.artist}`).join('\n');
 
 // ---------- groups the dashboard renders ----------
 function formatsGroups(){
