@@ -82,7 +82,7 @@ function fmCheckLine(P){
 function fmReelBeat(o){
   const key = `rfm_${o.post}_${o.n}`, w = o.img ? fmWork(o.img) : null, u = w ? bkPic(key, w.img) : '', [x, y, bw, bh] = o.box || [60, 420, 960, 1100];
   const n = u ? fmFit(u, bw, bh) : null, iw = n ? n.w : bw, ih = n ? n.h : bh;
-  return {h: 1920, bg: o.bg || FC.white, photoKey: w ? key : undefined, dur: o.dur || 2.4, label: o.label,
+  return {h: 1920, bg: o.bg || FC.white, photoKey: w ? key : (o.vo != null ? key : undefined), dur: o.dur || 2.4, label: o.label, vo: o.vo,
     html: `${w ? `<div class="a img" data-slot="${key}" data-fit="contain" data-box="${x},${y},${bw},${bh}" style="left:${Math.round(x + (bw - iw) / 2)}px;top:${Math.round(y + (bh - ih) / 2)}px;width:${iw}px;height:${ih}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>` : ''}${o.html || ''}`};
 }
 // the small, quiet credit carried on every image (bottom of the frame or under the work)
@@ -103,9 +103,35 @@ async function formatsRender(){
       ${(f.refs || []).length ? `<p class="meta">From ${bkEsc(f.refs.map(r => r.handle).join(', '))}${f.refs[0].numbers ? ' · ' + bkEsc(f.refs[0].numbers) : ''}</p>` : ''}
       ${posts.length ? `<div class="bk-plan">${posts.map((p, i) => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">${(p.reel || p.frames) && !p.slides ? 'Reel' : p.reel ? 'Post + reel' : 'Post ' + (i + 1)}</span><div><b>${bkEsc(p.title)}</b><p class="meta">${bkEsc(p.what || '')}</p><p class="meta" style="color:${/NOT/.test(fmCheckLine(p)) ? '#9b1c1c' : '#1f6b3a'}">${bkEsc(fmCheckLine(p))}</p>${p.video ? `<p class="meta"><a href="${p.video}" download>Download the reel (MP4)</a></p>` : ''}</div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div>`
         : '<p class="meta">Being rebuilt to the new standard (v2).</p>'}${old.length ? `<details class="meta" style="margin-top:8px"><summary>Earlier drafts (v1, rejected, being rebuilt): ${old.length}</summary><div class="bk-plan">${old.map(p => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">v1</span><div><b>${bkEsc(p.title)}</b></div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div></details>` : ''}</section>`; }).join('')}
-    ${FMTVIEW ? '<p class="meta bk-close"><button type="button" class="btn ghost" id="fmclose">Close the post</button></p>' : ''}`;
+    ${FMTVIEW ? '<p class="meta bk-close"><button type="button" class="btn ghost" id="fmclose">Close the post</button></p>' : ''}
+    <section class="bk-detail" id="fmvoice" style="margin-top:12px"><h2 style="font-size:17px;margin:0 0 4px">The ATH voice</h2><p class="meta">Loading…</p></section>`;
+  fmVoice();
   el.querySelectorAll('[data-fmopen]').forEach(x => x.onclick = () => { FMTVIEW = {id: x.dataset.fmopen}; formatsRender(); render(); const o = document.getElementById('out'); if (o) o.scrollIntoView({behavior: 'smooth'}); });
   const c = el.querySelector('#fmclose'); if (c) c.onclick = () => { FMTVIEW = null; formatsRender(); render(); };
+}
+
+// ---------- the ATH signature voice (ElevenLabs): hear the shortlist, the owner picks one; every reel's voiceover uses it ----------
+let FMVOICE = null;
+async function fmVoice(list){
+  const el = document.getElementById('fmvoice'); if (!el) return;
+  if (!FMVOICE) { try { FMVOICE = await (await fetch('api/voice', {cache: 'no-store'})).json(); } catch { FMVOICE = {}; } }
+  const v = FMVOICE.voice, head = '<h2 style="font-size:17px;margin:0 0 4px">The ATH voice</h2>';
+  if (!FMVOICE.ok) { el.innerHTML = head + '<p class="meta">Not connected yet. Add your ElevenLabs API key in Vercel as <b>ELEVENLABS_API_KEY</b> (Production, Sensitive), then reload. Reels play with their voice lines once it is in.</p>'; return; }
+  el.innerHTML = head + `<p class="meta">${v ? `Signature voice: <b>${bkEsc(v.name)}</b>${v.preview_url ? ` <audio controls preload="none" src="${bkEsc(v.preview_url)}" style="height:28px;vertical-align:middle"></audio>` : ''}` : 'No signature voice chosen yet.'} Every reel beat has a <b>Voice</b> line under it; Preview speaks it, Make video records it, and the music dips under the voice.</p>
+    <p><button type="button" class="btn ghost" id="fmvlist">${list ? 'Hide the shortlist' : v ? 'Hear other voices' : 'Hear the shortlist'}</button></p><div id="fmvl"></div>`;
+  el.querySelector('#fmvlist').onclick = () => fmVoice(!list);
+  if (!list) return;
+  const box = el.querySelector('#fmvl'); box.innerHTML = '<p class="meta">Finding warm British narrators…</p>';
+  let j; try { j = await (await fetch('api/voice?shortlist=1', {cache: 'no-store'})).json(); } catch (e) { box.innerHTML = '<p class="meta">Could not load the voices.</p>'; return; }
+  if (j.error) { box.innerHTML = `<p class="meta">${bkEsc(j.error)}</p>`; return; }
+  box.innerHTML = `<p class="meta">Our three picks first (warm, calm, made for storytelling). Press play to hear each; the owner chooses.</p>` + j.voices.map((x, i) => `<div class="bk-row" style="align-items:center"><span class="bk-when">${x.pick ? 'Pick ' + (i + 1) : ''}</span><div><b>${bkEsc(x.name)}</b><p class="meta">${bkEsc(x.about || '')}${x.description ? ' · ' + bkEsc(x.description) : ''}</p>
+    ${x.preview_url ? `<audio controls preload="none" src="${bkEsc(x.preview_url)}" style="height:30px;width:100%"></audio>` : ''}</div><button type="button" class="btn${v && v.voice_id === x.voice_id ? '' : ' ghost'}" data-vpick="${i}">${v && v.voice_id === x.voice_id ? 'In use' : 'Use this voice'}</button></div>`).join('');
+  box.querySelectorAll('[data-vpick]').forEach(b => b.onclick = async () => { const x = j.voices[+b.dataset.vpick];
+    let pin = ''; try { pin = localStorage.getItem('athOwnerPin') || ''; } catch {} if (!pin) pin = prompt('Owner PIN to set the signature voice:') || ''; if (!pin) return;
+    b.disabled = true; b.textContent = 'Saving…';
+    const r = await fetch('api/voice', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pin, choose: x})}); const k = await r.json().catch(() => ({}));
+    if (!r.ok) { b.disabled = false; b.textContent = 'Use this voice'; alert(k.error || 'Could not save.'); return; }
+    try { localStorage.setItem('athOwnerPin', pin); } catch {} FMVOICE = null; status('Signature voice set: ' + x.name + '.'); fmVoice(false); });
 }
 
 // ---------- the shared end card (every format closes the same way: one sentence, one action) ----------
