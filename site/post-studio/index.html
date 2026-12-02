@@ -795,7 +795,7 @@ async function prepareReel(id, opt, progress, forRecord){
   if (useVoice && ac) { let made = 0;
     for (let i = 0; i < beats.length; i++) { if (!vos[i]) continue; progress && progress(`Voice ${++made}/${vos.filter(Boolean).length}…`);
       try { const r = await fetch('api/voice', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({say: vos[i], prev: vos[i - 1] || '', next: vos[i + 1] || ''})});
-        const j = await r.json(); if (!r.ok) { voiceNote = j.message || j.error || 'The voice is not available.'; break; }
+        const j = await r.json(); if (!r.ok) { const m = String(j.message || j.error || ''); voiceNote = /paid_plan|Free users/i.test(m) ? 'This voice needs a paid ElevenLabs plan. Upgrade ElevenLabs, or choose a voice marked "works on the free plan" (Formats → The ATH voice).' : (m || 'The voice is not available.'); break; }
         const buf = await ac.decodeAudioData(await (await fetch(j.url)).arrayBuffer());
         // the beat lasts as long as its line: a breath before, a pause after (never faster than the voice)
         beats[i].voice = buf; beats[i].dur = Math.max(beats[i].dur, +(VO_LEAD + buf.duration + VO_TAIL).toFixed(2)); }
@@ -870,6 +870,7 @@ async function previewReel(id, btn){
   const opt = (state.rlopt || {})[id] || {}; const old = btn.textContent; btn.disabled = true; let prep;
   try { prep = await prepareReel(id, opt, m => btn.textContent = m, false); } catch (e) { status(e.message || String(e)); btn.disabled = false; btn.textContent = old; return; }
   btn.disabled = false; btn.textContent = old;
+  if (prep.voiceNote) alert('The reel will play without the voice.\n\n' + prep.voiceNote);
   const m = document.createElement('div'); m.className = 'rmodal'; m.innerHTML = `<div class="rbox"><canvas width="1080" height="1920" class="rcv"></canvas>
     <div class="rbar"><div class="rprog"><span></span></div><span class="rtime">0.0 / ${prep.total.toFixed(1)} s</span></div>
     <div class="rbtns"><button type="button" class="btn" data-a="play">Replay</button><button type="button" class="btn ghost" data-a="close">Close</button></div>

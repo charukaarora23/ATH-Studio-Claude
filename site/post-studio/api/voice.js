@@ -35,14 +35,16 @@ async function shortlist(){
   }
   // 2) voices already in the account (premade British women such as Alice and Lily)
   try { const j = await (await el('/voices')).json();
-    (j.voices || []).filter(v => /british/i.test((v.labels || {}).accent || '') && /female/i.test((v.labels || {}).gender || ''))
+    (j.voices || []).filter(v => /british|english|uk/i.test((v.labels || {}).accent || '') && /female|woman/i.test((v.labels || {}).gender || ''))
       .forEach(v => add({voice_id: v.voice_id, name: v.name, preview_url: v.preview_url, about: [(v.labels || {}).age, (v.labels || {}).description, (v.labels || {}).use_case].filter(Boolean).join(' · ').replace(/_/g, ' '),
         description: (v.description || '').slice(0, 220), used: 0, library: 'account'})); } catch {}
   // warm + storytelling first; then the most used
   const txt = v => v.about + ' ' + v.description + ' ' + v.name;
   const score = v => (/warm|soft|calm|gentle|soothing|velvet|storytell|narrat/i.test(txt(v)) ? 1e13 : 0) - (/enthusias|upbeat|energetic|casual|children|bright|corporate|customer/i.test(txt(v)) ? 2e13 : 0) + (v.used || 0);
   out.sort((a, b) => score(b) - score(a));
-  return out.slice(0, 12).map((v, i) => ({...v, pick: i < 3}));
+  // voices already in the account work on every plan (library voices need a paid ElevenLabs plan): list them first
+  const mine = out.filter(v => v.library === 'account'), lib = out.filter(v => v.library !== 'account');
+  return [...mine.map(v => ({...v, about: (v.about ? v.about + ' · ' : '') + 'works on the free plan'})), ...lib.slice(0, 12).map((v, i) => ({...v, pick: i < 3}))];
 }
 
 export default async function handler(req, res){
@@ -86,6 +88,7 @@ export default async function handler(req, res){
         body: JSON.stringify({text, model_id: MODEL, previous_text: prev || undefined, next_text: next || undefined,
           voice_settings: {stability: st.stability, similarity_boost: st.similarity, style: st.style, use_speaker_boost: true, speed: st.speed}})});
       const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length < 500) return res.status(502).json({error: 'empty audio', message: 'ElevenLabs sent back no sound.'});
       const saved = await put(path, buf, {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'audio/mpeg', cacheControlMaxAge: 31536000});
       return res.status(200).json({url: saved.url, cached: false});
     }
