@@ -231,7 +231,7 @@ export default async function handler(req, res){
     // owner-only GET form of the actions (lets the owner or Claude run a review or the day-one rules from a link)
     const viaGet = req.method === 'GET' && q.run && ownerOk(q.pin);
     if (req.method !== 'POST' && !viaGet) return res.status(405).json({error: 'method not allowed'});
-    const b = viaGet ? {action: q.run, page: q.page, id: q.id, full: !!q.full, pin: q.pin} : await body(req);
+    const b = viaGet ? {action: q.run, page: q.page, id: q.id, full: !!q.full, pin: q.pin, ...(q.status ? {status: q.status} : {}), ...(q.text ? {text: q.text} : {}), ...(q.on ? {on: q.on === 'true'} : {}), ...(q.remove ? {remove: true} : {})} : await body(req);
     if (b.action === 'owner') return res.status(200).json({ok: ownerOk(b.pin)});
     if (b.action === 'pages') { const pg = await loadPages(); await writeJSON(P.pages, pg); return res.status(200).json(pg); }
     if (b.action === 'sync') { const p = await pageOf(b.page); const d = await syncPage(p, !!b.full);

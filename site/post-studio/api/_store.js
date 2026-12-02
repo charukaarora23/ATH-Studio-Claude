@@ -11,16 +11,27 @@ export function blobUrl(path){
   return id ? `https://${id}.public.blob.vercel-storage.com/${path}` : '';
 }
 
+// The public copy can be up to a minute old (CDN cache). A function that saved a file keeps its own copy (stamped _w),
+// and a read returns whichever is newer, so two quick edits in a row (e.g. approving two rules) never undo each other.
+// (Dec 2 2026 bug: approved rules / plan ideas "kept coming back" because the second save started from a stale copy.)
+const MEM = new Map();
+const clone = d => d == null ? d : JSON.parse(JSON.stringify(d));
 // fresh=true skips the CDN copy so a save made a moment ago on another function is seen
 export async function readJSON(path, {fresh = true} = {}){
   const u = blobUrl(path); if (!u) throw new Error('Blob storage is not connected (BLOB_READ_WRITE_TOKEN missing).');
   const r = await fetch(fresh ? u + '?v=' + Date.now() : u, {cache: 'no-store'});
-  if (r.status === 404) return null;
-  if (!r.ok) throw new Error(`Saved data could not be read (storage answered ${r.status}). If Vercel Blob is over its plan limit, the store is paused.`);
-  return r.json();
+  let data = null;
+  if (r.status !== 404) {
+    if (!r.ok) throw new Error(`Saved data could not be read (storage answered ${r.status}). If Vercel Blob is over its plan limit, the store is paused.`);
+    data = await r.json();
+  }
+  const m = MEM.get(path);
+  if (m && (!data || typeof data !== 'object' || (data._w || 0) < m._w)) return clone(m.data);
+  return data;
 }
 
 export async function writeJSON(path, data){
+  if (data && typeof data === 'object' && !Array.isArray(data)) { data._w = Date.now(); MEM.set(path, {_w: data._w, data: clone(data)}); }
   const saved = await put(path, JSON.stringify(data), {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/json', cacheControlMaxAge: 60});
   if (saved && saved.url && saved.url !== blobUrl(path)) BASE = saved.url.slice(0, saved.url.length - path.length);
   return saved;
