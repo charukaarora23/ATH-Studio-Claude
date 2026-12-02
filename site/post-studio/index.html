@@ -838,7 +838,7 @@ function drawSub(ctx, b, lt){
   ctx.restore();
 }
 function playReel(prep, cv, opt, onProgress, stopFlag){
-  const W = 1080, H = 1920, ctx = cv.getContext('2d'), beats = prep.beats, total = prep.total, XF = .35;
+  const W = 1080, H = 1920, ctx = cv.getContext('2d'), beats = prep.beats, total = prep.total, XF = .35; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
   const cover = (src, sw, sh, z, fxp, fyp, dx) => { const sc = Math.max(W / sw, H / sh) * z; const iw = sw * sc, ih = sh * sc; ctx.drawImage(src, (W - iw) * (fxp / 100) + dx, (H - ih) * (fyp / 100), iw, ih); };
   const draw = (b, lt, i, alpha) => { ctx.globalAlpha = alpha; const p = Math.min(1, lt / b.dur);
@@ -881,26 +881,35 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
       if (opt.bar) { ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(48, 150, W - 96, 6); ctx.fillStyle = '#ffffff'; ctx.fillRect(48, 150, (W - 96) * (t / total), 6); }
       onProgress && onProgress(t / total, t); requestAnimationFrame(tick); }; tick(); });
 }
+let recModal = null;
 async function makeReel(id, btn){
   if (!window.html2canvas || !window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { alert('This browser cannot make videos. Use Chrome on a computer.'); return; }
   const opt = (state.rlopt || {})[id] || {}; btn.disabled = true; const old = btn.textContent; let prep = null;
   try {
     prep = await prepareReel(id, opt, m => btn.textContent = m, true);
-    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
-    const vtrack = cv.captureStream(30).getVideoTracks(); const stream = new MediaStream(prep.dest ? vtrack.concat(prep.dest.stream.getAudioTracks()) : vtrack);
+    // the recording plays on screen (a hidden or background tab stops the browser drawing, which froze the picture)
+    const m = document.createElement('div'); m.className = 'rmodal'; m.innerHTML = `<div class="rbox"><canvas width="1080" height="1920" class="rcv"></canvas>
+      <div class="rbar"><div class="rprog"><span></span></div><span class="rtime">Recording…</span></div>
+      <p class="hint" style="margin:6px 0 0">Keep this tab open and in front until it finishes (about ${Math.ceil(prep.total)} s). The MP4 then saves to your Downloads.</p></div>`;
+    document.body.appendChild(m); recModal = m; const cv = m.querySelector('canvas');
+    const cs = cv.captureStream(0), vtrack = cs.getVideoTracks(), push = () => { try { vtrack[0].requestFrame && vtrack[0].requestFrame(); } catch {} }; const stream = new MediaStream(prep.dest ? vtrack.concat(prep.dest.stream.getAudioTracks()) : vtrack);
     const types = prep.dest ? ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1.640028,opus', 'video/mp4;codecs=avc1,opus', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'] : ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
     const mime = types.find(t => MediaRecorder.isTypeSupported(t)) || '';
     const rec = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: 10e6} : {}); const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
     const done = new Promise(r => rec.onstop = r); rec.start(200);
-    await playReel(prep, cv, opt, p => btn.textContent = `Recording ${Math.round(p * 100)}%`);
+    const flag = {stop: false}, onHide = () => { if (document.hidden) flag.stop = flag.hidden = true; }; document.addEventListener('visibilitychange', onHide);
+    const tickPush = setInterval(push, 1000 / 30);
+    await playReel(prep, cv, opt, (p, t) => { push(); btn.textContent = `Recording ${Math.round(p * 100)}%`; const sp = m.querySelector('.rprog span'); if (sp) sp.style.width = (p * 100) + '%'; const rt = m.querySelector('.rtime'); if (rt) rt.textContent = t.toFixed(1) + ' / ' + prep.total.toFixed(1) + ' s'; }, flag);
+    clearInterval(tickPush); document.removeEventListener('visibilitychange', onHide);
     rec.stop(); await done;
+    if (flag.hidden) throw new Error('the studio tab went to the background, so the picture stopped. Press Download video again and keep the tab in front until it finishes.');
     const ext = (rec.mimeType || mime).includes('mp4') ? 'mp4' : 'webm'; const blob = new Blob(chunks, {type: ext === 'mp4' ? 'video/mp4' : 'video/webm'});
     await offer(`${REELS.some(r => r.id === id) ? (state.name || 'call').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' : 'ath-reel-'}${id.toLowerCase()}.${ext}`, blob);
     if (ext !== 'mp4') status('Saved as WebM. Instagram needs MP4: use a newer Chrome to save MP4 directly, or convert it.');
     else if (prep.dest && !/mp4a/.test(mime)) status('Saved as MP4 with Opus sound. If Instagram rejects it, turn Clip sound off and add the sound in Instagram, or use Chrome on Mac or Windows.');
     else status(prep.voiceNote ? 'Video saved without the voice: ' + prep.voiceNote : 'Video saved. Ready for Instagram.');
   } catch (e) { console.error(e); status('Video failed: ' + (e && e.message || e)); }
-  finally { if (prep && prep.ac) prep.ac.close(); btn.disabled = false; btn.textContent = old; }
+  finally { if (recModal) { recModal.remove(); recModal = null; } if (prep && prep.ac) prep.ac.close(); btn.disabled = false; btn.textContent = old; }
 }
 // ---------- preview the whole reel with sound ----------
 async function previewReel(id, btn){

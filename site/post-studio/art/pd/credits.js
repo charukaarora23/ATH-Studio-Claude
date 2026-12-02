@@ -279,34 +279,37 @@ window.PD = {
 "artist": "Unknown photographer (Biofix photo booth)",
 "commons_licence": "Public domain",
 "date": "1914",
-"h": 562,
+"h": 1686,
 "license": "Public domain",
 "link": "https://commons.wikimedia.org/wiki/File:Guillaume_Apollinaire_1914.jpg",
 "museum": "Wikimedia Commons",
+"note": "Enlarged from the small public-domain original (Lanczos) for full-screen use.",
 "title": "Guillaume Apollinaire",
-"w": 401
+"w": 1203
 },
 "art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg": {
 "artist": "Louis Béroud",
 "commons_licence": "Public domain",
 "date": "1911",
-"h": 636,
+"h": 1192,
 "license": "Public domain",
 "link": "https://commons.wikimedia.org/wiki/File:Louis_Beroud_-_Mona_Lisa_au_Louvre_1911.jpg",
 "museum": "Wikimedia Commons",
+"note": "Enlarged from the small public-domain original (Lanczos) for full-screen use.",
 "title": "Mona Lisa au Louvre",
-"w": 800
+"w": 1500
 },
 "art/pd/monalisa/empty-wall-1911.jpg": {
 "artist": "Unknown photographer",
 "commons_licence": "Public domain",
 "date": "1911",
-"h": 887,
+"h": 2079,
 "license": "Public domain",
 "link": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg",
 "museum": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+"note": "Enlarged from the small public-domain original (Lanczos) for full-screen use.",
 "title": "The empty wall in the Salon Carré after the theft",
-"w": 640
+"w": 1500
 },
 "art/pd/monalisa/mona-lisa.jpg": {
 "artist": "Leonardo da Vinci",
@@ -322,12 +325,13 @@ window.PD = {
 "artist": "Paris police (unknown photographer)",
 "commons_licence": "Public domain",
 "date": "1909",
-"h": 875,
+"h": 1645,
 "license": "Public domain",
 "link": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg",
 "museum": "Wikimedia Commons",
+"note": "Enlarged from the small public-domain original (Lanczos) for full-screen use.",
 "title": "Police photograph of Vincenzo Peruggia",
-"w": 798
+"w": 1500
 },
 "art/pd/monalisa/petit-parisien-1913-12-13.jpg": {
 "artist": "Le Petit Parisien",
@@ -343,12 +347,13 @@ window.PD = {
 "artist": "Unknown photographer",
 "commons_licence": "Public domain",
 "date": "1908",
-"h": 619,
+"h": 1857,
 "license": "Public domain",
 "link": "https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908.jpg",
 "museum": "RMN-Grand Palais (via Wikimedia Commons)",
+"note": "Enlarged from the small public-domain original (Lanczos) for full-screen use.",
 "title": "Pablo Picasso",
-"w": 446
+"w": 1338
 },
 "art/pd/monalisa/uffizi-1913.jpg": {
 "artist": "Unknown photographer",

@@ -23,8 +23,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 640,
-     "h": 887
+     "w": 1500,
+     "h": 2079
     }
    },
    {
@@ -41,8 +41,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 800,
-     "h": 636
+     "w": 1500,
+     "h": 1192
     }
    },
    {
@@ -66,8 +66,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 401,
-     "h": 562
+     "w": 1203,
+     "h": 1686
     }
    },
    {
@@ -84,8 +84,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 446,
-     "h": 619
+     "w": 1338,
+     "h": 1857
     }
    },
    {
@@ -108,8 +108,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 798,
-     "h": 875
+     "w": 1500,
+     "h": 1645
     }
    },
    {
@@ -196,8 +196,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 640,
-     "h": 887
+     "w": 1500,
+     "h": 2079
     }
    },
    {
@@ -221,8 +221,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 800,
-     "h": 636
+     "w": 1500,
+     "h": 1192
     }
    },
    {
@@ -238,8 +238,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 640,
-     "h": 887
+     "w": 1500,
+     "h": 2079
     }
    },
    {
@@ -255,8 +255,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 401,
-     "h": 562
+     "w": 1203,
+     "h": 1686
     }
    },
    {
@@ -272,8 +272,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 446,
-     "h": 619
+     "w": 1338,
+     "h": 1857
     }
    },
    {
@@ -296,8 +296,8 @@ window.STORIES = [
      "museum": "",
      "licence": "Public domain",
      "page": "",
-     "w": 798,
-     "h": 875
+     "w": 1500,
+     "h": 1645
     }
    },
    {
