@@ -150,12 +150,12 @@ async function gPlan(reload){
   gWireClose(el, () => gPlan());
   const f = $('gsForm'); if (f) f.onsubmit = async e => { e.preventDefault(); const v = k => f.elements[k].value; await gPlanAct({action: 'slot', id: GR.open, patch: {day: v('day'), time: v('time'), page: v('page'), topic: v('topic'), hook: v('hook'), outline: v('outline'), cta: v('cta'), keyword: v('keyword').toUpperCase(), images: v('images'), note: v('note')}}); gSay('Saved.'); };
 }
-async function gPlanAct(body){ try { GR.plan.plan = await gApi('/api/growth', {part: 'plan', week: GR.week, ...body}); } catch (e) { alert(e.message); } gPlan(); }
+async function gPlanAct(body){ try { GR.plan.plan = await gApi('/api/growth', {part: 'plan', week: GR.week, base: GR.plan.plan, ...body}); } catch (e) { alert(e.message); } gPlan(); }
 async function gSlotAct(id, act){
   const s = GR.plan.plan.posts.find(x => x.id === id);
   if (act === 'approve') return gPlanAct({action: 'slot', id, pin: rvPin(), patch: {status: 'approved'}});
   if (act === 'redo') { const note = prompt('What should change? (leave empty for a different idea in the same slot)', ''); if (note === null) return; GR.busy = 'redo'; gSay('Rewriting this idea…');
-    try { GR.plan.plan = await gApi('/api/growth', {part: 'plan', action: 'redo', week: GR.week, id, note}); gSay('New idea ready.'); } catch (e) { alert(e.message); gSay(''); } GR.busy = ''; return gPlan(); }
+    try { GR.plan.plan = await gApi('/api/growth', {part: 'plan', action: 'redo', week: GR.week, id, note, base: GR.plan.plan}); gSay('New idea ready.'); } catch (e) { alert(e.message); gSay(''); } GR.busy = ''; return gPlan(); }
   if (act === 'make') { const brief = gBriefText(s); try { await navigator.clipboard.writeText(brief); } catch {} const seg = G_TAB_SEG[s.tab];
     if (s.status === 'approved') await gPlanAct({action: 'slot', id, patch: {status: 'made'}});
     if (seg) { alert(`The brief is copied. Opening ${s.tab}: make the post there, then mark it posted here.`); setSeg(seg); } else alert('The brief is copied. This is a new format: send it to Claude to build the template (the format library has the details).'); return; }

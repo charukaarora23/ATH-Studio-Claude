@@ -174,17 +174,19 @@ async function propose(week, brief){
   out.posts.forEach((s, i) => { s.id = 's' + Date.now().toString(36) + i; s.status = 'proposed'; s.date = dayOf(week, DAYS.indexOf(s.day)); });
   out.posts.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)); clashes(out, ctx.kws);
   const all = await read(F.plans, {weeks: {}}); const prev = all.weeks[week];
-  all.weeks[week] = {...out, week, brief: brief || '', status: 'proposed', at: new Date().toISOString(), history: prev ? [...(prev.history || []), {at: prev.at, posts: prev.posts.length}].slice(-5) : []};
+  all.weeks[week] = {...out, week, wv: Date.now(), brief: brief || '', status: 'proposed', at: new Date().toISOString(), history: prev ? [...(prev.history || []), {at: prev.at, posts: prev.posts.length}].slice(-5) : []};
   await writeJSON(F.plans, all); await backupDaily(F.plans, all); return all.weeks[week];
 }
-async function redo(week, id, note){
-  const all = await read(F.plans, {weeks: {}}); const w = all.weeks[week]; if (!w) throw new Error('No plan for that week.');
+// the browser sends back the newest copy of the week it holds (b.base, stamped wv); it wins over an older cached read
+function weekBase(all, week, base){ const cur = all.weeks[week]; if (base && base.posts && (base.wv || 0) > ((cur && cur.wv) || 0)) all.weeks[week] = base; }
+async function redo(week, id, note, base){
+  const all = await read(F.plans, {weeks: {}}); weekBase(all, week, base); const w = all.weeks[week]; if (!w) throw new Error('No plan for that week.');
   const i = w.posts.findIndex(s => s.id === id); if (i < 0) throw new Error('Post idea not found.');
   const ctx = await context(week);
   const others = w.posts.filter(s => s.id !== id).map(s => `- ${s.day} ${s.time} @${s.page} ${s.format}: ${s.topic}`).join('\n');
   const one = await ask(SYS_PLAN, `${ctx.text}\n\nTHE REST OF THIS WEEK'S PLAN (keep the balance):\n${others}\n\nREPLACE THIS POST IDEA:\n${JSON.stringify(w.posts[i])}\n${note ? 'The team says: ' + note : 'Give a better or different idea for the same slot.'}`, {type: 'object', additionalProperties: false, required: ['post'], properties: {post: slotSchema}}, 5000);
   const s = {...one.post, id, status: 'proposed', date: dayOf(week, DAYS.indexOf(one.post.day)), redone: (w.posts[i].redone || 0) + 1};
-  w.posts[i] = s; clashes(w, ctx.kws); await writeJSON(F.plans, all); return w;
+  w.posts[i] = s; clashes(w, ctx.kws); w.wv = Date.now(); await writeJSON(F.plans, all); return w;
 }
 
 // ---------------- handler ----------------
@@ -219,8 +221,8 @@ export default async function handler(req, res){
     if (b.part === 'plan') {
       const week = monday(b.week);
       if (b.action === 'propose') return res.status(200).json(await propose(week, String(b.brief || '').slice(0, 3000)));
-      if (b.action === 'redo') return res.status(200).json(await redo(week, b.id, String(b.note || '').slice(0, 800)));
-      const all = await read(F.plans, {weeks: {}}); const w = all.weeks[week]; if (!w) return res.status(404).json({error: 'No plan for that week yet.'});
+      if (b.action === 'redo') return res.status(200).json(await redo(week, b.id, String(b.note || '').slice(0, 800), b.base));
+      const all = await read(F.plans, {weeks: {}}); weekBase(all, week, b.base); const w = all.weeks[week]; if (!w) return res.status(404).json({error: 'No plan for that week yet.'}); w.wv = Date.now();
       if (b.action === 'slot') { const s = w.posts.find(x => x.id === b.id); if (!s) return res.status(404).json({error: 'not found'});
         const allow = ['day', 'time', 'page', 'topic', 'hook', 'cta', 'keyword', 'format', 'tab', 'images', 'note', 'outline']; const p = b.patch || {};
         for (const k of allow) if (k in p) s[k] = k === 'outline' ? (Array.isArray(p[k]) ? p[k] : String(p[k]).split('\n')).filter(Boolean) : String(p[k]).slice(0, 2000);

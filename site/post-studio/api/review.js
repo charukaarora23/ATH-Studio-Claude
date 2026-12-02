@@ -178,10 +178,10 @@ Caption:\n${p.caption.slice(0, 2200)}`;
   return {review: all[id], tags: n.tags};
 }
 
-async function propose(page){
+async function propose(page, base){
   const data = await read(P.posts(page.id), {posts: []}); if (!(data.posts || []).length) throw new Error('Sync the page first.');
   const posts = data.posts.filter(p => Date.now() - new Date(p.ts).getTime() >= 2 * DAY).slice(0, 160);
-  const rules = await read(P.rules, {rules: []}); const notes = await read(P.notes(page.id), {});
+  const rules = withBase(await read(P.rules, {rules: []}), base); const notes = await read(P.notes(page.id), {});
   const teamNotes = Object.entries(notes).flatMap(([id, n]) => (n.notes || []).map(x => `${id}: ${x.text}`)).slice(-40);
   const text = `Page @${page.username} (${page.followers || '?'} followers). ${posts.length} posts, newest first.
 Medians: ${JSON.stringify(medians(posts))}
@@ -196,10 +196,12 @@ ${(rules.rules || []).length ? '\nRules already in the playbook or already decid
   const reps = await read(P.reports, {reports: []});
   reps.reports = [{id: 'w' + Date.now().toString(36), page: page.username, kind: 'review', at: stamp, posts: posts.length, summary: out.summary, worked: out.worked, didnt: out.didnt, next_week: out.next_week}, ...(reps.reports || [])].slice(0, 60);
   await writeJSON(P.reports, reps);
-  return {rules: rules.rules, report: reps.reports[0]};
+  return {rules: rules.rules, rulesW: rules._w, report: reps.reports[0]};
 }
 
 // ---------- handler ----------
+// the browser sends back the newest rules it holds; a newer copy there wins over a cached server read
+const withBase = (r, b) => (b && b.base && Array.isArray(b.base.rules) && (b.base._w || 0) > (r._w || 0)) ? {...r, rules: b.base.rules, _w: b.base._w} : r;
 const ownerOk = pin => !!process.env.OWNER_PIN && String(pin || '').trim() === String(process.env.OWNER_PIN).trim();
 async function body(req){ if (req.body && typeof req.body === 'object') return req.body; let s = ''; for await (const c of req) s += c; try { return JSON.parse(s || '{}'); } catch { return {}; } }
 async function pageOf(id){ const pg = await read(P.pages, {pages: []}); let p = (pg.pages || []).find(x => x.id === id);
@@ -226,7 +228,7 @@ export default async function handler(req, res){
       let pages = await read(P.pages, null);
       if (!pages) { pages = await loadPages(); await writeJSON(P.pages, pages); }
       const [rules, reports, ga] = await Promise.all([read(P.rules, {rules: []}), read(P.reports, {reports: []}), read(P.ga, null)]);
-      return res.status(200).json({pages: pages.pages, pagesAt: pages.at, rules: rules.rules || [], reports: reports.reports || [], ga, owner: !!process.env.OWNER_PIN, ai: !!process.env.ANTHROPIC_API_KEY});
+      return res.status(200).json({pages: pages.pages, pagesAt: pages.at, rules: rules.rules || [], rulesW: rules._w || 0, reports: reports.reports || [], ga, owner: !!process.env.OWNER_PIN, ai: !!process.env.ANTHROPIC_API_KEY});
     }
     // owner-only GET form of the actions (lets the owner or Claude run a review or the day-one rules from a link)
     const viaGet = req.method === 'GET' && q.run && ownerOk(q.pin);
@@ -248,22 +250,22 @@ export default async function handler(req, res){
       await writeJSON(P.notes(b.page), notes); await backupDaily(P.notes(b.page), notes); return res.status(200).json({ok: true, item: n});
     }
     if (b.action === 'review') { const p = await pageOf(b.page); return res.status(200).json(await reviewPost(p, b.id)); }
-    if (b.action === 'propose') { const p = await pageOf(b.page); return res.status(200).json(await propose(p)); }
+    if (b.action === 'propose') { const p = await pageOf(b.page); return res.status(200).json(await propose(p, b)); }
     if (b.action === 'rule') {
       if (!ownerOk(b.pin)) return res.status(403).json({error: 'Only the owner can change playbook rules.'});
-      const r = await read(P.rules, {rules: []}); const x = (r.rules || []).find(y => y.id === b.id); if (!x) return res.status(404).json({error: 'rule not found'});
+      const r = withBase(await read(P.rules, {rules: []}), b); const x = (r.rules || []).find(y => y.id === b.id); if (!x) return res.status(404).json({error: 'rule not found'});
       if (b.status && ['approved', 'rejected', 'proposed'].includes(b.status)) { x.status = b.status; if (b.status === 'approved') { x.approved = new Date().toISOString(); x.on = true; } }
       if (typeof b.text === 'string' && b.text.trim()) x.rule = b.text.trim().slice(0, 400);
       if (typeof b.scope === 'string' && b.scope.trim()) x.scope = b.scope.trim().slice(0, 120);
       if (typeof b.on === 'boolean') x.on = b.on;
       if (b.remove) r.rules = r.rules.filter(y => y.id !== b.id);
-      await writeJSON(P.rules, r); await backupDaily(P.rules, r); return res.status(200).json({ok: true, rules: r.rules});
+      await writeJSON(P.rules, r); await backupDaily(P.rules, r); return res.status(200).json({ok: true, rules: r.rules, rulesW: r._w});
     }
     if (b.action === 'addrule') {
       if (!ownerOk(b.pin)) return res.status(403).json({error: 'Only the owner can add playbook rules.'});
       const t = String(b.text || '').trim(); if (!t) return res.status(400).json({error: 'empty rule'});
-      const r = await read(P.rules, {rules: []}); r.rules = [...(r.rules || []), {id: 'r' + Date.now().toString(36), rule: t.slice(0, 400), scope: String(b.scope || 'All posts').slice(0, 120), why: String(b.why || 'Added by the owner.').slice(0, 400), evidence: [], confidence: 'high', page: '', status: 'approved', on: true, proposed: new Date().toISOString(), approved: new Date().toISOString()}];
-      await writeJSON(P.rules, r); return res.status(200).json({ok: true, rules: r.rules});
+      const r = withBase(await read(P.rules, {rules: []}), b); r.rules = [...(r.rules || []), {id: 'r' + Date.now().toString(36), rule: t.slice(0, 400), scope: String(b.scope || 'All posts').slice(0, 120), why: String(b.why || 'Added by the owner.').slice(0, 400), evidence: [], confidence: 'high', page: '', status: 'approved', on: true, proposed: new Date().toISOString(), approved: new Date().toISOString()}];
+      await writeJSON(P.rules, r); return res.status(200).json({ok: true, rules: r.rules, rulesW: r._w});
     }
     return res.status(400).json({error: 'unknown action'});
   } catch (e) { return res.status(500).json({error: String(e.message || e)}); }

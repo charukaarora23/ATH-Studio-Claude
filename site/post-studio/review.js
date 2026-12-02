@@ -35,7 +35,7 @@ function rvBadge(r){ if (r == null) return ''; const t = r >= 1.15 ? 'up' : r <=
 async function reviewRender(){
   const el = $('review'); if (!el) return;
   if (!RV.loaded) { el.innerHTML = `<div class="rv-wrap"><p class="rv-muted">Loading the Review…</p></div>`;
-    try { const j = await rvGet(''); Object.assign(RV, {pages: j.pages || [], rules: j.rules || [], reports: j.reports || [], ga: j.ga, ai: j.ai, ownerSet: j.owner, loaded: true});
+    try { const j = await rvGet(''); Object.assign(RV, {pages: j.pages || [], rules: j.rules || [], rulesW: j.rulesW || 0, reports: j.reports || [], ga: j.ga, ai: j.ai, ownerSet: j.owner, loaded: true});
       let pg = ''; try { pg = localStorage.getItem('athReviewPage') || ''; } catch {} RV.page = RV.pages.some(p => p.id === pg) ? pg : (RV.pages[0] || {}).id || '';
       if (RV.page) await rvLoadPage();
     } catch (e) { el.innerHTML = `<div class="rv-wrap"><p class="rv-err">The Review could not load: ${rvEsc(e.message)}</p></div>`; return; } }
@@ -188,14 +188,14 @@ function rvWire(){
     try { const j = await rvApi({action: 'note', page: RV.page, id: RV.open, by: who || 'Team', text}); RV.data.notes[RV.open] = j.item; rvDraw(); rvSay('Note saved for the team.'); } catch (e) { alert(e.message); } };
   el.querySelectorAll('[data-tag]').forEach(s => s.onchange = async () => { try { const j = await rvApi({action: 'tags', page: RV.page, id: RV.open, tags: {[s.dataset.tag]: s.value}}); RV.data.notes[RV.open] = j.item; rvSay('Saved.'); } catch (e) { alert(e.message); } });
   const pr = $('rvPropose'); if (pr) pr.onclick = async () => { RV.busy = 'propose'; rvDraw(); rvSay('Claude is reading the last 3 months of posts…');
-    try { const j = await rvApi({action: 'propose', page: RV.page}); RV.rules = j.rules; RV.reports = [j.report, ...RV.reports]; rvSay('Done: new rules are waiting in the playbook, and the report is under Reports.'); }
+    try { const j = await rvApi({action: 'propose', page: RV.page, base: {_w: RV.rulesW, rules: RV.rules}}); RV.rules = j.rules; RV.rulesW = j.rulesW || RV.rulesW; RV.reports = [j.report, ...RV.reports]; rvSay('Done: new rules are waiting in the playbook, and the report is under Reports.'); }
     catch (e) { alert('That did not work: ' + e.message); rvSay(''); } RV.busy = ''; rvDraw(); };
   el.querySelectorAll('.rv-rule [data-ra]').forEach(b => { const box = b.closest('.rv-rule'), id = box.dataset.rule;
-    const go = async extra => { try { const j = await rvApi({action: 'rule', pin: rvPin(), id, ...extra}); RV.rules = j.rules; rvDraw(); rvSay('Playbook updated.'); } catch (e) { alert(e.message); if (/owner/i.test(e.message)) { try { localStorage.removeItem('athOwnerPin'); } catch {} rvDraw(); } } };
+    const go = async extra => { try { const j = await rvApi({action: 'rule', pin: rvPin(), id, ...extra, base: {_w: RV.rulesW, rules: RV.rules}}); RV.rules = j.rules; RV.rulesW = j.rulesW || RV.rulesW; rvDraw(); rvSay('Playbook updated.'); } catch (e) { alert(e.message); if (/owner/i.test(e.message)) { try { localStorage.removeItem('athOwnerPin'); } catch {} rvDraw(); } } };
     if (b.dataset.ra === 'on') b.onchange = () => go({on: b.checked});
     else b.onclick = () => { const t = box.querySelector('.rv-rtext'); const text = t ? t.value : undefined; go(b.dataset.ra === 'save' ? {text} : {status: b.dataset.ra, text}); }; });
   const ar = $('rvAddRule'); if (ar) ar.onclick = async () => { const text = $('rvNewRule').value.trim(); if (!text) return;
-    try { const j = await rvApi({action: 'addrule', pin: rvPin(), text, scope: $('rvNewScope').value.trim() || 'All posts'}); RV.rules = j.rules; rvDraw(); rvSay('Rule added to the playbook.'); } catch (e) { alert(e.message); } };
+    try { const j = await rvApi({action: 'addrule', pin: rvPin(), text, scope: $('rvNewScope').value.trim() || 'All posts', base: {_w: RV.rulesW, rules: RV.rules}}); RV.rules = j.rules; RV.rulesW = j.rulesW || RV.rulesW; rvDraw(); rvSay('Rule added to the playbook.'); } catch (e) { alert(e.message); } };
 }
 async function rvOwnerLogin(){
   if (rvPin()) { if (confirm('Sign out as the owner on this browser?')) { try { localStorage.removeItem('athOwnerPin'); } catch {} rvDraw(); } return; }
