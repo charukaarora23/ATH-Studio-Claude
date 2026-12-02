@@ -1,3 +1,4 @@
+import { STORY } from './_story.js';
 // Import an interview from its article link.
 // POST { url } -> { url, title, text, images: [{ url, alt, cap }], ai: {...} | null, aiError? }
 // 1. Fetch the page and pull the article text and images in reading order.
@@ -87,7 +88,7 @@ Rules:
 - Teaser picks are answers whose opening sentences tell a story and stop before the point.
 - Use the pronouns the article uses for the artist. If it uses none, use their name.
 - Write like a person, not a list: no labels such as "Why X matters", no noun-phrase fragments, no colons in hooks. Sentences someone would say out loud.
-- Images: "art" for the artist's artworks, "portrait" for photos of the artist or their studio, "skip" for anything else (logos, ads, unrelated photos).`;
+- Images: "art" for the artist's artworks, "portrait" for photos of the artist or their studio, "skip" for anything else (logos, ads, unrelated photos).\n\nWrite the carousel as a story, following this standard (keep every fact from the article, invent nothing):\n${STORY}`;
 
 const ED_SCHEMA = {
   type: 'object', additionalProperties: false,
@@ -107,7 +108,7 @@ const ED_SCHEMA = {
 };
 const ED_SYSTEM = `You are the senior editor at Arts to Hearts Project. You turn one art business guide from our website into an Instagram carousel that artists save, share and act on. Every piece of advice must be something an artist can do this week. No listicle language: no numbered steps, no "why this matters", no labels. Write it the way a person who has worked with thousands of artists would say it.
 
-Voice: plain, warm, specific, said to an artist. No hype, no exclamation marks, no emoji, no clichés ("unlock", "game-changer", "elevate", "journey", "dive into"). Short words. Keep every fact true to the article; never invent numbers, names or claims.`;
+Voice: plain, warm, specific, said to an artist. No hype, no exclamation marks, no emoji, no clichés ("unlock", "game-changer", "elevate", "journey", "dive into"). Short words. Keep every fact true to the article; never invent numbers, names or claims.\n\nWrite the carousel as a story, following this standard (keep every fact from the article, invent nothing):\n${STORY}`;
 async function structure(text, images, qaCount, kind){
   if (kind === 'editorial') { const client = new Anthropic();
     const response = await client.beta.messages.create({model: 'claude-sonnet-5-5', max_tokens: 6000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',

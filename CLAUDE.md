@@ -18,6 +18,10 @@ Arts to Hearts Project (ATH) publishes ~3 art books/magazines a month (100+ arti
 ## Test before claiming done
 Serve `site/post-studio` with `python3 -m http.server 8765`, drive it with Playwright (preinstalled; `require('playwright')`). Render slides via `RENDERED` + `slideNode(s)`; export via `slideCanvas(s)`. Check overlaps (text boxes intersecting) and compare export vs preview. Never say "fixed" without a render.
 
+## Storytelling standard (owner, Dec 2 2026; applies to ALL content)
+- Read `site/post-studio/docs/storytelling.md` before writing anything: story not captions; cold open in a scene; open loops; thriller structure; reveal held back; meaning earned; closing question with two sides; one named emotion; written for an audience that may know more than us; reels = the voice tells the story, the screen never repeats it; scripts shown to her as words before design. No promises of reach: test 2 posts against the Review median (≈27 shares) before a series.
+- Pilot 'Portraits between friends' paused (topic has no pull). Proposed instead: famous works with an untold turn (Mona Lisa theft script shown Dec 2, awaiting her yes).
+
 ## Brand + design rules (the user is strict about these)
 - Colours: White, Burgundy/Maroon `#6A0620`, Pink `#FAD2E1`, Rose `#FFA1C2`, Ink `#1C1310`. No yellow, no gradients. Burgundy = accents and labels, never the headline colour on white.
 - Fonts: Inter Tight (headlines/body, 'ATH Tight'), Libre Baskerville (quotes/paragraphs, italic for one phrase/titles; **never in capitals**), Hanken Grotesk for the brand line `.cn` "ARTS TO HEARTS PROJECT" (top-left, identical everywhere).

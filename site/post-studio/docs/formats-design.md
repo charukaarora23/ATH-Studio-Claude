@@ -1,5 +1,7 @@
 # Formats tab · shared design system v2 (Dec 2 2026, after the owner's review)
 
+> **Storytelling first:** every post in this tab follows `docs/storytelling.md` (the owner's content-psychology standard, Dec 2 2026). Scripts are approved as words before design.
+
 ## What she said about v1 (read it, every line matters)
 - Artworks on Black look dull and make no sense. Black was never a dominant brand colour: **no Black or Night surfaces.**
 - Each format had its own look: "your design consistencies are not there altogether… the branding is very disconnected… we don't have packages." → **one package for the whole tab.**
