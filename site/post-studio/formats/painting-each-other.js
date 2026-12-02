@@ -18,7 +18,7 @@ const peoId = jsonId => 'peo-' + String(jsonId).replace(/^pe-/, '');
 const peoPosts = () => { const d = PEO(); return d ? [d.overview, ...(d.deep || [])].filter(Boolean) : []; };
 const peoPost = id => peoPosts().find(p => peoId(p.id) === id);
 // which phrase carries the accent, per post (styling only; if the words change and the phrase is gone, the rule below decides)
-const PEO_EM = {'peo-pissarro-cezanne': {cover: '“pupil of Pissarro”'}};
+const PEO_EM = {'peo-pissarro-cezanne': {cover: '“pupil of Pissarro”', reel: 'Pissarro\'s pupil.'}};
 
 // ---------- text helpers ----------
 // keep the last two words together (no widow), outside tags only
@@ -26,8 +26,9 @@ const peoNW = t => { t = String(t); const i = t.lastIndexOf('>'), a = t.slice(0,
 // split a headline into [before, accent]: an explicit phrase, else the last sentence, else after the last comma, else the last three words
 function peoSplit(t, phrase){
   t = String(t || '').trim(); if (phrase && t.includes(phrase)) { const i = t.lastIndexOf(phrase); return [t.slice(0, i), phrase, t.slice(i + phrase.length)]; }
-  const s = t.match(/^(.*[.!?”])\s+(\S.*)$/); if (s) return [s[1] + ' ', s[2], ''];
-  const c = t.lastIndexOf(', '); if (c > 0 && c < t.length - 6) return [t.slice(0, c + 2), t.slice(c + 2), ''];
+  const ok = x => x.split(/\s+/).length <= 6;   // an accent is a phrase, never half the sentence
+  const s = t.match(/^(.*[.!?”])\s+(\S.*)$/); if (s && ok(s[2])) return [s[1] + ' ', s[2], ''];
+  const c = t.lastIndexOf(', '); if (c > 0 && c < t.length - 6 && ok(t.slice(c + 2))) return [t.slice(0, c + 2), t.slice(c + 2), ''];
   const w = t.split(' '); return w.length > 4 ? [w.slice(0, -3).join(' ') + ' ', w.slice(-3).join(' '), ''] : ['', t, ''];
 }
 // the accent: Rose, either Baskerville italic (covers) or Inter Tight (statements)
@@ -63,8 +64,9 @@ const X = 72, W = 936;
 function peoCover(d, P, s, slot){
   const em = (PEO_EM[peoId(P.id)] || {}).cover, w = peoWork(s.image);
   let fs = 108, head = peoP(S_HEAD(fs, FC.pink, .96, -.035), peoEm(s.head, FC.rose, true, em)); let hH = peoH(head, W);
-  if (hH > fs * .96 * 3 + 8) { fs = 100; head = peoP(S_HEAD(fs, FC.pink, .96, -.035), peoEm(s.head, FC.rose, true, em)); hH = peoH(head, W); }
   const sub = peoP(S_SUP(FC.cream, 32), peoNW(esc(s.body || ''))), sH = s.body ? peoH(sub, 800) : 0;
+  // the work keeps at least 600 px: a longer hook steps the headline down (inside the guide's cover range, 92 at the least)
+  while (fs > 92 && 1350 - 64 - sH - (sH ? 30 : 0) - hH - 52 - 218 < 600) { fs -= 8; head = peoP(S_HEAD(fs, FC.pink, .96, -.035), peoEm(s.head, FC.rose, true, em)); hH = peoH(head, W); }
   const subTop = 1350 - 64 - sH, headTop = subTop - (sH ? 30 : 0) - hH;
   const a = w ? peoArt(w, slot, {x: X, y: 218, w: W, h: headTop - 52 - 218, ax: 0, ay: 1}) : {html: ''};
   return {bg: FC.burg, html: `${fmBrand(FC.pink)}${fmMonoCover('peony')}
@@ -187,7 +189,7 @@ function peoReel(P){
     const hook = j === 0, bg = hook ? FC.burg : FC.white, ink = hook ? FC.pink : FC.ink;
     const pill = hook ? peoPill(d.series || '', FC.pink, FC.burg, `left:${X}px;top:262px`) : '';
     const tTop = hook ? 346 : 270, fs = hook ? 96 : 78;
-    const head = peoP(S_HEAD(fs, ink, 1, -.035), hook ? peoEm(txt, FC.rose, true, (PEO_EM[id] || {}).cover) : peoNW(esc(txt))), hH = peoH(head, W);
+    const head = peoP(S_HEAD(fs, ink, 1, -.035), hook ? peoEm(txt, FC.rose, true, (PEO_EM[id] || {}).reel || (PEO_EM[id] || {}).cover) : peoNW(esc(txt))), hH = peoH(head, W);
     const boxY = tTop + hH + 56, boxB = 1560 - (hook ? 0 : 40), u = bkPic(`rfm_${id}_${n}`, w.img), f = fmFit(u, W, boxB - boxY);
     const bx = Math.round(X + (W - f.w) / 2);
     const beat = fmReelBeat({post: id, n, img: w, bg, box: [bx, boxY, f.w, f.h], dur, label: hook ? 'Hook' : undefined,
@@ -210,18 +212,21 @@ function peoReelEnd(d, txt, dur){
 
 /* ================= captions, sources, registration ================= */
 function peoChecks(P){
-  const d = PEO(), src = d.sources || [], byId = Object.fromEntries(src.map(s => [s.id, s]));
-  // statuses come from the fact-checker (sources[].status: confirmed | unconfirmed). Until any is set, the post shows NOT FACT-CHECKED.
-  if (!src.some(s => 'status' in s)) return [];
-  const R = (d.reels || []).find(r => r.post === P.id) || {}, caps = (d.captions || []).filter(c => c.post === P.id || c.post === P.id + '-reel');
-  const ids = [...new Set([...(P.slides || []).flatMap(s => s.sources || []), ...(R.sources || []), ...caps.flatMap(c => c.sources || [])])];
-  return ids.map(i => byId[i]).filter(Boolean).map(s => ({claim: s.claim, source: s.source_title, url: s.url, status: /^(confirmed|verified|ok|true)$/i.test(String(s.status)) ? 'confirmed' : 'unconfirmed'}));
+  const d = PEO(), C = d.checks;
+  // the fact-checker's verdicts, keyed 'overview' / '<post id>' / '<post id>-reel': confirmed and corrected (text now matches the
+  // source) count as confirmed; cut claims are no longer in the post and are left out; anything else stays unconfirmed (do not post)
+  if (C && typeof C === 'object') {
+    const keys = P === d.overview ? ['overview', P.id, P.id + '-reel'] : [P.id, P.id + '-reel'];
+    return keys.flatMap(k => C[k] || []).filter(c => c.status !== 'cut')
+      .map(c => ({claim: c.claim, source: c.source, url: c.url, note: c.note, status: /^(confirmed|corrected)$/i.test(c.status) ? 'confirmed' : 'unconfirmed', was: c.status}));
+  }
+  return [];
 }
 (function peoRegister(){
   const d = PEO(); if (!d) { console.warn('painting-each-other: window.SERIES_PEO missing (load formats/data/painting-each-other.js first)'); return; }
   const cap = (P, kind) => ((d.captions || []).find(c => c.kind === kind && (c.post === P.id || c.post === P.id + '-reel')) || {}).text || '';
   peoPosts().forEach(P0 => {
-    const id = peoId(P0.id), get = () => peoPost(id) || P0, proof = P0.proof || (d.proof && (d.proof[P0.id] || d.proof.at ? d.proof[P0.id] || d.proof : null)) || null;
+    const id = peoId(P0.id), get = () => peoPost(id) || P0, proof = P0.proof || (d.proof && (d.proof[P0.id] || (d.proof.at ? d.proof : null))) || null;
     fmtPost({id, format: 'themed-artists', keyword: d.keyword,
       title: P0 === d.overview ? `${d.series}: the overview` : `${d.series}: ${P0.title}`,
       what: `Series pilot (v2 package). ${P0.goal || ''}`,
