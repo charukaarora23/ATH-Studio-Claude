@@ -3,6 +3,7 @@ Approved by the owner on Dec 2 2026 after the Mona Lisa rounds ("this is good").
 Read with `docs/storytelling.md` (the content psychology). Where they differ, this file wins for stories.
 
 ## 1. Pick the story (before any words)
+- **Audience = the general public who love art, NOT artists** (owner, Dec 2 2026, after rejecting the 'Letters to Theo' post). A real event told as a story, like the Mona Lisa heist: real people, real events, in order, nothing added. No artist pain points, coaching, lessons or "what this means for your practice"; no invented framings or metaphors ("Who is your Theo?"); no questions about the reader's own life or career. Programme posts (open calls, books, fund) are a separate thing; never mix them into a story.
 - A famous work, person or place the audience already knows + an untold turn. (Evidence: our 363 posts; median ≈ 27 shares.
   What went wide = famous work + one open question, e.g. Klimt's The Kiss 8,953 shares.) Unknown topics have no pull
   (the "Portraits between friends" series was paused for this reason).
@@ -13,7 +14,7 @@ Read with `docs/storytelling.md` (the content psychology). Where they differ, th
   No clickbait, no "Did you know", no questions as hooks. A second line can add a famous name ("Then the police questioned **Picasso.**").
 - Thriller structure, open loops: each slide/beat ends pulling to the next ("Then they arrested a poet.", "The trail went cold.").
 - Short, direct lines. One idea per slide. Keywords people search for.
-- Ending: an EASY, friendly question anyone can answer ("Have you seen her **in person?**") + save/follow. Never a
+- Ending: an EASY, friendly question about the story or the work itself, anyone can answer ("Have you seen her **in person?**") + save/follow. Never a
   controversial either/or (she rejected "Thief, or the man who made her famous?").
 - `**phrase**` marks the one emphasised phrase per line → Baskerville italic (lower case inside caps lines; never caps).
 - Reel voice lines: written to be heard, short sentences, ~120–135 words total = under 60 s. Screen text never repeats
@@ -53,3 +54,4 @@ White/Pink, ink subtitles under it) · `text` (caps statement on Pink/Burgundy/W
 
 ## Results (fill in after each story is posted)
 - Mona Lisa theft (Dec 2026): not posted yet.
+- Rejected (Dec 2 2026): six 'format' posts (Letters to Theo etc.) that invented framings and coached artists. Withdrawn to `docs/series/withdrawn/`. Lesson: real story, general art lovers, nothing invented.

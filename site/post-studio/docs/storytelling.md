@@ -7,6 +7,10 @@ Set by the owner on Dec 2 2026. Read it before writing a single line.
 
 What she rejected (Dec 2): hooks that were "stupid and insane", reel scripts that repeat the text on the images, stories nobody would want to read, slides that don't connect, "surface" content.
 
+## Stories vs programme posts (owner, Dec 2 2026: never mix them)
+- **Stories** (Formats → Stories, art history, famous works): for the general public who love art, NOT artists. a REAL event told as a story (real people, real events, in order, nothing added). No artist pain points, coaching, lessons or 'what this means for your practice'; no invented framings or metaphors (e.g. 'Who is your Theo?'); no questions about the reader's own life or career.
+- **Programme posts** (open calls, books, fund) speak to artists; their rules are at the bottom.
+
 ## Before writing, answer these five (write them at the top of the draft)
 1. **Who exactly is this for?** (e.g. a working painter who sells a little; an art lover who knows the Impressionists; a collector buying a first original). What do they already know? What would bore them?
 2. **What story are we telling?** One sentence with a turn in it ("He stole the Mona Lisa and made her famous"), not a topic ("the Mona Lisa").
@@ -21,7 +25,7 @@ What she rejected (Dec 2): hooks that were "stupid and insane", reel scripts tha
 - **Structure like a thriller:** scene → rising stakes → complication or false lead → a surprise (a famous name, a reversal) → the reveal (held back) → the twist → the meaning, earned → a question with two sides.
 - **One idea per slide/beat.** Concrete nouns, real people, real places, real numbers. Show, don't summarise.
 - **The meaning lands last** and only because of what came before. No moral in the first half, no preaching, no "lesson for artists" stapled on.
-- **End on a real argument or a personal question** people want to answer ("Thief, or the man who made her famous?"), not "tag a friend" or "what do you think?".
+- **End on an easy, friendly question about the story or the work itself** ("Have you seen her in person?"), never a controversial either/or (she rejected "Thief, or the man who made her famous?"), never "tag a friend" or "what do you think?".
 - **Voice:** warm, intelligent, conversational, a little wry. A good museum guide telling you something over coffee. Short sentences. Rhythm. Pauses.
 
 ## Reels

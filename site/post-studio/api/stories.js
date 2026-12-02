@@ -18,10 +18,11 @@ const code = u => (String(u || '').match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel|
 
 // The approved recipe, condensed from docs/story-playbook.md (keep in step with that file)
 const RECIPE = `THE APPROVED ATH STORY RECIPE (owner-approved; follow exactly):
+- Stories are for the general public who love art, not for artists: a REAL event told as a story (real people, real events, in order, nothing added). No artist pain points, coaching, lessons or 'what this means for your practice'; no invented framings or metaphors (e.g. 'Who is your Theo?'); no questions about the reader's own life or career.
 - Topic: a famous work, person or place the audience already knows + an untold turn. Every fact must come from the research notes with a source. Never invent or embellish a detail; if unsure, leave it out.
 - Hook: one plain, concrete sentence with the famous keyword. A second line may add a famous name. No clickbait, no "Did you know", no question as the hook.
 - Thriller structure with open loops: each slide/beat ends pulling to the next. Reveal held back past the middle. Short, direct lines, one idea per slide.
-- Ending: an EASY, friendly question anyone can answer + save/follow. Never a controversial either/or.
+- Ending: an EASY, friendly question about the story or the work itself that anyone can answer + save/follow. Never a controversial either/or.
 - Mark the one emphasised phrase per line with **double asterisks** (rendered as Baskerville italic).
 - Carousel 10-12 slides, house types only: cover (first), face (a person's photo: label + name + one line), photo (full-bleed photo: label + bold line), plate (an artwork shown whole: bold head + line), caps (big caps statement + short sub; bg pink|white|burg), heart (Heart List text: two sentences), end (last: head line, key FOLLOW, line '@artstoheartsproject for more stories like this one.'). The easy question goes on a caps slide just before the end card. Never two text-only slides (caps/heart) in a row.
 - Reel 9-12 beats, 115-135 voice words in total (under 60 s): kinds photo (full-bleed photo; 'text' = short label like a date or name; the first beat also 'hook' = big caps line with one **phrase**), art (an artwork whole), text (caps statement on bg pink|burg|white; the last beat is the easy question). Every beat has 'vo' (spoken, short sentences). Screen text never repeats the voice.
