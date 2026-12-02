@@ -78,7 +78,7 @@ export default async function handler(req, res){
       return res.status(200).json({ok: !!key(), voice: cfg.voice || null, settings: {...DEF, ...(cfg.settings || {})}, model: MODEL});
     }
     if (req.method !== 'POST' && !req.query.narrtest) { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({error: 'method not allowed'}); }
-    const b = req.method === 'GET' && req.query.narrtest ? {narrate: ['In 1911, someone walked out of the Louvre with the Mona Lisa.', 'For more than a day, nobody even noticed.']} : (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}));
+    const b = req.method === 'GET' && req.query.narrtest ? {narrate: req.query.lines ? JSON.parse(String(req.query.lines)) : ['In 1911, someone walked out of the Louvre with the Mona Lisa.', 'For more than a day, nobody even noticed.'], speed: req.query.speed} : (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}));
 
     if (b.choose || b.settings) {
       if (!owner(b.pin)) return res.status(403).json({error: 'Only the owner can change the signature voice (PIN).'});
