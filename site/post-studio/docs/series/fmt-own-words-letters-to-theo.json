@@ -1,0 +1,326 @@
+{
+  "title": "Van Gogh, in his own words to Theo",
+  "format": "own-words",
+  "audience": "Art lovers and working artists who know the Sunflowers, the Starry Night and the ear, but have never read the letters word for word; many of them have their own quiet voice saying \"you are not an artist\".",
+  "story": "For eighteen years a struggling painter wrote to his younger brother; in those letters he talked himself (and Theo) out of giving up, and Theo kept every one.",
+  "emotion": "Tenderness → recognition (\"that is me\")",
+  "peak": "Carousel slide 6 / reel beat 5: \"If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT\".",
+  "why_share": "Word-for-word lines people want to send to a friend who is doubting themselves; a warm, easy closing question about the person who believes in them.",
+  "action": "save + comment (easy question), follow",
+  "reel": {
+    "beats": [
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/fmt-own-words/gogh-self-portrait-with-a-straw-hat-obverse-the-potato-peele-436532.jpg",
+          "title": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
+          "artist": "Vincent van Gogh",
+          "date": "1887",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/436532"
+        },
+        "text": "1872–1890",
+        "hook": "Letters to **Theo**",
+        "vo": "For eighteen years, Van Gogh wrote to his little brother, Theo."
+      },
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/fmt-own-words/theo-van-gogh-1878.jpg",
+          "title": "Theo van Gogh",
+          "artist": "De Lavieter & Co (photographer)",
+          "date": "May 1878",
+          "source": "Nationaal Archief (via Wikimedia Commons)",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Theo_van_Gogh_1878_(cropped).jpg"
+        },
+        "text": "Theo, 1878",
+        "vo": "Theo believed in him, and kept him going with money."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/vangogh/gogh-road-in-etten-459193.jpg",
+          "title": "Road in Etten",
+          "artist": "Vincent van Gogh",
+          "date": "1881",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/459193"
+        },
+        "text": "",
+        "vo": "In 1880 he was twenty-seven, poor, and had stopped drawing. He wrote: I’ll pick up my pencil that I put down in my great discouragement."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/vangogh/gogh-nursery-on-schenkweg-335538.jpg",
+          "title": "Nursery on Schenkweg",
+          "artist": "Vincent van Gogh",
+          "date": "March–May 1882",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/335538"
+        },
+        "text": "The Hague, 1882",
+        "vo": "In 1882, he described an invisible iron wall, that seems to stand between what one feels and what one can do."
+      },
+      {
+        "kind": "text",
+        "bg": "burg",
+        "text": "To Theo, **1883**",
+        "vo": "He told Theo: if something in you says you aren’t a painter… it’s then that you should paint."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/fmt-own-words/gogh-starry-night-over-the-rhone-1888.jpg",
+          "title": "Starry Night (Starry Night over the Rhône)",
+          "artist": "Vincent van Gogh",
+          "date": "1888",
+          "source": "Musée d’Orsay, Paris (via Wikimedia Commons)",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "text": "Arles, 1888",
+        "vo": "In Arles, he wrote: the sight of the stars always makes me dream."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/vangogh/gogh-madame-roulin-and-her-baby-459123.jpg",
+          "title": "Madame Roulin and Her Baby",
+          "artist": "Vincent van Gogh",
+          "date": "1888",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/459123"
+        },
+        "text": "",
+        "vo": "And: there’s nothing more genuinely artistic than to love people."
+      },
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/fmt-own-words/theo-van-gogh-1878.jpg",
+          "title": "Theo van Gogh",
+          "artist": "De Lavieter & Co (photographer)",
+          "date": "May 1878",
+          "source": "Nationaal Archief (via Wikimedia Commons)",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Theo_van_Gogh_1878_(cropped).jpg"
+        },
+        "text": "1914",
+        "vo": "Theo kept every letter. After both brothers died, his widow Jo published them."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Who is **your Theo?**",
+        "vo": "Who is your Theo? Tell us below, and follow for more."
+      }
+    ],
+    "words": 133
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "Letters to Theo",
+        "image": {
+          "path": "art/pd/fmt-own-words/gogh-self-portrait-with-a-straw-hat-obverse-the-potato-peele-436532.jpg",
+          "title": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
+          "artist": "Vincent van Gogh",
+          "date": "1887",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/436532"
+        },
+        "head": "Van Gogh wrote to his brother for **18 years.**",
+        "line": "These are his own words."
+      },
+      {
+        "type": "face",
+        "label": "His younger brother",
+        "image": {
+          "path": "art/pd/fmt-own-words/theo-van-gogh-1878.jpg",
+          "title": "Theo van Gogh",
+          "artist": "De Lavieter & Co (photographer)",
+          "date": "May 1878",
+          "source": "Nationaal Archief (via Wikimedia Commons)",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Theo_van_Gogh_1878_(cropped).jpg"
+        },
+        "head": "Theo van Gogh",
+        "line": "An art dealer. He believed in Vincent, and kept him going."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/vangogh/gogh-road-in-etten-459193.jpg",
+          "title": "Road in Etten",
+          "artist": "Vincent van Gogh",
+          "date": "1881",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/459193"
+        },
+        "head": "1880. He was 27, poor, and he had **stopped drawing.**",
+        "line": "Then he wrote this."
+      },
+      {
+        "type": "heart",
+        "label": "Letter 158 · Cuesmes, 24 September 1880",
+        "head": "“I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing.”",
+        "line": "He did."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/vangogh/gogh-nursery-on-schenkweg-335538.jpg",
+          "title": "Nursery on Schenkweg",
+          "artist": "Vincent van Gogh",
+          "date": "March–May 1882",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/335538"
+        },
+        "head": "Two years on, he named **the wall.**",
+        "line": "“An invisible iron wall that seems to stand between what one feels and what one can do.” Letter 274, 22 October 1882."
+      },
+      {
+        "type": "caps",
+        "bg": "burg",
+        "head": "If something in you yourself says ‘you aren’t a painter’ — **it’s then that you should paint**",
+        "line": "To Theo, when he thought of painting too. Letter 400, 28 October 1883."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/fmt-own-words/gogh-starry-night-over-the-rhone-1888.jpg",
+          "title": "Starry Night (Starry Night over the Rhône)",
+          "artist": "Vincent van Gogh",
+          "date": "1888",
+          "source": "Musée d’Orsay, Paris (via Wikimedia Commons)",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "head": "“The sight of the stars always makes me **dream.**”",
+        "line": "Arles, July 1888. Letter 638."
+      },
+      {
+        "type": "heart",
+        "label": "Letter 682 · Arles, 18 September 1888",
+        "head": "“There’s nothing more genuinely artistic than to love people.”",
+        "line": "He was writing to the brother who loved painters."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/vangogh/gogh-madame-roulin-and-her-baby-459123.jpg",
+          "title": "Madame Roulin and Her Baby",
+          "artist": "Vincent van Gogh",
+          "date": "1888",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/459123"
+        },
+        "head": "Theo kept **every letter.**",
+        "line": "After both brothers had died, Theo’s widow, Jo van Gogh-Bonger, published them in 1914."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Who is **your Theo?**",
+        "line": "Tell us below, and save this for a day you need it."
+      },
+      {
+        "type": "end",
+        "head": "The stories behind the art you think you know.",
+        "key": "FOLLOW",
+        "line": "@artstoheartsproject for more stories like this one."
+      }
+    ]
+  },
+  "caption": "Van Gogh’s letters to Theo, in his own words.\n\nFor eighteen years, from 1872 to 1890, Vincent van Gogh wrote to his younger brother Theo. In 1880 he was 27, poor, and had put his pencil down. He wrote: “I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing.” Three years later, when Theo thought about painting too, Vincent told him: “If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT, old chap, and that voice will be silenced too, but precisely because of that.” Theo kept every letter. In 1914 his widow, Jo van Gogh-Bonger, published them.\n\nWho is your Theo, the person who believes in your work?\n\nLetters quoted from the Van Gogh Museum / Huygens edition, vangoghletters.org (letters 158, 274, 400, 638, 682; translations from that edition).\nImages (all public domain): Vincent van Gogh, Self-Portrait with a Straw Hat, 1887, The Metropolitan Museum of Art · Theo van Gogh, photograph by De Lavieter & Co, 1878, Nationaal Archief · Vincent van Gogh, Road in Etten, 1881, The Met · Vincent van Gogh, Nursery on Schenkweg, 1882, The Met · Vincent van Gogh, Starry Night (over the Rhône), 1888, Musée d’Orsay · Vincent van Gogh, Madame Roulin and Her Baby, 1888, The Met.\n\n#VanGogh #VincentVanGogh #ArtHistory #ArtistLife #KeepPainting",
+  "pin": "Who’s the person who believes in your work, your Theo? Tell us about them 👇 (Letter numbers, dates and picture credits are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://vangoghletters.org/vg/letters/let158/letter.html",
+      "quote": "it was in this extreme poverty that I felt my energy return and that I said to myself, in any event I’ll recover from it, I’ll pick up my pencil that I put down in my great discouragement and I’ll get back to drawing [Letter 158, to Theo, Cuesmes, Friday 24 September 1880]"
+    },
+    {
+      "id": "S2",
+      "url": "https://vangoghletters.org/vg/letters/let274/letter.html",
+      "quote": "For the great doesn’t happen through impulse alone, and is a succession of little things that are brought together. What is drawing? How does one get there? It’s working one’s way through an invisible iron wall that seems to stand between what one feels and what one can do. [Letter 274, to Theo, The Hague, Sunday 22 October 1882]"
+    },
+    {
+      "id": "S3",
+      "url": "https://vangoghletters.org/vg/letters/let400/letter.html",
+      "quote": "If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT, old chap, and that voice will be silenced too, but precisely because of that. [Letter 400, to Theo, Nieuw-Amsterdam, Sunday 28 October 1883]"
+    },
+    {
+      "id": "S4",
+      "url": "https://vangoghletters.org/vg/letters/let400/letter.html",
+      "quote": "I now want to say that if you were to become a painter, you would have to do it with something of that same surprising cheerfulness. [same letter: Vincent is writing about Theo becoming a painter]"
+    },
+    {
+      "id": "S5",
+      "url": "https://vangoghletters.org/vg/letters/let638/letter.html",
+      "quote": "But the sight of the stars always makes me dream in as simple a way as the black spots on the map, representing towns and villages, make me dream. [Letter 638, to Theo, Arles, 9 or 10 July 1888]"
+    },
+    {
+      "id": "S6",
+      "url": "https://vangoghletters.org/vg/letters/let682/letter.html",
+      "quote": "You’re kind to painters, and be sure that the more I think about it the more I feel that there’s nothing more genuinely artistic than to love people. [Letter 682, to Theo, Arles, Tuesday 18 September 1888]"
+    },
+    {
+      "id": "S7",
+      "url": "https://en.wikipedia.org/wiki/Johanna_van_Gogh-Bonger",
+      "quote": "His deep connection with his younger brother Theo was documented in numerous letters they exchanged from August 1872 onwards. Van Gogh-Bonger published the letters in three volumes in 1914."
+    },
+    {
+      "id": "S8",
+      "url": "https://en.wikipedia.org/wiki/Theo_van_Gogh_(art_dealer)",
+      "quote": "Vincent did not keep all the letters Theo sent, but Theo kept every scrap of correspondence from his brother (651 letters addressed to Theo in total)."
+    },
+    {
+      "id": "S9",
+      "url": "https://en.wikipedia.org/wiki/Theo_van_Gogh_(art_dealer)",
+      "quote": "Theodorus van Gogh ... 1 May 1857 – 25 January 1891) was a Dutch art dealer and a younger brother of Vincent van Gogh. His support of his older brother's artistic ambitions and well-being allowed Vincent to devote himself entirely to painting."
+    },
+    {
+      "id": "S10",
+      "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+      "quote": "His younger brother Theo supported him financially"
+    },
+    {
+      "id": "S11",
+      "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+      "quote": "Theo kept all of Vincent's letters to him, but Vincent kept only a few of the letters he received. After both had died, Theo's widow Johanna van Gogh-Bonger arranged for the publication of some of their letters. A few appeared in 1906 and 1913; the majority were published in 1914."
+    },
+    {
+      "id": "S12",
+      "url": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_127.jpg",
+      "quote": "Vincent van Gogh (1853–1890) ... Date of birth/death 30 March 1853 29 July 1890 [Commons creator template, read on the file page; 24 Sept 1880 − 30 March 1853 = 27 years old]"
+    }
+  ],
+  "flags": [
+    "Every quote from the letters is word for word from the English translation on vangoghletters.org (Van Gogh Museum & Huygens ING edition), read from the site’s own data on 2 Dec 2026 (non-Wikipedia). The reel says the quotes slightly shortened where marked with … (letter 400) and drops “old chap”; the carousel and caption keep the exact wording.",
+    "“18 years” = the letters run from August 1872 (S7, Wikipedia) to 1890. “Theo kept every letter” rests on Wikipedia (S8, S11: “every scrap”, “all of Vincent’s letters”); 651 letters to Theo is Wikipedia’s count, not used on screen.",
+    "“Kept him going with money” = Wikipedia “supported him financially” (S10). Not said: how much, or that he paid for everything.",
+    "“When Theo thought about painting too” rests on letter 400 itself (“if you were to become a painter…”, S4). If she wants zero inference: “Vincent wrote to Theo:”.",
+    "Image dates vs letters: Starry Night over the Rhône was painted in September 1888, two months after letter 638 (July 1888); the slide says “Arles, July 1888. Letter 638” for the quote, and the credit gives the painting’s own date. Madame Roulin is used as a picture of the people he loved in Arles; no claim is made about her in the text.",
+    "Confirmed only via Wikipedia: Jo published the letters in 1914 (S7, S11); Theo born 1857 (four years younger); Theo an art dealer."
+  ]
+}

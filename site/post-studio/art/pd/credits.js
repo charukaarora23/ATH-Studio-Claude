@@ -77,6 +77,191 @@ window.PD = {
 "title": "The Vase of Tulips",
 "w": 988
 },
+"art/pd/fmt-identity/grandma-moses-nywts.jpg": {
+"artist": "Roger Higgins, New York World-Telegram & Sun staff photographer",
+"date": "1953",
+"h": 1143,
+"licence": "No known copyright restrictions (Library of Congress: staff photographer reproduction rights transferred to LoC); marked public domain on Wikimedia Commons",
+"licence_text": [
+"Creative Commons Attribution-ShareAlike 4",
+"no known copyright restrictions on the use of this work"
+],
+"museum": "Library of Congress, NYWT&S Collection (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Grandma_Moses_NYWTS.jpg",
+"title": "Grandma Moses",
+"w": 960
+},
+"art/pd/fmt-identity/rousseau-myself-portrait-landscape-1890.jpg": {
+"artist": "Henri Rousseau",
+"date": "1890",
+"h": 1647,
+"licence": "Public domain",
+"licence_text": [
+"This work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 100 years or fewer .",
+"public domain in the United States because it was published (or registered with the U.",
+"faithful photographic reproduction of a two-dimensional, public domain work of art",
+"Creative Commons Public Domain Mark 1"
+],
+"museum": "National Gallery Prague (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Myself-_Portrait_%E2%80%93_Landscape_-_Google_Art_Project.jpg",
+"title": "Myself: Portrait – Landscape",
+"w": 1280
+},
+"art/pd/fmt-identity/rousseau-surprised-1891.jpg": {
+"artist": "Henri Rousseau",
+"date": "1891",
+"h": 1534,
+"licence": "Public domain",
+"licence_text": [
+"this work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 100 years or fewer .",
+"public domain in the United States because it was published (or registered with the U.",
+"faithful photographic reproduction of a two-dimensional, public domain work of art",
+"Creative Commons Public Domain Mark 1"
+],
+"museum": "National Gallery, London (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Surprised-Rousseau.jpg",
+"title": "Tiger in a Tropical Storm (Surprised!)",
+"w": 1920
+},
+"art/pd/fmt-one-subject/gauguin-painter-of-sunflowers-1888.jpg": {
+"artist": "Paul Gauguin",
+"date": "December 1888",
+"h": 399,
+"licence": "Public domain",
+"museum": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_zonnebloemen_schilderend_-_s0225V1962_-_Van_Gogh_Museum.jpg",
+"title": "Vincent van Gogh Painting Sunflowers",
+"w": 500
+},
+"art/pd/fmt-one-subject/gogh-sunflowers-436524.jpg": {
+"artist": "Vincent van Gogh",
+"date": "1887",
+"h": 989,
+"license": "Public domain",
+"link": "https://www.metmuseum.org/art/collection/search/436524",
+"medium": "Oil on canvas",
+"museum": "The Metropolitan Museum of Art",
+"title": "Sunflowers",
+"w": 1400
+},
+"art/pd/fmt-one-subject/gogh-sunflowers-london-1888.jpg": {
+"artist": "Vincent van Gogh",
+"date": "1888",
+"h": 1211,
+"licence": "Public domain",
+"licence_text": [
+"This work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 100 years or fewer .",
+"public domain in the United States because it was published (or registered with the U.",
+"faithful photographic reproduction of a two-dimensional, public domain work of art",
+"Creative Commons Public Domain Mark 1"
+],
+"museum": "National Gallery, London (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_127.jpg",
+"title": "Sunflowers (Still Life: Vase with Fifteen Sunflowers)",
+"w": 960
+},
+"art/pd/fmt-one-subject/gogh-twelve-sunflowers-munich-1888.jpg": {
+"artist": "Vincent van Gogh",
+"date": "January 1889",
+"h": 2388,
+"licence": "Public domain",
+"licence_text": [
+"This work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 100 years or fewer .",
+"public domain in the United States.",
+"faithful photographic reproduction of a two-dimensional, public domain work of art",
+"Creative Commons Public Domain Mark 1"
+],
+"museum": "Philadelphia Museum of Art (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_Twelve_Sunflowers.jpg",
+"title": "Sunflowers (Vase with Twelve Sunflowers), repetition",
+"w": 1920
+},
+"art/pd/fmt-one-subject/lemmen-sunflowers-35720.jpg": {
+"artist": "Georges Lemmen",
+"date": "August 20, 1895",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/35720",
+"medium": "Watercolor, with pen and ink, on paper",
+"museum": "The Art Institute of Chicago",
+"title": "Sunflowers",
+"w": 1080
+},
+"art/pd/fmt-own-words/gogh-self-portrait-with-a-straw-hat-obverse-the-potato-peele-436532.jpg": {
+"artist": "Vincent van Gogh",
+"date": "1887",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.metmuseum.org/art/collection/search/436532",
+"medium": "Oil on canvas",
+"museum": "The Metropolitan Museum of Art",
+"title": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
+"w": 1125
+},
+"art/pd/fmt-own-words/gogh-starry-night-over-the-rhone-1888.jpg": {
+"artist": "Vincent van Gogh",
+"date": "1888",
+"h": 989,
+"licence": "Public domain",
+"licence_text": [
+"this work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 100 years or fewer .",
+"public domain in the United States because it was published (or registered with the U.",
+"faithful photographic reproduction of a two-dimensional, public domain work of art",
+"Creative Commons Public Domain Mark 1"
+],
+"museum": "Musée d’Orsay, Paris (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+"title": "Starry Night (Starry Night over the Rhône)",
+"w": 1280
+},
+"art/pd/fmt-own-words/theo-van-gogh-1878.jpg": {
+"artist": "De Lavieter & Co (photographer)",
+"date": "May 1878",
+"h": 2131,
+"licence": "Public domain",
+"licence_text": [
+"This work is in the public domain in its source country for the following reason: Public domain Public domain false false This work is in the public domain in its country of origin and other countries",
+"public domain in the United States for the following reason: Public domain Public domain false false Public domain This media file is in the public domain in the United States .",
+"Creative Commons Public Domain Mark 1"
+],
+"museum": "Nationaal Archief (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Theo_van_Gogh_1878_(cropped).jpg",
+"title": "Theo van Gogh",
+"w": 1280
+},
+"art/pd/fmt-quiet-rec/henri-herself-13742.jpg": {
+"artist": "Robert Henri",
+"date": "1913",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/13742",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Herself",
+"w": 1130
+},
+"art/pd/fmt-quiet-rec/henri-himself-13745.jpg": {
+"artist": "Robert Henri",
+"date": "1913",
+"h": 1044,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/13745",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Himself",
+"w": 843
+},
+"art/pd/fmt-quiet-rec/henri-young-woman-in-black-64489.jpg": {
+"artist": "Robert Henri",
+"date": "1902",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/64489",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Young Woman in Black",
+"w": 692
+},
 "art/pd/gauguin/gauguin-ia-orana-maria-hail-mary-438821.jpg": {
 "artist": "Paul Gauguin",
 "date": "1891",
@@ -1720,6 +1905,17 @@ window.PD = {
 "title": "Rabbit Warren at Pontoise, Snow",
 "w": 1400
 },
+"art/pd/pearl-earring/vermeer-study-of-a-young-woman-437879.jpg": {
+"artist": "Johannes Vermeer",
+"date": "ca. 1665–67",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.metmuseum.org/art/collection/search/437879",
+"medium": "Oil on canvas",
+"museum": "The Metropolitan Museum of Art",
+"title": "Study of a Young Woman",
+"w": 1251
+},
 "art/pd/pissarro/pissarro-camille-pissarro-a-self-portrait-105222.jpg": {
 "artist": "Camille Pissarro",
 "date": "c. 1890",
@@ -1906,6 +2102,28 @@ window.PD = {
 "medium": "Oil on canvas",
 "museum": "The Art Institute of Chicago",
 "title": "Sawmill, Outskirts of Paris",
+"w": 1400
+},
+"art/pd/starry-night/gogh-cypresses-437980.jpg": {
+"artist": "Vincent van Gogh",
+"date": "1889",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.metmuseum.org/art/collection/search/437980",
+"medium": "Oil on canvas",
+"museum": "The Metropolitan Museum of Art",
+"title": "Cypresses",
+"w": 1110
+},
+"art/pd/starry-night/gogh-wheat-field-with-cypresses-436535.jpg": {
+"artist": "Vincent van Gogh",
+"date": "1889",
+"h": 1114,
+"license": "Public domain",
+"link": "https://www.metmuseum.org/art/collection/search/436535",
+"medium": "Oil on canvas",
+"museum": "The Metropolitan Museum of Art",
+"title": "Wheat Field with Cypresses",
 "w": 1400
 },
 "art/pd/tha-studios/bening-self-portrait-459254.jpg": {
@@ -2407,5 +2625,49 @@ window.PD = {
 "museum": "The Metropolitan Museum of Art",
 "title": "Women Picking Olives",
 "w": 1338
+},
+"art/pd/water-lilies/monet-irises-4887.jpg": {
+"artist": "Claude Monet",
+"date": "1914–17",
+"h": 1398,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/4887",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Irises",
+"w": 1400
+},
+"art/pd/water-lilies/monet-water-lilies-16568.jpg": {
+"artist": "Claude Monet",
+"date": "1906",
+"h": 1344,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/16568",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Water Lilies",
+"w": 1400
+},
+"art/pd/water-lilies/monet-water-lily-pond-87088.jpg": {
+"artist": "Claude Monet",
+"date": "1900",
+"h": 1245,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/87088",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Water Lily Pond",
+"w": 1400
+},
+"art/pd/water-lilies/monet-water-lily-pond-97933.jpg": {
+"artist": "Claude Monet",
+"date": "1917–19",
+"h": 903,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/97933",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Water Lily Pond",
+"w": 1400
 }
 };

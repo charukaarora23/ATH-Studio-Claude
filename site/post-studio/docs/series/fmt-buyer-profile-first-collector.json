@@ -1,0 +1,260 @@
+{
+  "title": "Art buyer profile: the first-time collector",
+  "format": "buyer-profile",
+  "audience": "People who love art and are close to buying their first original (and the artists who want to reach them).",
+  "story": "A running portrait of the person about to buy their first original, so they recognise themselves, and the artists recognise their buyer.",
+  "emotion": "Recognition (“that’s me”) → warmth",
+  "peak": "Carousel slide 4 / reel beat 4: “They buy it because they couldn’t stop thinking about it.”",
+  "why_share": "People tag the friend it describes (or send it to the artist they bought from); artists save it to understand their buyers.",
+  "action": "newsletter sign-up (soft), comment (easy question)",
+  "reel": {
+    "beats": [
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/issue16/art-boisvert.jpg",
+          "title": "A Quiet Companion",
+          "artist": "Nancy Boisvert",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "hook": "The **first-time** collector",
+        "vo": "Today’s art buyer profile: the first-time collector."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/m18.jpg",
+          "title": "Mi Casa, Su Casa",
+          "artist": "Rachela Nardella",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "They’ve walked past the same painting three times before buying it."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/issue16/pa14.jpg",
+          "title": "Dreamer",
+          "artist": "Jesslyn Lettan",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "They keep the card, the receipt, and the artist’s name."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "**Love**, not décor",
+        "vo": "They don’t buy art to match the sofa. They buy it because they couldn’t stop thinking about it."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/m16.jpg",
+          "title": "Sentimental Reasons (Barbara and Pele)",
+          "artist": "Natalie Steigmann-Gall",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "They love work about real people,"
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/issue16/art-zavidina.jpg",
+          "title": "Where We Sat",
+          "artist": "Alyona Zavidina",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "and paintings that feel like a place they’ve been."
+      },
+      {
+        "kind": "text",
+        "bg": "burg",
+        "text": "The **artist**",
+        "vo": "Most of all, they want to know who made it."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/th2.jpg",
+          "title": "Canoe Pass",
+          "artist": "Shawna Koontz",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "Then they hang it where they’ll see it every morning, and tell everyone who painted it."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Is this **you?**",
+        "vo": "Is this you, or someone you know? Tell us below. And to meet new artists, join our newsletter. The link is on our page."
+      }
+    ],
+    "words": 112
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "Art buyer profile",
+        "image": {
+          "path": "art/issue16/art-boisvert.jpg",
+          "title": "A Quiet Companion",
+          "artist": "Nancy Boisvert",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "Today’s art buyer: **the first-time collector.**",
+        "line": "You might know one. You might be one."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/m18.jpg",
+          "title": "Mi Casa, Su Casa",
+          "artist": "Rachela Nardella",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "…has walked past the same painting **three times** before buying it,",
+        "line": ""
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/issue16/pa14.jpg",
+          "title": "Dreamer",
+          "artist": "Jesslyn Lettan",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "…keeps the card, the receipt, and **the artist’s name,**",
+        "line": ""
+      },
+      {
+        "type": "heart",
+        "head": "…doesn’t buy art to match the sofa. They buy it because they couldn’t stop thinking about it,",
+        "line": ""
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/m16.jpg",
+          "title": "Sentimental Reasons (Barbara and Pele)",
+          "artist": "Natalie Steigmann-Gall",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "…loves work about **real people,**",
+        "line": ""
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/issue16/art-zavidina.jpg",
+          "title": "Where We Sat",
+          "artist": "Alyona Zavidina",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "…wants a painting that feels like **a place they’ve been,**",
+        "line": ""
+      },
+      {
+        "type": "caps",
+        "bg": "burg",
+        "head": "…and most of all, wants to know **who made it.**",
+        "line": "The person matters as much as the piece."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/th2.jpg",
+          "title": "Canoe Pass",
+          "artist": "Shawna Koontz",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "Then they hang it where they’ll see it **every morning.**",
+        "line": ""
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Is this you, or **someone you know?**",
+        "line": "Tell us below."
+      },
+      {
+        "type": "end",
+        "head": "Meet the artists behind the work.",
+        "key": "NEWSLETTER",
+        "line": "Join our newsletter: artstoheartsproject.com/ath-newsletter/"
+      }
+    ]
+  },
+  "caption": "Art buyer profile: the first-time collector.\n\nThey’ve walked past the same painting three times before buying it. They keep the card, the receipt and the artist’s name. They don’t buy art to match the sofa; they buy it because they couldn’t stop thinking about it. They love work about real people, and paintings that feel like a place they’ve been. And most of all, they want to know who made it.\n\nIs this you, or someone you know?\n\nMeet new artists in our newsletter: artstoheartsproject.com/ath-newsletter/\n\nArtworks: A Quiet Companion by Nancy Boisvert · Mi Casa, Su Casa by Rachela Nardella · Dreamer by Jesslyn Lettan · Sentimental Reasons (Barbara and Pele) by Natalie Steigmann-Gall · Where We Sat by Alyona Zavidina · Canoe Pass by Shawna Koontz.\n\n#ArtCollector #BuyArt #FirstOriginal #SupportArtists #ArtsToHeartsProject",
+  "pin": "What was the first original artwork you ever bought, or the one you’re dreaming of? Tell us below 👇 And if you’d like to meet new artists, our newsletter is here: artstoheartsproject.com/ath-newsletter/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "site/post-studio/index.html (preset “Arts to Hearts Magazine Issue 16”, fields artists / poolCredits)",
+      "quote": "Nancy Boisvert | A Quiet Companion ... Jesslyn Lettan | Dreamer ... Alyona Zavidina | Where We Sat ... Mi Casa, Su Casa by Rachela Nardella ... Sentimental Reasons (Barbara and Pele) by Natalie Steigmann-Gall ... Canoe Pass | Shawna Koontz [credits for art-boisvert, pa14, art-zavidina, m18, m16 (poolCredits) and th2 (themeArts line 2)]"
+    },
+    {
+      "id": "S2",
+      "url": "brief from the owner (Growth Engine decisions, CLAUDE.md)",
+      "quote": "main soft CTA = newsletter artstoheartsproject.com/ath-newsletter/"
+    }
+  ],
+  "flags": [
+    "A character sketch, not facts: no statistics about collectors are claimed. Lines describe the buyer, never the artworks or the artists (except “work about real people”, which matches what Sentimental Reasons shows: two people).",
+    "Not implied: that these works are for sale or were bought. If any of these artists sells through us, she may prefer a line saying where; otherwise keep it as is.",
+    "Credits matched by the Issue 16 preset slots (art-boisvert = artists line 1, pa14 = line 14, art-zavidina = line 4, m16/m18 = pool lines 16/18, th2 = themeArts line 2); please confirm with the artists before posting.",
+    "End card keyword NEWSLETTER is a label, not a ManyChat keyword; if she wants comment-to-DM, set one in the ManyChat tab (e.g. COLLECT) or switch the end card to FOLLOW. The reel says “The link is on our page”: check the newsletter link is in the bio/link page before posting."
+  ]
+}

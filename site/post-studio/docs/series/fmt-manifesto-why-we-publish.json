@@ -1,0 +1,236 @@
+{
+  "title": "Why we publish artists",
+  "format": "manifesto",
+  "audience": "Artists who make work around jobs and families and wonder if it counts; people who love seeing new artists.",
+  "story": "Somewhere tonight someone is finishing a painting nobody has seen; this is why ATH exists: to put that work on the page.",
+  "emotion": "Recognition (“that’s me”) → warmth",
+  "peak": "Carousel slide 7 / reel beat 6: “Being seen changes things.”",
+  "why_share": "Artists share statements that describe their own life; the closing question invites people to name an artist they love (comments + reach for that artist).",
+  "action": "comment (name an artist), follow",
+  "reel": {
+    "beats": [
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/issue16/art-howis.jpg",
+          "title": "Fiercely Fragile",
+          "artist": "Margarita Howis",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "hook": "Why we **publish artists**",
+        "vo": "Somewhere tonight, someone is finishing a painting that nobody has seen yet."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/m12.jpg",
+          "title": "Hand in Hand",
+          "artist": "Cher Pruys",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "A lot of art is made in the gaps. Before work. After the children are asleep. On a Sunday."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Just **the work**",
+        "vo": "It doesn’t need permission. It doesn’t need a degree, or a famous name."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/issue16/m20.jpg",
+          "title": "Mount Yushan",
+          "artist": "Holly Zandbergen",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "It needs one thing. To be seen."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/m17.jpg",
+          "title": "She Was Almost Made of Light",
+          "artist": "Nayirie Keuteklian",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "That’s why we put artists on the page. Hundreds of them, from all over the world, in books and magazines you can hold."
+      },
+      {
+        "kind": "text",
+        "bg": "burg",
+        "text": "On **the page**",
+        "vo": "Because being seen changes how you see your own work."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/issue16/m03.jpg",
+          "title": "Hanging On",
+          "artist": "Amy Ruben",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "text": "",
+        "vo": "So if you make things, keep going. Someone out there is looking for exactly what you do."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Who deserves **more eyes?**",
+        "vo": "Who’s an artist you think deserves more eyes? Name them below, and follow for more."
+      }
+    ],
+    "words": 116
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "Why we do this",
+        "image": {
+          "path": "art/issue16/art-howis.jpg",
+          "title": "Fiercely Fragile",
+          "artist": "Margarita Howis",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "Somewhere tonight, someone is finishing a painting **nobody has seen yet.**",
+        "line": "This is for them."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/m12.jpg",
+          "title": "Hand in Hand",
+          "artist": "Cher Pruys",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "A lot of art is made in **the gaps.**",
+        "line": "Before work. After the children are asleep. On a Sunday."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Art doesn’t need **permission.**",
+        "line": "It needs to be seen."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/issue16/m20.jpg",
+          "title": "Mount Yushan",
+          "artist": "Holly Zandbergen",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "No degree required. **No famous name.**",
+        "line": "Just the work, and the person who made it."
+      },
+      {
+        "type": "heart",
+        "head": "A museum wall is wonderful. So is a page in a book, a kitchen wall, a screen in someone’s hand.",
+        "line": "Art belongs wherever someone stops to look."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/issue16/m17.jpg",
+          "title": "She Was Almost Made of Light",
+          "artist": "Nayirie Keuteklian",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "So we put artists **on the page.**",
+        "line": "Hundreds at a time, from all over the world, in books and magazines you can hold."
+      },
+      {
+        "type": "caps",
+        "bg": "burg",
+        "head": "Being seen **changes things.**",
+        "line": "It changes how you see your own work."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/issue16/m03.jpg",
+          "title": "Hanging On",
+          "artist": "Amy Ruben",
+          "date": "",
+          "source": "Arts to Hearts Project artist (Issue 16 picture pool)",
+          "licence": "Shared with Arts to Hearts Project; always credited to the artist",
+          "page": ""
+        },
+        "head": "If you make things, **keep going.**",
+        "line": "Someone out there is looking for exactly what you do."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Which artist deserves **more eyes?**",
+        "line": "Name them below."
+      },
+      {
+        "type": "end",
+        "head": "Artists, seen.",
+        "key": "FOLLOW",
+        "line": "Follow @artstoheartsproject"
+      }
+    ]
+  },
+  "caption": "Why we publish artists.\n\nSomewhere tonight, someone is finishing a painting that nobody has seen yet. A lot of art is made in the gaps: before work, after the children are asleep, on a Sunday. It doesn’t need permission, a degree or a famous name. It needs to be seen. That’s why we put artists on the page, hundreds at a time, from all over the world, in books and magazines you can hold.\n\nWhich artist do you think deserves more eyes? Name them below.\n\nArtworks: Fiercely Fragile by Margarita Howis · Hand in Hand by Cher Pruys · Mount Yushan by Holly Zandbergen · She Was Almost Made of Light by Nayirie Keuteklian · Hanging On by Amy Ruben.\n\n#ArtistsOfInstagram #SupportArtists #ArtsToHeartsProject #ContemporaryArt #EmergingArtists",
+  "pin": "Name one artist you think deserves to be seen by more people, and tell us why 👇 We’d love to discover them. (Artwork credits are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "site/post-studio/index.html (preset “Arts to Hearts Magazine Issue 16”, fields poolCredits / credit)",
+      "quote": "Fiercely Fragile by Margarita Howis ... Hanging On by Amy Ruben ... Hand in Hand by Cher Pruys ... She Was Almost Made of Light by Nayirie Keuteklian ... Mount Yushan by Holly Zandbergen [credits for art/issue16/art-howis.jpg, m03, m12, m17, m20 (pool line n = mNN)]"
+    },
+    {
+      "id": "S2",
+      "url": "CLAUDE.md (project memory)",
+      "quote": "Arts to Hearts Project (ATH) publishes ~3 art books/magazines a month (100+ artists each) [basis for “hundreds of artists … in books and magazines”; no exact count used, per the owner’s rule]"
+    }
+  ],
+  "flags": [
+    "No outside facts. The only claims about ATH: we publish artists in books and magazines, “hundreds at a time, from all over the world” (owner’s own rule: say hundreds, never exact counts). “From all over the world” assumes the usual international selection; cut it if she prefers.",
+    "Credits are matched by the Issue 16 preset’s picture slots (pool line N = art/issue16/mNN.jpg; art-howis = the cover credit “Fiercely Fragile by Margarita Howis”). I checked several slots by eye (Hand in Hand, Mount Yushan, Mi Casa Su Casa, The King, Selfcaremaxxing match their pictures); the five used here were not confirmed against the artists’ own posts. Please confirm before posting, and that these artists are happy to be in a brand post (they were shared for the Issue 16 call).",
+    "Lines are general statements in ATH’s voice, never about the specific artworks or the artists’ lives (e.g. “made in the gaps” is not said of Hand in Hand).",
+    "Format reference (@noirohio) repeats caps statements over one image; here the statements alternate with our artists’ works whole, so the artists get the space. Reel can be one image + text if she prefers the chant look."
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "title": "The Art Spirit, by Robert Henri (1923)",
+  "format": "quiet-rec",
+  "audience": "Painters, art students and art lovers who like a good book on art; they know Hopper’s paintings, few know who taught him or that his teacher’s book is still printed.",
+  "story": "Edward Hopper’s teacher, once a poor student in a Paris attic, put his teaching into one book a century ago; artists still keep it by the easel.",
+  "emotion": "Quiet warmth → inspiration",
+  "peak": "Carousel slide 5 / reel beat 5: “The object is not to make art, but to be in the wonderful state which makes art inevitable.”",
+  "why_share": "A save-worthy recommendation with a famous hook (Hopper) and a quotable line people send to artist friends.",
+  "action": "save, comment (easy question: what book changed how you see?)",
+  "reel": {
+    "beats": [
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/fmt-quiet-rec/henri-herself-13742.jpg",
+          "title": "Herself",
+          "artist": "Robert Henri",
+          "date": "1913",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13742"
+        },
+        "text": "1923",
+        "hook": "**The Art Spirit**",
+        "vo": "Edward Hopper’s teacher put everything he believed about art into one book."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/fmt-quiet-rec/henri-young-woman-in-black-64489.jpg",
+          "title": "Young Woman in Black",
+          "artist": "Robert Henri",
+          "date": "1902",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/64489"
+        },
+        "text": "Robert Henri",
+        "vo": "His name was Robert Henri. He taught in New York, and his students included Hopper and George Bellows."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Paris, **1888**",
+        "vo": "As a student in Paris, he lived in a little room at the top of a house, and kept the camembert out on the roof."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/fmt-quiet-rec/henri-herself-13742.jpg",
+          "title": "Herself",
+          "artist": "Robert Henri",
+          "date": "1913",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13742"
+        },
+        "text": "Ireland, 1913",
+        "vo": "Years later, his talks and letters to students became a book: The Art Spirit."
+      },
+      {
+        "kind": "text",
+        "bg": "burg",
+        "text": "The Art Spirit, **1923**",
+        "vo": "In it he wrote: the object is not to make art, but to be in the wonderful state which makes art inevitable."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/osm-snow/bellows-love-of-winter-109780.jpg",
+          "title": "Love of Winter",
+          "artist": "George Wesley Bellows",
+          "date": "1914",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/109780"
+        },
+        "text": "George Bellows, 1914",
+        "vo": "Bellows said he would give anything to have come by this book years ago."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/fmt-quiet-rec/henri-himself-13745.jpg",
+          "title": "Himself",
+          "artist": "Robert Henri",
+          "date": "1913",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13745"
+        },
+        "text": "",
+        "vo": "It isn’t a manual. Open it anywhere, read a page, and go and make something."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Save it",
+        "vo": "Save this for your next bookshop. What book changed how you see?"
+      }
+    ],
+    "words": 132
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "A book we love",
+        "image": {
+          "path": "art/pd/fmt-quiet-rec/henri-herself-13742.jpg",
+          "title": "Herself",
+          "artist": "Robert Henri",
+          "date": "1913",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13742"
+        },
+        "head": "Edward Hopper’s teacher put his classes **in a book.**",
+        "line": "It has been reprinted ever since 1923."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/fmt-quiet-rec/henri-young-woman-in-black-64489.jpg",
+          "title": "Young Woman in Black",
+          "artist": "Robert Henri",
+          "date": "1902",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/64489"
+        },
+        "head": "Robert Henri taught painting **in New York.**",
+        "line": "His students included Edward Hopper and George Bellows."
+      },
+      {
+        "type": "heart",
+        "label": "The Art Spirit, p. 32",
+        "head": "“I lived once in the top of a house, in a little room, in Paris. I was a student.”",
+        "line": "He kept the camembert out of the window, between meals."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/fmt-quiet-rec/henri-herself-13742.jpg",
+          "title": "Herself",
+          "artist": "Robert Henri",
+          "date": "1913",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13742"
+        },
+        "head": "His talks and letters became **The Art Spirit.**",
+        "line": "Put together by Margery Ryerson from her notes. First published in 1923."
+      },
+      {
+        "type": "caps",
+        "bg": "burg",
+        "head": "“The object is not to make art, but to be in **the wonderful state** which makes art inevitable.”",
+        "line": "Robert Henri, The Art Spirit"
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/osm-snow/bellows-love-of-winter-109780.jpg",
+          "title": "Love of Winter",
+          "artist": "George Wesley Bellows",
+          "date": "1914",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/109780"
+        },
+        "head": "George Bellows: “I would give anything to have come by this book **years ago.**”",
+        "line": "His words are printed at the front of it."
+      },
+      {
+        "type": "heart",
+        "head": "“Art when really understood is the province of every human being.”",
+        "line": "It’s for painters, and for anyone who looks at paintings."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/fmt-quiet-rec/henri-himself-13745.jpg",
+          "title": "Himself",
+          "artist": "Robert Henri",
+          "date": "1913",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13745"
+        },
+        "head": "It isn’t a manual. **Open it anywhere.**",
+        "line": "Short notes and talks. Read a page, then go and make something."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "What book changed **how you see?**",
+        "line": "Tell us below, and save this for your next bookshop visit."
+      },
+      {
+        "type": "end",
+        "head": "Books, films and stories for people who love art.",
+        "key": "FOLLOW",
+        "line": "Follow @artstoheartsproject"
+      }
+    ]
+  },
+  "caption": "The Art Spirit by Robert Henri (1923): a book for anyone who makes or loves art.\n\nRobert Henri taught painting in New York; his students included Edward Hopper and George Bellows. As a student in Paris he lived “in the top of a house, in a little room”, keeping the camembert out of the window between meals. In 1923 his talks and letters to students became The Art Spirit, put together by Margery Ryerson. It has been reprinted ever since. Why it’s worth it: it’s short notes you can open anywhere; it’s generous (“Art when really understood is the province of every human being”); and it’s about the state you work in, not tricks: “The object is not to make art, but to be in the wonderful state which makes art inevitable.” George Bellows: “I would give anything to have come by this book years ago.”\n\nWhat book changed how you see?\n\nImages (all public domain): Robert Henri, Herself, 1913; Himself, 1913; Young Woman in Black, 1902 · George Bellows, Love of Winter, 1914 · all The Art Institute of Chicago.\n\n#TheArtSpirit #RobertHenri #ArtBooks #EdwardHopper #ArtistsOfInstagram",
+  "pin": "What’s the one book that changed how you see, or how you make? Leave it below so we can all add it to our list 👇 (Quotes are from The Art Spirit; picture credits are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://archive.org/details/artspirit00henr",
+      "quote": "COPYRIGHT, 1923, BY J. B. LIPPINCOTT COMPANY COPYRIGHT, 1930, BY J. B. LIPPINCOTT COMPANY [The Art Spirit, 1930 issue, scan on archive.org (University of British Columbia Library copy), read as full text 2 Dec 2026]"
+    },
+    {
+      "id": "S2",
+      "url": "https://archive.org/details/artspirit00henr",
+      "quote": "THE ART SPIRIT NOTES, ARTICLES, FRAGMENTS OF LETTERS AND TALKS TO STUDENTS [title page; the OCR splits it, so not machine-checked; archive.org metadata title: “The art spirit : notes, articles, fragments of letters and talks to students, bearing on the concept and technique of picture making, the study of art generally, and on appreciation”]"
+    },
+    {
+      "id": "S3",
+      "url": "https://archive.org/details/artspirit00henr",
+      "quote": "Ryerson, Margery, notes taken by, 245 [book index; title page reads “COMPILED BY MARGERY RYERSON”]"
+    },
+    {
+      "id": "S4",
+      "url": "https://archive.org/details/artspirit00henr",
+      "quote": "I lived once in the top of a house, in a little room, in Paris. I was a student. My place was a romance. ... I used to keep the camembert out of the window on the man- sard roof between meals [pp. 32–33]"
+    },
+    {
+      "id": "S5",
+      "url": "https://archive.org/details/artspirit00henr",
+      "quote": "After all, the object is not to make art, but to be in the wonderful state which makes art inevitable."
+    },
+    {
+      "id": "S6",
+      "url": "https://archive.org/details/artspirit00henr",
+      "quote": "Art when really understood is the province of every human being."
+    },
+    {
+      "id": "S7",
+      "url": "https://archive.org/details/artspirit00henr",
+      "quote": "I would give anything to have come by this book years ago. It is in my opinion comparable only to the notes of Leonardo and Sir Joshua. ... George Bellows [front matter of the book]"
+    },
+    {
+      "id": "S8",
+      "url": "https://archive.org/details/artspirit00henr",
+      "quote": "I am glad to hear that \" The Art Spirit \" is passing on to a fifth printing. [Henri’s preface to the fifth edition]"
+    },
+    {
+      "id": "S9",
+      "url": "https://archive.org/advancedsearch.php?q=title%3A%28%22art+spirit%22%29",
+      "quote": "artspirit00henr (1930) · artspiritnotesar0000henr (1951) · artspirit0000robe (1958) · artspiritnotesa00henr (1960) · artspiritnotesar00henr (1984) [editions found on archive.org; Wikipedia’s bibliography lists Basic Books, 2007 [1923]]"
+    },
+    {
+      "id": "S10",
+      "url": "https://en.wikipedia.org/wiki/Edward_Hopper",
+      "quote": "He studied at the New York School of Art under William Merritt Chase and Robert Henri"
+    },
+    {
+      "id": "S11",
+      "url": "https://en.wikipedia.org/wiki/Edward_Hopper",
+      "quote": "In this manner, Henri influenced Hopper, as well as future artists George Bellows an [sentence continues: “…and Rockwell Kent” (cut by the text extract)]"
+    },
+    {
+      "id": "S12",
+      "url": "https://en.wikipedia.org/wiki/Robert_Henri",
+      "quote": "In 1888, he traveled to Paris to study at the Académie Julian"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.artic.edu/artworks/13742",
+      "quote": "Robert Henri painted Himself (1924.912) and Herself (Irish terms of endearment for a husband and wife) during a summer trip to Ireland [AIC description; the paintings are dated 1913]"
+    }
+  ],
+  "flags": [
+    "All book quotes are word for word from a scan of the book itself (archive.org, 1930 issue of the 1923 book), not Wikipedia.",
+    "Confirmed only via Wikipedia: Henri taught Hopper and Bellows (S10, S11); Henri studied in Paris from 1888 (S12). The book’s own introduction confirms he was a famous teacher with many students, but does not name Hopper.",
+    "“Reprinted ever since 1923” rests on: a fifth printing by 1930 (S8), archive.org editions of 1951, 1958, 1960, 1984 (S9), and Wikipedia’s 2007 Basic Books edition. If she wants it softer: “Still in print a century later” is NOT claimed; current print status was not checked (publisher sites blocked).",
+    "“Put together by Margery Ryerson from her notes”: the title page says “compiled by Margery Ryerson” and the index has “notes taken by” her; the book also contains Henri’s own articles and letters.",
+    "Bellows’ painting (Love of Winter, 1914) is used because his quote is on that slide; no claim is made that the book influenced that painting (it came nine years before the book).",
+    "Reel beat 4 shows “Herself” with the label “Ireland, 1913” (AIC: painted on a summer trip to Ireland)."
+  ]
+}
