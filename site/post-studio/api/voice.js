@@ -52,6 +52,9 @@ export default async function handler(req, res){
   try {
     const cfg = (await readJSON(PATH).catch(() => null)) || {};
     if (req.method === 'GET') {
+      // owner shortcut: ?choose=<account voice id>&name=&pin= (voices already in the ElevenLabs account, e.g. the free-plan Alice/Lily)
+      if (req.query.choose) { if (!owner(req.query.pin)) return res.status(403).json({error: 'owner PIN'});
+        cfg.voice = {voice_id: String(req.query.choose), name: String(req.query.name || 'voice').slice(0, 80), preview_url: '', at: Date.now()}; await writeJSON(PATH, cfg); return res.status(200).json({voice: cfg.voice}); }
       // ?test=1: speak one short line with the chosen voice (checks the key, the voice and the storage end to end)
       if (req.query.test) { const vid = (cfg.voice || {}).voice_id; if (!vid) return res.status(200).json({error: 'novoice'});
         try { const r = await el(`/text-to-speech/${encodeURIComponent(vid)}?output_format=mp3_44100_128`, {method: 'POST', headers: {Accept: 'audio/mpeg'}, body: JSON.stringify({text: 'Hello from Arts to Hearts.', model_id: MODEL})});
