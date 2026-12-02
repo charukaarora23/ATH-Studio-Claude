@@ -11,7 +11,7 @@ const out = process.argv[2] || '.'; const want = process.argv.slice(3); fs.mkdir
   const ids = await p.evaluate(w => FMT_POSTS.map(x => x.id).filter(id => !w.length || w.includes(id)), want);
   for (const id of ids) {
     // first pass loads natural sizes, second pass renders with them
-    for (let pass = 0; pass < 2; pass++) await p.evaluate(id => { FMTVIEW = {id}; const P = FMT_POSTS.find(x => x.id === id); window.__S = [...(P.slides ? P.slides() : []), ...(P.frames ? P.frames().map(s => ({h: 1920, ...s})) : [])]; window.__S.forEach(s => { const d = document.createElement('div'); d.innerHTML = slideNode(s); d.querySelectorAll('[style*=background-image]').forEach(() => {}); }); }, id), await p.waitForTimeout(1200);
+    for (let pass = 0; pass < 2; pass++) await p.evaluate(id => { FMTVIEW = {id}; const P = FMT_POSTS.find(x => x.id === id); window.__S = [...(P.slides ? P.slides() : []), ...(P.frames ? P.frames().map(s => ({h: 1920, ...s})) : []), ...(P.reel ? P.reel().map(s => ({h: 1920, ...s})) : [])]; window.__S.forEach(s => { const d = document.createElement('div'); d.innerHTML = slideNode(s); d.querySelectorAll('[style*=background-image]').forEach(() => {}); }); }, id), await p.waitForTimeout(1200);
     const n = await p.evaluate(() => window.__S.length);
     for (let j = 0; j < n; j++) {
       const h = await p.evaluate(j => window.__S[j].h || 1350, j);
