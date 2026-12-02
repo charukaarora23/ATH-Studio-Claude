@@ -222,6 +222,9 @@ function peoChecks(P){
   }
   return [];
 }
+// v2 was rejected on Dec 2 2026 and replaced by Portraits between friends (formats/portraits-between-friends.js). Registered
+// without checks/proof, these posts sit under 'Earlier drafts' in the drawer. Set to false to list them as current again.
+const PEO_V1 = true;
 (function peoRegister(){
   const d = PEO(); if (!d) { console.warn('painting-each-other: window.SERIES_PEO missing (load formats/data/painting-each-other.js first)'); return; }
   const cap = (P, kind) => ((d.captions || []).find(c => c.kind === kind && (c.post === P.id || c.post === P.id + '-reel')) || {}).text || '';
@@ -231,7 +234,7 @@ function peoChecks(P){
       title: P0 === d.overview ? `${d.series}: the overview` : `${d.series}: ${P0.title}`,
       what: `Series pilot (v2 package). ${P0.goal || ''}`,
       note: 'Words, pictures, captions and sources come from docs/series/painting-each-other.json (rebuild: python3 tools/series-data.py)',
-      cap: cap(P0, 'carousel'), reelCap: cap(P0, 'reel'), checks: peoChecks(P0), proof,
+      cap: cap(P0, 'carousel'), reelCap: cap(P0, 'reel'), ...(PEO_V1 ? {} : {checks: peoChecks(P0), proof}),
       slides(){ return peoSlides(get()); },
       reel(){ return peoReel(get()); }});
   });

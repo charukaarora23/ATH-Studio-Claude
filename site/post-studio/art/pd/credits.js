@@ -1320,6 +1320,23 @@ window.PD = {
 "title": "Édouard Manet",
 "w": 1265
 },
+"art/pd/pairs/fantin-latour-douard-manet-87467-detail-inscription.jpg": {
+"artist": "Henri Fantin-Latour",
+"date": "1867",
+"detail": [
+0.0,
+0.84,
+0.42,
+1.0
+],
+"h": 360,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/87467",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Édouard Manet",
+"w": 709
+},
 "art/pd/pairs/fantin-latour-douard-manet-87467.jpg": {
 "artist": "Henri Fantin-Latour",
 "date": "1867",
@@ -1441,6 +1458,23 @@ window.PD = {
 "title": "Portrait of Berthe Morisot with a Fan",
 "w": 1392
 },
+"art/pd/pairs/manet-portrait-of-berthe-morisot-with-a-fan-18667-detail-gaze.jpg": {
+"artist": "Édouard Manet",
+"date": "1874",
+"detail": [
+0.15,
+0.2,
+0.65,
+0.55
+],
+"h": 1017,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/18667",
+"medium": "Watercolor over traces of graphite on cream wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "Portrait of Berthe Morisot with a Fan",
+"w": 1200
+},
 "art/pd/pairs/manet-portrait-of-berthe-morisot-with-a-fan-18667.jpg": {
 "artist": "Édouard Manet",
 "date": "1874",
@@ -1506,6 +1540,40 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Woman in a Garden",
 "w": 1260
+},
+"art/pd/pairs/morisot-woman-in-a-garden-153798-detail-eyes.jpg": {
+"artist": "Berthe Morisot",
+"date": "1882–83",
+"detail": [
+0.26,
+0.28,
+0.56,
+0.48
+],
+"h": 892,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/153798",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Woman in a Garden",
+"w": 1000
+},
+"art/pd/pairs/morisot-woman-in-a-garden-153798-detail-fan.jpg": {
+"artist": "Berthe Morisot",
+"date": "1882–83",
+"detail": [
+0.22,
+0.7,
+0.74,
+0.99
+],
+"h": 820,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/153798",
+"medium": "Oil on canvas",
+"museum": "The Art Institute of Chicago",
+"title": "Woman in a Garden",
+"w": 1100
 },
 "art/pd/pairs/morisot-woman-in-a-garden-153798.jpg": {
 "artist": "Berthe Morisot",
