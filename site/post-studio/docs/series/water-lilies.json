@@ -1,0 +1,359 @@
+{
+  "title": "Monet painted the Water Lilies with failing eyes",
+  "audience": "Art lovers who know the Water Lilies (the posters, the Orangerie's oval rooms) but not that many were painted while cataracts clouded Monet's sight, that he destroyed canvases after his operation, or that the murals opened to almost nobody.",
+  "story": "Monet spent his last decades painting one pond while cataracts clouded his eyes; when an operation let him see the real colours he destroyed and repainted canvases, and he died before the Water Lilies he gave to France went on show to almost no one.",
+  "emotion": "Tenderness",
+  "peak": "Reel beat 6 / carousel slide 7: 'Now he could see the real colours. He started destroying canvases.' Tenderness lands on beat 8 / slide 9: he died before the rooms opened; few people came.",
+  "why_share": "A beloved painting with a human turn (his eyes) and a quiet ending people want to tell someone who loves the Orangerie.",
+  "action": "follow (save for a trip to Paris)",
+  "reel": {
+    "beats": [
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
+          "title": "Water Lily Pond",
+          "artist": "Claude Monet",
+          "date": "1917–19",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/97933"
+        },
+        "text": "Giverny",
+        "hook": "Monet’s **Water Lilies** and his eyes",
+        "vo": "Monet painted many of his Water Lilies while cataracts clouded his eyes."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
+          "title": "Water Lily Pond",
+          "artist": "Claude Monet",
+          "date": "1900",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/87088"
+        },
+        "text": "Giverny, 1900",
+        "vo": "He made the pond himself, and painted it around two hundred and fifty times."
+      },
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/water-lilies/monet-1899-nadar.jpg",
+          "title": "Claude Monet",
+          "artist": "Nadar (studio)",
+          "date": "1899",
+          "source": "via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg"
+        },
+        "text": "Claude Monet",
+        "vo": "By 1913, his sight was clouding. He refused surgery."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/water-lilies/self-portrait-1917.jpg",
+          "title": "Self-Portrait",
+          "artist": "Claude Monet",
+          "date": "1917",
+          "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg"
+        },
+        "text": "Self-portrait, 1917",
+        "vo": "Years later, urged again, he said he'd rather see badly than give up a little of the things he loved."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
+          "title": "Water Lily Pond",
+          "artist": "Claude Monet",
+          "date": "1917–19",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/97933"
+        },
+        "text": "",
+        "vo": "The paintings grew huge, broad, almost abstract."
+      },
+      {
+        "kind": "text",
+        "bg": "burg",
+        "text": "Right **eye**",
+        "vo": "In 1923, he finally had the operation. Now he could see the real colours. He destroyed some canvases, and repainted others bluer."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/water-lilies/monet-irises-4887.jpg",
+          "title": "Irises",
+          "artist": "Claude Monet",
+          "date": "1914–17",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/4887"
+        },
+        "text": "Irises, 1914–17",
+        "vo": "Some stayed in his studio until the 1950s."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lilies-16568.jpg",
+          "title": "Water Lilies",
+          "artist": "Claude Monet",
+          "date": "1906",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/16568"
+        },
+        "text": "Musée de l’Orangerie, 1927",
+        "vo": "He died in December 1926. Months later, his Water Lilies went on show in Paris. Few people came."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Have you seen them **in Paris?**",
+        "vo": "Have you seen the Water Lilies in Paris? Tell us below, and follow for more stories like this."
+      }
+    ]
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "Giverny, 1917–19",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
+          "title": "Water Lily Pond",
+          "artist": "Claude Monet",
+          "date": "1917–19",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/97933"
+        },
+        "head": "Monet painted the **Water Lilies** while his eyes were failing.",
+        "line": "When he could see again, he **destroyed canvases.**"
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
+          "title": "Water Lily Pond",
+          "artist": "Claude Monet",
+          "date": "1900",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/87088"
+        },
+        "head": "He made the pond **himself.**",
+        "line": "In 1893 he turned marshy ground behind his house into a pond, with a Japanese-style bridge."
+      },
+      {
+        "type": "face",
+        "label": "Giverny",
+        "image": {
+          "path": "art/pd/water-lilies/monet-1899-nadar.jpg",
+          "title": "Claude Monet",
+          "artist": "Nadar (studio)",
+          "date": "1899",
+          "source": "via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg"
+        },
+        "head": "Claude Monet",
+        "line": "He painted that pond around 250 times. He called those paintings 'an obsession'."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Then his sight began to **cloud.**",
+        "line": "Cataracts. In 1913 he saw a doctor in London, got new glasses, and refused surgery."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/water-lilies/self-portrait-1917.jpg",
+          "title": "Self-Portrait",
+          "artist": "Claude Monet",
+          "date": "1917",
+          "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg"
+        },
+        "head": "Urged again, he **still said no.**",
+        "line": "He'd rather see badly than give up 'a little of these things that I love'."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
+          "title": "Water Lily Pond",
+          "artist": "Claude Monet",
+          "date": "1917–19",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/97933"
+        },
+        "head": "The paintings grew **broad and abstract.**",
+        "line": "He built a large new studio for canvases of the pond."
+      },
+      {
+        "type": "caps",
+        "bg": "burg",
+        "head": "In 1923, he had **the operation.**",
+        "line": "Now able to 'see the real colours', he destroyed canvases from before, and repainted others with bluer water lilies."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/water-lilies/monet-irises-4887.jpg",
+          "title": "Irises",
+          "artist": "Claude Monet",
+          "date": "1914–17",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/4887"
+        },
+        "head": "Some never left his **studio.**",
+        "line": "This one stayed there until the 1950s."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lilies-16568.jpg",
+          "title": "Water Lilies",
+          "artist": "Claude Monet",
+          "date": "1906",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/16568"
+        },
+        "head": "He died in December 1926.",
+        "line": "Months later, his Water Lilies murals opened in Paris, in two oval rooms at the Orangerie. **Few people came.**"
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Have you seen the Water Lilies **in Paris?**",
+        "line": "Tell us below, and save this for your next trip."
+      },
+      {
+        "type": "end",
+        "head": "The stories behind the art you think you know.",
+        "key": "FOLLOW",
+        "line": "@artstoheartsproject for more stories like this one."
+      }
+    ]
+  },
+  "caption": "Monet painted many of the Water Lilies while cataracts clouded his eyes. When he could see again, he destroyed canvases.\n\nIn 1893 Monet turned the marshy ground behind his house at Giverny into a pond with a Japanese-style bridge, and painted it around 250 times. By 1913 his sight was failing; a doctor in London gave him new glasses and Monet refused surgery. Urged again years later, he said he would rather see badly than give up 'a little of these things that I love'. His paintings grew broad and abstract, and he built a large studio for canvases of the pond. In 1923 he had the operation. Able to 'see the real colours', he began destroying canvases from before, and later repainted some with bluer water lilies. He died in December 1926 with the Water Lilies technically unfinished. In May 1927 eight murals opened in two oval rooms at the Orangerie in Paris. Few people came. Other canvases stayed in his studio until they were rediscovered in the 1950s.\n\nHave you seen the Water Lilies in Paris?\n\nImages (all public domain): Claude Monet, Water Lily Pond, 1917–19, Water Lily Pond, 1900, Water Lilies, 1906, and Irises, 1914–17, The Art Institute of Chicago · Self-Portrait, 1917, Musée d'Orsay · Claude Monet, photograph by Nadar, 1899. Via The Art Institute of Chicago and Wikimedia Commons.\n\n#WaterLilies #ClaudeMonet #Monet #Orangerie #ArtHistory",
+  "pin": "Have you seen the Water Lilies in Paris? Tell us which room or which painting stayed with you 👇 (Picture credits and sources are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)",
+      "quote": "Water Lilies (French: Nymphéas) is a series of approximately 250 oil paintings by French Impressionist Claude Monet (1840–1926). The paintings depict his flower garden at his home in Giverny, and were the main focus of his artistic production during the last 31 years of his life. Many of the works were painted while Monet suffered from cataracts."
+    },
+    {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)",
+      "quote": "During the 1920s, the state of France built a pair of oval rooms at the Musée de l'Orangerie as a permanent home for eight large water lily murals by Monet. The exhibit opened to the public on 16 May 1927, a few months after Monet's death."
+    },
+    {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "quote": "It was during this time that Monet began to develop the first signs of possible cataracts. In 1913, Monet travelled to London to consult the German ophthalmologist Richard Liebreich. He was prescribed new glasses and rejected cataract surgery for the right eye."
+    },
+    {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "quote": "His work on the \"cycle of paintings\" mostly occurred around 1916 to 1921. Cataract surgery was once again recommended, this time by Clemenceau. Monet—who was apprehensive, following Honoré Daumier and Mary Cassatt's botched surgeries—stated that he would rather have poor sight and perhaps abandon painting than forego \"a little of these things that I love\"."
+    },
+    {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "quote": "He eventually underwent cataract surgery in 1923. ... Now \"able to see the real colours\", he began to destroy canvases from his pre-operative period. ... By 1925, his visual impairment was improved and he began to retouch some of his pre-operative works, with bluer water lilies than before."
+    },
+    {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "quote": "Whilst suffering from cataracts, his paintings were more broad and abstract ... Monet would often work on large canvases due to the deterioration of his eyesight"
+    },
+    {
+      "id": "S7",
+      "url": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "quote": "Claude Monet died of lung cancer on Sunday, December 5, 1926 ... At the time of his death, Waterlilies was \"technically unfinished\"."
+    },
+    {
+      "id": "S8",
+      "url": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "quote": "In May 1927, 27 panel paintings were displayed in the Musée de l'Orangerie, following lengthy negotiations with the French government. Because his later works were ignored by artists, art historians, critics, and the public, few attended the showing. In the 1950s, Monet's later works were \"rediscovered\" by the Abstract Expressionists"
+    },
+    {
+      "id": "S9",
+      "url": "https://en.wikipedia.org/wiki/Claude_Monet",
+      "quote": "The next year, Monet, encouraged by Clemenceau, made plans to construct a new, large studio that he could use to create a \"decorative cycle of paintings devoted to the water garden\"."
+    },
+    {
+      "id": "S10",
+      "url": "https://www.artic.edu/artworks/87088",
+      "quote": "In 1893, three years after buying property at Giverny, Claude Monet began transforming the marshy ground behind his home into a pond, on the narrow end of which he built a Japanese-style wood bridge."
+    },
+    {
+      "id": "S11",
+      "url": "https://www.artic.edu/artworks/16568",
+      "quote": "These paintings, numbering around 250, mark Monet's artistic journey from more straightforward depictions of the pond spanned by the wooden Japanese bridge to the monumental and near-abstract series on the water lily theme he made in preparation for his murals at the Musée de l'Orangerie in Paris between 1914 and 1926."
+    },
+    {
+      "id": "S11b",
+      "url": "https://www.artic.edu/artworks/16568",
+      "quote": "Although the dreamlike quality of floating forms might seem to be a natural development for the artist, he considered these works “an obsession,”"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.artic.edu/artworks/97933",
+      "quote": "During World War I, after several years of inactivity because of bad health and grief over the death of his second wife, Claude Monet embarked on a period of intense work. Building a large studio and improving his garden, he began a group of monumental paintings of water lilies that he would later offer to the French state."
+    },
+    {
+      "id": "S13",
+      "url": "https://www.artic.edu/artworks/4887",
+      "quote": "Together with other related canvases, this work remained in the artist's Giverny studio long after his death in 1926 and was only rediscovered in the 1950s"
+    },
+    {
+      "id": "S14",
+      "url": "https://en.wikipedia.org/wiki/Mus%C3%A9e_de_l%27Orangerie",
+      "quote": "Monet helped architect Camille Lefèvre with the architectural design in which eight panels, each two metres high and spanning 91 metres in length, are arranged in two oval rooms ... Originally, the museum was inaugurated on 17 May 1927 as the Musée Claude Monet, a few months after the artist's death."
+    },
+    {
+      "id": "S15",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408507/",
+      "quote": "Clemenceau ... pressed Monet toward surgery, and Monet initially refused out of fear after seeing other artists' operations go badly ... The operation on the right eye took place in early 1923, in two stages [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    }
+  ],
+  "flags": [
+    "Opening date: Wikipedia's Water Lilies article says 16 May 1927, the Orangerie article says inaugurated 17 May 1927, and the Monet article says '27 panel paintings' were shown in May 1927 while the others say eight murals. The script says 'May 1927' and 'his murals' / 'eight murals' (caption) — fact-checker to settle the count; drop 'eight' if unsure.",
+    "'Few people came' rests on one Wikipedia sentence (S8); the Orangerie's own chronology (musee-orangerie.fr, blocked) should confirm before boosting.",
+    "'He destroyed canvases' and 'bluer water lilies' are Wikipedia (S5) only; medical/historical summaries (PMC review, Distillations, Hektoen) were read only as search summaries and agree on the 1923 operation and the colour changes. Monet's own famous line about reds looking muddy was left out: its wording and date differ between sources.",
+    "'He made the pond himself' = AIC: he 'began transforming the marshy ground behind his home into a pond' (he had workers; 'made' means commissioned/created, not dug by hand). Change to 'He created the pond' if the fact-checker prefers.",
+    "'The paintings grew huge, broad, almost abstract' (reel) combines S6 and S11 ('monumental and near-abstract').",
+    "Irises (AIC) is used for 'this one stayed there until the 1950s' (S13, about this very canvas). The 1906 Water Lilies (AIC) sits under the death/Orangerie line; neither picture is said to be one he destroyed or repainted.",
+    "'He called those paintings an obsession' = AIC (S11b): 'he considered these works \"an obsession\"' (about the 1903–08 group).",
+    "'Urged again' = Wikipedia: 'Cataract surgery was once again recommended, this time by Clemenceau' (c. 1916–21), then the quote (S4).",
+    "Reel screen text 'Right eye' (beat 6): Wikipedia says he rejected surgery 'for the right eye' in 1913 (S3); the PMC review (search summary, S15) says the 1923 operation was on the right eye.",
+    "PICTURE NOT YET SAVED: art/pd/water-lilies/self-portrait-1917.jpg (Monet, Self-Portrait, 1917, Musée d'Orsay; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later.",
+    "Hosts blocked here: musee-orangerie.fr, musee-orsay.fr (403), pmc.ncbi.nlm.nih.gov, pbs.org."
+  ]
+}

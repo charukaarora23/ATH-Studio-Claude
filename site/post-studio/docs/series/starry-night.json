@@ -1,0 +1,368 @@
+{
+  "title": "The Starry Night, from an asylum window",
+  "audience": "Art lovers who know The Starry Night by heart; most don't know he painted it downstairs in daylight from a barred bedroom view, that the village isn't really there, or that he and his brother weren't sure it was any good.",
+  "story": "Van Gogh painted the most famous night sky in art from an asylum, in daylight, adding a village he couldn't see, and then told his brother it said nothing to him.",
+  "emotion": "Tenderness → wonder",
+  "peak": "Reel beat 7–9 / carousel slides 8–10: his own words, 'the rest says nothing to me' and 'stars too big… new setback', then the painting whole as one of the best-known pictures in the world.",
+  "why_share": "Everyone has this painting on a mug; hearing what Van Gogh himself thought of it, in his own letters, is the thing people pass on.",
+  "action": "follow (save for a trip to MoMA)",
+  "reel": {
+    "beats": [
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/starry-night/starry-night.jpg",
+          "title": "The Starry Night",
+          "artist": "Vincent van Gogh",
+          "date": "June 1889",
+          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "text": "Saint-Rémy, 1889",
+        "hook": "**The Starry Night**, from an asylum",
+        "vo": "Van Gogh painted The Starry Night while living in an asylum."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/starry-night/self-portrait-sept-1889.jpg",
+          "title": "Self-Portrait",
+          "artist": "Vincent van Gogh",
+          "date": "September 1889",
+          "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg"
+        },
+        "text": "Vincent van Gogh",
+        "vo": "In May 1889, he asked to be admitted."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/starry-night/gogh-wheat-field-with-cypresses-436535.jpg",
+          "title": "Wheat Field with Cypresses",
+          "artist": "Vincent van Gogh",
+          "date": "1889",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/436535"
+        },
+        "text": "Letter to Theo, May 1889",
+        "vo": "Through his barred window, he could see a square of wheat."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Saint-Paul-de-**Mausole**",
+        "vo": "He wasn't allowed to paint in his bedroom. So he painted the view downstairs, in daylight."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/starry-night/starry-night-detail-venus.jpg",
+          "title": "The Starry Night (detail: the morning star)",
+          "artist": "Vincent van Gogh",
+          "date": "June 1889",
+          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "text": "Detail",
+        "vo": "Before sunrise, he saw the morning star. Very big. It's in the painting."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/starry-night/starry-night.jpg",
+          "title": "The Starry Night",
+          "artist": "Vincent van Gogh",
+          "date": "June 1889",
+          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "text": "",
+        "vo": "The village wasn't in his view. He added it."
+      },
+      {
+        "kind": "text",
+        "bg": "burg",
+        "text": "20 September **1889**",
+        "vo": "In September, he sent Theo a list. He liked six paintings. The rest, he wrote, said nothing to him."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/starry-night/gogh-cypresses-437980.jpg",
+          "title": "Cypresses",
+          "artist": "Vincent van Gogh",
+          "date": "1889",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/437980"
+        },
+        "text": "Theo, October 1889",
+        "vo": "Theo worried the search for style lost the real feeling of things."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/starry-night/starry-night.jpg",
+          "title": "The Starry Night",
+          "artist": "Vincent van Gogh",
+          "date": "June 1889",
+          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "text": "MoMA, New York",
+        "vo": "Later he called his stars too big. A setback. Today it's one of the best-known paintings in Western art."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Have you seen it **in New York?**",
+        "vo": "Have you seen it in New York? Tell us below, and follow for more stories like this."
+      }
+    ]
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "Saint-Rémy, 1889",
+        "image": {
+          "path": "art/pd/starry-night/starry-night.jpg",
+          "title": "The Starry Night",
+          "artist": "Vincent van Gogh",
+          "date": "June 1889",
+          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "head": "Van Gogh painted **The Starry Night** in an asylum.",
+        "line": "Then he said the stars were **too big.**"
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/starry-night/self-portrait-sept-1889.jpg",
+          "title": "Self-Portrait",
+          "artist": "Vincent van Gogh",
+          "date": "September 1889",
+          "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg"
+        },
+        "head": "**Vincent van Gogh**, that September.",
+        "line": "On 8 May 1889, he asked to be admitted to the asylum at Saint-Rémy."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/starry-night/gogh-wheat-field-with-cypresses-436535.jpg",
+          "title": "Wheat Field with Cypresses",
+          "artist": "Vincent van Gogh",
+          "date": "1889",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/436535"
+        },
+        "head": "His bedroom window had **iron bars.**",
+        "line": "'Through the iron-barred window I can make out a square of wheat.' (Letter to Theo, about 23 May 1889)"
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "He wasn't allowed to paint **in his bedroom.**",
+        "line": "So he painted the view downstairs, in his studio, in daylight."
+      },
+      {
+        "type": "plate",
+        "label": "Detail",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/starry-night/starry-night-detail-venus.jpg",
+          "title": "The Starry Night (detail: the morning star)",
+          "artist": "Vincent van Gogh",
+          "date": "June 1889",
+          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "head": "One morning, he saw **the morning star.**",
+        "line": "'…which looked very big.' It's the brightest star in the painting."
+      },
+      {
+        "type": "heart",
+        "head": "The village wasn't there.",
+        "line": "It wasn't in the view from his window. He added it from a sketch."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/starry-night/starry-night.jpg",
+          "title": "The Starry Night",
+          "artist": "Vincent van Gogh",
+          "date": "June 1889",
+          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "head": "He mentioned it **in one line.**",
+        "line": "'…and also a new study of a starry sky.' (Letter to Theo, 18 June 1889)"
+      },
+      {
+        "type": "caps",
+        "bg": "burg",
+        "head": "In September, it wasn't on his **good list.**",
+        "line": "He named six paintings he thought 'a little good'. 'The rest says nothing to me.'"
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/starry-night/gogh-cypresses-437980.jpg",
+          "title": "Cypresses",
+          "artist": "Vincent van Gogh",
+          "date": "1889",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain",
+          "page": "https://www.metmuseum.org/art/collection/search/437980"
+        },
+        "head": "Theo wasn't sure either.",
+        "line": "'The search for style takes away the real sentiment of things.' (Theo to Vincent, 22 October 1889)"
+      },
+      {
+        "type": "heart",
+        "head": "In November, he wrote to a painter friend.",
+        "line": "'Once again I'm allowing myself to do stars too big, &c., new setback.'"
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/starry-night/starry-night.jpg",
+          "title": "The Starry Night",
+          "artist": "Vincent van Gogh",
+          "date": "June 1889",
+          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+        },
+        "head": "Since 1941, it has hung at MoMA in New York.",
+        "line": "One of the best-known paintings **in Western art.**"
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Have you seen it **in New York?**",
+        "line": "Tell us below, and save this for your next museum visit."
+      },
+      {
+        "type": "end",
+        "head": "The stories behind the art you think you know.",
+        "key": "FOLLOW",
+        "line": "@artstoheartsproject for more stories like this one."
+      }
+    ]
+  },
+  "caption": "Van Gogh painted The Starry Night in an asylum, and he wasn't sure it was any good.\n\nOn 8 May 1889 he had himself admitted to the asylum of Saint-Paul-de-Mausole at Saint-Rémy. From his bedroom, 'through the iron-barred window', he could see a square of wheat. He wasn't allowed to paint in the bedroom, so he worked in a ground-floor studio, by day. One morning he saw 'the morning star, which looked very big' before sunrise: it is the brightest star in the painting. The village isn't in that view; he added it from a sketch. On 18 June he told his brother Theo, in one line, that he had 'a new study of a starry sky'. In September it was not among the six paintings he thought 'a little good'. Theo wrote that 'the search for style takes away the real sentiment of things', and in November Vincent told Émile Bernard: 'once again I'm allowing myself to do stars too big, &c., new setback'. Since 1941 it has hung at MoMA in New York.\n\nHave you seen it in New York?\n\nLetters quoted from vangoghletters.org (Van Gogh Museum / Huygens ING translations): 776, 777, 782, 805, 813, 822.\nImages (all public domain): Vincent van Gogh, The Starry Night, June 1889, The Museum of Modern Art, New York, with a detail · Self-Portrait, September 1889, Musée d'Orsay · Wheat Field with Cypresses, 1889, and Cypresses, 1889, The Metropolitan Museum of Art. Via Wikimedia Commons and The Met Open Access.\n\n#TheStarryNight #VanGogh #MoMA #ArtHistory #VincentVanGogh",
+  "pin": "Have you seen The Starry Night in New York? Tell us what surprised you most when you stood in front of it 👇 (Picture credits, letters and sources are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+      "quote": "Painted in June 1889, it depicts the view from the east-facing window of his asylum room at Saint-Rémy-de-Provence, just before sunrise, with the addition of an imaginary village. It has been in the permanent collection of the Museum of Modern Art in New York City since 1941"
+    },
+    {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+      "quote": "Van Gogh voluntarily admitted himself on 8 May 1889, following a mental breakdown"
+    },
+    {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+      "quote": "Although The Starry Night was painted during the day in Van Gogh's ground-floor studio, it would be inaccurate to state that the picture was painted from memory. ... While the hospital staff did not allow Van Gogh to paint in his bedroom, he was able there to make sketches in ink or charcoal on paper"
+    },
+    {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+      "quote": "Researchers have determined that Venus (sometimes referred to as the \"morning star\") was indeed visible at dawn in Provence in the spring of 1889, and was at that time nearly as bright as possible. So the brightest \"star\" in the painting, just to the viewer's right of the cypress tree, is Venus."
+    },
+    {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+      "quote": "The one pictorial element that was not visible from Van Gogh's cell is the village, which is based on a sketch (F1541v) made from a hillside above the village of Saint-Rémy."
+    },
+    {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+      "quote": "Despite the large number of letters Van Gogh wrote, he said very little about The Starry Night. ... referring to it as a \"night study.\" ... \"the rest\" would include The Starry Night."
+    },
+    {
+      "id": "S7",
+      "url": "https://vangoghletters.org/vg/letters/let776/letter.html",
+      "quote": "Letter 776, to Theo, Saint-Rémy, on or about Thursday, 23 May 1889: \"Through the iron-barred window I can make out a square of wheat in an enclosure, a perspective in the manner of Van Goyen, above which in the morning I see the sun rise in its glory.\""
+    },
+    {
+      "id": "S8",
+      "url": "https://vangoghletters.org/vg/letters/let777/letter.html",
+      "quote": "Letter 777, to Theo, Saint-Rémy, between about 31 May and about 6 June 1889: \"This morning I saw the countryside from my window a long time before sunrise with nothing but the morning star, which looked very big.\""
+    },
+    {
+      "id": "S9",
+      "url": "https://vangoghletters.org/vg/letters/let782/letter.html",
+      "quote": "Letter 782, to Theo, Saint-Rémy, on or about Tuesday, 18 June 1889: \"At last I have a landscape with olive trees, and also a new study of a starry sky.\" [note 8: Starry night (F 612 / JH 1731)]"
+    },
+    {
+      "id": "S10",
+      "url": "https://vangoghletters.org/vg/letters/let805/letter.html",
+      "quote": "Letter 805, to Theo, Saint-Rémy, on or about Friday, 20 September 1889: list includes \"Night study\" [note 20: Starry night (F 612 / JH 1731)]; \"All in all the only things I consider a little good in it are the Wheatfield, the Mountain, the Orchard, the Olive trees with the blue hills and the Portrait and the Entrance to the quarry, and the rest says nothing to me, because it lacks personal will, feeling in the lines.\""
+    },
+    {
+      "id": "S11",
+      "url": "https://vangoghletters.org/vg/letters/let813/letter.html",
+      "quote": "Letter 813, Theo to Vincent, [22 October 1889 per Wikipedia]: \"I clearly sense what preoccupies you in the new canvases like the village in the moonlight or the mountains, but I feel that the search for style takes away the real sentiment of things.\""
+    },
+    {
+      "id": "S12",
+      "url": "https://vangoghletters.org/vg/letters/let822/letter.html",
+      "quote": "Letter 822, to Emile Bernard, Saint-Rémy, on or about Tuesday, 26 November 1889: \"However, once again I'm allowing myself to do stars too big, &c., new setback, and I've enough of that.\" [note 15: \"Van Gogh seems to be referring to Starry night (F 612 / JH 1731), which he had made in June of that year. When mentioning the work in earlier letters, however, he was not so negative about it; he even defended it to Theo (see letters 813 and 816).\"]"
+    },
+    {
+      "id": "S13",
+      "url": "https://en.wikipedia.org/wiki/The_Starry_Night",
+      "quote": "Described as a \"touchstone of modern art\", The Starry Night has been regarded as one of the most recognizable paintings in the Western canon."
+    },
+    {
+      "id": "S14",
+      "url": "https://www.moma.org/collection/works/79802",
+      "quote": "inspired by the view from Van Gogh's window at the Saint-Paul-de-Mausole asylum in Saint-Rémy, where he stayed for about a year in 1889–90 ... (made in mid-June) [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S15",
+      "url": "https://www.britannica.com/topic/The-Starry-Night",
+      "quote": "he could not paint in his bedroom, so he painted the scene from memory or possibly drawings and used his imagination for the small village [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    }
+  ],
+  "flags": [
+    "All Van Gogh and Theo quotes are word for word from the official English translations on vangoghletters.org (rendered with a browser; the site is reachable). Wikipedia's 'failure' for letter 822 is NOT the edition's wording: the edition says 'new setback', so the script uses 'setback'.",
+    "Letter 822 note 15 says he 'seems to be referring' to The Starry Night, and that he 'even defended it to Theo (see letters 813 and 816)'. The script says only what he wrote; it does not claim he hated it. If the owner wants the twist that he defended it, letter 816 needs reading first.",
+    "The date of Theo's letter 813 (22 October 1889) is from Wikipedia; the letter page itself loaded but I did not capture its date line.",
+    "'He painted the view downstairs, in daylight': Wikipedia (S3), MoMA and Britannica via search summaries (S14, S15). Sources disagree on 'from memory'; the script avoids that phrase.",
+    "Cypresses (Met, June 1889) is shown with Theo's line as a painting from the same weeks; the text doesn't claim Theo was writing about it.",
+    "The window slide shows Wheat Field with Cypresses (Met, 1889), a wheat field at Saint-Rémy, not the barred-window view itself; the text does not say it is the view. A window-view painting (Enclosed Wheat Field with Rising Sun) would fit better but Commons refused the download; swap it in later if wanted.",
+    "Hosts blocked here: moma.org, britannica.com, vangoghmuseum.nl pages not needed (letters site reachable)."
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "title": "The Scream was stolen twice",
+  "audience": "Art lovers who know The Scream as an image (mugs, emoji, posters) but not that there are several versions, or that two of them were stolen from Oslo museums ten years apart and both came back.",
+  "story": "The Scream was taken from Oslo's National Gallery on the day the 1994 Winter Olympics opened, turned up in Munch's summer town, and ten years later another version was taken at gunpoint in daylight and missing for two years.",
+  "emotion": "Suspense",
+  "peak": "Reel beat 5 / carousel slide 6: 'Ten years later, it happened again.' Suspense peaks on 'Some feared they'd been burned' (beat 7 / slide 8).",
+  "why_share": "Everyone knows the face; almost nobody knows there are four, that it was stolen twice, or the cheeky note. A real heist with two endings.",
+  "action": "follow (save for a trip to Oslo)",
+  "reel": {
+    "beats": [
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/scream/scream-1893.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1893",
+          "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+        },
+        "text": "The Scream, 1893",
+        "hook": "**The Scream** was stolen",
+        "vo": "In 1994, two men stole The Scream from the National Gallery in Oslo."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "12 February **1994**",
+        "vo": "It was the day the Winter Olympics opened. They left a note: thanks for the poor security."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/scream/scream-1893.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1893",
+          "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+        },
+        "text": "",
+        "vo": "They asked for a million dollars. The gallery refused to pay."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/scream/girls-on-the-bridge.jpg",
+          "title": "The Girls on the Bridge",
+          "artist": "Edvard Munch",
+          "date": "1901",
+          "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Girls_on_the_Bridge_-_NG.M.00844_-_National_Museum_of_Art,_Architecture_and_Design.jpg"
+        },
+        "text": "7 May 1994",
+        "vo": "Nearly three months later, it turned up in a hotel in Åsgårdstrand, where Munch spent his summers."
+      },
+      {
+        "kind": "text",
+        "bg": "burg",
+        "text": "22 August **2004**",
+        "vo": "Ten years later, it happened again. In daylight, masked gunmen walked into the Munch Museum."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/scream/scream-1910.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1910",
+          "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+        },
+        "text": "The Scream, 1910",
+        "vo": "They took another Scream, and his Madonna."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/scream/madonna.jpg",
+          "title": "Madonna",
+          "artist": "Edvard Munch",
+          "date": "1894",
+          "source": "MUNCH, Oslo (MM.M.00068), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg"
+        },
+        "text": "Madonna",
+        "vo": "For two years, they were missing. Some feared they'd been burned."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/scream/scream-1910.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1910",
+          "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+        },
+        "text": "31 August 2006",
+        "vo": "Then police found them both. The Scream had a damp stain in one corner."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/scream/scream-pastel-1895.jpg",
+          "title": "The Scream (pastel)",
+          "artist": "Edvard Munch",
+          "date": "1895",
+          "source": "Private collection (sold at Sotheby’s, New York, 2012), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Scream_Pastel.jpg"
+        },
+        "text": "",
+        "vo": "Munch made four Screams. Both painted ones were stolen. Both came back."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Have you seen The Scream **in Oslo?**",
+        "vo": "Have you seen The Scream in Oslo? Tell us below, and follow for more stories like this."
+      }
+    ]
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "Oslo, 1994",
+        "image": {
+          "path": "art/pd/scream/scream-1893.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1893",
+          "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+        },
+        "head": "Two men walked out of a museum in Oslo with **The Scream.**",
+        "line": "Ten years later, it happened **again.**"
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "It was the day the **Olympics** opened.",
+        "line": "12 February 1994. The thieves left a note thanking the gallery for its poor security."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/scream/scream-1893.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1893",
+          "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+        },
+        "head": "They asked for **a million dollars.**",
+        "line": "The gallery refused to pay."
+      },
+      {
+        "type": "heart",
+        "head": "Norwegian and British police set a trap.",
+        "line": "Nearly three months later, it turned up in a hotel. Undamaged."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/scream/girls-on-the-bridge.jpg",
+          "title": "The Girls on the Bridge",
+          "artist": "Edvard Munch",
+          "date": "1901",
+          "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Girls_on_the_Bridge_-_NG.M.00844_-_National_Museum_of_Art,_Architecture_and_Design.jpg"
+        },
+        "head": "The town was **Åsgårdstrand.**",
+        "line": "Munch spent his summers there."
+      },
+      {
+        "type": "caps",
+        "bg": "burg",
+        "head": "In 2004, it **happened again.**",
+        "line": "In daylight, masked gunmen walked into the Munch Museum."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/scream/scream-1910.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1910",
+          "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+        },
+        "head": "They took another **Scream.**",
+        "line": "And his Madonna."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/scream/madonna.jpg",
+          "title": "Madonna",
+          "artist": "Edvard Munch",
+          "date": "1894",
+          "source": "MUNCH, Oslo (MM.M.00068), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg"
+        },
+        "head": "For two years, nobody knew where they were.",
+        "line": "Some feared they had been **burned.**"
+      },
+      {
+        "type": "heart",
+        "head": "In 2006, police found them both.",
+        "line": "The Scream had a damp stain in one corner. Thousands came to see them, damaged, before repairs."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/scream/scream-pastel-1895.jpg",
+          "title": "The Scream (pastel)",
+          "artist": "Edvard Munch",
+          "date": "1895",
+          "source": "Private collection (sold at Sotheby’s, New York, 2012), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Scream_Pastel.jpg"
+        },
+        "head": "Munch made **four** Screams.",
+        "line": "Two painted, two in pastel. Both painted ones were stolen. Both came back."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Have you seen The Scream **in Oslo?**",
+        "line": "Tell us below, and save this for your next trip."
+      },
+      {
+        "type": "end",
+        "head": "The stories behind the art you think you know.",
+        "key": "FOLLOW",
+        "line": "@artstoheartsproject for more stories like this one."
+      }
+    ]
+  },
+  "caption": "The Scream has been stolen twice. Both times, it came back.\n\nOn 12 February 1994, the day the Winter Olympics opened in Lillehammer, two men broke into the National Gallery in Oslo and took its 1893 Scream, leaving a note that thanked the gallery for its poor security. The gallery refused a ransom of a million dollars; Norwegian police, with British police and the Getty Museum, set up a sting, and on 7 May the painting was recovered undamaged at a hotel in Åsgårdstrand, the seaside town where Munch spent his summers. On 22 August 2004, in daylight, masked gunmen walked into the Munch Museum and took its 1910 Scream and Madonna. For two years nobody knew where they were, and there were rumours they had been burned. On 31 August 2006 police recovered both. Munch made four Screams, two painted and two in pastel; both painted versions were stolen, and both came back.\n\nHave you seen The Scream in Oslo?\n\nImages (all public domain): Edvard Munch, The Scream, 1893, Nasjonalmuseet, Oslo · The Girls on the Bridge, 1901, Nasjonalmuseet · The Scream, 1910, and Madonna, 1894, MUNCH, Oslo · The Scream, pastel, 1895, private collection. Via Wikimedia Commons.\n\n#TheScream #EdvardMunch #Oslo #ArtHistory #ArtHeist",
+  "pin": "Have you seen The Scream in Oslo? Tell us which version you saw and what it was like up close 👇 (Picture credits and sources are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/wiki/The_Scream",
+      "quote": "Munch created two versions in paint and two in pastels, as well as a lithograph stone from which several prints survive. Both painted versions have been stolen from public museums, but since recovered."
+    },
+    {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/wiki/The_Scream",
+      "quote": "On 12 February 1994, the same day as the opening of the 1994 Winter Olympics in Lillehammer, two men broke into the National Gallery, Oslo, and stole its version of The Scream, leaving a note reading \"Thanks for the poor security\"."
+    },
+    {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/wiki/The_Scream",
+      "quote": "After the gallery refused to pay a ransom demand of US$1 million in March 1994, Norwegian police set up a sting operation with assistance from the British police (SO10) and the Getty Museum and the painting was recovered undamaged on 7 May 1994."
+    },
+    {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/wiki/The_Scream",
+      "quote": "The 1910 version of The Scream was stolen on 22 August 2004, during daylight hours, when masked gunmen entered the Munch Museum in Oslo and stole it and Munch's Madonna."
+    },
+    {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/wiki/The_Scream",
+      "quote": "the paintings remained missing and it was rumored that they had been burned by the thieves to destroy evidence."
+    },
+    {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/wiki/The_Scream",
+      "quote": "On 31 August 2006, Norwegian police announced that a police operation had recovered both The Scream and Madonna ... The Scream had moisture damage on the lower left corner, while Madonna suffered several tears on the right side of the painting as well as two holes in Madonna's arm."
+    },
+    {
+      "id": "S7",
+      "url": "https://en.wikipedia.org/wiki/The_Scream",
+      "quote": "Before repairs and restoration began, the paintings were put on public display by the Munch Museum beginning 27 September 2006. During the five-day exhibition, 5,500 people viewed the damaged paintings."
+    },
+    {
+      "id": "S8",
+      "url": "https://en.wikipedia.org/wiki/The_Scream",
+      "quote": "The first version was painted in 1893, between Berlin in Germany and Åsgårdstrand in Norway. ... It is in the collection of the National Museum of Norway in Oslo."
+    },
+    {
+      "id": "S9",
+      "url": "https://en.wikipedia.org/wiki/%C3%85sg%C3%A5rdstrand",
+      "quote": "In 1898, Edvard Munch bought a house in Åsgårdstrand, currently the Munch's House, where he spent the first of many summers"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.history.com/this-day-in-history/the-scream-recovered",
+      "quote": "Security camera footage showed two men climbing a ladder, smashing a gallery window, cutting The Scream off the wall with wire cutters ... It was recovered undamaged at a hotel in Asgardstrand, about 40 miles south of Oslo, police said. [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.cbc.ca/news/entertainment/fans-flock-to-munch-museum-to-see-damaged-scream-madonna-1.592378",
+      "quote": "Moisture damage was in the lower left corner of The Scream ... Madonna had a roughly 2.5 centimetre hole [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.euronews.com/culture/2023/08/22/culture-re-view-edvard-munch-the-scream-is-stolen-in-broad-daylight",
+      "quote": "Edvard Munch 'The Scream' is stolen in broad daylight (22 August 2004) [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    }
+  ],
+  "flags": [
+    "The note: Wikipedia quotes 'Thanks for the poor security'; other reports give 'Thousand thanks for the bad security!' (the note was in Norwegian). The script never puts it in quotation marks: 'a note thanking the gallery for its poor security'.",
+    "The hotel in Åsgårdstrand rests on History.com and other reports read only as web-search summaries (S10); Wikipedia says only 'recovered undamaged'. 'Munch spent his summers there' is Wikipedia (S9). Check History.com before boosting, or cut the town name.",
+    "The Girls on the Bridge (1901) is used on the Åsgårdstrand slide as a Munch painting of the period; I could not open a source here that names the pier in it as Åsgårdstrand, so the text never says it shows the town. Swap for the pastel if the fact-checker prefers.",
+    "'Nearly three months' = 12 February to 7 May 1994. 'For two years' = 22 August 2004 to 31 August 2006.",
+    "'Thousands came to see them, damaged' = 5,500 people over five days (S7); exact number kept out of the slide on purpose.",
+    "Dates of the 1910 version and Madonna as recorded by MUNCH vary in sources (Madonna 1893–95). Credit dates come from the Commons records (Madonna MM.M.00068, 1894). I assume MM.M.00068 is the Madonna stolen in 2004 (the Munch Museum's painted version); fact-checker to confirm.",
+    "The pastel shown on the 'four Screams' slide is the 1895 pastel (private collection, sold at Sotheby's in 2012), per its Commons record.",
+    "Madonna shows a nude figure (a painting); Instagram allows nudity in paintings, but the owner may prefer to keep the Madonna slide for the carousel only.",
+    "PICTURE NOT YET SAVED: art/pd/scream/scream-1910.jpg (The Scream, 1910, MUNCH MM.M.00514; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later, then open it to check it.",
+    "Hosts blocked here: munchmuseet.no, nasjonalmuseet.no, history.com, cbc.ca, euronews.com."
+  ]
+}

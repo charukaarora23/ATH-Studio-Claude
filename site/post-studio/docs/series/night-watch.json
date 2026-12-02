@@ -1,0 +1,348 @@
+{
+  "title": "The Night Watch was never at night",
+  "audience": "Art lovers who know The Night Watch as Rembrandt's big dark masterpiece in the Rijksmuseum; most don't know it isn't a night scene, that the name came much later, or that it was cut down to fit a wall in 1715.",
+  "story": "Rembrandt painted a militia company in daylight; dark varnish turned it into a 'night watch', the city cut pieces off it to fit a wall, and the same dark varnish later stopped a knife.",
+  "emotion": "Surprise → loss (the pieces that were never found)",
+  "peak": "Reel beat 4–6 / carousel slides 5–7: 'So they cut it down.' → the copy shows what was lost → 'Never found.'",
+  "why_share": "A famous painting with a name that is wrong and a piece that is missing; people forward 'the thing you thought you knew'. The copy next to the original is a picture people want to show a friend.",
+  "action": "follow (save for a visit to the Rijksmuseum)",
+  "reel": {
+    "beats": [
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/night-watch/night-watch.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        },
+        "text": "Amsterdam, 1642",
+        "hook": "The Night Watch isn’t **at night**",
+        "vo": "Rembrandt's Night Watch was never meant to be a night scene."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/night-watch/rembrandt-self-portrait-1640.jpg",
+          "title": "Self Portrait at the Age of 34",
+          "artist": "Rembrandt van Rijn",
+          "date": "1640",
+          "source": "The National Gallery, London, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg"
+        },
+        "text": "Rembrandt, 1640",
+        "vo": "In 1642, a militia company paid him sixteen hundred guilders to paint them, for their banquet hall."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/night-watch/night-watch-detail-girl.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch) (detail: girl in gold)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        },
+        "text": "Detail",
+        "vo": "Over the years, a dark varnish turned the daylight brown. Later, people called it the Night Watch."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/night-watch/town-hall-dam.jpg",
+          "title": "The Town Hall on the Dam, Amsterdam",
+          "artist": "Gerrit Adriaensz. Berckheyde",
+          "date": "",
+          "source": "Rijksmuseum, Amsterdam, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Het_stadhuis_op_de_Dam_te_Amsterdam_Rijksmuseum_SK-A-1733.jpeg"
+        },
+        "text": "Dam Square, Amsterdam",
+        "vo": "In 1715, it moved to Amsterdam's town hall. It was too big for its new spot. So they cut it down."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/night-watch/lundens-copy.jpg",
+          "title": "The Company of Captain Banning Cocq (copy after Rembrandt's 'Night Watch')",
+          "artist": "Gerrit Lundens",
+          "date": "after 1642",
+          "source": "The National Gallery, London (on loan to the Rijksmuseum), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg"
+        },
+        "text": "Copy by Gerrit Lundens",
+        "vo": "A small copy from the same century shows what was lost. Figures on the left. The top of the arch."
+      },
+      {
+        "kind": "text",
+        "bg": "burg",
+        "text": "Never **found.**",
+        "vo": "The missing pieces have never been found."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/night-watch/night-watch-detail-captain.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch) (detail: Captain Banninck Cocq)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        },
+        "text": "Detail",
+        "vo": "In 1911, a man attacked the painting with a knife. The thick varnish protected it."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/night-watch/night-watch.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        },
+        "text": "",
+        "vo": "In the 1940s, the varnish finally came off. The name stayed."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Have you seen it **in Amsterdam?**",
+        "vo": "Have you seen it in Amsterdam? Tell us below, and follow for more stories like this."
+      }
+    ]
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "Amsterdam, 1642",
+        "image": {
+          "path": "art/pd/night-watch/night-watch.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        },
+        "head": "Rembrandt's **Night Watch** isn't set at night.",
+        "line": "And part of it is **missing.**"
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/night-watch/rembrandt-self-portrait-1640.jpg",
+          "title": "Self Portrait at the Age of 34",
+          "artist": "Rembrandt van Rijn",
+          "date": "1640",
+          "source": "The National Gallery, London, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg"
+        },
+        "head": "**Rembrandt**, two years earlier.",
+        "line": "A militia company paid him 1,600 guilders. A large sum at the time."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "It was never a **night scene.**",
+        "line": "It was painted for a banquet hall in 1642. Over the years, a dark varnish made it look like night."
+      },
+      {
+        "type": "plate",
+        "label": "Detail",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/night-watch/night-watch-detail-girl.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch) (detail: girl in gold)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        },
+        "head": "At first, it had **no title.**",
+        "line": "'The Night Watch' first appears in a document from 1797."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/night-watch/town-hall-dam.jpg",
+          "title": "The Town Hall on the Dam, Amsterdam",
+          "artist": "Gerrit Adriaensz. Berckheyde",
+          "date": "",
+          "source": "Rijksmuseum, Amsterdam, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Het_stadhuis_op_de_Dam_te_Amsterdam_Rijksmuseum_SK-A-1733.jpeg"
+        },
+        "head": "In 1715, it moved to the town hall.",
+        "line": "It was too big for its new wall. **So they cut it down.**"
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/night-watch/lundens-copy.jpg",
+          "title": "The Company of Captain Banning Cocq (copy after Rembrandt's 'Night Watch')",
+          "artist": "Gerrit Lundens",
+          "date": "after 1642",
+          "source": "The National Gallery, London (on loan to the Rijksmuseum), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg"
+        },
+        "head": "A small copy shows **what was lost.**",
+        "line": "Figures on the left. The top of the arch. The edge of the step."
+      },
+      {
+        "type": "heart",
+        "head": "The missing pieces have never been found.",
+        "line": "The museum's director still hopes the left side survived somewhere."
+      },
+      {
+        "type": "plate",
+        "label": "Detail",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/night-watch/night-watch-detail-captain.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch) (detail: Captain Banninck Cocq)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        },
+        "head": "In 1911, a man attacked it **with a knife.**",
+        "line": "The thick, dark varnish protected it."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/night-watch/night-watch.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        },
+        "head": "In the 1940s, the varnish came off.",
+        "line": "The name **stayed.**"
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Have you seen it **in Amsterdam?**",
+        "line": "Tell us below, and save this for your next museum visit."
+      },
+      {
+        "type": "end",
+        "head": "The stories behind the art you think you know.",
+        "key": "FOLLOW",
+        "line": "@artstoheartsproject for more stories like this one."
+      }
+    ]
+  },
+  "caption": "Rembrandt's Night Watch isn't a night scene. And part of it is missing.\n\nIn 1642 Rembrandt finished a huge group portrait of Captain Frans Banninck Cocq's militia company, made for the banquet hall of their meeting house in Amsterdam. Over the years a dark varnish made the daylight look like night, and the name 'The Night Watch' appears in a document from 1797. In 1715 the painting was moved to the town hall and cut down to fit its new place; figures on the left, the top of the arch and the edge of the step were lost. A 17th-century copy by Gerrit Lundens shows the whole scene. The missing pieces have never been found. In 1911 a man attacked the painting with a knife, and the thick varnish protected it. The varnish came off in the 1940s. The name stayed.\n\nHave you seen it in Amsterdam?\n\nImages (all public domain): Rembrandt van Rijn, The Night Watch, 1642, Rijksmuseum (on loan from the City of Amsterdam), with two details · Rembrandt, Self Portrait at the Age of 34, 1640, The National Gallery, London · Gerrit Adriaensz. Berckheyde, The Town Hall on the Dam, Amsterdam, Rijksmuseum · Gerrit Lundens, copy after The Night Watch, after 1642, The National Gallery, London (on loan to the Rijksmuseum). Via Wikimedia Commons.\n\n#TheNightWatch #Rembrandt #Rijksmuseum #ArtHistory #Amsterdam",
+  "pin": "Have you seen The Night Watch in Amsterdam? Tell us how big it felt in person, and what you looked at first 👇 (Picture credits and sources are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "The title is a misnomer; the painting does not depict a nocturnal scene."
+    },
+    {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "Militia Company of District II under the Command of Captain Frans Banninck Cocq ... is a 1642 painting by Rembrandt van Rijn. It is in the collection of the Amsterdam Museum but is prominently displayed in the Rijksmuseum as the best-known painting in its collection."
+    },
+    {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "The painting was commissioned around 1639 by Frans Banninck Cocq and seventeen members of his civic militia guards ... Rembrandt was paid 1,600 guilders for the painting (each person paid one hundred), a large sum at the time."
+    },
+    {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "The painting was commissioned to hang in the banquet hall of the newly built Kloveniersdoelen (Musketeers' Meeting Hall) in Amsterdam."
+    },
+    {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "For much of its existence, the painting was coated with a dark varnish, which gave the incorrect impression that it depicted a night scene, leading to the name by which it is now commonly known."
+    },
+    {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "In 1715, the painting was moved to the Amsterdam Town Hall, for which it was trimmed on all four sides. This was done, presumably, to fit the painting between two columns and was a common practice before the 19th century. This alteration resulted in the loss of two characters on the left side of the painting, the top of the arch, the balustrade, and the edge of the step."
+    },
+    {
+      "id": "S7",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "The missing portions have not been found; Taco Dibbits, director of the Rijksmuseum, has some hope that possibly at least the left-hand side might not have been destroyed as it contained three figures, and at the time the painting was trimmed Rembrandt paintings were already expensive."
+    },
+    {
+      "id": "S8",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "A 17th-century copy of the painting by Gerrit Lundens (1622–1683), on loan from the National Gallery, London, to the Rijksmuseum, shows the original composition."
+    },
+    {
+      "id": "S9",
+      "url": "https://en.wikipedia.org/wiki/The_Night_Watch",
+      "quote": "On 13 January 1911, a jobless shoemaker and former Navy chef attempted to slash the painting with a shoemaker's knife protesting his inability to find work. However, the thick coating of varnish protected the painting from any damage at that time. The varnish was removed only in the 1940s."
+    },
+    {
+      "id": "S10",
+      "url": "https://www.rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+      "quote": "The title \"Night Watch\" first appears in a document from 1797. Originally the painting had no title. ... To fit the painting between two doors in the Town Hall, four pieces were cut off. The biggest piece was cut off from the left side. ... These pieces have never been found. [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.britannica.com/topic/Night-Watch",
+      "quote": "gives the same 1797 date and ties the name to the thick, dark yellow varnish [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.nationalgallery.org.uk/paintings/NG289",
+      "quote": "Gerrit Lundens, after Rembrandt, 'The Company of Captain Banning Cocq ('The Nightwatch')', after 1642 ... cut down \"probably in 1715\" ... the copy shows figures and more of the drummer that were lost in the trimming [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S13",
+      "url": "https://bulletin.rijksmuseum.nl/article/download/20955/22585/51268",
+      "quote": "the last conservation before 1975 was in 1946–47, when part of the varnish was removed and new varnish applied [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S14",
+      "url": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg",
+      "quote": "Rembrandt, Self Portrait at the Age of 34, 1640, The National Gallery, London (file title + Commons record)."
+    }
+  ],
+  "flags": [
+    "Reel beat 1 and the carousel cover show the painting full bleed (allowed for a cover only); every other appearance is whole or a labelled Detail I cropped from the PD file.",
+    "'At first, it had no title' and '1797' rest on the Rijksmuseum's own '10 things' page and Britannica, read only through web-search summaries (both hosts blocked here). Wikipedia only says the name came from the varnish. Check the Rijksmuseum page before boosting.",
+    "Why it was cut: Wikipedia says 'presumably, to fit the painting between two columns'; the Rijksmuseum (search summary) says 'between two doors'. The script says only 'It was too big for its new wall/spot', which both support.",
+    "How many figures were lost: Wikipedia says 'two characters on the left' in one sentence and that the left side 'contained three figures' in the next. The script says 'Figures on the left' with no number.",
+    "'Later, people called it the Night Watch' (reel) is the soft version of the 1797 date (S10).",
+    "Varnish removal: Wikipedia 'only in the 1940s'; Rijksmuseum Bulletin (search summary) '1946–47, when part of the varnish was removed and new varnish applied'. Script says 'came off in the 1940s'. Strictly, part of it came off; change to 'was cleaned off' if the fact-checker prefers.",
+    "Hosts blocked from this container: rijksmuseum.nl, nationalgallery.org.uk, britannica.com, bulletin.rijksmuseum.nl, web.archive.org. Every non-Wikipedia line is from a search summary.",
+    "Self Portrait at the Age of 34 (1640) is used only as 'the painter'; it is not connected to the commission in the text."
+  ]
+}
