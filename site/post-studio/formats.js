@@ -67,7 +67,7 @@ function formatsGroups(){
   // a reel: beats play in the studio's reel engine (Preview, Music, Make video = MP4 in the browser); text editable like any slide
   if (P.reel) { const beats = P.reel().map((s, j) => ({h: 1920, ...s, reel: P.id, label: s.label || 'Beat ' + (j + 1), title: `reel-${P.id}-${j + 1}`, dur: (state.durs || {})[s.photoKey || ('end-' + P.id)] || s.dur || 2.4}));
     const secs = beats.reduce((a, b) => a + b.dur, 0);
-    out.push({book: true, story: true, credits: {}, reel: P.id, title: P.title + (P.slides ? ' · Reel' : ''), meta: `Reel · ${beats.length} beats · ${secs.toFixed(1)} s · 1080×1920 · edit any text, change a beat's length, add music, then Make video${!P.slides ? ' · ' + kw + ' · ' + chk : ''}`, cap: P.reelCap || (P.slides ? '' : P.cap || ''), pin: '', slides: beats, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id + ':reel'}); }
+    out.push({book: true, story: true, credits: {}, reel: P.id, title: P.title + (P.slides ? ' · Reel' : ''), meta: `Reel · ${beats.length} beats · ${secs.toFixed(1)} s · 1080×1920 · edit any text, change a beat's length, add music, then Download video${!P.slides ? ' · ' + kw + ' · ' + chk : ''}`, cap: P.reelCap || (P.slides ? '' : P.cap || ''), pin: '', slides: beats, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id + ':reel'}); }
   if (P.frames) { const fr = P.frames().map((s, j) => ({h: 1920, ...s, label: s.label || 'Frame ' + (j + 1), title: `format-${P.id}-frame-${j + 1}`}));
     out.push({book: true, story: true, credits: {}, title: P.title + (P.slides ? ' · Reel / story frames' : ''), meta: `${fr.length} frames (1080×1920)${P.video ? ' · ready MP4 below' : ''}${!P.slides ? ' · ' + kw : ''}${!P.slides && P.note ? ' · ' + P.note : ''}`, cap: P.slides ? '' : (P.cap || ''), pin: '', slides: fr, view: 'fmt:' + P.id, ekey: 'fmt:' + P.id + ':frames'}); }
   return out;
@@ -117,7 +117,7 @@ async function fmVoice(list){
   if (!FMVOICE) { try { FMVOICE = await (await fetch('api/voice', {cache: 'no-store'})).json(); } catch { FMVOICE = {}; } }
   const v = FMVOICE.voice, head = '<h2 style="font-size:17px;margin:0 0 4px">The ATH voice</h2>';
   if (!FMVOICE.ok) { el.innerHTML = head + '<p class="meta">Not connected yet. Add your ElevenLabs API key in Vercel as <b>ELEVENLABS_API_KEY</b> (Production, Sensitive), then reload. Reels play with their voice lines once it is in.</p>'; return; }
-  el.innerHTML = head + `<p class="meta">${v ? `Signature voice: <b>${bkEsc(v.name)}</b>${v.preview_url ? ` <audio controls preload="none" src="${bkEsc(v.preview_url)}" style="height:28px;vertical-align:middle"></audio>` : ''}` : 'No signature voice chosen yet.'} Every reel beat has a <b>Voice</b> line under it; Preview speaks it, Make video records it, and the music dips under the voice.</p>
+  el.innerHTML = head + `<p class="meta">${v ? `Signature voice: <b>${bkEsc(v.name)}</b>${v.preview_url ? ` <audio controls preload="none" src="${bkEsc(v.preview_url)}" style="height:28px;vertical-align:middle"></audio>` : ''}` : 'No signature voice chosen yet.'} Every reel beat has a <b>Voice</b> line under it; Preview speaks it, Download video records it, and the music dips under the voice.</p>
     <p><button type="button" class="btn ghost" id="fmvlist">${list ? 'Hide the shortlist' : v ? 'Hear other voices' : 'Hear the shortlist'}</button></p><div id="fmvl"></div>`;
   el.querySelector('#fmvlist').onclick = () => fmVoice(!list);
   if (!list) return;
