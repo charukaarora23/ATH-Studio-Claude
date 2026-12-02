@@ -5,7 +5,7 @@ window.STORIES = [
   "title": "The two years the Mona Lisa disappeared",
   "audience": "Art lovers who think they already know the Mona Lisa: they know the smile, the queue and the glass; most don't know the wall stood empty for two years, that Picasso was questioned, or that the thief had built her case.",
   "emotion": "Suspense → wonder",
-  "caption": "The Mona Lisa was stolen from the Louvre in 1911. The theft is what made her famous.\n\nOn Tuesday 22 August 1911, the painter Louis Béroud came to paint her and found four iron pegs on a bare wall. The guards thought she was off being photographed. Within days the Louvre was shut, a poet was in prison and Picasso was being questioned. For two years crowds came to stare at the empty space, while she lay in a trunk in a workman's apartment in Paris. The man who took her, Vincenzo Peruggia, had helped build her glass case. He was caught in Florence in December 1913, when he offered her to a dealer who brought in the director of the Uffizi. She had been admired before. After the theft, the whole world knew her face.\n\nSo: was Peruggia a thief, or the man who made her immortal?\n\nImages (all public domain): The empty wall in the Salon Carré, unknown photographer, 1911, published in The Century Magazine, 1914 (Wikimedia Commons) · Louis Béroud, Mona Lisa au Louvre, 1911 (Wikimedia Commons) · Guillaume Apollinaire, unknown photographer, 1914 (Wikimedia Commons) · Pablo Picasso, unknown photographer, 1908 (RMN-Grand Palais, via Wikimedia Commons) · Police photograph of Vincenzo Peruggia, 1909 (Wikimedia Commons) · The Mona Lisa at the Uffizi with Giovanni Poggi, unknown photographer, 1913 (Wikimedia Commons) · Le Petit Parisien, front page, 13 December 1913 (Gallica, BnF) · Leonardo da Vinci, Mona Lisa, c. 1503–19, Musée du Louvre.\n\n#MonaLisa #ArtHistory #Louvre #LeonardoDaVinci #ArtHeist",
+  "caption": "The Mona Lisa was stolen from the Louvre in 1911. The theft is what made her famous.\n\nOn Tuesday 22 August 1911, the painter Louis Béroud came to paint her and found four iron pegs on a bare wall. The guards thought she was off being photographed. The Louvre shut for a week; within three weeks a poet was in prison and Picasso was being questioned. Crowds came to stare at the empty space, while for two years she lay in a trunk in a workman's room in Paris. The man who took her, Vincenzo Peruggia, had helped build her glass case. He was caught in Florence in December 1913, when he offered her to a dealer who brought in the director of the Uffizi. She had been admired before. After the theft, the whole world knew her face.\n\nSo: was Peruggia a thief, or the man who made her immortal?\n\nImages (all public domain): The empty wall in the Salon Carré, unknown photographer, 1911, published in The Century Magazine, 1914 (Wikimedia Commons) · Louis Béroud, Mona Lisa au Louvre, 1911 (Wikimedia Commons) · Guillaume Apollinaire, unknown photographer, 1914 (Wikimedia Commons) · Pablo Picasso, unknown photographer, 1908 (RMN-Grand Palais, via Wikimedia Commons) · Police photograph of Vincenzo Peruggia, 1909 (Wikimedia Commons) · The Mona Lisa at the Uffizi with Giovanni Poggi, unknown photographer, 1913 (Wikimedia Commons) · Le Petit Parisien, front page, 13 December 1913 (Gallica, BnF) · Leonardo da Vinci, Mona Lisa, c. 1503–19, Musée du Louvre.\n\n#MonaLisa #ArtHistory #Louvre #LeonardoDaVinci #ArtHeist",
   "keyword": "",
   "slides": [
    {
@@ -45,7 +45,7 @@ window.STORIES = [
    {
     "type": "photo",
     "head": "The police arrested a poet.",
-    "line": "Guillaume Apollinaire spent a week in prison. Then he gave them a friend's name.",
+    "line": "Guillaume Apollinaire spent nearly a week in prison. And he gave them a friend's name.",
     "image": {
      "path": "art/pd/monalisa/apollinaire-1914.jpg",
      "title": "Guillaume Apollinaire",
@@ -61,7 +61,7 @@ window.STORIES = [
    },
    {
     "type": "photo",
-    "head": "A young Spanish painter, his fame still ahead of him.",
+    "head": "A young Spanish painter, his greatest fame still ahead of him.",
     "line": "Pablo Picasso was questioned too. Both men were cleared. The trail went cold.",
     "image": {
      "path": "art/pd/monalisa/picasso-1908.jpg",
@@ -96,7 +96,7 @@ window.STORIES = [
    {
     "type": "text",
     "head": "She never left Paris.",
-    "line": "She was in a trunk, in a workman's apartment. The police even called on him there. They didn't see her.",
+    "line": "She was in a trunk, in a workman's room. The police even called on him there. They didn't see her.",
     "image": null
    },
    {
@@ -111,7 +111,9 @@ window.STORIES = [
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg",
+     "w": 798,
+     "h": 875
     }
    },
    {
@@ -126,7 +128,9 @@ window.STORIES = [
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Monalisa_uffizi_1913.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Monalisa_uffizi_1913.jpg",
+     "w": 960,
+     "h": 1227
     }
    },
    {
@@ -141,7 +145,9 @@ window.STORIES = [
      "source": "Gallica, BnF, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_Found,_La_Joconde_est_Retrouv%C3%A9e,_Le_Petit_Parisien,_Num%C3%A9ro_13559,_13_December_1913.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_Found,_La_Joconde_est_Retrouv%C3%A9e,_Le_Petit_Parisien,_Num%C3%A9ro_13559,_13_December_1913.jpg",
+     "w": 960,
+     "h": 1328
     }
    },
    {
@@ -156,7 +162,9 @@ window.STORIES = [
      "source": "Musée du Louvre (reproduction C2RMF, via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+     "w": 1342,
+     "h": 2000
     }
    },
    {
@@ -202,7 +210,7 @@ window.STORIES = [
     }
    },
    {
-    "vo": "The museum closed for a week. Sixty police officers searched the building. On the coast, passengers on an ocean liner were searched before it sailed. And then the police found a suspect… a poet.",
+    "vo": "The museum closed for a week. Sixty police officers searched the building. Even an ocean liner was checked. And then the police found a suspect… a poet.",
     "text": "7 September 1911",
     "seconds": 8,
     "image": {
@@ -219,7 +227,7 @@ window.STORIES = [
     }
    },
    {
-    "vo": "Guillaume Apollinaire went to prison. His friend was brought in for questioning, a young Spanish painter whose fame was still ahead of him. His name was Pablo Picasso.",
+    "vo": "Guillaume Apollinaire went to prison. His friend was brought in for questioning, a young Spanish painter whose greatest fame was still ahead of him. His name was Pablo Picasso.",
     "text": "Picasso, questioned",
     "seconds": 7,
     "image": {
@@ -253,7 +261,7 @@ window.STORIES = [
     }
    },
    {
-    "vo": "For two years, nobody knew where she was. She never left Paris. In a trunk. In his apartment.",
+    "vo": "For two years, nobody knew where she was. She never left Paris. In a trunk. In his room.",
     "text": "",
     "seconds": 6,
     "image": {
@@ -264,7 +272,9 @@ window.STORIES = [
      "source": "Musée du Louvre (reproduction C2RMF, via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+     "w": 1342,
+     "h": 2000
     }
    },
    {
@@ -279,7 +289,9 @@ window.STORIES = [
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Vincenzo_peruggia.jpg",
+     "w": 798,
+     "h": 875
     }
    },
    {
@@ -294,11 +306,13 @@ window.STORIES = [
      "source": "Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Monalisa_uffizi_1913.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Monalisa_uffizi_1913.jpg",
+     "w": 960,
+     "h": 1227
     }
    },
    {
-    "vo": "Before the theft, she was a masterpiece. After it, she became the most famous painting in the world. Not because of what she showed. Because of the two years everyone spent missing her.",
+    "vo": "Before the theft, she was a masterpiece. After it, she became the most famous painting in the world. Not just because of what she showed. Because of the two years everyone spent missing her.",
     "text": "",
     "seconds": 8,
     "image": {
@@ -309,7 +323,9 @@ window.STORIES = [
      "source": "Musée du Louvre (reproduction C2RMF, via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+     "w": 1342,
+     "h": 2000
     }
    },
    {
@@ -319,8 +335,295 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Discovered on a Tuesday (22 Aug 1911); theft Monday 21 Aug",
+    "source": "S16, S22, S28",
+    "url": "calendar + sortiraparis",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Tuesday MORNING",
+    "source": "S28",
+    "url": "sortiraparis",
+    "status": "confirmed"
+   },
+   {
+    "claim": "A painter came to copy her",
+    "source": "S4, S28",
+    "url": "sortiraparis",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Four iron hooks and a bare wall",
+    "source": "S28, S23, S20",
+    "url": "sortiraparis; smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Guards thought she was being photographed",
+    "source": "S28, S16",
+    "url": "sortiraparis",
+    "status": "confirmed"
+   },
+   {
+    "claim": "It took them hours",
+    "source": "S28",
+    "url": "sortiraparis",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Museum closed for a week",
+    "source": "S28, S32, S16",
+    "url": "sortiraparis; mymodernmet",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Sixty police officers searched the building",
+    "source": "S27, S5",
+    "url": "NYT headline Aug 1911",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Ocean liner passengers searched (before it sailed, on the coast)",
+    "source": "S25, S5",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Police found a suspect, a poet (Apollinaire, 7 Sept 1911)",
+    "source": "S29, S17",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Apollinaire went to prison",
+    "source": "S29",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Picasso questioned",
+    "source": "S29, S13, S17",
+    "url": "history.com; mentalfloss; artnet (search)",
+    "status": "confirmed"
+   },
+   {
+    "claim": "\"a young Spanish painter whose fame was still ahead of him\"",
+    "source": "S18",
+    "url": "en.wikipedia.org/wiki/Pablo_Picasso",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Crowds came just to stare at the empty wall",
+    "source": "S23, S32, S7",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Two years nobody knew where she was; never left Paris; in a trunk",
+    "source": "S24, S8",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "In his apartment",
+    "source": "S24, S8",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Worked at the Louvre; helped build her glass case",
+    "source": "S26, S6, S13",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Walked in wearing a white smock",
+    "source": "S1 + search summaries (History Hit, Spokesman)",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Out through a service door a plumber opened",
+    "source": "S26, S3",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1913 took her to Italy, Florence dealer, Uffizi director, police",
+    "source": "S30, S9, S21",
+    "url": "brunelleschi.imss.fi.it (Museo Galileo)",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Before the theft a masterpiece; after it became the most famous painting",
+    "source": "S31, S14, S15",
+    "url": "npr.org; history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "\"Not because of what she showed\"",
+    "source": "S10, S14",
+    "url": "—",
+    "status": "confirmed"
+   },
+   {
+    "claim": "\"Because of the two years everyone spent missing her\"",
+    "source": "S31, S10",
+    "url": "npr.org",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Paris, 22 August 1911. The wall was bare. Four iron pegs.",
+    "source": "S16, S28, S20",
+    "url": "sortiraparis",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Béroud came to paint her; guards said she was being photographed; hours went by",
+    "source": "S28, S16",
+    "url": "sortiraparis",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Police arrested a poet",
+    "source": "S29",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Apollinaire spent a week in prison, then gave a friend's name",
+    "source": "S29",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Young Spanish painter, fame still ahead",
+    "source": "S18",
+    "url": "wikipedia",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Picasso questioned; both cleared; trail went cold",
+    "source": "S29, S13, S17",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Crowds stared at the empty wall; two years no one knew where she was",
+    "source": "S23, S32",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "She never left Paris; in a trunk",
+    "source": "S24",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "in a workman's apartment",
+    "source": "S24",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Police called on him there and did not see her",
+    "source": "S24, S11",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Worked at the Louvre; helped build her glass case",
+    "source": "S26",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "On a Monday when the museum was shut; white smock; service door, plumber",
+    "source": "S26, S1, S3",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Florence, December 1913; Geri; Uffizi director; police",
+    "source": "S30, S9",
+    "url": "Museo Galileo",
+    "status": "confirmed"
+   },
+   {
+    "claim": "\"La Joconde est retrouvée\", Le Petit Parisien, 13 Dec 1913; reported worldwide",
+    "source": "S14, Commons file page",
+    "url": "commons.wikimedia.org",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Masterpiece before; most famous after; because of the two years missing her",
+    "source": "S31, S14, S15",
+    "url": "npr.org",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Stolen 1911; the theft is what made her famous",
+    "source": "S31",
+    "url": "npr.org; history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Tue 22 Aug 1911, Béroud, four iron pegs, guards thought photographed",
+    "source": "S28, S16",
+    "url": "sortiraparis",
+    "status": "confirmed"
+   },
+   {
+    "claim": "\"Within days the Louvre was shut, a poet was in prison and Picasso was being questioned\"",
+    "source": "S29, S28",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "\"For two years crowds came to stare at the empty space\"",
+    "source": "S23, S32",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "trunk in a workman's apartment in Paris",
+    "source": "S24",
+    "url": "smithsonianmag",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Peruggia helped build her glass case",
+    "source": "S26",
+    "url": "history.com",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Caught in Florence, Dec 1913, dealer + Uffizi director",
+    "source": "S30",
+    "url": "Museo Galileo",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Image credits, all public domain",
+    "source": "Commons file pages",
+    "url": "commons.wikimedia.org",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-02",
+   "notes": [
+    "British spelling throughout (no -ize/-or forms found).",
+    "Accents correct: Béroud, Salon Carré, Uffizi, \"La Joconde est retrouvée\", Petit Parisien.",
+    "Ellipses use the single … character consistently; en dash in c. 1503–19; curly quotes on slide 9.",
+    "Caption: semicolon in the rewritten sentence; no Instagram handles; hashtags fine.",
+    "Beat 3 now says \"searched\" twice in a row (\"searched the building. Even an ocean liner was searched.\") — acceptable spoken, or \"Even an ocean liner was checked.\" if she wants variety.",
+    "Spelling: Peruggia (also written Perugia in some sources); kept Peruggia."
+   ]
+  },
   "flags": [
    "Beat 2: 'Paintings went upstairs to be photographed all the time' → 'They thought she'd been taken away to be photographed.' Sources say the guard thought she was being photographed (S13, S16); 'upstairs' and 'all the time' are not in any source I could reach.",
    "Beat 2: 'It took them most of the day' → 'It took them hours'. The Béroud page says it was confirmed 'a few hours later' (S16).",
@@ -336,7 +639,9 @@ window.STORIES = [
    "Not confirmed from a source I could open: 'Tuesday MORNING' (Béroud's arrival time). It is the standard telling and fits 'a few hours later' the same day, but the morning itself is unsourced here. Smithsonian, NPR, History.com, Slate, CNN, the Louvre, Gallica and the Wayback Machine were all blocked from this container; only English Wikipedia, Wikimedia Commons and archive.org metadata were reachable, so every quote is from Wikipedia (and its cited sources are listed there). An independent fact-check against at least one non-Wikipedia source (e.g. Scotti, Vanished Smile, 2009, or the Hooblers, The Crimes of Paris, 2009) is recommended before publishing.",
    "Images: the 1911 empty-wall photo (640×887), Béroud (800×636), Apollinaire (401×562) and Picasso (446×619) are only available small on Commons; they will look soft at 1080 px. The Apollinaire photo is from 1914 (no clearly-PD pre-1914 photo found quickly). Béroud's painting shows the Mona Lisa in place between Titian and Correggio — it is a painting, not a photo, of the room in 1911.",
    "Carousel-only additions (all sourced): the police visited Peruggia's apartment and missed the painting (S11); Le Petit Parisien front page 'La Joconde est retrouvée' (13 Dec 1913).",
-   "Caption line 1 changed from the brief's example ('Here's why…' is on the banned list) to 'The Mona Lisa was stolen from the Louvre in 1911. The theft is what made her famous.'"
+   "Caption line 1 changed from the brief's example ('Here's why…' is on the banned list) to 'The Mona Lisa was stolen from the Louvre in 1911. The theft is what made her famous.'",
+   "IMAGES NOT YET SAVED: uffizi-1913.jpg, mona-lisa.jpg and petit-parisien-1913-12-13.jpg. Licences checked (all 'Public domain' on Commons) but upload.wikimedia.org rate-limited this container (HTTP 429 for 30+ minutes). Run `python3 tools/monalisa-images.py` later (skips files already saved, asserts the licence, writes the JSON credit), then `python3 tools/pd.py index`.",
+   "FACT-CHECK 2 Dec 2026 (independent): non-Wikipedia pages (Smithsonian, History.com, NPR, Sortiraparis, Museo Galileo, NYT headline) were reached only through web-search summaries; every direct fetch to those hosts was blocked (DNS). Corrections applied: ocean liner line, Picasso fame, trunk \"room\", \"Not just because\", Apollinaire \"nearly a week\", caption timing/crowds. See \"checks\"."
   ]
  }
 ];

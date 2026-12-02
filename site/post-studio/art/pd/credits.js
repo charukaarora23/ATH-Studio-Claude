@@ -308,6 +308,16 @@ window.PD = {
 "title": "The empty wall in the Salon Carré after the theft",
 "w": 640
 },
+"art/pd/monalisa/mona-lisa.jpg": {
+"artist": "Leonardo da Vinci",
+"date": "c. 1503–19",
+"h": 2000,
+"licence": "Public domain",
+"museum": "Musée du Louvre (reproduction: C2RMF, via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+"title": "Mona Lisa",
+"w": 1342
+},
 "art/pd/monalisa/peruggia-1909.jpg": {
 "artist": "Paris police (unknown photographer)",
 "commons_licence": "Public domain",
@@ -319,6 +329,16 @@ window.PD = {
 "title": "Police photograph of Vincenzo Peruggia",
 "w": 798
 },
+"art/pd/monalisa/petit-parisien-1913-12-13.jpg": {
+"artist": "Le Petit Parisien",
+"date": "13 December 1913",
+"h": 1328,
+"licence": "Public domain",
+"museum": "Gallica, BnF (via Wikimedia Commons)",
+"page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_Found,_La_Joconde_est_Retrouvée,_Le_Petit_Parisien,_Numéro_13559,_13_December_1913.jpg",
+"title": "“La Joconde est retrouvée”, Le Petit Parisien, front page",
+"w": 960
+},
 "art/pd/monalisa/picasso-1908.jpg": {
 "artist": "Unknown photographer",
 "commons_licence": "Public domain",
@@ -329,6 +349,16 @@ window.PD = {
 "museum": "RMN-Grand Palais (via Wikimedia Commons)",
 "title": "Pablo Picasso",
 "w": 446
+},
+"art/pd/monalisa/uffizi-1913.jpg": {
+"artist": "Unknown photographer",
+"date": "December 1913",
+"h": 1227,
+"licence": "Public domain",
+"museum": "Wikimedia Commons",
+"page": "https://commons.wikimedia.org/wiki/File:Monalisa_uffizi_1913.jpg",
+"title": "The Mona Lisa at the Uffizi, with director Giovanni Poggi (right)",
+"w": 960
 },
 "art/pd/monet/monet-apples-and-grapes-16549.jpg": {
 "artist": "Claude Monet",
