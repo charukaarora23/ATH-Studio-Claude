@@ -654,5 +654,1572 @@ window.STORIES = [
    "Dec 2 v3: new hook and follow end; house styles; same checked facts.",
    "Dec 2 v3.1: ending question changed to an easy one (have you seen her in person); hand-off lines added from checked facts (gave a friend’s name; the trail went cold)."
   ]
+ },
+ {
+  "id": "story-night-watch",
+  "title": "The Night Watch was never at night",
+  "audience": "Art lovers who know The Night Watch as Rembrandt's big dark masterpiece in the Rijksmuseum; most don't know it isn't a night scene, that the name came much later, or that it was cut down to fit a wall in 1715.",
+  "emotion": "Surprise → loss (the pieces that were never found)",
+  "caption": "Rembrandt's Night Watch isn't a night scene. And part of it is missing.\n\nIn 1642 Rembrandt finished a huge group portrait of Captain Frans Banninck Cocq's militia company, made for the banquet hall of their meeting house in Amsterdam. Over the years a dark varnish made the daylight look like night, and the name 'The Night Watch' appears in a document from 1797. In 1715 the painting was moved to the town hall and cut down to fit its new place; figures on the left, the top of the arch and the edge of the step were lost. A 17th-century copy by Gerrit Lundens shows the whole scene. The missing pieces have never been found. In 1911 a man attacked the painting with a knife, and the thick varnish protected it. The varnish came off in the 1940s. The name stayed.\n\nHave you seen it in Amsterdam?\n\nImages (all public domain): Rembrandt van Rijn, The Night Watch, 1642, Rijksmuseum (on loan from the City of Amsterdam), with two details · Rembrandt, Self Portrait at the Age of 34, 1640, The National Gallery, London · Gerrit Adriaensz. Berckheyde, The Town Hall on the Dam, Amsterdam, Rijksmuseum · Gerrit Lundens, copy after The Night Watch, after 1642, The National Gallery, London (on loan to the Rijksmuseum). Via Wikimedia Commons.\n\n#TheNightWatch #Rembrandt #Rijksmuseum #ArtHistory #Amsterdam",
+  "pin": "Have you seen The Night Watch in Amsterdam? Tell us how big it felt in person, and what you looked at first 👇 (Picture credits and sources are in the caption.)",
+  "keyword": "",
+  "slides": [
+   {
+    "type": "cover",
+    "label": "Amsterdam, 1642",
+    "head": "Rembrandt's **Night Watch** isn't set at night.",
+    "line": "And part of it is **missing.**",
+    "image": {
+     "path": "art/pd/night-watch/night-watch.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 1920,
+     "h": 1562
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "**Rembrandt**, two years earlier.",
+    "line": "A militia company paid him 1,600 guilders. A large sum at the time.",
+    "image": {
+     "path": "art/pd/night-watch/rembrandt-self-portrait-1640.jpg",
+     "title": "Self Portrait at the Age of 34",
+     "artist": "Rembrandt van Rijn",
+     "date": "1640",
+     "source": "The National Gallery, London, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg",
+     "w": 1280,
+     "h": 1527
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "It was never a **night scene.**",
+    "line": "It was painted for a banquet hall in 1642. Over the years, a dark varnish made it look like night.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "label": "Detail",
+    "bg": "white",
+    "head": "At first, it had **no title.**",
+    "line": "'The Night Watch' first appears in a document from 1797.",
+    "image": {
+     "path": "art/pd/night-watch/night-watch-detail-girl.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch) (detail: girl in gold)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 320,
+     "h": 400
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "In 1715, it moved to the town hall.",
+    "line": "It was too big for its new wall. **So they cut it down.**",
+    "image": {
+     "path": "art/pd/night-watch/town-hall-dam.jpg",
+     "title": "The Town Hall on the Dam, Amsterdam",
+     "artist": "Gerrit Adriaensz. Berckheyde",
+     "date": "",
+     "source": "Rijksmuseum, Amsterdam, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Het_stadhuis_op_de_Dam_te_Amsterdam_Rijksmuseum_SK-A-1733.jpeg",
+     "w": 1024,
+     "h": 692
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "A small copy shows **what was lost.**",
+    "line": "Figures on the left. The top of the arch. The edge of the step.",
+    "image": {
+     "path": "art/pd/night-watch/lundens-copy.jpg",
+     "title": "The Company of Captain Banning Cocq (copy after Rembrandt's 'Night Watch')",
+     "artist": "Gerrit Lundens",
+     "date": "after 1642",
+     "source": "The National Gallery, London (on loan to the Rijksmuseum), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg",
+     "w": 960,
+     "h": 752
+    }
+   },
+   {
+    "type": "heart",
+    "head": "The missing pieces have never been found.",
+    "line": "The museum's director still hopes the left side survived somewhere.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "label": "Detail",
+    "bg": "pink",
+    "head": "In 1911, a man attacked it **with a knife.**",
+    "line": "The thick, dark varnish protected it.",
+    "image": {
+     "path": "art/pd/night-watch/night-watch-detail-captain.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch) (detail: Captain Banninck Cocq)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 380,
+     "h": 475
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "In the 1940s, the varnish came off.",
+    "line": "The name **stayed.**",
+    "image": {
+     "path": "art/pd/night-watch/night-watch.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 1920,
+     "h": 1562
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "Have you seen it **in Amsterdam?**",
+    "line": "Tell us below, and save this for your next museum visit.",
+    "image": null
+   },
+   {
+    "type": "end",
+    "head": "The stories behind the art you think you know.",
+    "key": "FOLLOW",
+    "line": "@artstoheartsproject for more stories like this one.",
+    "image": null
+   }
+  ],
+  "beats": [
+   {
+    "kind": "photo",
+    "text": "Amsterdam, 1642",
+    "hook": "The Night Watch isn’t **at night**",
+    "vo": "Rembrandt's Night Watch was never meant to be a night scene.",
+    "image": {
+     "path": "art/pd/night-watch/night-watch.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 1920,
+     "h": 1562
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Rembrandt, 1640",
+    "vo": "In 1642, a militia company paid him sixteen hundred guilders to paint them, for their banquet hall.",
+    "image": {
+     "path": "art/pd/night-watch/rembrandt-self-portrait-1640.jpg",
+     "title": "Self Portrait at the Age of 34",
+     "artist": "Rembrandt van Rijn",
+     "date": "1640",
+     "source": "The National Gallery, London, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg",
+     "w": 1280,
+     "h": 1527
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "Detail",
+    "vo": "Over the years, a dark varnish turned the daylight brown. Later, people called it the Night Watch.",
+    "image": {
+     "path": "art/pd/night-watch/night-watch-detail-girl.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch) (detail: girl in gold)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 320,
+     "h": 400
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Dam Square, Amsterdam",
+    "vo": "In 1715, it moved to Amsterdam's town hall. It was too big for its new spot. So they cut it down.",
+    "image": {
+     "path": "art/pd/night-watch/town-hall-dam.jpg",
+     "title": "The Town Hall on the Dam, Amsterdam",
+     "artist": "Gerrit Adriaensz. Berckheyde",
+     "date": "",
+     "source": "Rijksmuseum, Amsterdam, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Het_stadhuis_op_de_Dam_te_Amsterdam_Rijksmuseum_SK-A-1733.jpeg",
+     "w": 1024,
+     "h": 692
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "Copy by Gerrit Lundens",
+    "vo": "A small copy from the same century shows what was lost. Figures on the left. The top of the arch.",
+    "image": {
+     "path": "art/pd/night-watch/lundens-copy.jpg",
+     "title": "The Company of Captain Banning Cocq (copy after Rembrandt's 'Night Watch')",
+     "artist": "Gerrit Lundens",
+     "date": "after 1642",
+     "source": "The National Gallery, London (on loan to the Rijksmuseum), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg",
+     "w": 960,
+     "h": 752
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "burg",
+    "text": "Never **found.**",
+    "vo": "The missing pieces have never been found.",
+    "image": null
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Detail",
+    "vo": "In 1911, a man attacked the painting with a knife. The thick varnish protected it.",
+    "image": {
+     "path": "art/pd/night-watch/night-watch-detail-captain.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch) (detail: Captain Banninck Cocq)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 380,
+     "h": 475
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "",
+    "vo": "In the 1940s, the varnish finally came off. The name stayed.",
+    "image": {
+     "path": "art/pd/night-watch/night-watch.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 1920,
+     "h": 1562
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "Have you seen it **in Amsterdam?**",
+    "vo": "Have you seen it in Amsterdam? Tell us below, and follow for more stories like this.",
+    "image": null
+   }
+  ],
+  "checks": [],
+  "proof": null,
+  "flags": [
+   "Reel beat 1 and the carousel cover show the painting full bleed (allowed for a cover only); every other appearance is whole or a labelled Detail I cropped from the PD file.",
+   "'At first, it had no title' and '1797' rest on the Rijksmuseum's own '10 things' page and Britannica, read only through web-search summaries (both hosts blocked here). Wikipedia only says the name came from the varnish. Check the Rijksmuseum page before boosting.",
+   "Why it was cut: Wikipedia says 'presumably, to fit the painting between two columns'; the Rijksmuseum (search summary) says 'between two doors'. The script says only 'It was too big for its new wall/spot', which both support.",
+   "How many figures were lost: Wikipedia says 'two characters on the left' in one sentence and that the left side 'contained three figures' in the next. The script says 'Figures on the left' with no number.",
+   "'Later, people called it the Night Watch' (reel) is the soft version of the 1797 date (S10).",
+   "Varnish removal: Wikipedia 'only in the 1940s'; Rijksmuseum Bulletin (search summary) '1946–47, when part of the varnish was removed and new varnish applied'. Script says 'came off in the 1940s'. Strictly, part of it came off; change to 'was cleaned off' if the fact-checker prefers.",
+   "Hosts blocked from this container: rijksmuseum.nl, nationalgallery.org.uk, britannica.com, bulletin.rijksmuseum.nl, web.archive.org. Every non-Wikipedia line is from a search summary.",
+   "Self Portrait at the Age of 34 (1640) is used only as 'the painter'; it is not connected to the commission in the text."
+  ]
+ },
+ {
+  "id": "story-pearl-earring",
+  "title": "Nobody knows who the Girl with a Pearl Earring was",
+  "audience": "Art lovers who know the Girl with a Pearl Earring, often through the novel and the film, and assume she was a real maid in Vermeer's house; most don't know she sold for two guilders in 1881, or that she isn't a portrait at all.",
+  "emotion": "Curiosity",
+  "caption": "Nobody knows who the Girl with a Pearl Earring was. In 1881, she sold for two guilders.\n\nAt an auction in The Hague in 1881 the painting was so dirty its subject was hard to make out. The art expert Victor de Stuers recognised it as a Vermeer and agreed not to bid against his friend Arnoldus des Tombe, who bought it for two guilders plus thirty cents. When Des Tombe died in 1902, a secret will left it to the Mauritshuis. She was never meant to be anyone: she is a tronie, a Dutch 17th-century 'head', painted in a turban and a pearl that no Dutch girl of the time would have worn, and the pearl has no hook to hang from. In 2018 a team studied her for two weeks and found eyelashes and a green curtain behind her, but not her name. The maid in Tracy Chevalier's 1999 novel and the 2003 film is fiction.\n\nHave you seen her in The Hague?\n\nImages (all public domain): Johannes Vermeer, Girl with a Pearl Earring, c. 1665, Mauritshuis, The Hague, with a detail · Study of a Young Woman, c. 1665–67, and Young Woman with a Water Pitcher, c. 1662, The Metropolitan Museum of Art · Woman with a Pearl Necklace, Gemäldegalerie, Berlin. Via Wikimedia Commons and The Met Open Access.\n\n#GirlWithAPearlEarring #Vermeer #Mauritshuis #ArtHistory #TheHague",
+  "pin": "Have you seen the Girl with a Pearl Earring in The Hague? Tell us who you imagined she was before you knew 👇 (Picture credits and sources are in the caption.)",
+  "keyword": "",
+  "slides": [
+   {
+    "type": "cover",
+    "label": "Delft, c. 1665",
+    "head": "Nobody knows who the **Girl with a Pearl Earring** was.",
+    "line": "In 1881, she sold for **two guilders.**",
+    "image": {
+     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+     "title": "Girl with a Pearl Earring",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 1920,
+     "h": 2274
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "An auction in The Hague, **1881.**",
+    "line": "The painting was so dirty you could hardly make it out. It sold for two guilders and thirty cents.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "The buyer's friend knew it was **a Vermeer.**",
+    "line": "He agreed not to bid against him.",
+    "image": {
+     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+     "title": "Girl with a Pearl Earring",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 1920,
+     "h": 2274
+    }
+   },
+   {
+    "type": "heart",
+    "head": "The buyer, Arnoldus des Tombe, died in 1902.",
+    "line": "In a secret will, he left her to the Mauritshuis.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "She isn't **a portrait.**",
+    "line": "She's a 'tronie': a Dutch word for a head or a face, a character in costume. Vermeer painted another, now in New York.",
+    "image": {
+     "path": "art/pd/pearl-earring/vermeer-study-of-a-young-woman-437879.jpg",
+     "title": "Study of a Young Woman",
+     "artist": "Johannes Vermeer",
+     "date": "ca. 1665–67",
+     "source": "The Metropolitan Museum of Art",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.metmuseum.org/art/collection/search/437879",
+     "w": 1251,
+     "h": 1400
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "The turban and the huge pearl were **costume.**",
+    "line": "Not what a Dutch girl would have worn at the time.",
+    "image": {
+     "path": "art/pd/pearl-earring/vermeer-young-woman-with-a-water-pitcher-437881.jpg",
+     "title": "Young Woman with a Water Pitcher",
+     "artist": "Johannes Vermeer",
+     "date": "ca. 1662",
+     "source": "The Metropolitan Museum of Art",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.metmuseum.org/art/collection/search/437881",
+     "w": 1245,
+     "h": 1400
+    }
+   },
+   {
+    "type": "plate",
+    "label": "Detail",
+    "bg": "white",
+    "head": "Look closely at the pearl.",
+    "line": "There's **no hook.** Nothing holds it to her ear.",
+    "image": {
+     "path": "art/pd/pearl-earring/girl-detail-pearl.jpg",
+     "title": "Girl with a Pearl Earring (detail: the pearl)",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 500,
+     "h": 625
+    }
+   },
+   {
+    "type": "heart",
+    "head": "In 2018, scientists studied her for two weeks.",
+    "line": "They found eyelashes, and a green curtain behind her. Not her name.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "Pearls appear in **21** of Vermeer's pictures.",
+    "line": "The maid in the 1999 novel and the film was made up.",
+    "image": {
+     "path": "art/pd/pearl-earring/woman-with-a-pearl-necklace.jpg",
+     "title": "Woman with a Pearl Necklace",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1663–65",
+     "source": "Gemäldegalerie, Berlin, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_van_Delft_-_Young_Woman_with_a_Pearl_Necklace_-_Google_Art_Project.jpg",
+     "w": 1280,
+     "h": 1489
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "Have you seen her **in The Hague?**",
+    "line": "Tell us below, and save this for your next museum visit.",
+    "image": null
+   },
+   {
+    "type": "end",
+    "head": "The stories behind the art you think you know.",
+    "key": "FOLLOW",
+    "line": "@artstoheartsproject for more stories like this one.",
+    "image": null
+   }
+  ],
+  "beats": [
+   {
+    "kind": "photo",
+    "text": "Delft, c. 1665",
+    "hook": "The **Pearl Earring** girl has no name",
+    "vo": "Nobody knows who the Girl with a Pearl Earring was.",
+    "image": {
+     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+     "title": "Girl with a Pearl Earring",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 1920,
+     "h": 2274
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "The Hague, **1881**",
+    "vo": "In 1881, she came up at auction, so dirty you could hardly see her. She sold for two guilders and thirty cents.",
+    "image": null
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Arnoldus des Tombe",
+    "vo": "The buyer's friend knew it was a Vermeer, and agreed not to bid against him.",
+    "image": {
+     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+     "title": "Girl with a Pearl Earring",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 1920,
+     "h": 2274
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "burg",
+    "text": "**1902**",
+    "vo": "When the buyer died, a secret will left her to the Mauritshuis.",
+    "image": null
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "Vermeer, Study of a Young Woman",
+    "vo": "She isn't a portrait. She's what the Dutch called a tronie: a head, a character, a face in costume.",
+    "image": {
+     "path": "art/pd/pearl-earring/vermeer-study-of-a-young-woman-437879.jpg",
+     "title": "Study of a Young Woman",
+     "artist": "Johannes Vermeer",
+     "date": "ca. 1665–67",
+     "source": "The Metropolitan Museum of Art",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.metmuseum.org/art/collection/search/437879",
+     "w": 1251,
+     "h": 1400
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Detail",
+    "vo": "Look at the pearl. There's no hook holding it to her ear.",
+    "image": {
+     "path": "art/pd/pearl-earring/girl-detail-pearl.jpg",
+     "title": "Girl with a Pearl Earring (detail: the pearl)",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 500,
+     "h": 625
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "The Girl in the Spotlight",
+    "vo": "In 2018, scientists studied her for two weeks. They found eyelashes, and a green curtain. Not her name.",
+    "image": {
+     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+     "title": "Girl with a Pearl Earring",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 1920,
+     "h": 2274
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "Have you seen her **in The Hague?**",
+    "vo": "Have you seen her in The Hague? Tell us below, and follow for more stories like this.",
+    "image": null
+   }
+  ],
+  "checks": [],
+  "proof": null,
+  "flags": [
+   "Every Mauritshuis line (dirty painting, De Stuers not bidding, 'secret will', 'not her name', costume) was read only through web-search summaries (mauritshuis.nl is blocked here). Wikipedia confirms the sale, price, poor condition, De Stuers' advice, the 1902 bequest, tronie, eyelashes, curtain, and no hook. Check the Mauritshuis blog before boosting.",
+   "Bequest date: Des Tombe died 16 December 1902; the Mauritshuis provenance (search summary) gives 1903 for the bequest taking effect. The script says he 'died in 1902' and left her in a will, which is true either way.",
+   "'Two guilders and thirty cents': Wikipedia calls the 30 cents a buyer's premium, the Mauritshuis blog a commission. The script just says 'two guilders and thirty cents'.",
+   "'Nobody knows who she was': Wikipedia says the identity is 'disputed' and names theories (Vermeer's daughter Maria; Magdalena van Ruijven per Andrew Graham-Dixon). The museum's own study did not identify her (S11). Hook kept; fact-checker to agree the wording.",
+   "Study of a Young Woman (Met) is shown as another Vermeer tronie (S8). Young Woman with a Water Pitcher (Met) sits under the costume line as another Vermeer woman; the text makes no claim about her clothes.",
+   "Hosts blocked here: mauritshuis.nl, essentialvermeer.com, artsandculture.google.com."
+  ]
+ },
+ {
+  "id": "story-starry-night",
+  "title": "The Starry Night, from an asylum window",
+  "audience": "Art lovers who know The Starry Night by heart; most don't know he painted it downstairs in daylight from a barred bedroom view, that the village isn't really there, or that he and his brother weren't sure it was any good.",
+  "emotion": "Tenderness → wonder",
+  "caption": "Van Gogh painted The Starry Night in an asylum, and he wasn't sure it was any good.\n\nOn 8 May 1889 he had himself admitted to the asylum of Saint-Paul-de-Mausole at Saint-Rémy. From his bedroom, 'through the iron-barred window', he could see a square of wheat. He wasn't allowed to paint in the bedroom, so he worked in a ground-floor studio, by day. One morning he saw 'the morning star, which looked very big' before sunrise: it is the brightest star in the painting. The village isn't in that view; he added it from a sketch. On 18 June he told his brother Theo, in one line, that he had 'a new study of a starry sky'. In September it was not among the six paintings he thought 'a little good'. Theo wrote that 'the search for style takes away the real sentiment of things', and in November Vincent told Émile Bernard: 'once again I'm allowing myself to do stars too big, &c., new setback'. Since 1941 it has hung at MoMA in New York.\n\nHave you seen it in New York?\n\nLetters quoted from vangoghletters.org (Van Gogh Museum / Huygens ING translations): 776, 777, 782, 805, 813, 822.\nImages (all public domain): Vincent van Gogh, The Starry Night, June 1889, The Museum of Modern Art, New York, with a detail · Self-Portrait, September 1889, Musée d'Orsay · Wheat Field with Cypresses, 1889, and Cypresses, 1889, The Metropolitan Museum of Art. Via Wikimedia Commons and The Met Open Access.\n\n#TheStarryNight #VanGogh #MoMA #ArtHistory #VincentVanGogh",
+  "pin": "Have you seen The Starry Night in New York? Tell us what surprised you most when you stood in front of it 👇 (Picture credits, letters and sources are in the caption.)",
+  "keyword": "",
+  "slides": [
+   {
+    "type": "cover",
+    "label": "Saint-Rémy, 1889",
+    "head": "Van Gogh painted **The Starry Night** in an asylum.",
+    "line": "Then he said the stars were **too big.**",
+    "image": {
+     "path": "art/pd/starry-night/starry-night.jpg",
+     "title": "The Starry Night",
+     "artist": "Vincent van Gogh",
+     "date": "June 1889",
+     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "w": 1920,
+     "h": 1520
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "**Vincent van Gogh**, that September.",
+    "line": "On 8 May 1889, he asked to be admitted to the asylum at Saint-Rémy.",
+    "image": {
+     "path": "art/pd/starry-night/self-portrait-sept-1889.jpg",
+     "title": "Self-Portrait",
+     "artist": "Vincent van Gogh",
+     "date": "September 1889",
+     "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
+     "w": 1280,
+     "h": 1556
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "His bedroom window had **iron bars.**",
+    "line": "'Through the iron-barred window I can make out a square of wheat.' (Letter to Theo, about 23 May 1889)",
+    "image": {
+     "path": "art/pd/starry-night/gogh-wheat-field-with-cypresses-436535.jpg",
+     "title": "Wheat Field with Cypresses",
+     "artist": "Vincent van Gogh",
+     "date": "1889",
+     "source": "The Metropolitan Museum of Art",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.metmuseum.org/art/collection/search/436535",
+     "w": 1400,
+     "h": 1114
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "He wasn't allowed to paint **in his bedroom.**",
+    "line": "So he painted the view downstairs, in his studio, in daylight.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "label": "Detail",
+    "bg": "white",
+    "head": "One morning, he saw **the morning star.**",
+    "line": "'…which looked very big.' It's the brightest star in the painting.",
+    "image": {
+     "path": "art/pd/starry-night/starry-night-detail-venus.jpg",
+     "title": "The Starry Night (detail: the morning star)",
+     "artist": "Vincent van Gogh",
+     "date": "June 1889",
+     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "w": 520,
+     "h": 650
+    }
+   },
+   {
+    "type": "heart",
+    "head": "The village wasn't there.",
+    "line": "It wasn't in the view from his window. He added it from a sketch.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "He mentioned it **in one line.**",
+    "line": "'…and also a new study of a starry sky.' (Letter to Theo, 18 June 1889)",
+    "image": {
+     "path": "art/pd/starry-night/starry-night.jpg",
+     "title": "The Starry Night",
+     "artist": "Vincent van Gogh",
+     "date": "June 1889",
+     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "w": 1920,
+     "h": 1520
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "burg",
+    "head": "In September, it wasn't on his **good list.**",
+    "line": "He named six paintings he thought 'a little good'. 'The rest says nothing to me.'",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "Theo wasn't sure either.",
+    "line": "'The search for style takes away the real sentiment of things.' (Theo to Vincent, 22 October 1889)",
+    "image": {
+     "path": "art/pd/starry-night/gogh-cypresses-437980.jpg",
+     "title": "Cypresses",
+     "artist": "Vincent van Gogh",
+     "date": "1889",
+     "source": "The Metropolitan Museum of Art",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.metmuseum.org/art/collection/search/437980",
+     "w": 1110,
+     "h": 1400
+    }
+   },
+   {
+    "type": "heart",
+    "head": "In November, he wrote to a painter friend.",
+    "line": "'Once again I'm allowing myself to do stars too big, &c., new setback.'",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "Since 1941, it has hung at MoMA in New York.",
+    "line": "One of the best-known paintings **in Western art.**",
+    "image": {
+     "path": "art/pd/starry-night/starry-night.jpg",
+     "title": "The Starry Night",
+     "artist": "Vincent van Gogh",
+     "date": "June 1889",
+     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "w": 1920,
+     "h": 1520
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "Have you seen it **in New York?**",
+    "line": "Tell us below, and save this for your next museum visit.",
+    "image": null
+   },
+   {
+    "type": "end",
+    "head": "The stories behind the art you think you know.",
+    "key": "FOLLOW",
+    "line": "@artstoheartsproject for more stories like this one.",
+    "image": null
+   }
+  ],
+  "beats": [
+   {
+    "kind": "photo",
+    "text": "Saint-Rémy, 1889",
+    "hook": "**The Starry Night**, from an asylum",
+    "vo": "Van Gogh painted The Starry Night while living in an asylum.",
+    "image": {
+     "path": "art/pd/starry-night/starry-night.jpg",
+     "title": "The Starry Night",
+     "artist": "Vincent van Gogh",
+     "date": "June 1889",
+     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "w": 1920,
+     "h": 1520
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Vincent van Gogh",
+    "vo": "In May 1889, he asked to be admitted.",
+    "image": {
+     "path": "art/pd/starry-night/self-portrait-sept-1889.jpg",
+     "title": "Self-Portrait",
+     "artist": "Vincent van Gogh",
+     "date": "September 1889",
+     "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
+     "w": 1280,
+     "h": 1556
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "Letter to Theo, May 1889",
+    "vo": "Through his barred window, he could see a square of wheat.",
+    "image": {
+     "path": "art/pd/starry-night/gogh-wheat-field-with-cypresses-436535.jpg",
+     "title": "Wheat Field with Cypresses",
+     "artist": "Vincent van Gogh",
+     "date": "1889",
+     "source": "The Metropolitan Museum of Art",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.metmuseum.org/art/collection/search/436535",
+     "w": 1400,
+     "h": 1114
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "Saint-Paul-de-**Mausole**",
+    "vo": "He wasn't allowed to paint in his bedroom. So he painted the view downstairs, in daylight.",
+    "image": null
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Detail",
+    "vo": "Before sunrise, he saw the morning star. Very big. It's in the painting.",
+    "image": {
+     "path": "art/pd/starry-night/starry-night-detail-venus.jpg",
+     "title": "The Starry Night (detail: the morning star)",
+     "artist": "Vincent van Gogh",
+     "date": "June 1889",
+     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "w": 520,
+     "h": 650
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "",
+    "vo": "The village wasn't in his view. He added it.",
+    "image": {
+     "path": "art/pd/starry-night/starry-night.jpg",
+     "title": "The Starry Night",
+     "artist": "Vincent van Gogh",
+     "date": "June 1889",
+     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "w": 1920,
+     "h": 1520
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "burg",
+    "text": "20 September **1889**",
+    "vo": "In September, he sent Theo a list. He liked six paintings. The rest, he wrote, said nothing to him.",
+    "image": null
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "Theo, October 1889",
+    "vo": "Theo worried the search for style lost the real feeling of things.",
+    "image": {
+     "path": "art/pd/starry-night/gogh-cypresses-437980.jpg",
+     "title": "Cypresses",
+     "artist": "Vincent van Gogh",
+     "date": "1889",
+     "source": "The Metropolitan Museum of Art",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.metmuseum.org/art/collection/search/437980",
+     "w": 1110,
+     "h": 1400
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "MoMA, New York",
+    "vo": "Later he called his stars too big. A setback. Today it's one of the best-known paintings in Western art.",
+    "image": {
+     "path": "art/pd/starry-night/starry-night.jpg",
+     "title": "The Starry Night",
+     "artist": "Vincent van Gogh",
+     "date": "June 1889",
+     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+     "w": 1920,
+     "h": 1520
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "Have you seen it **in New York?**",
+    "vo": "Have you seen it in New York? Tell us below, and follow for more stories like this.",
+    "image": null
+   }
+  ],
+  "checks": [],
+  "proof": null,
+  "flags": [
+   "All Van Gogh and Theo quotes are word for word from the official English translations on vangoghletters.org (rendered with a browser; the site is reachable). Wikipedia's 'failure' for letter 822 is NOT the edition's wording: the edition says 'new setback', so the script uses 'setback'.",
+   "Letter 822 note 15 says he 'seems to be referring' to The Starry Night, and that he 'even defended it to Theo (see letters 813 and 816)'. The script says only what he wrote; it does not claim he hated it. If the owner wants the twist that he defended it, letter 816 needs reading first.",
+   "The date of Theo's letter 813 (22 October 1889) is from Wikipedia; the letter page itself loaded but I did not capture its date line.",
+   "'He painted the view downstairs, in daylight': Wikipedia (S3), MoMA and Britannica via search summaries (S14, S15). Sources disagree on 'from memory'; the script avoids that phrase.",
+   "Cypresses (Met, June 1889) is shown with Theo's line as a painting from the same weeks; the text doesn't claim Theo was writing about it.",
+   "The window slide shows Wheat Field with Cypresses (Met, 1889), a wheat field at Saint-Rémy, not the barred-window view itself; the text does not say it is the view. A window-view painting (Enclosed Wheat Field with Rising Sun) would fit better but Commons refused the download; swap it in later if wanted.",
+   "Hosts blocked here: moma.org, britannica.com, vangoghmuseum.nl pages not needed (letters site reachable)."
+  ]
+ },
+ {
+  "id": "story-the-scream",
+  "title": "The Scream was stolen twice",
+  "audience": "Art lovers who know The Scream as an image (mugs, emoji, posters) but not that there are several versions, or that two of them were stolen from Oslo museums ten years apart and both came back.",
+  "emotion": "Suspense",
+  "caption": "The Scream has been stolen twice. Both times, it came back.\n\nOn 12 February 1994, the day the Winter Olympics opened in Lillehammer, two men broke into the National Gallery in Oslo and took its 1893 Scream, leaving a note that thanked the gallery for its poor security. The gallery refused a ransom of a million dollars; Norwegian police, with British police and the Getty Museum, set up a sting, and on 7 May the painting was recovered undamaged at a hotel in Åsgårdstrand, the seaside town where Munch spent his summers. On 22 August 2004, in daylight, masked gunmen walked into the Munch Museum and took its 1910 Scream and Madonna. For two years nobody knew where they were, and there were rumours they had been burned. On 31 August 2006 police recovered both. Munch made four Screams, two painted and two in pastel; both painted versions were stolen, and both came back.\n\nHave you seen The Scream in Oslo?\n\nImages (all public domain): Edvard Munch, The Scream, 1893, Nasjonalmuseet, Oslo · The Girls on the Bridge, 1901, Nasjonalmuseet · The Scream, 1910, and Madonna, 1894, MUNCH, Oslo · The Scream, pastel, 1895, private collection. Via Wikimedia Commons.\n\n#TheScream #EdvardMunch #Oslo #ArtHistory #ArtHeist",
+  "pin": "Have you seen The Scream in Oslo? Tell us which version you saw and what it was like up close 👇 (Picture credits and sources are in the caption.)",
+  "keyword": "",
+  "slides": [
+   {
+    "type": "cover",
+    "label": "Oslo, 1994",
+    "head": "Two men walked out of a museum in Oslo with **The Scream.**",
+    "line": "Ten years later, it happened **again.**",
+    "image": {
+     "path": "art/pd/scream/scream-1893.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1893",
+     "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+     "w": 1280,
+     "h": 1589
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "It was the day the **Olympics** opened.",
+    "line": "12 February 1994. The thieves left a note thanking the gallery for its poor security.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "They asked for **a million dollars.**",
+    "line": "The gallery refused to pay.",
+    "image": {
+     "path": "art/pd/scream/scream-1893.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1893",
+     "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+     "w": 1280,
+     "h": 1589
+    }
+   },
+   {
+    "type": "heart",
+    "head": "Norwegian and British police set a trap.",
+    "line": "Nearly three months later, it turned up in a hotel. Undamaged.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "The town was **Åsgårdstrand.**",
+    "line": "Munch spent his summers there.",
+    "image": {
+     "path": "art/pd/scream/girls-on-the-bridge.jpg",
+     "title": "The Girls on the Bridge",
+     "artist": "Edvard Munch",
+     "date": "1901",
+     "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Girls_on_the_Bridge_-_NG.M.00844_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+     "w": 1280,
+     "h": 1399
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "burg",
+    "head": "In 2004, it **happened again.**",
+    "line": "In daylight, masked gunmen walked into the Munch Museum.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "They took another **Scream.**",
+    "line": "And his Madonna.",
+    "image": {
+     "path": "art/pd/scream/scream-1910.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1910",
+     "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "For two years, nobody knew where they were.",
+    "line": "Some feared they had been **burned.**",
+    "image": {
+     "path": "art/pd/scream/madonna.jpg",
+     "title": "Madonna",
+     "artist": "Edvard Munch",
+     "date": "1894",
+     "source": "MUNCH, Oslo (MM.M.00068), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg",
+     "w": 1280,
+     "h": 1666
+    }
+   },
+   {
+    "type": "heart",
+    "head": "In 2006, police found them both.",
+    "line": "The Scream had a damp stain in one corner. Thousands came to see them, damaged, before repairs.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "Munch made **four** Screams.",
+    "line": "Two painted, two in pastel. Both painted ones were stolen. Both came back.",
+    "image": {
+     "path": "art/pd/scream/scream-pastel-1895.jpg",
+     "title": "The Scream (pastel)",
+     "artist": "Edvard Munch",
+     "date": "1895",
+     "source": "Private collection (sold at Sotheby’s, New York, 2012), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Scream_Pastel.jpg",
+     "w": 1280,
+     "h": 1705
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "Have you seen The Scream **in Oslo?**",
+    "line": "Tell us below, and save this for your next trip.",
+    "image": null
+   },
+   {
+    "type": "end",
+    "head": "The stories behind the art you think you know.",
+    "key": "FOLLOW",
+    "line": "@artstoheartsproject for more stories like this one.",
+    "image": null
+   }
+  ],
+  "beats": [
+   {
+    "kind": "photo",
+    "text": "The Scream, 1893",
+    "hook": "**The Scream** was stolen",
+    "vo": "In 1994, two men stole The Scream from the National Gallery in Oslo.",
+    "image": {
+     "path": "art/pd/scream/scream-1893.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1893",
+     "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+     "w": 1280,
+     "h": 1589
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "12 February **1994**",
+    "vo": "It was the day the Winter Olympics opened. They left a note: thanks for the poor security.",
+    "image": null
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "",
+    "vo": "They asked for a million dollars. The gallery refused to pay.",
+    "image": {
+     "path": "art/pd/scream/scream-1893.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1893",
+     "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+     "w": 1280,
+     "h": 1589
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "7 May 1994",
+    "vo": "Nearly three months later, it turned up in a hotel in Åsgårdstrand, where Munch spent his summers.",
+    "image": {
+     "path": "art/pd/scream/girls-on-the-bridge.jpg",
+     "title": "The Girls on the Bridge",
+     "artist": "Edvard Munch",
+     "date": "1901",
+     "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Girls_on_the_Bridge_-_NG.M.00844_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+     "w": 1280,
+     "h": 1399
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "burg",
+    "text": "22 August **2004**",
+    "vo": "Ten years later, it happened again. In daylight, masked gunmen walked into the Munch Museum.",
+    "image": null
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "The Scream, 1910",
+    "vo": "They took another Scream, and his Madonna.",
+    "image": {
+     "path": "art/pd/scream/scream-1910.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1910",
+     "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "Madonna",
+    "vo": "For two years, they were missing. Some feared they'd been burned.",
+    "image": {
+     "path": "art/pd/scream/madonna.jpg",
+     "title": "Madonna",
+     "artist": "Edvard Munch",
+     "date": "1894",
+     "source": "MUNCH, Oslo (MM.M.00068), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg",
+     "w": 1280,
+     "h": 1666
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "31 August 2006",
+    "vo": "Then police found them both. The Scream had a damp stain in one corner.",
+    "image": {
+     "path": "art/pd/scream/scream-1910.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1910",
+     "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "",
+    "vo": "Munch made four Screams. Both painted ones were stolen. Both came back.",
+    "image": {
+     "path": "art/pd/scream/scream-pastel-1895.jpg",
+     "title": "The Scream (pastel)",
+     "artist": "Edvard Munch",
+     "date": "1895",
+     "source": "Private collection (sold at Sotheby’s, New York, 2012), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Scream_Pastel.jpg",
+     "w": 1280,
+     "h": 1705
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "Have you seen The Scream **in Oslo?**",
+    "vo": "Have you seen The Scream in Oslo? Tell us below, and follow for more stories like this.",
+    "image": null
+   }
+  ],
+  "checks": [],
+  "proof": null,
+  "flags": [
+   "The note: Wikipedia quotes 'Thanks for the poor security'; other reports give 'Thousand thanks for the bad security!' (the note was in Norwegian). The script never puts it in quotation marks: 'a note thanking the gallery for its poor security'.",
+   "The hotel in Åsgårdstrand rests on History.com and other reports read only as web-search summaries (S10); Wikipedia says only 'recovered undamaged'. 'Munch spent his summers there' is Wikipedia (S9). Check History.com before boosting, or cut the town name.",
+   "The Girls on the Bridge (1901) is used on the Åsgårdstrand slide as a Munch painting of the period; I could not open a source here that names the pier in it as Åsgårdstrand, so the text never says it shows the town. Swap for the pastel if the fact-checker prefers.",
+   "'Nearly three months' = 12 February to 7 May 1994. 'For two years' = 22 August 2004 to 31 August 2006.",
+   "'Thousands came to see them, damaged' = 5,500 people over five days (S7); exact number kept out of the slide on purpose.",
+   "Dates of the 1910 version and Madonna as recorded by MUNCH vary in sources (Madonna 1893–95). Credit dates come from the Commons records (Madonna MM.M.00068, 1894). I assume MM.M.00068 is the Madonna stolen in 2004 (the Munch Museum's painted version); fact-checker to confirm.",
+   "The pastel shown on the 'four Screams' slide is the 1895 pastel (private collection, sold at Sotheby's in 2012), per its Commons record.",
+   "Madonna shows a nude figure (a painting); Instagram allows nudity in paintings, but the owner may prefer to keep the Madonna slide for the carousel only.",
+   "PICTURE NOT YET SAVED: art/pd/scream/scream-1910.jpg (The Scream, 1910, MUNCH MM.M.00514; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later, then open it to check it.",
+   "Hosts blocked here: munchmuseet.no, nasjonalmuseet.no, history.com, cbc.ca, euronews.com."
+  ]
+ },
+ {
+  "id": "story-water-lilies",
+  "title": "Monet painted the Water Lilies with failing eyes",
+  "audience": "Art lovers who know the Water Lilies (the posters, the Orangerie's oval rooms) but not that many were painted while cataracts clouded Monet's sight, that he destroyed canvases after his operation, or that the murals opened to almost nobody.",
+  "emotion": "Tenderness",
+  "caption": "Monet painted many of the Water Lilies while cataracts clouded his eyes. When he could see again, he destroyed canvases.\n\nIn 1893 Monet turned the marshy ground behind his house at Giverny into a pond with a Japanese-style bridge, and painted it around 250 times. By 1913 his sight was failing; a doctor in London gave him new glasses and Monet refused surgery. Urged again years later, he said he would rather see badly than give up 'a little of these things that I love'. His paintings grew broad and abstract, and he built a large studio for canvases of the pond. In 1923 he had the operation. Able to 'see the real colours', he began destroying canvases from before, and later repainted some with bluer water lilies. He died in December 1926 with the Water Lilies technically unfinished. In May 1927 eight murals opened in two oval rooms at the Orangerie in Paris. Few people came. Other canvases stayed in his studio until they were rediscovered in the 1950s.\n\nHave you seen the Water Lilies in Paris?\n\nImages (all public domain): Claude Monet, Water Lily Pond, 1917–19, Water Lily Pond, 1900, Water Lilies, 1906, and Irises, 1914–17, The Art Institute of Chicago · Self-Portrait, 1917, Musée d'Orsay · Claude Monet, photograph by Nadar, 1899. Via The Art Institute of Chicago and Wikimedia Commons.\n\n#WaterLilies #ClaudeMonet #Monet #Orangerie #ArtHistory",
+  "pin": "Have you seen the Water Lilies in Paris? Tell us which room or which painting stayed with you 👇 (Picture credits and sources are in the caption.)",
+  "keyword": "",
+  "slides": [
+   {
+    "type": "cover",
+    "label": "Giverny, 1917–19",
+    "head": "Monet painted the **Water Lilies** while his eyes were failing.",
+    "line": "When he could see again, he **destroyed canvases.**",
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
+     "title": "Water Lily Pond",
+     "artist": "Claude Monet",
+     "date": "1917–19",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/97933",
+     "w": 1400,
+     "h": 903
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "He made the pond **himself.**",
+    "line": "In 1893 he turned marshy ground behind his house into a pond, with a Japanese-style bridge.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
+     "title": "Water Lily Pond",
+     "artist": "Claude Monet",
+     "date": "1900",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/87088",
+     "w": 1400,
+     "h": 1245
+    }
+   },
+   {
+    "type": "face",
+    "label": "Giverny",
+    "head": "Claude Monet",
+    "line": "He painted that pond around 250 times. He called those paintings 'an obsession'.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-1899-nadar.jpg",
+     "title": "Claude Monet",
+     "artist": "Nadar (studio)",
+     "date": "1899",
+     "source": "via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg",
+     "w": 1280,
+     "h": 1706
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "Then his sight began to **cloud.**",
+    "line": "Cataracts. In 1913 he saw a doctor in London, got new glasses, and refused surgery.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "Urged again, he **still said no.**",
+    "line": "He'd rather see badly than give up 'a little of these things that I love'.",
+    "image": {
+     "path": "art/pd/water-lilies/self-portrait-1917.jpg",
+     "title": "Self-Portrait",
+     "artist": "Claude Monet",
+     "date": "1917",
+     "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg"
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "The paintings grew **broad and abstract.**",
+    "line": "He built a large new studio for canvases of the pond.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
+     "title": "Water Lily Pond",
+     "artist": "Claude Monet",
+     "date": "1917–19",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/97933",
+     "w": 1400,
+     "h": 903
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "burg",
+    "head": "In 1923, he had **the operation.**",
+    "line": "Now able to 'see the real colours', he destroyed canvases from before, and repainted others with bluer water lilies.",
+    "image": null
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "Some never left his **studio.**",
+    "line": "This one stayed there until the 1950s.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-irises-4887.jpg",
+     "title": "Irises",
+     "artist": "Claude Monet",
+     "date": "1914–17",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/4887",
+     "w": 1400,
+     "h": 1398
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "He died in December 1926.",
+    "line": "Months later, his Water Lilies murals opened in Paris, in two oval rooms at the Orangerie. **Few people came.**",
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lilies-16568.jpg",
+     "title": "Water Lilies",
+     "artist": "Claude Monet",
+     "date": "1906",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/16568",
+     "w": 1400,
+     "h": 1344
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "Have you seen the Water Lilies **in Paris?**",
+    "line": "Tell us below, and save this for your next trip.",
+    "image": null
+   },
+   {
+    "type": "end",
+    "head": "The stories behind the art you think you know.",
+    "key": "FOLLOW",
+    "line": "@artstoheartsproject for more stories like this one.",
+    "image": null
+   }
+  ],
+  "beats": [
+   {
+    "kind": "photo",
+    "text": "Giverny",
+    "hook": "Monet’s **Water Lilies** and his eyes",
+    "vo": "Monet painted many of his Water Lilies while cataracts clouded his eyes.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
+     "title": "Water Lily Pond",
+     "artist": "Claude Monet",
+     "date": "1917–19",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/97933",
+     "w": 1400,
+     "h": 903
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Giverny, 1900",
+    "vo": "He made the pond himself, and painted it around two hundred and fifty times.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
+     "title": "Water Lily Pond",
+     "artist": "Claude Monet",
+     "date": "1900",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/87088",
+     "w": 1400,
+     "h": 1245
+    }
+   },
+   {
+    "kind": "photo",
+    "text": "Claude Monet",
+    "vo": "By 1913, his sight was clouding. He refused surgery.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-1899-nadar.jpg",
+     "title": "Claude Monet",
+     "artist": "Nadar (studio)",
+     "date": "1899",
+     "source": "via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg",
+     "w": 1280,
+     "h": 1706
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "Self-portrait, 1917",
+    "vo": "Years later, urged again, he said he'd rather see badly than give up a little of the things he loved.",
+    "image": {
+     "path": "art/pd/water-lilies/self-portrait-1917.jpg",
+     "title": "Self-Portrait",
+     "artist": "Claude Monet",
+     "date": "1917",
+     "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg"
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "",
+    "vo": "The paintings grew huge, broad, almost abstract.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
+     "title": "Water Lily Pond",
+     "artist": "Claude Monet",
+     "date": "1917–19",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/97933",
+     "w": 1400,
+     "h": 903
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "burg",
+    "text": "Right **eye**",
+    "vo": "In 1923, he finally had the operation. Now he could see the real colours. He destroyed some canvases, and repainted others bluer.",
+    "image": null
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "text": "Irises, 1914–17",
+    "vo": "Some stayed in his studio until the 1950s.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-irises-4887.jpg",
+     "title": "Irises",
+     "artist": "Claude Monet",
+     "date": "1914–17",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/4887",
+     "w": 1400,
+     "h": 1398
+    }
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "text": "Musée de l’Orangerie, 1927",
+    "vo": "He died in December 1926. Months later, his Water Lilies went on show in Paris. Few people came.",
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lilies-16568.jpg",
+     "title": "Water Lilies",
+     "artist": "Claude Monet",
+     "date": "1906",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/16568",
+     "w": 1400,
+     "h": 1344
+    }
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "Have you seen them **in Paris?**",
+    "vo": "Have you seen the Water Lilies in Paris? Tell us below, and follow for more stories like this.",
+    "image": null
+   }
+  ],
+  "checks": [],
+  "proof": null,
+  "flags": [
+   "Opening date: Wikipedia's Water Lilies article says 16 May 1927, the Orangerie article says inaugurated 17 May 1927, and the Monet article says '27 panel paintings' were shown in May 1927 while the others say eight murals. The script says 'May 1927' and 'his murals' / 'eight murals' (caption) — fact-checker to settle the count; drop 'eight' if unsure.",
+   "'Few people came' rests on one Wikipedia sentence (S8); the Orangerie's own chronology (musee-orangerie.fr, blocked) should confirm before boosting.",
+   "'He destroyed canvases' and 'bluer water lilies' are Wikipedia (S5) only; medical/historical summaries (PMC review, Distillations, Hektoen) were read only as search summaries and agree on the 1923 operation and the colour changes. Monet's own famous line about reds looking muddy was left out: its wording and date differ between sources.",
+   "'He made the pond himself' = AIC: he 'began transforming the marshy ground behind his home into a pond' (he had workers; 'made' means commissioned/created, not dug by hand). Change to 'He created the pond' if the fact-checker prefers.",
+   "'The paintings grew huge, broad, almost abstract' (reel) combines S6 and S11 ('monumental and near-abstract').",
+   "Irises (AIC) is used for 'this one stayed there until the 1950s' (S13, about this very canvas). The 1906 Water Lilies (AIC) sits under the death/Orangerie line; neither picture is said to be one he destroyed or repainted.",
+   "'He called those paintings an obsession' = AIC (S11b): 'he considered these works \"an obsession\"' (about the 1903–08 group).",
+   "'Urged again' = Wikipedia: 'Cataract surgery was once again recommended, this time by Clemenceau' (c. 1916–21), then the quote (S4).",
+   "Reel screen text 'Right eye' (beat 6): Wikipedia says he rejected surgery 'for the right eye' in 1913 (S3); the PMC review (search summary, S15) says the 1923 operation was on the right eye.",
+   "PICTURE NOT YET SAVED: art/pd/water-lilies/self-portrait-1917.jpg (Monet, Self-Portrait, 1917, Musée d'Orsay; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later.",
+   "Hosts blocked here: musee-orangerie.fr, musee-orsay.fr (403), pmc.ncbi.nlm.nih.gov, pbs.org."
+  ]
  }
 ];

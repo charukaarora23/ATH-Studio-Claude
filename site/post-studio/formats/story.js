@@ -50,13 +50,13 @@ function stSlide(S, s, j){
     case 'photo': { const sz = (s.head || '').length > 44 ? 80 : 92;
       return {bg: FC.ink, html: `${ivArt(bkPic(slot, im.path), 'inset:0', slot, 'cover')}<div class="a" style="inset:0;background:rgba(20,9,12,.3)"></div>${ivCorners({}, '#FFFFFF', FC.burg)}
         <div class="a" style="left:72px;right:72px;bottom:140px;display:flex;flex-direction:column;gap:20px">${s.label ? `<p class="cn" style="color:#FFFFFF">${esc(s.label)}</p>` : ''}
-          <p style="${T_MED};font-size:${sz}px;line-height:.98;letter-spacing:-.035em;color:#FFFFFF">${stEm(s.head, FC.pink)}</p>${s.line ? `<p style="${T_REG};font-size:32px;line-height:1.35;color:#FFFFFF">${stNW(s.line)}</p>` : ''}</div>`}; }
+          <p style="${T_MED};font-size:${sz}px;line-height:.98;letter-spacing:-.035em;color:#FFFFFF">${stEm(s.head, FC.pink)}</p>${s.line ? `<p style="${T_REG};font-size:32px;line-height:1.35;color:#FFFFFF">${stEm(s.line, FC.pink)}</p>` : ''}</div>`}; }
     case 'caps': return stCaps(s.head, s.line, s.bg || 'pink');
     case 'heart': return BKT.htext({text: [s.head, s.line].filter(Boolean).join(' '), label: s.label || ''});
     case 'end': return BKT.keyEnd({head: s.head, key: s.key || 'FOLLOW', offer: s.line || '@artstoheartsproject'});
     default: { // plate: the artwork whole and big, its credit, a bold line under it (White or Pink)
       const g = s.bg || 'white', head = `<p style="${T_MED};font-size:64px;line-height:1.04;letter-spacing:-.03em;color:${FC.ink}">${stEm(s.head, FC.burg)}</p>`, hH = s.head ? stH(head, 936) : 0;
-      const line = s.line ? `<p style="${T_REG};font-size:32px;line-height:1.38;color:rgba(28,19,16,.78)">${stNW(s.line)}</p>` : '', lH = line ? stH(line, 900) : 0;
+      const line = s.line ? `<p style="${T_REG};font-size:32px;line-height:1.38;color:rgba(28,19,16,.78)">${stEm(s.line, FC.burg)}</p>` : '', lH = line ? stH(line, 900) : 0;
       const lineTop = 1350 - 130 - lH, headTop = lineTop - (lH && hH ? 18 : 0) - hH;
       const p = stFit(im, slot, {x: 72, y: 120, w: 936, h: headTop - 40 - 26 - 120, ay: 1});
       return {bg: ST_G[g], html: `${ivCorners({})}${p.html}${stCred(im, 'rgba(28,19,16,.5)', `left:${p.x}px;width:${936 - (p.x - 72)}px;top:${p.y + p.h + 10}px`)}
