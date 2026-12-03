@@ -4,63 +4,32 @@
 <meta charset="utf-8">
 <title>Women in Arts Network: Issue 02 open call, carousel</title>
 <style>
-  @font-face { font-family: "Grot"; src: url("fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
-  @font-face { font-family: "Grot"; src: url("fonts/BricolageGrotesque-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Head"; src: url("fonts/BigShoulders-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Text"; src: url("fonts/Inter-Regular.otf"); font-weight: 400; }
+  @font-face { font-family: "Text"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
   @font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
-  @font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif-Regular.ttf"); font-style: normal; }
-  @font-face { font-family: "Gloock"; src: url("fonts/Gloock-Regular.ttf"); }
 
-  :root { --cream: #F9EEE5; --peony: #FAD2E1; --lemon: #FFF3B2; --ink: #141010; }
+  :root { --cream: #F9EEE5; --peony: #FAD2E1; --lemon: #FFF3B2; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #111; font-family: "Grot", sans-serif; color: var(--cream); }
+  body { background: #111; font-family: "Text", sans-serif; color: var(--cream); }
 
   .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #000; margin: 0 auto 40px; }
   .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .shade { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
-  .frame { position: absolute; inset: 64px; display: flex; flex-direction: column; }
+  .shade { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }
+  .frame { position: absolute; inset: 72px; display: flex; flex-direction: column; }
 
-  /* Section label: overline with a rule, not a box */
-  .label { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 20px; letter-spacing: .16em; text-transform: uppercase; color: var(--lemon); }
-  .label::before { content: ""; width: 56px; height: 2px; background: var(--lemon); }
-  .org { font-weight: 700; font-size: 22px; letter-spacing: .01em; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; font-weight: 600; letter-spacing: .02em; }
+  .bar .l { color: var(--lemon); text-transform: uppercase; letter-spacing: .16em; font-size: 20px; }
 
-  .display { font-weight: 700; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.03em; }
-  .outline { color: transparent; -webkit-text-stroke: 2px var(--cream); }
-  .script { font-family: "Serif", serif; font-style: italic; font-weight: 400; line-height: 1; color: var(--peony); }
-  .body { font-size: 24px; line-height: 1.4; }
-  .gl { font-family: "Gloock", serif; line-height: .9; }
+  .head { font-family: "Head", sans-serif; font-weight: 700; text-transform: uppercase; line-height: .84; letter-spacing: -0.005em; }
+  .serif { font-family: "Serif", serif; font-style: italic; font-weight: 400; line-height: 1; color: var(--peony); }
+  .body { font-size: 28px; line-height: 1.4; }
+  .rule { border-top: 2px solid var(--cream); }
+  .hair { border-top: 1.5px solid rgba(249,238,229,.55); }
 
-  .credit { position: absolute; left: 64px; bottom: 30px; font-size: 15px; opacity: .85; }
-  .pg { position: absolute; right: 64px; bottom: 30px; font-size: 15px; opacity: .85; }
-
-  /* Tape strip */
-  .tape { position: absolute; background: rgba(255, 243, 178, .86); padding: 14px 26px 12px; font-weight: 700; font-size: 26px; color: var(--ink); box-shadow: 0 6px 14px rgba(0,0,0,.2); }
-  .tape.peony { background: rgba(250, 210, 225, .9); }
-
-  /* Polaroid: cream print border with a photo crop */
-  .pol { position: absolute; background: var(--cream); padding: 16px 16px 70px; box-shadow: 0 18px 36px rgba(0,0,0,.4); color: var(--ink); }
-  .pol .ph { width: 100%; aspect-ratio: 1 / 1.05; background-image: url("img/art-12.jpg"); background-repeat: no-repeat; }
-  .pol .cap { position: absolute; left: 16px; right: 16px; bottom: 18px; font-family: "Serif", serif; font-style: italic; font-size: 34px; line-height: 1; }
-
-  /* Index list with rules */
-  .rows { list-style: none; }
-  .rows li { display: grid; grid-template-columns: 96px 1fr; gap: 6px; border-top: 1.5px solid rgba(249,238,229,.6); padding: 18px 0 20px; }
-  .rows .gl { font-size: 46px; }
-  .rows .t { font-weight: 700; font-size: 34px; line-height: 1.05; }
-  .rows .d { font-size: 22px; line-height: 1.35; margin-top: 6px; opacity: .92; }
-
-  /* Round award badge */
-  .badge { position: absolute; width: 250px; height: 250px; border-radius: 50%; background: var(--lemon); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(-9deg); box-shadow: 0 14px 28px rgba(0,0,0,.35); }
-  .badge .a { font-weight: 700; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; }
-  .badge .b { font-family: "Gloock", serif; font-size: 58px; line-height: 1; margin: 6px 0 4px; }
-  .badge .c { font-weight: 700; font-size: 20px; }
-  .badge::before { content: ""; position: absolute; inset: 12px; border: 1.5px dashed rgba(20,16,16,.55); border-radius: 50%; }
-
-  /* Stat numbers */
-  .stat { border-top: 1.5px solid rgba(249,238,229,.6); padding: 22px 0 0; }
-  .stat .gl { font-size: 160px; }
-  .stat .s { font-size: 24px; line-height: 1.35; margin-top: 8px; }
+  .credit { position: absolute; left: 72px; bottom: 34px; font-size: 16px; opacity: .85; }
+  .pg { position: absolute; right: 72px; bottom: 34px; font-size: 16px; opacity: .85; }
+  .dim { opacity: .9; }
 </style>
 </head>
 <body>
@@ -68,18 +37,15 @@
 <!-- 1. COVER -->
 <section class="slide" id="slide-1">
   <img class="bg" src="img/art-17.jpg" alt="">
-  <div class="shade"></div>
+  <div class="shade" style="background:rgba(0,0,0,.52);"></div>
   <div class="frame">
-    <div class="top">
-      <div class="org" style="font-weight:400;">Issue 02 · Women in Arts Magazine</div>
-      <div class="org">Women in Arts Network</div>
-    </div>
-    <div style="margin-top:auto; position:relative;">
-      <div class="tape" style="right:-4px; top:-230px; transform:rotate(-4deg); font-size:28px;">Up to 3 works · $35</div>
-      <div class="display" style="font-size:200px; margin-left:-8px;">Open<br>call</div>
-      <div class="script" style="font-size:104px; margin-top:14px;">for women artists</div>
-      <div style="margin-top:40px; display:flex; gap:28px; font-size:24px; font-weight:700; letter-spacing:.02em;">
-        <span>Theme: Home</span><span style="color:var(--lemon);">Deadline 15 Dec 2026</span>
+    <div class="bar"><span class="l">Issue 02 · Women in Arts Magazine</span><span>Women in Arts Network</span></div>
+    <div style="margin-top:auto;">
+      <div class="head" style="font-size:360px; margin-left:-12px; letter-spacing:-0.01em;">Open<br>call</div>
+      <div class="serif" style="font-size:132px; margin-top:6px;">for women artists</div>
+      <div class="rule" style="margin-top:44px;"></div>
+      <div style="display:flex; justify-content:space-between; padding-top:20px; font-size:26px; font-weight:600;">
+        <span>Theme: Home</span><span>Up to 3 works</span><span>$35</span><span>15 Dec 2026</span>
       </div>
     </div>
   </div>
@@ -91,14 +57,12 @@
 <section class="slide" id="slide-2">
   <img class="bg" src="img/art-9.jpg" alt="">
   <div class="shade"></div>
-  <div style="position:absolute; left:26px; top:50%; transform:translateY(-50%) rotate(-90deg); transform-origin:left center; font-weight:700; font-size:18px; letter-spacing:.2em; text-transform:uppercase; color:var(--lemon); white-space:nowrap;">Issue 02 · The theme</div>
-  <div class="frame" style="left:100px;">
-    <div class="top"><div class="label">The theme</div><div class="org">Women in Arts Network</div></div>
+  <div class="frame">
+    <div class="bar"><span class="l">The theme</span><span>Women in Arts Network</span></div>
     <div style="margin-top:auto;">
-      <div class="display" style="font-size:240px; margin-left:-8px;">Home</div>
-      <div class="script" style="font-size:78px; margin-top:12px;">is wider than a house.</div>
-      <p class="body" style="margin-top:36px; max-width:720px;">A person, a place, the life before and after it. Read it literally or loosely, with joy or with longing.</p>
-      <p class="script" style="font-size:46px; margin-top:22px; color:var(--cream);">We want to see what home means to you.</p>
+      <div class="head" style="font-size:430px; margin-left:-14px;">Home</div>
+      <div class="serif" style="font-size:96px; margin-top:8px;">is wider than a house.</div>
+      <p class="body dim" style="margin-top:40px; max-width:760px;">A person, a place, the life before and after it. Read it literally or loosely, with joy or with longing.</p>
     </div>
   </div>
   <div class="credit">Artwork: interior with plants (artist to confirm)</div>
@@ -110,16 +74,14 @@
   <img class="bg" src="img/art-10.jpg" alt="">
   <div class="shade"></div>
   <div class="frame">
-    <div class="top"><div class="label">Not sure where to start?</div><div class="org">Women in Arts Network</div></div>
+    <div class="bar"><span class="l">Not sure where to start?</span><span>Women in Arts Network</span></div>
+    <div class="head" style="font-size:190px; margin-top:52px;">Ask<br>yourself</div>
     <div style="margin-top:auto;">
-      <div class="display" style="font-size:104px; margin-bottom:40px;">Ask<br>yourself</div>
-      <div style="display:grid; grid-template-columns:86px 1fr; row-gap:10px; align-items:baseline;">
-        <span class="gl" style="font-size:44px;">01</span><span class="display" style="font-size:52px; line-height:1.02; letter-spacing:-0.02em;">What do you miss?</span>
-        <span class="gl" style="font-size:44px;">02</span><span class="script" style="font-size:62px;">Who do you go back to?</span>
-        <span class="gl" style="font-size:44px;">03</span><span class="display" style="font-size:52px; line-height:1.02; letter-spacing:-0.02em;">Where do you feel safe?</span>
-        <span class="gl" style="font-size:44px;">04</span><span class="script" style="font-size:62px;">What did you leave behind?</span>
-        <span class="gl" style="font-size:44px;">05</span><span class="display" style="font-size:52px; line-height:1.02; letter-spacing:-0.02em;">What would you save from a fire?</span>
-      </div>
+      <div class="hair" style="padding:22px 0 18px; font-family:'Head'; font-size:70px; line-height:1; text-transform:uppercase;">What do you miss?</div>
+      <div class="hair" style="padding:22px 0 18px; font-family:'Serif'; font-style:italic; font-size:76px; line-height:1; color:var(--peony);">Who do you go back to?</div>
+      <div class="hair" style="padding:22px 0 18px; font-family:'Head'; font-size:70px; line-height:1; text-transform:uppercase;">Where do you feel safe?</div>
+      <div class="hair" style="padding:22px 0 18px; font-family:'Serif'; font-style:italic; font-size:76px; line-height:1; color:var(--peony);">What did you leave behind?</div>
+      <div class="hair" style="padding:22px 0 0; border-bottom:1.5px solid rgba(249,238,229,.55); padding-bottom:18px; font-family:'Head'; font-size:60px; line-height:1; text-transform:uppercase; white-space:nowrap;">What would you save from a fire?</div>
     </div>
   </div>
   <div class="credit">Artwork: A. Tidemand, 1857 (signed)</div>
@@ -131,28 +93,16 @@
   <img class="bg" src="img/art-12.jpg" alt="">
   <div class="shade"></div>
   <div class="frame">
-    <div class="top"><div class="label">Six ways in</div><div class="org">Women in Arts Network</div></div>
-    <div class="display" style="font-size:110px; margin-top:40px;">Read it</div>
-    <div class="script" style="font-size:132px; margin-top:4px; color:var(--cream);">your way.</div>
-  </div>
-  <!-- polaroid collage of crops from the painting -->
-  <div class="pol" style="left:90px; top:560px; width:270px; transform:rotate(-4deg);">
-    <div class="ph" style="background-size:300%; background-position:12% 78%;"></div>
-    <div class="cap">A place</div>
-  </div>
-  <div class="pol" style="left:400px; top:610px; width:270px; transform:rotate(3deg);">
-    <div class="ph" style="background-size:260%; background-position:40% 44%;"></div>
-    <div class="cap">A person</div>
-  </div>
-  <div class="pol" style="left:712px; top:540px; width:270px; transform:rotate(-2deg);">
-    <div class="ph" style="background-size:340%; background-position:78% 60%;"></div>
-    <div class="cap">Before</div>
-  </div>
-  <div class="frame" style="top:auto; bottom:110px;">
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px 26px; font-size:24px; line-height:1.35;">
-      <div><span class="gl" style="font-size:40px;">04</span> <b>After</b> · Leaving, and building again.</div>
-      <div><span class="gl" style="font-size:40px;">05</span> <b>Within</b> · Your body, your practice, your studio.</div>
-      <div><span class="gl" style="font-size:40px;">06</span> <b>Belonging</b> · Nature, community, the world you belong to.</div>
+    <div class="bar"><span class="l">Six ways in</span><span>Women in Arts Network</span></div>
+    <div class="head" style="font-size:200px; margin-top:44px;">Read it</div>
+    <div class="serif" style="font-size:150px; margin-top:-6px;">your way.</div>
+    <div style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr; column-gap:40px;">
+      <div class="hair" style="padding:20px 0 26px;"><div class="head" style="font-size:64px;">01 A place</div><div class="body dim" style="font-size:23px; margin-top:8px;">Rooms, streets and cities you still carry.</div></div>
+      <div class="hair" style="padding:20px 0 26px;"><div class="head" style="font-size:64px;">02 A person</div><div class="body dim" style="font-size:23px; margin-top:8px;">Sometimes home is simply who is there.</div></div>
+      <div class="hair" style="padding:20px 0 26px;"><div class="head" style="font-size:64px;">03 Before</div><div class="body dim" style="font-size:23px; margin-top:8px;">Childhood, memory, family and heritage.</div></div>
+      <div class="hair" style="padding:20px 0 26px;"><div class="head" style="font-size:64px;">04 After</div><div class="body dim" style="font-size:23px; margin-top:8px;">Leaving, and building again.</div></div>
+      <div class="hair" style="padding:20px 0 26px;"><div class="head" style="font-size:64px;">05 Within</div><div class="body dim" style="font-size:23px; margin-top:8px;">Your body, your practice, your studio.</div></div>
+      <div class="hair" style="padding:20px 0 26px;"><div class="head" style="font-size:64px;">06 Belonging</div><div class="body dim" style="font-size:23px; margin-top:8px;">Nature, community, the world you belong to.</div></div>
     </div>
   </div>
   <div class="credit">Artwork: landscape with cottage (artist to confirm)</div>
@@ -164,22 +114,13 @@
   <img class="bg" src="img/art-11.jpg" alt="">
   <div class="shade"></div>
   <div class="frame">
-    <div class="top"><div class="label">Accepted mediums</div><div class="org">Women in Arts Network</div></div>
-    <div class="display" style="font-size:120px; margin-top:40px;">Every<br>medium.</div>
-    <div class="script" style="font-size:54px; margin-top:18px;">Literal or abstract, both welcome.</div>
-    <div style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr; column-gap:30px; row-gap:6px;">
-      <div class="display" style="font-size:62px;">Painting</div>
-      <div class="display outline" style="font-size:62px;">Drawing</div>
-      <div class="display outline" style="font-size:62px; margin-left:60px;">Printmaking</div>
-      <div class="display" style="font-size:62px; margin-left:60px;">Collage</div>
-      <div class="display" style="font-size:62px;">Mixed media</div>
-      <div class="display outline" style="font-size:62px;">Sculpture</div>
-      <div class="display outline" style="font-size:62px; margin-left:60px;">Ceramics</div>
-      <div class="display" style="font-size:62px; margin-left:60px;">Textile &amp; fibre</div>
-      <div class="display" style="font-size:62px;">Photography</div>
-      <div class="display outline" style="font-size:62px;">Digital art</div>
-      <div class="display" style="font-size:62px; margin-left:60px;">Installation</div>
-      <div class="display outline" style="font-size:62px; margin-left:60px;">Conceptual practice</div>
+    <div class="bar"><span class="l">Accepted mediums</span><span>Women in Arts Network</span></div>
+    <div class="head" style="font-size:200px; margin-top:44px;">Every<br>medium</div>
+    <div class="serif" style="font-size:70px; margin-top:16px;">Literal or abstract, both welcome.</div>
+    <div style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:24px;">
+      <div class="head" style="font-size:54px; line-height:1.14; padding-bottom:10px;">Painting<br><span style="-webkit-text-stroke:2px var(--cream); color:transparent;">Drawing</span><br>Printmaking<br><span style="-webkit-text-stroke:2px var(--cream); color:transparent;">Collage</span></div>
+      <div class="head" style="font-size:54px; line-height:1.14; padding-bottom:10px;"><span style="-webkit-text-stroke:2px var(--cream); color:transparent;">Mixed media</span><br>Sculpture<br><span style="-webkit-text-stroke:2px var(--cream); color:transparent;">Ceramics</span><br>Textile<br>&amp; fibre</div>
+      <div class="head" style="font-size:58px; line-height:1.18; padding-bottom:10px;">Photography<br><span style="-webkit-text-stroke:2px var(--cream); color:transparent;">Digital art</span><br>Installation<br><span style="-webkit-text-stroke:2px var(--cream); color:transparent;">Conceptual</span></div>
     </div>
   </div>
   <div class="credit">Artwork: interior with fire (artist to confirm)</div>
@@ -191,39 +132,35 @@
   <img class="bg" src="img/art-13.jpg" alt="">
   <div class="shade"></div>
   <div class="frame">
-    <div class="top"><div class="label">Selected artists receive</div><div class="org">Women in Arts Network</div></div>
-    <div class="display" style="font-size:100px; margin-top:40px;">What you<br>get</div>
-    <ol class="rows" style="margin-top:auto; padding-right:200px;">
-      <li><span class="gl">01</span><span><span class="t" style="display:block;">A feature in Issue 02</span><span class="d" style="display:block;">Your works in print, with title, year, medium and size.</span></span></li>
-      <li><span class="gl">02</span><span><span class="t" style="display:block;">Index of artists</span><span class="d" style="display:block;">Your name, country and links at the back of the magazine.</span></span></li>
-      <li><span class="gl">03</span><span><span class="t" style="display:block;">Social media promotion</span><span class="d" style="display:block;">A video feature and an editorial post on Instagram.</span></span></li>
-      <li><span class="gl">04</span><span><span class="t" style="display:block;">Newsletter feature</span><span class="d" style="display:block;">Your work sent to subscribers.</span></span></li>
-    </ol>
-    <div class="script" style="font-size:44px; margin-top:26px;">No fees after selection.</div>
-  </div>
-  <div class="badge" style="right:70px; top:300px;">
-    <div class="a">Top award</div>
-    <div class="b">$500</div>
-    <div class="c">+ 4-page spread</div>
+    <div class="bar"><span class="l">Selected artists receive</span><span>Women in Arts Network</span></div>
+    <div class="head" style="font-size:150px; margin-top:44px;">What you get</div>
+    <div class="head" style="font-size:330px; margin-top:30px; line-height:.8;">$500</div>
+    <div class="serif" style="font-size:72px; margin-top:4px;">top award + a 4-page spread</div>
+    <div style="margin-top:auto;">
+      <div class="hair" style="display:grid; grid-template-columns:110px 1fr; padding:20px 0 18px;"><span class="head" style="font-size:52px;">01</span><span><span class="head" style="font-size:48px; display:block;">A feature in Issue 02</span><span class="body dim" style="font-size:22px; display:block; margin-top:4px;">Your works in print, with title, year, medium and size.</span></span></div>
+      <div class="hair" style="display:grid; grid-template-columns:110px 1fr; padding:20px 0 18px;"><span class="head" style="font-size:52px;">02</span><span><span class="head" style="font-size:48px; display:block;">Index of artists</span><span class="body dim" style="font-size:22px; display:block; margin-top:4px;">Your name, country and links at the back of the magazine.</span></span></div>
+      <div class="hair" style="display:grid; grid-template-columns:110px 1fr; padding:20px 0 18px; border-bottom:1.5px solid rgba(249,238,229,.55);"><span class="head" style="font-size:52px;">03</span><span><span class="head" style="font-size:48px; display:block;">Social media promotion</span><span class="body dim" style="font-size:22px; display:block; margin-top:4px;">A video feature and an editorial post on Instagram.</span></span></div>
+      <div class="serif" style="font-size:52px; margin-top:26px;">No fees after selection.</div>
+    </div>
   </div>
   <div class="credit"><i style="font-family:Serif;font-size:18px;">God Bless Our Home</i>, Wm. Bros, N.Y., 1884</div>
   <div class="pg">6 / 8</div>
 </section>
 
-<!-- 7. YOUR SUBMISSION -->
+<!-- 7. WHAT TO SEND -->
 <section class="slide" id="slide-7">
   <img class="bg" src="img/art-15.jpg" alt="" style="transform:scale(1.14);">
   <div class="shade"></div>
   <div class="frame">
-    <div class="top"><div class="label">Your submission</div><div class="org">Women in Arts Network</div></div>
-    <div class="display" style="font-size:92px; margin-top:40px;">What to send</div>
-    <div style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr; column-gap:44px; row-gap:56px;">
-      <div class="stat"><div class="gl">3</div><div class="s"><b>works</b>, JPEG, max 5 MB each, at least 3000 px</div></div>
-      <div class="stat"><div class="gl">100</div><div class="s"><b>word biography</b>, in the third person</div></div>
-      <div class="stat"><div class="gl">150</div><div class="s"><b>word statement</b>, on your work and what home means in it</div></div>
-      <div class="stat"><div class="gl">$35</div><div class="s"><b>fee</b>, non-refundable. Portrait photo, no selfies.</div></div>
+    <div class="bar"><span class="l">Your submission</span><span>Women in Arts Network</span></div>
+    <div class="head" style="font-size:170px; margin-top:44px;">What to<br>send</div>
+    <div style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr; column-gap:40px;">
+      <div class="hair" style="padding:20px 0 30px;"><div class="head" style="font-size:190px; line-height:.8;">3</div><div class="body" style="font-size:24px; margin-top:12px;"><b>works</b>, JPEG, max 5 MB each</div></div>
+      <div class="hair" style="padding:20px 0 30px;"><div class="head" style="font-size:190px; line-height:.8;">100</div><div class="body" style="font-size:24px; margin-top:12px;"><b>word biography</b>, third person</div></div>
+      <div class="hair" style="padding:20px 0 30px;"><div class="head" style="font-size:190px; line-height:.8;">150</div><div class="body" style="font-size:24px; margin-top:12px;"><b>word statement</b>, on what home means</div></div>
+      <div class="hair" style="padding:20px 0 30px;"><div class="head" style="font-size:190px; line-height:.8;">$35</div><div class="body" style="font-size:24px; margin-top:12px;"><b>fee</b>, non-refundable</div></div>
     </div>
-    <div class="tape" style="position:relative; align-self:flex-start; margin-top:52px; transform:rotate(-2deg); font-size:24px;">Women artists, 18+, worldwide</div>
+    <div class="serif" style="font-size:50px; margin-top:20px;">Women artists, 18+, worldwide.</div>
   </div>
   <div class="credit"><i style="font-family:Serif;font-size:18px;">Armenian Lady (at home)</i>, lith. C. Parsons, Endicott &amp; Co., N.Y.</div>
   <div class="pg">7 / 8</div>
@@ -232,14 +169,15 @@
 <!-- 8. APPLY -->
 <section class="slide" id="slide-8">
   <img class="bg" src="img/art-16.jpg" alt="">
-  <div class="shade"></div>
+  <div class="shade" style="background:rgba(0,0,0,.52);"></div>
   <div class="frame">
-    <div class="top"><div class="label">Issue 02 · Home</div><div class="org">Women in Arts Network</div></div>
+    <div class="bar"><span class="l">Issue 02 · Home</span><span>Women in Arts Network</span></div>
     <div style="margin-top:auto;">
-      <div class="display" style="font-size:170px; margin-left:-8px;">Apply<br>now</div>
-      <div class="script" style="font-size:60px; margin-top:16px;">Closes 15 December 2026, 11:59 pm NY</div>
-      <div class="tape" style="position:relative; margin-top:56px; transform:rotate(-2deg); font-size:40px; padding:22px 30px 18px;">submit.womeninartsnetwork.com →</div>
-      <div style="margin-top:34px; font-size:22px; opacity:.92;">Questions: info@womeninartsnetwork.com · Results to be announced</div>
+      <div class="head" style="font-size:330px; margin-left:-10px;">Apply<br>now</div>
+      <div class="serif" style="font-size:86px; margin-top:12px;">Closes 15 December 2026, 11:59 pm NY</div>
+      <div class="rule" style="margin-top:44px;"></div>
+      <div class="head" style="font-size:64px; padding-top:22px;">submit.womeninartsnetwork.com →</div>
+      <div class="body dim" style="font-size:24px; margin-top:16px;">info@womeninartsnetwork.com · Results to be announced</div>
     </div>
   </div>
   <div class="credit"><i style="font-family:Serif;font-size:18px;">Artwork: family reading (artist to confirm)</i></div>
