@@ -2,6 +2,40 @@
 Approved by the owner on Dec 2 2026 after the Mona Lisa rounds ("this is good"). Every new story follows this exactly.
 Read with `docs/storytelling.md` (the content psychology). Where they differ, this file wins for stories.
 
+## 0. CHECKLIST: run on every story before it is shown to the owner (her feedback, Dec 3 2026)
+She rejected the first Starry Night as "ridiculous… I can't make sense of what you're trying to say" and the reels for
+bare dates on screen, too few pictures and missing subtitles. These are basics she has given many times. Every item is a must.
+`python3 tools/story-check.py` checks the mechanical ones (and `tools/story-data.py` refuses to build a story that fails);
+the storytelling ones are checked by reading the script aloud, in order, as if to a friend who knows nothing about art.
+
+**Storytelling (read it aloud, top to bottom)**
+1. It is a plain story told in order: who, where, what happened, then what happened next, then how it ended. No puzzles, no
+   fragments that only make sense if you already know the facts ("He mentioned it in one line", "Not on his good list").
+2. The first two slides/beats set the scene: the person, the place, the year, and why we should care (for Van Gogh: five
+   months after he cut off his ear, he checked himself into an asylum).
+3. Every slide/beat moves the story forward by one clear fact. If a line needs a second read, rewrite it.
+4. Every quote says who said it, to whom, and what it was about, in the line itself. Context first, then the quote.
+5. One feeling, one arc: the low point, the small beautiful moment, the turn, the ending we didn't expect.
+6. Plain words. No "setback", "&c.", archive wording, art-school words or clever compression. Say it like a person.
+7. Nothing invented, nothing changed to sound better. If the plain version isn't supported, cut it.
+
+**Reel**
+8. EVERY beat shows a picture that matches what the voice says at that moment. Only the last beat (the question) is text on colour.
+9. EVERY beat shows the voice as subtitles (the engine draws them from `vo`; text beats carry `data-sub` too).
+10. Screen label = what we are looking at and when ("Letter to Theo, May 1889", "The empty wall at the Louvre"),
+    never a bare date or number ("1902", "12 February 1994"), never a repeat of the voice.
+11. 100–140 voice words (under 60 s), max ~24 words per beat, one idea per beat; the hook in big caps on beat 1.
+
+**Carousel**
+12. Pictures carry the story: at least half the slides have a picture; never two text slides in a row.
+13. Each slide: one bold line (the fact) + one short line of context. Under ~30 words per field.
+14. Cover = the famous work + the keyword; ends with the easy question, then the end card.
+
+**Before showing her**
+15. `python3 tools/story-check.py` passes; render every slide and every reel frame and LOOK at them
+    (no `**`, no empty frames, subtitles visible, pictures match the words).
+16. Show her the words first in plain prose (the story as she would tell it), then the design.
+
 ## 1. Pick the story (before any words)
 - **Audience = the general public who love art, NOT artists** (owner, Dec 2 2026, after rejecting the 'Letters to Theo' post). A real event told as a story, like the Mona Lisa heist: real people, real events, in order, nothing added. No artist pain points, coaching, lessons or "what this means for your practice"; no invented framings or metaphors ("Who is your Theo?"); no questions about the reader's own life or career. Programme posts (open calls, books, fund) are a separate thing; never mix them into a story.
 - A famous work, person or place the audience already knows + an untold turn. (Evidence: our 363 posts; median ≈ 27 shares.
@@ -55,4 +89,5 @@ White/Pink, ink subtitles under it) · `text` (caps statement on Pink/Burgundy/W
 ## Results (fill in after each story is posted)
 - Mona Lisa theft (Dec 2026): not posted yet.
 - Batch 1 (Dec 3 2026, built + fact-checked, not posted): Night Watch, The Scream, Starry Night, Pearl Earring, Water Lilies.
+- Rejected (Dec 3 2026): Starry Night v1 (confusing fragments, archive words, quotes without context) and reels with bare-date text beats, too few pictures, missing subtitles. Rewritten; checklist §0 + tools/story-check.py added.
 - Rejected (Dec 2 2026): six 'format' posts (Letters to Theo etc.) that invented framings and coached artists. Withdrawn to `docs/series/withdrawn/`. Lesson: real story, general art lovers, nothing invented.

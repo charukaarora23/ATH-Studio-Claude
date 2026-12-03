@@ -24,10 +24,18 @@
         "vo": "In 1994, two men stole The Scream from the National Gallery in Oslo."
       },
       {
-        "kind": "text",
-        "bg": "pink",
-        "text": "12 February **1994**",
-        "vo": "It was the day the Winter Olympics opened. They left a note: thanks for the poor security."
+        "kind": "photo",
+        "text": "National Gallery, Oslo, 1994",
+        "vo": "It was the day the Winter Olympics opened. They left a note: thanks for the poor security.",
+        "image": {
+          "path": "art/pd/scream/scream-1893.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1893",
+          "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+        }
       },
       {
         "kind": "art",
@@ -56,14 +64,22 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Girls_on_the_Bridge_-_NG.M.00844_-_National_Museum_of_Art,_Architecture_and_Design.jpg"
         },
-        "text": "7 May 1994",
+        "text": "Found in Åsgårdstrand, May 1994",
         "vo": "Nearly three months later, it turned up in a hotel in Åsgårdstrand, where Munch spent his summers."
       },
       {
-        "kind": "text",
-        "bg": "burg",
-        "text": "22 August **2004**",
-        "vo": "Ten years later, it happened again. In daylight, masked gunmen walked into the Munch Museum."
+        "kind": "photo",
+        "text": "Munch Museum, Oslo, 2004",
+        "vo": "Ten years later, it happened again. In daylight, masked gunmen walked into the Munch Museum.",
+        "image": {
+          "path": "art/pd/scream/scream-1910.jpg",
+          "title": "The Scream",
+          "artist": "Edvard Munch",
+          "date": "1910",
+          "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+        }
       },
       {
         "kind": "art",
@@ -107,7 +123,7 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
         },
-        "text": "31 August 2006",
+        "text": "Found by police, August 2006",
         "vo": "Then police found them both. The Scream had a damp stain in one corner."
       },
       {

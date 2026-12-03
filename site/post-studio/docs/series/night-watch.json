@@ -84,10 +84,19 @@
         "vo": "A small copy from the same century shows what was lost. Figures on the left. The top of the arch."
       },
       {
-        "kind": "text",
+        "kind": "art",
         "bg": "burg",
-        "text": "Never **found.**",
-        "vo": "The missing pieces have never been found."
+        "text": "The painting today, cut down",
+        "vo": "The missing pieces have never been found.",
+        "image": {
+          "path": "art/pd/night-watch/night-watch.jpg",
+          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+          "artist": "Rembrandt van Rijn",
+          "date": "1642",
+          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+        }
       },
       {
         "kind": "art",

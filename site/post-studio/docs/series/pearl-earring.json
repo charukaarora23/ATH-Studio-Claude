@@ -24,14 +24,22 @@
         "vo": "Nobody knows who the Girl with a Pearl Earring was."
       },
       {
-        "kind": "text",
+        "kind": "art",
         "bg": "pink",
-        "text": "The Hague, **1881**",
-        "vo": "In 1881, she came up at auction, so dirty you could hardly see her. She sold for two guilders and thirty cents."
+        "text": "Sold at auction in The Hague, 1881",
+        "vo": "In 1881, she came up at auction, so dirty you could hardly see her. She sold for two guilders and thirty cents.",
+        "image": {
+          "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+          "title": "Girl with a Pearl Earring",
+          "artist": "Johannes Vermeer",
+          "date": "c. 1665",
+          "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+        }
       },
       {
-        "kind": "art",
-        "bg": "white",
+        "kind": "photo",
         "image": {
           "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
           "title": "Girl with a Pearl Earring",
@@ -41,14 +49,23 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
         },
-        "text": "Arnoldus des Tombe",
+        "text": "Bought for two guilders",
         "vo": "The buyer's friend knew it was a Vermeer, and agreed not to bid against him."
       },
       {
-        "kind": "text",
-        "bg": "burg",
-        "text": "**1902**",
-        "vo": "When the buyer died, a secret will left her to the Mauritshuis."
+        "kind": "art",
+        "bg": "pink",
+        "text": "Left to the Mauritshuis, The Hague",
+        "vo": "When the buyer died, a secret will left her to the Mauritshuis.",
+        "image": {
+          "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+          "title": "Girl with a Pearl Earring",
+          "artist": "Johannes Vermeer",
+          "date": "c. 1665",
+          "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+        }
       },
       {
         "kind": "art",
@@ -77,7 +94,7 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
         },
-        "text": "Detail",
+        "text": "The pearl, close up",
         "vo": "Look at the pearl. There's no hook holding it to her ear."
       },
       {

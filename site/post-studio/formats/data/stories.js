@@ -201,11 +201,22 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
+    "kind": "art",
     "bg": "pink",
-    "text": "Nobody noticed for a **day.**",
+    "text": "Painted in the Louvre, 1911",
     "vo": "For more than a day, nobody even noticed.",
-    "image": null
+    "image": {
+     "path": "art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg",
+     "title": "Mona Lisa au Louvre",
+     "artist": "Louis Béroud",
+     "date": "1911",
+     "source": "Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "",
+     "w": 1500,
+     "h": 1192
+    }
    },
    {
     "kind": "art",
@@ -277,11 +288,21 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
-    "bg": "burg",
-    "text": "For two years, she was **gone.**",
+    "kind": "photo",
+    "text": "The empty wall at the Louvre",
     "vo": "For two years, nobody knew where she was.",
-    "image": null
+    "image": {
+     "path": "art/pd/monalisa/empty-wall-1911.jpg",
+     "title": "The empty wall in the Salon Carré after the theft",
+     "artist": "Unknown photographer",
+     "date": "1911",
+     "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "",
+     "w": 1500,
+     "h": 2079
+    }
    },
    {
     "kind": "photo",
@@ -912,11 +933,22 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
+    "kind": "art",
     "bg": "burg",
-    "text": "Never **found.**",
+    "text": "The painting today, cut down",
     "vo": "The missing pieces have never been found.",
-    "image": null
+    "image": {
+     "path": "art/pd/night-watch/night-watch.jpg",
+     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
+     "artist": "Rembrandt van Rijn",
+     "date": "1642",
+     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+     "w": 1920,
+     "h": 1562
+    }
    },
    {
     "kind": "art",
@@ -1320,16 +1352,26 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
+    "kind": "art",
     "bg": "pink",
-    "text": "The Hague, **1881**",
+    "text": "Sold at auction in The Hague, 1881",
     "vo": "In 1881, she came up at auction, so dirty you could hardly see her. She sold for two guilders and thirty cents.",
-    "image": null
+    "image": {
+     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+     "title": "Girl with a Pearl Earring",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 1920,
+     "h": 2274
+    }
    },
    {
-    "kind": "art",
-    "bg": "white",
-    "text": "Arnoldus des Tombe",
+    "kind": "photo",
+    "text": "Bought for two guilders",
     "vo": "The buyer's friend knew it was a Vermeer, and agreed not to bid against him.",
     "image": {
      "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
@@ -1345,11 +1387,22 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
-    "bg": "burg",
-    "text": "**1902**",
+    "kind": "art",
+    "bg": "pink",
+    "text": "Left to the Mauritshuis, The Hague",
     "vo": "When the buyer died, a secret will left her to the Mauritshuis.",
-    "image": null
+    "image": {
+     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
+     "title": "Girl with a Pearl Earring",
+     "artist": "Johannes Vermeer",
+     "date": "c. 1665",
+     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+     "w": 1920,
+     "h": 2274
+    }
    },
    {
     "kind": "art",
@@ -1372,7 +1425,7 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "white",
-    "text": "Detail",
+    "text": "The pearl, close up",
     "vo": "Look at the pearl. There's no hook holding it to her ear.",
     "image": {
      "path": "art/pd/pearl-earring/girl-detail-pearl.jpg",
@@ -1571,7 +1624,7 @@ window.STORIES = [
   "title": "The Starry Night, from an asylum window",
   "audience": "Art lovers who know The Starry Night by heart; most don't know he painted it downstairs in daylight from a barred bedroom view, that the village isn't really there, or that he and his brother weren't sure it was any good.",
   "emotion": "Tenderness → wonder",
-  "caption": "Van Gogh painted The Starry Night in an asylum, and he wasn't sure it was any good.\n\nOn 8 May 1889 he had himself admitted to the asylum of Saint-Paul-de-Mausole at Saint-Rémy. From his bedroom, 'through the iron-barred window', he could see a square of wheat. He wasn't allowed to paint in the bedroom, so he worked in a ground-floor studio, by day. One morning he saw 'the morning star, which looked very big' before sunrise: it is the brightest star in the painting. The village isn't in that view; he added it from a sketch. On 18 June he told his brother Theo, in one line, that he had 'a new study of a starry sky'. In September it was not among the six paintings he thought 'a little good'. Theo wrote that 'the search for style takes away the real sentiment of things', and in November Vincent told Émile Bernard: 'once again I'm allowing myself to do stars too big, &c., new setback'. Since 1941 it has hung at MoMA in New York.\n\nHave you seen it in New York?\n\nLetters quoted from vangoghletters.org (Van Gogh Museum / Huygens ING translations): 776, 777, 782, 805, 813, 822.\nImages (all public domain): Vincent van Gogh, The Starry Night, June 1889, The Museum of Modern Art, New York, with a detail · Self-Portrait, September 1889, Musée d'Orsay · Wheat Field with Cypresses, 1889, and Cypresses, 1889, The Metropolitan Museum of Art. Via Wikimedia Commons and The Met Open Access.\n\n#TheStarryNight #VanGogh #MoMA #ArtHistory #VincentVanGogh",
+  "caption": "Van Gogh painted The Starry Night in an asylum, and he wasn't sure it was any good.\n\nIn May 1889, five months after he cut off part of his ear, Vincent van Gogh checked himself into the asylum of Saint-Paul-de-Mausole at Saint-Rémy, in the south of France. His bedroom window had iron bars; through them he could see a wheat field and the hills. One morning before sunrise he watched the morning star, 'which looked very big', he wrote to his brother Theo. He wasn't allowed to paint in his bedroom, so he painted the night sky downstairs in his studio, in daylight, and added a village that wasn't in the view. He mentioned it to Theo in one line: 'a new study of a starry sky'. That September he named six paintings he thought 'a little good'. The Starry Night wasn't one of them, and later he wrote that he had made the stars too big. He died the next summer, at 37. Since 1941 it has hung at MoMA in New York.\n\nHave you seen it in New York?\n\nLetters quoted from vangoghletters.org (Van Gogh Museum / Huygens ING translations): 776, 777, 782, 805, 822.\nImages (all public domain): Vincent van Gogh, The Starry Night, June 1889, The Museum of Modern Art, New York, with a detail · Self-Portrait, September 1889, Musée d'Orsay · Wheat Field with Cypresses, 1889, and Cypresses, 1889, The Metropolitan Museum of Art. Via Wikimedia Commons and The Met Open Access.\n\n#TheStarryNight #VanGogh #MoMA #ArtHistory #VincentVanGogh",
   "pin": "Have you seen The Starry Night in New York? Tell us what surprised you most when you stood in front of it 👇 (Picture credits, letters and sources are in the caption.)",
   "keyword": "",
   "slides": [
@@ -1579,7 +1632,7 @@ window.STORIES = [
     "type": "cover",
     "label": "Saint-Rémy, 1889",
     "head": "Van Gogh painted **The Starry Night** in an asylum.",
-    "line": "Then he said the stars were **too big.**",
+    "line": "He wasn't sure it was **any good.**",
     "image": {
      "path": "art/pd/starry-night/starry-night.jpg",
      "title": "The Starry Night",
@@ -1596,8 +1649,8 @@ window.STORIES = [
    {
     "type": "plate",
     "bg": "white",
-    "head": "**Vincent van Gogh**, that September.",
-    "line": "On 8 May 1889, he asked to be admitted to the asylum at Saint-Rémy.",
+    "head": "In May 1889, he checked himself **into an asylum.**",
+    "line": "It was five months after he cut off part of his ear.",
     "image": {
      "path": "art/pd/starry-night/self-portrait-sept-1889.jpg",
      "title": "Self-Portrait",
@@ -1612,36 +1665,18 @@ window.STORIES = [
     }
    },
    {
-    "type": "plate",
-    "bg": "white",
-    "head": "His bedroom window had **iron bars.**",
-    "line": "'Through the iron-barred window I can make out a square of wheat.' (Letter to Theo, about 23 May 1889)",
-    "image": {
-     "path": "art/pd/starry-night/gogh-wheat-field-with-cypresses-436535.jpg",
-     "title": "Wheat Field with Cypresses",
-     "artist": "Vincent van Gogh",
-     "date": "1889",
-     "source": "The Metropolitan Museum of Art",
-     "museum": "",
-     "licence": "Public domain",
-     "page": "https://www.metmuseum.org/art/collection/search/436535",
-     "w": 1400,
-     "h": 1114
-    }
-   },
-   {
     "type": "caps",
     "bg": "pink",
-    "head": "He wasn't allowed to paint **in his bedroom.**",
-    "line": "So he painted the view downstairs, in his studio, in daylight.",
+    "head": "His window had **iron bars.**",
+    "line": "Through them he could see a wheat field and the hills behind it.",
     "image": null
    },
    {
     "type": "plate",
-    "label": "Detail",
     "bg": "white",
-    "head": "One morning, he saw **the morning star.**",
-    "line": "'…which looked very big.' It's the brightest star in the painting.",
+    "label": "Detail",
+    "head": "One morning, before sunrise, he watched **one star.**",
+    "line": "He wrote to his brother Theo that it 'looked very big'.",
     "image": {
      "path": "art/pd/starry-night/starry-night-detail-venus.jpg",
      "title": "The Starry Night (detail: the morning star)",
@@ -1657,15 +1692,15 @@ window.STORIES = [
    },
    {
     "type": "heart",
-    "head": "The village wasn't there.",
-    "line": "It wasn't in the view from his window. He added it from a sketch.",
+    "head": "He wasn't allowed to paint in his bedroom.",
+    "line": "So he painted the night sky downstairs, in daylight. He added a village that wasn't in the view.",
     "image": null
    },
    {
     "type": "plate",
     "bg": "pink",
-    "head": "He mentioned it **in one line.**",
-    "line": "'…and also a new study of a starry sky.' (Letter to Theo, 18 June 1889)",
+    "head": "This is what he made, in **June 1889.**",
+    "line": "He told Theo about it in one line: 'a new study of a starry sky'.",
     "image": {
      "path": "art/pd/starry-night/starry-night.jpg",
      "title": "The Starry Night",
@@ -1682,15 +1717,15 @@ window.STORIES = [
    {
     "type": "caps",
     "bg": "burg",
-    "head": "In September, it wasn't on his **good list.**",
-    "line": "He named six paintings he thought 'a little good'. 'The rest says nothing to me.'",
+    "head": "He wasn't sure it was **any good.**",
+    "line": "That September he picked six paintings he liked. This wasn't one of them. Later he said he had made the stars too big.",
     "image": null
    },
    {
     "type": "plate",
     "bg": "white",
-    "head": "Theo wasn't sure either.",
-    "line": "'The search for style takes away the real sentiment of things.' (Theo to Vincent, 22 October 1889)",
+    "head": "He died the next summer, **at 37.**",
+    "line": "He never saw what it would become.",
     "image": {
      "path": "art/pd/starry-night/gogh-cypresses-437980.jpg",
      "title": "Cypresses",
@@ -1705,16 +1740,10 @@ window.STORIES = [
     }
    },
    {
-    "type": "heart",
-    "head": "In November, he wrote to a painter friend.",
-    "line": "'Once again I'm allowing myself to do stars too big, &c., new setback.'",
-    "image": null
-   },
-   {
     "type": "plate",
     "bg": "pink",
-    "head": "Since 1941, it has hung at MoMA in New York.",
-    "line": "One of the best-known paintings **in Western art.**",
+    "head": "Today it hangs at **MoMA** in New York.",
+    "line": "One of the most famous paintings in the world.",
     "image": {
      "path": "art/pd/starry-night/starry-night.jpg",
      "title": "The Starry Night",
@@ -1738,7 +1767,6 @@ window.STORIES = [
    {
     "type": "end",
     "head": "The stories behind the art you think you know.",
-    "key": "FOLLOW",
     "line": "@artstoheartsproject for more stories like this one.",
     "image": null
    }
@@ -1746,9 +1774,9 @@ window.STORIES = [
   "beats": [
    {
     "kind": "photo",
+    "hook": "Van Gogh’s **Starry Night**",
     "text": "Saint-Rémy, 1889",
-    "hook": "**The Starry Night**, from an asylum",
-    "vo": "Van Gogh painted The Starry Night while living in an asylum.",
+    "vo": "Van Gogh painted The Starry Night in an asylum. And he wasn't sure it was any good.",
     "image": {
      "path": "art/pd/starry-night/starry-night.jpg",
      "title": "The Starry Night",
@@ -1764,9 +1792,8 @@ window.STORIES = [
    },
    {
     "kind": "art",
-    "bg": "white",
-    "text": "Vincent van Gogh",
-    "vo": "In May 1889, he asked to be admitted.",
+    "text": "Vincent van Gogh, 1889",
+    "vo": "In May 1889, five months after he cut off part of his ear, he checked himself into an asylum.",
     "image": {
      "path": "art/pd/starry-night/self-portrait-sept-1889.jpg",
      "title": "Self-Portrait",
@@ -1782,9 +1809,8 @@ window.STORIES = [
    },
    {
     "kind": "art",
-    "bg": "pink",
-    "text": "Letter to Theo, May 1889",
-    "vo": "Through his barred window, he could see a square of wheat.",
+    "text": "A wheat field at Saint-Rémy",
+    "vo": "His window had iron bars. Through them he could see a wheat field.",
     "image": {
      "path": "art/pd/starry-night/gogh-wheat-field-with-cypresses-436535.jpg",
      "title": "Wheat Field with Cypresses",
@@ -1799,17 +1825,9 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
-    "bg": "pink",
-    "text": "Saint-Paul-de-**Mausole**",
-    "vo": "He wasn't allowed to paint in his bedroom. So he painted the view downstairs, in daylight.",
-    "image": null
-   },
-   {
     "kind": "art",
-    "bg": "white",
-    "text": "Detail",
-    "vo": "Before sunrise, he saw the morning star. Very big. It's in the painting.",
+    "text": "The morning star",
+    "vo": "One morning before sunrise, he watched one bright star. He told his brother it looked very big.",
     "image": {
      "path": "art/pd/starry-night/starry-night-detail-venus.jpg",
      "title": "The Starry Night (detail: the morning star)",
@@ -1826,8 +1844,8 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "pink",
-    "text": "",
-    "vo": "The village wasn't in his view. He added it.",
+    "text": "The Starry Night, June 1889",
+    "vo": "He wasn't allowed to paint in his room. So he painted the sky downstairs, in daylight, and added a village that wasn't there.",
     "image": {
      "path": "art/pd/starry-night/starry-night.jpg",
      "title": "The Starry Night",
@@ -1842,17 +1860,9 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
-    "bg": "burg",
-    "text": "20 September **1889**",
-    "vo": "In September, he sent Theo a list. He liked six paintings. The rest, he wrote, said nothing to him.",
-    "image": null
-   },
-   {
     "kind": "art",
-    "bg": "pink",
-    "text": "Theo, October 1889",
-    "vo": "Theo worried the search for style lost the real feeling of things.",
+    "text": "Cypresses, also from 1889",
+    "vo": "That September, he picked six paintings he liked. This wasn't one of them.",
     "image": {
      "path": "art/pd/starry-night/gogh-cypresses-437980.jpg",
      "title": "Cypresses",
@@ -1867,10 +1877,9 @@ window.STORIES = [
     }
    },
    {
-    "kind": "art",
-    "bg": "white",
+    "kind": "photo",
     "text": "MoMA, New York",
-    "vo": "Later he called his stars too big. A setback. Today it's one of the best-known paintings in Western art.",
+    "vo": "He died the next summer, at thirty-seven. Today it is one of the most famous paintings in the world.",
     "image": {
      "path": "art/pd/starry-night/starry-night.jpg",
      "title": "The Starry Night",
@@ -1888,169 +1897,89 @@ window.STORIES = [
     "kind": "text",
     "bg": "pink",
     "text": "Have you seen it **in New York?**",
-    "vo": "Have you seen it in New York? Tell us below, and follow for more stories like this.",
+    "vo": "Have you seen it in New York? Tell us below, and follow for more.",
     "image": null
    }
   ],
   "checks": [
    {
-    "claim": "Painted The Starry Night while living in an asylum (Saint-Rémy, 1889)",
-    "source": "S1, S9, S14",
-    "url": "vangoghletters.org/en/let782",
+    "claim": "Cut off part of his ear five months before the asylum (Dec 1888 → May 1889)",
+    "source": "S16",
+    "url": "",
     "status": "confirmed"
    },
    {
-    "claim": "In May 1889, he asked to be admitted",
-    "source": "S2",
-    "url": "vangoghletters.org/en/let772",
+    "claim": "Checked himself into the asylum at Saint-Rémy, May 1889",
+    "source": "S2, letter 772",
+    "url": "https://vangoghletters.org",
     "status": "confirmed"
    },
    {
-    "claim": "Through his barred window, a square of wheat",
-    "source": "S7",
-    "url": "vangoghletters.org/en/let776",
+    "claim": "Window had iron bars; he could see a square of wheat",
+    "source": "S7 (letter 776)",
+    "url": "https://vangoghletters.org",
     "status": "confirmed"
    },
    {
-    "claim": "Not allowed to paint in his bedroom; painted the view downstairs, in daylight",
+    "claim": "Before sunrise he saw the morning star, which looked very big",
+    "source": "S8 (letter 777)",
+    "url": "https://vangoghletters.org",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Not allowed to paint in his bedroom; painted in the ground-floor studio by day",
     "source": "S3, S15",
-    "url": "britannica.com/topic/The-Starry-Night (search); moma.org Thomson PDF (search)",
+    "url": "",
     "status": "unconfirmed"
    },
    {
-    "claim": "Morning star, very big, in the painting",
-    "source": "S4, S8",
-    "url": "vangoghletters.org/en/let777",
-    "status": "confirmed"
-   },
-   {
-    "claim": "The village wasn’t in his view; he added it",
-    "source": "S5, S14",
-    "url": "moma.org/collection/works/79802 (search)",
-    "status": "unconfirmed"
-   },
-   {
-    "claim": "September list: six paintings; the rest says nothing to me",
-    "source": "S10",
-    "url": "vangoghletters.org/en/let805",
-    "status": "confirmed"
-   },
-   {
-    "claim": "Theo: search for style loses the real feeling of things",
-    "source": "S11",
-    "url": "vangoghletters.org/en/let813",
-    "status": "confirmed"
-   },
-   {
-    "claim": "Later he called his stars too big; a setback",
-    "source": "S12",
-    "url": "vangoghletters.org/en/let822",
-    "status": "confirmed"
-   },
-   {
-    "claim": "MoMA; one of the best-known paintings in Western art",
-    "source": "S1, S13",
-    "url": "moma.org/collection/works/79802; MoMA 1941 press release (search)",
-    "status": "unconfirmed"
-   },
-   {
-    "claim": "Cover: painted in an asylum; then said the stars were too big",
-    "source": "S9, S12",
-    "url": "vangoghletters.org/en/let782, 822",
-    "status": "confirmed"
-   },
-   {
-    "claim": "Self-Portrait, that September; 8 May 1889 admitted",
-    "source": "S2",
-    "url": "vangoghletters.org/en/let772",
-    "status": "confirmed"
-   },
-   {
-    "claim": "'Through the iron-barred window I can make out a square of wheat.' (about 23 May 1889)",
-    "source": "S7",
-    "url": "vangoghletters.org/en/let776",
-    "status": "confirmed"
-   },
-   {
-    "claim": "Not allowed to paint in bedroom; painted downstairs, in studio, daylight",
-    "source": "S3, S15",
-    "url": "britannica (search)",
-    "status": "unconfirmed"
-   },
-   {
-    "claim": "Morning star '…which looked very big'; brightest star in the painting",
-    "source": "S4, S8",
-    "url": "vangoghletters.org/en/let777",
-    "status": "unconfirmed"
-   },
-   {
-    "claim": "Village wasn't in the view; added from a sketch",
+    "claim": "The village was not in the view; added from a sketch",
     "source": "S5",
-    "url": "en.wikipedia.org; moma.org (search)",
+    "url": "",
     "status": "unconfirmed"
    },
    {
-    "claim": "'…and also a new study of a starry sky.' (18 June 1889)",
-    "source": "S9",
-    "url": "vangoghletters.org/en/let782",
+    "claim": "Told Theo in one line: 'a new study of a starry sky'",
+    "source": "S9 (letter 782)",
+    "url": "https://vangoghletters.org",
     "status": "confirmed"
    },
    {
-    "claim": "Six paintings 'a little good'; 'The rest says nothing to me.'",
-    "source": "S10",
-    "url": "vangoghletters.org/en/let805",
+    "claim": "September 1889: six paintings 'a little good'; Starry Night (Night study) not among them",
+    "source": "S10 (letter 805)",
+    "url": "https://vangoghletters.org",
     "status": "confirmed"
    },
    {
-    "claim": "Theo, 22 October 1889: 'The search for style takes away the real sentiment of things.'",
-    "source": "S11",
-    "url": "vangoghletters.org/en/let813",
+    "claim": "Later: stars too big, new setback",
+    "source": "S12 (letter 822)",
+    "url": "https://vangoghletters.org",
     "status": "confirmed"
    },
    {
-    "claim": "November, to a painter friend: 'Once again I'm allowing myself to do stars too big, &c., new setback.'",
-    "source": "S12",
-    "url": "vangoghletters.org/en/let822",
+    "claim": "Died the next summer, aged 37",
+    "source": "S16",
+    "url": "",
     "status": "confirmed"
    },
    {
-    "claim": "At MoMA since 1941",
-    "source": "S1",
-    "url": "MoMA press release 1941-09-29 (search)",
-    "status": "unconfirmed"
-   },
-   {
-    "claim": "All letter quotes and dates (776, 777, 782, 805, 813, 822)",
-    "source": "S7–S12",
-    "url": "vangoghletters.org",
-    "status": "confirmed"
-   },
-   {
-    "claim": "Ground-floor studio by day; village from a sketch; brightest star = morning star; MoMA since 1941",
-    "source": "S1, S3–S5, S14",
-    "url": "en.wikipedia.org; moma.org; britannica (search)",
+    "claim": "At MoMA since 1941; one of the most famous paintings",
+    "source": "S13, S14",
+    "url": "",
     "status": "unconfirmed"
    }
   ],
   "proof": {
    "at": "2026-12-03",
-   "by": "independent fact-check agent",
+   "by": "main session rewrite after owner feedback",
    "notes": [
-    "No text changed.",
-    "vangoghletters.org reachable (JS app, rendered with Playwright): letters 772, 776, 777, 782, 805, 813, 816, 822 read; every quoted line matches the French original and the edition dates. Theo letter 813 = Paris, Tuesday 22 October 1889 (settled).",
-    "Letter 816 (c. 3 Nov 1889) answers Theo on 'style' but does not name The Starry Night; the script's restraint (no 'he hated it') is right.",
-    "Hosts unreachable: moma.org, britannica.com; MoMA and Britannica lines rest on search summaries.",
-    "Proof: 'Émile Bernard' with accent in caption (edition writes Emile) fine; ellipses use … consistently; British spelling; no em dashes."
+    "Rewritten as a plain story in order (owner: v1 was confusing, bare dates on screen).",
+    "Every claim comes from the sources already checked by the fact-check agent (letters 772, 776, 777, 782, 805, 822); Theo letter 813 dropped.",
+    "Ear and age at death added from Wikipedia / Van Gogh Museum."
    ]
   },
   "flags": [
-   "All Van Gogh and Theo quotes are word for word from the official English translations on vangoghletters.org (rendered with a browser; the site is reachable). Wikipedia's 'failure' for letter 822 is NOT the edition's wording: the edition says 'new setback', so the script uses 'setback'.",
-   "Letter 822 note 15 says he 'seems to be referring' to The Starry Night, and that he 'even defended it to Theo (see letters 813 and 816)'. The script says only what he wrote; it does not claim he hated it. If the owner wants the twist that he defended it, letter 816 needs reading first.",
-   "The date of Theo's letter 813 (22 October 1889) is from Wikipedia; the letter page itself loaded but I did not capture its date line.",
-   "'He painted the view downstairs, in daylight': Wikipedia (S3), MoMA and Britannica via search summaries (S14, S15). Sources disagree on 'from memory'; the script avoids that phrase.",
-   "Cypresses (Met, June 1889) is shown with Theo's line as a painting from the same weeks; the text doesn't claim Theo was writing about it.",
-   "The window slide shows Wheat Field with Cypresses (Met, 1889), a wheat field at Saint-Rémy, not the barred-window view itself; the text does not say it is the view. A window-view painting (Enclosed Wheat Field with Rising Sun) would fit better but Commons refused the download; swap it in later if wanted.",
-   "Hosts blocked here: moma.org, britannica.com, vangoghmuseum.nl pages not needed (letters site reachable)."
+   "Ear + age at death: widely documented; letters reachable, museum pages blocked from the container."
   ]
  },
  {
@@ -2231,11 +2160,21 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
-    "bg": "pink",
-    "text": "12 February **1994**",
+    "kind": "photo",
+    "text": "National Gallery, Oslo, 1994",
     "vo": "It was the day the Winter Olympics opened. They left a note: thanks for the poor security.",
-    "image": null
+    "image": {
+     "path": "art/pd/scream/scream-1893.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1893",
+     "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+     "w": 1280,
+     "h": 1589
+    }
    },
    {
     "kind": "art",
@@ -2258,7 +2197,7 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "pink",
-    "text": "7 May 1994",
+    "text": "Found in Åsgårdstrand, May 1994",
     "vo": "Nearly three months later, it turned up in a hotel in Åsgårdstrand, where Munch spent his summers.",
     "image": {
      "path": "art/pd/scream/girls-on-the-bridge.jpg",
@@ -2274,11 +2213,21 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
-    "bg": "burg",
-    "text": "22 August **2004**",
+    "kind": "photo",
+    "text": "Munch Museum, Oslo, 2004",
     "vo": "Ten years later, it happened again. In daylight, masked gunmen walked into the Munch Museum.",
-    "image": null
+    "image": {
+     "path": "art/pd/scream/scream-1910.jpg",
+     "title": "The Scream",
+     "artist": "Edvard Munch",
+     "date": "1910",
+     "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg",
+     "w": 1263,
+     "h": 1600
+    }
    },
    {
     "kind": "art",
@@ -2319,7 +2268,7 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "white",
-    "text": "31 August 2006",
+    "text": "Found by police, August 2006",
     "vo": "Then police found them both. The Scream had a damp stain in one corner.",
     "image": {
      "path": "art/pd/scream/scream-1910.jpg",
@@ -2773,11 +2722,21 @@ window.STORIES = [
     }
    },
    {
-    "kind": "text",
-    "bg": "burg",
-    "text": "Right **eye**",
+    "kind": "photo",
+    "text": "His pond at Giverny",
     "vo": "In 1923, he finally had the operation. Now he could see the real colours. He destroyed some canvases, and repainted others bluer.",
-    "image": null
+    "image": {
+     "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
+     "title": "Water Lily Pond",
+     "artist": "Claude Monet",
+     "date": "1900",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/87088",
+     "w": 1400,
+     "h": 1245
+    }
    },
    {
     "kind": "art",

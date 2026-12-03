@@ -8,7 +8,7 @@ written to docs/storytelling.md, approved by the owner as words, then fact-check
 The studio's Story template (formats/story.js) renders any of them as a carousel + a voiced reel: no new code per story.
 Adds only picture sizes (so artworks fit whole without waiting for the image) and the post id. Never edit the output by hand.
 """
-import json, os, re, glob
+import json, os, re, glob, subprocess, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +45,10 @@ def checks(d):
                     'status': 'confirmed' if st in ('confirmed', 'corrected') else 'unconfirmed'})
     return out
 
+
+# The playbook checklist runs first: a story that breaks a rule is not built (docs/story-playbook.md, Checklist).
+if subprocess.run([sys.executable, os.path.join(HERE, 'tools/story-check.py')]).returncode:
+    sys.exit('story-check failed: fix the scripts above, then build again.')
 
 stories = []
 for f in sorted(glob.glob(os.path.join(HERE, 'docs/series/*.json'))):

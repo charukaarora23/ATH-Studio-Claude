@@ -83,10 +83,18 @@
         "vo": "The paintings grew huge, broad, almost abstract."
       },
       {
-        "kind": "text",
-        "bg": "burg",
-        "text": "Right **eye**",
-        "vo": "In 1923, he finally had the operation. Now he could see the real colours. He destroyed some canvases, and repainted others bluer."
+        "kind": "photo",
+        "text": "His pond at Giverny",
+        "vo": "In 1923, he finally had the operation. Now he could see the real colours. He destroyed some canvases, and repainted others bluer.",
+        "image": {
+          "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
+          "title": "Water Lily Pond",
+          "artist": "Claude Monet",
+          "date": "1900",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/87088"
+        }
       },
       {
         "kind": "art",

@@ -24,10 +24,19 @@
         "vo": "In 1911, someone walked out of the Louvre with the Mona Lisa."
       },
       {
-        "kind": "text",
+        "kind": "art",
         "bg": "pink",
-        "text": "Nobody noticed for a **day.**",
-        "vo": "For more than a day, nobody even noticed."
+        "text": "Painted in the Louvre, 1911",
+        "vo": "For more than a day, nobody even noticed.",
+        "image": {
+          "path": "art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg",
+          "title": "Mona Lisa au Louvre",
+          "artist": "Louis Béroud",
+          "date": "1911",
+          "source": "Wikimedia Commons",
+          "licence": "Public domain",
+          "page": ""
+        }
       },
       {
         "kind": "art",
@@ -87,10 +96,18 @@
         "vo": "Then they questioned his friend. Pablo Picasso."
       },
       {
-        "kind": "text",
-        "bg": "burg",
-        "text": "For two years, she was **gone.**",
-        "vo": "For two years, nobody knew where she was."
+        "kind": "photo",
+        "text": "The empty wall at the Louvre",
+        "vo": "For two years, nobody knew where she was.",
+        "image": {
+          "path": "art/pd/monalisa/empty-wall-1911.jpg",
+          "title": "The empty wall in the Salon Carré after the theft",
+          "artist": "Unknown photographer",
+          "date": "1911",
+          "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+          "licence": "Public domain",
+          "page": ""
+        }
       },
       {
         "kind": "photo",

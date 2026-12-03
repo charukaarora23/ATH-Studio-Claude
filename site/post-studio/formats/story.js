@@ -78,7 +78,7 @@ function stBeats(S){
       return {h: 1920, bg: ST_G[g], photoKey: key, vo: b.vo || '', dur: 2.4, label,
         html: `${last ? ivMono(dk ? 'peony' : 'burgundy', 'left:430px;width:220px;top:300px;height:124px') : fdBrand(dk ? FC.white : FC.burg).replace('top:48px', 'top:250px')}
           <div class="a" style="left:60px;width:960px;top:${top}px">${t}</div>
-          ${last ? `<p class="a" style="left:60px;width:960px;top:${top + tH + 60}px;${T_MED};font-size:44px;color:${em}">Follow @artstoheartsproject</p>` : ''}`};
+          ${last ? `<p class="a" style="left:60px;width:960px;top:${top + tH + 60}px;${T_MED};font-size:44px;color:${em}">Follow @artstoheartsproject</p>` : stSubPreview(b.vo, Math.max(1440, top + tH + 120), !dk)}`};
     }
     const tag = b.text ? `<p class="a cn" style="left:60px;top:250px;font-size:30px;color:#FFFFFF;${ST_SHADOW}">${esc(b.text)}</p>` : '';
     const hook = b.hook ? `<p class="a" style="left:60px;width:960px;top:330px;${T_MED};font-size:112px;line-height:.98;letter-spacing:-.035em;text-transform:uppercase;color:#FFFFFF;${ST_SHADOW}">${stEm(b.hook, FC.pink)}</p>` : '';
