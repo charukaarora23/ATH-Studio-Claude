@@ -93,7 +93,12 @@ def check(path):
     if re.search(r'\byour (career|practice|work|studio)\b', allt):
         errs.append('speaks to artists ("your …"): stories are for people who love art')
     if not d.get('checks'):
-        warn.append('not fact-checked yet (no "checks")')
+        errs.append('not fact-checked yet (no "checks")')
+    else:
+        rows = [x for v in (d['checks'].values() if isinstance(d['checks'], dict) else [d['checks']]) for x in (v if isinstance(v, list) else [])]
+        for x in rows:
+            if x.get('status') not in ('confirmed', 'corrected', 'cut'):
+                errs.append(f'UNCONFIRMED claim (confirm with a second, non-Wikipedia source or cut it from the post): {x.get("claim", "")[:110]}')
     return errs, warn, words
 
 

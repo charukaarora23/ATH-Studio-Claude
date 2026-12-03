@@ -31,6 +31,11 @@ the storytelling ones are checked by reading the script aloud, in order, as if t
 13. Each slide: one bold line (the fact) + one short line of context. Under ~30 words per field.
 14. Cover = the famous work + the keyword; ends with the easy question, then the end card.
 
+**Facts**
+15a. NO unconfirmed claim ships (owner, Dec 3 2026: "claims not confirmed… very risky"). Every claim is confirmed by at least
+    one source that is not Wikipedia (museum, letters edition, major newspaper, Britannica, scholarly page), or it is cut from
+    the slides, the reel AND the caption. story-check.py fails on any `checks` row that is not confirmed/corrected/cut.
+
 **Before showing her**
 15. `python3 tools/story-check.py` passes; render every slide and every reel frame and LOOK at them
     (no `**`, no empty frames, subtitles visible, pictures match the words).
