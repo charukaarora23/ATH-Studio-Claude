@@ -2274,6 +2274,16 @@ window.PD = {
 "title": "The Scream",
 "w": 1280
 },
+"art/pd/scream/scream-1910.jpg": {
+"artist": "Edvard Munch",
+"date": "1910",
+"h": 1600,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg",
+"museum": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+"title": "The Scream",
+"w": 1263
+},
 "art/pd/scream/scream-pastel-1895.jpg": {
 "artist": "Edvard Munch",
 "commons_credit": "Transferred from en.wikipedia to Commons. Sotheby's\n\nCurrent high resolution version: http://www.sothebys.com/content/dam/stb/lots/N08/N08850/365N08850_68PZY_siloK.jpg\nPrevious high resolution version",
@@ -2910,5 +2920,15 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Water Lily Pond",
 "w": 1400
+},
+"art/pd/water-lilies/self-portrait-1917.jpg": {
+"artist": "Claude Monet",
+"date": "1917",
+"h": 1600,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l%27artiste-1917.jpg",
+"museum": "Musée d'Orsay, Paris, via Wikimedia Commons",
+"title": "Self-Portrait",
+"w": 1278
 }
 };
