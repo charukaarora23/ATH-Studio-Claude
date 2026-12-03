@@ -660,7 +660,7 @@ window.STORIES = [
   "title": "The Night Watch was never at night",
   "audience": "Art lovers who know The Night Watch as Rembrandt's big dark masterpiece in the Rijksmuseum; most don't know it isn't a night scene, that the name came much later, or that it was cut down to fit a wall in 1715.",
   "emotion": "Surprise → loss (the pieces that were never found)",
-  "caption": "Rembrandt's Night Watch isn't a night scene. And part of it is missing.\n\nIn 1642 Rembrandt finished a huge group portrait of Captain Frans Banninck Cocq's militia company, made for the banquet hall of their meeting house in Amsterdam. Over the years a dark varnish made the daylight look like night, and the name 'The Night Watch' appears in a document from 1797. In 1715 the painting was moved to the town hall and cut down to fit its new place; figures on the left, the top of the arch and the edge of the step were lost. A 17th-century copy by Gerrit Lundens shows the whole scene. The missing pieces have never been found. In 1911 a man attacked the painting with a knife, and the thick varnish protected it. The varnish came off in the 1940s. The name stayed.\n\nHave you seen it in Amsterdam?\n\nImages (all public domain): Rembrandt van Rijn, The Night Watch, 1642, Rijksmuseum (on loan from the City of Amsterdam), with two details · Rembrandt, Self Portrait at the Age of 34, 1640, The National Gallery, London · Gerrit Adriaensz. Berckheyde, The Town Hall on the Dam, Amsterdam, Rijksmuseum · Gerrit Lundens, copy after The Night Watch, after 1642, The National Gallery, London (on loan to the Rijksmuseum). Via Wikimedia Commons.\n\n#TheNightWatch #Rembrandt #Rijksmuseum #ArtHistory #Amsterdam",
+  "caption": "Rembrandt's Night Watch isn't a night scene. And part of it is missing.\n\nIn 1642 Rembrandt finished a huge group portrait of Captain Frans Banninck Cocq's militia company, made for the banquet hall of their meeting house in Amsterdam. Over the years a dark varnish made the daylight look like night, and the name 'The Night Watch' appears in a document from 1797. In 1715 the painting was moved to the town hall and cut down to fit its new place; figures on the left, the top of the arch and the edge of the step were lost. A 17th-century copy by Gerrit Lundens shows the whole scene. The missing pieces have never been found. In 1911 a man attacked the painting with a knife, and the thick varnish protected it. The painting was cleaned in the 1940s. The name stayed.\n\nHave you seen it in Amsterdam?\n\nImages (all public domain): Rembrandt van Rijn, The Night Watch, 1642, Rijksmuseum (on loan from the City of Amsterdam), with two details · Rembrandt, Self Portrait at the Age of 34, 1640, The National Gallery, London · Gerrit Adriaensz. Berckheyde, The Town Hall on the Dam, Amsterdam, Rijksmuseum · Gerrit Lundens, copy after The Night Watch, after 1642, The National Gallery, London (on loan to the Rijksmuseum). Via Wikimedia Commons.\n\n#TheNightWatch #Rembrandt #Rijksmuseum #ArtHistory #Amsterdam",
   "pin": "Have you seen The Night Watch in Amsterdam? Tell us how big it felt in person, and what you looked at first 👇 (Picture credits and sources are in the caption.)",
   "keyword": "",
   "slides": [
@@ -765,7 +765,7 @@ window.STORIES = [
    {
     "type": "heart",
     "head": "The missing pieces have never been found.",
-    "line": "The museum's director still hopes the left side survived somewhere.",
+    "line": "The biggest piece was cut from the left side.",
     "image": null
    },
    {
@@ -790,7 +790,7 @@ window.STORIES = [
    {
     "type": "plate",
     "bg": "white",
-    "head": "In the 1940s, the varnish came off.",
+    "head": "In the 1940s, it was finally cleaned.",
     "line": "The name **stayed.**",
     "image": {
      "path": "art/pd/night-watch/night-watch.jpg",
@@ -843,7 +843,7 @@ window.STORIES = [
     "kind": "art",
     "bg": "white",
     "text": "Rembrandt, 1640",
-    "vo": "In 1642, a militia company paid him sixteen hundred guilders to paint them, for their banquet hall.",
+    "vo": "A militia company paid him sixteen hundred guilders to paint them, for their banquet hall.",
     "image": {
      "path": "art/pd/night-watch/rembrandt-self-portrait-1640.jpg",
      "title": "Self Portrait at the Age of 34",
@@ -940,7 +940,7 @@ window.STORIES = [
     "kind": "art",
     "bg": "pink",
     "text": "",
-    "vo": "In the 1940s, the varnish finally came off. The name stayed.",
+    "vo": "In the 1940s, the painting was finally cleaned. The name stayed.",
     "image": {
      "path": "art/pd/night-watch/night-watch.jpg",
      "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
@@ -962,8 +962,181 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Not a night scene",
+    "source": "S1, S5, S10, S11",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch; britannica.com/topic/Night-Watch",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'Amsterdam, 1642'",
+    "source": "S2",
+    "url": "en.wikipedia.org/wiki/The_Night_Watch",
+    "status": "confirmed"
+   },
+   {
+    "claim": "'In 1642, a militia company paid him 1,600 guilders'",
+    "source": "S3",
+    "url": "en.wikipedia.org; dailyartmagazine (search)",
+    "status": "confirmed"
+   },
+   {
+    "claim": "For their banquet hall",
+    "source": "S4",
+    "url": "en.wikipedia.org; Kloveniersdoelen article",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Varnish darkened it; 'Later, people called it the Night Watch'",
+    "source": "S5, S10",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "1715, moved to the town hall, too big, cut down",
+    "source": "S6, S10",
+    "url": "rijksmuseum.nl press release \"For the first time in 300 years The Night Watch is complete again\" (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "A small copy from the same century shows what was lost: figures on the left, top of the arch",
+    "source": "S6, S8, S12",
+    "url": "nationalgallery.org.uk/paintings/NG289 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Missing pieces never found",
+    "source": "S7, S10",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch; Rijksmuseum press release 2021 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "1911 knife attack; thick varnish protected it",
+    "source": "S9",
+    "url": "rijksmuseum.nl/en/stories/operation-night-watch/story/how-the-night-watch-survived-a-knife-attack (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'In the 1940s, the varnish finally came off'",
+    "source": "S9, S13",
+    "url": "bulletin.rijksmuseum.nl/article/download/20955/22585/51268 (search); time.com/archive/6617776 (search)",
+    "status": "confirmed"
+   },
+   {
+    "claim": "The name stayed",
+    "source": "S1",
+    "url": "mentalfloss; dailyartmagazine (search)",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Cover: isn't set at night; part of it is missing",
+    "source": "S1, S7, S10",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Rembrandt, two years earlier (Self Portrait at 34, 1640)",
+    "source": "S14",
+    "url": "Commons record",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1,600 guilders, a large sum at the time",
+    "source": "S3",
+    "url": "en.wikipedia.org; dailyartmagazine (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Painted for a banquet hall in 1642; dark varnish made it look like night",
+    "source": "S4, S5",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "At first, it had no title; 'The Night Watch' first appears in a document from 1797",
+    "source": "S10, S11",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch; britannica.com/topic/Night-Watch",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "In 1715, moved to the town hall; too big for its new wall; cut down",
+    "source": "S6, S10",
+    "url": "rijksmuseum.nl 2021 press release (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Copy shows what was lost: figures on the left, top of the arch, edge of the step",
+    "source": "S6, S8, S12",
+    "url": "nationalgallery.org.uk NG289 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Missing pieces have never been found",
+    "source": "S7, S10",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'The museum's director still hopes the left side survived somewhere'",
+    "source": "S7",
+    "url": "en.wikipedia.org (sentence tagged [citation needed])",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1911 knife attack; varnish protected it",
+    "source": "S9",
+    "url": "rijksmuseum.nl operation-night-watch story (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'In the 1940s, the varnish came off'",
+    "source": "S13",
+    "url": "bulletin.rijksmuseum.nl (search)",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1642, Banninck Cocq militia, banquet hall of their meeting house",
+    "source": "S2, S4",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Name 'The Night Watch' appears in a document from 1797",
+    "source": "S10, S11",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "1715 moved and cut; figures on left, top of arch, edge of step lost; Lundens copy; never found",
+    "source": "S6, S8, S10, S12",
+    "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch; nationalgallery.org.uk NG289",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "1911 knife, varnish protected",
+    "source": "S9",
+    "url": "rijksmuseum.nl (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'The varnish came off in the 1940s'",
+    "source": "S13",
+    "url": "bulletin.rijksmuseum.nl (search)",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-03",
+   "by": "independent fact-check agent",
+   "notes": [
+    "Changed: reel beat 2 'In 1642, a militia company paid him…' → 'A militia company paid him…' (commission c. 1639, payment year unknown).",
+    "Changed: reel beat 8 'the varnish finally came off' → 'the painting was finally cleaned'; carousel slide 9 'In the 1940s, the varnish came off.' → 'In the 1940s, it was finally cleaned.'; caption 'The varnish came off in the 1940s.' → 'The painting was cleaned in the 1940s.' (1946–47 removed only part of the varnish).",
+    "Changed: carousel slide 7 line 'The museum's director still hopes the left side survived somewhere.' → 'The biggest piece was cut from the left side.' (original rests on a Wikipedia sentence tagged citation needed).",
+    "Hosts unreachable from this container (DNS/proxy): rijksmuseum.nl, bulletin.rijksmuseum.nl, britannica.com, nationalgallery.org.uk, time.com, web.archive.org. Every museum line was read through web-search summaries; nothing contradicts the script beyond the three corrections.",
+    "Proof: British spelling; apostrophes mix curly (hook 'isn’t') and straight elsewhere — harmless, renderer shows both; no em dashes, no 'Did you know', no coaching."
+   ]
+  },
   "flags": [
    "Reel beat 1 and the carousel cover show the painting full bleed (allowed for a cover only); every other appearance is whole or a labelled Detail I cropped from the PD file.",
    "'At first, it had no title' and '1797' rest on the Rijksmuseum's own '10 things' page and Britannica, read only through web-search summaries (both hosts blocked here). Wikipedia only says the name came from the varnish. Check the Rijksmuseum page before boosting.",
@@ -1097,7 +1270,7 @@ window.STORIES = [
    {
     "type": "plate",
     "bg": "pink",
-    "head": "Pearls appear in **21** of Vermeer's pictures.",
+    "head": "Pearls appear in **about half** of Vermeer's pictures.",
     "line": "The maid in the 1999 novel and the film was made up.",
     "image": {
      "path": "art/pd/pearl-earring/woman-with-a-pearl-necklace.jpg",
@@ -1240,8 +1413,150 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "'Nobody knows who the Girl with a Pearl Earring was'",
+    "source": "S2, S11",
+    "url": "pbs.org/newshour \"hi-tech scans uncover new details … but not her identity\"; mauritshuis.nl girl-in-the-spotlight (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "1881 auction, so dirty you could hardly see her; two guilders thirty cents",
+    "source": "S3, S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "The buyer's friend knew it was a Vermeer, agreed not to bid",
+    "source": "S3, S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "1902: when the buyer died, a secret will left her to the Mauritshuis",
+    "source": "S3, S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth; mauritshuis.nl history-of-the-collection (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Not a portrait; a tronie",
+    "source": "S1, S8, S9, S11, S12",
+    "url": "mauritshuis.nl (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Study of a Young Woman (Met) as another Vermeer tronie",
+    "source": "S8",
+    "url": "collectionapi.metmuseum.org object 437879",
+    "status": "confirmed"
+   },
+   {
+    "claim": "No hook holding the pearl",
+    "source": "S4",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "2018, two weeks; eyelashes; green curtain; not her name",
+    "source": "S4, S5",
+    "url": "mauritshuis.nl press releases; dutchnews.nl 2020-04 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Cover: nobody knows who she was; sold for two guilders in 1881",
+    "source": "S2, S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Auction in The Hague 1881; dirty; 2 guilders 30 cents",
+    "source": "S3, S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Buyer's friend (De Stuers) knew; agreed not to bid",
+    "source": "S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Des Tombe died 1902; secret will left her to the Mauritshuis",
+    "source": "S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Tronie; 'Vermeer painted another, now in New York'",
+    "source": "S8",
+    "url": "Met API 437879",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Turban and huge pearl = costume, not worn by Dutch girls then",
+    "source": "S11, S12",
+    "url": "mauritshuis.nl stories/the-girl-our-most-famous-painting (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "No hook on the pearl",
+    "source": "S4",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "2018 study: two weeks, eyelashes, green curtain, not her name",
+    "source": "S4, S5",
+    "url": "mauritshuis.nl; pbs.org (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'Pearls appear in 21 of Vermeer's pictures'",
+    "source": "S6",
+    "url": "en.wikipedia.org; artsandculture.google.com story LAXh0Fkfg9m6Lg (search)",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Maid in the 1999 novel and the film was made up",
+    "source": "S7",
+    "url": "en.wikipedia.org",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1881 auction, De Stuers, Des Tombe, 2 guilders + 30 cents, died 1902, secret will",
+    "source": "S3, S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Tronie, turban and pearl no Dutch girl would wear, no hook, 2018 two weeks, eyelashes, green curtain",
+    "source": "S1, S4, S5, S11, S12",
+    "url": "mauritshuis.nl (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'Victor de Stuers … art expert'",
+    "source": "S10",
+    "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Novel 1999, film 2003, fiction",
+    "source": "S7",
+    "url": "en.wikipedia.org",
+    "status": "confirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-03",
+   "by": "independent fact-check agent",
+   "notes": [
+    "Changed: carousel slide 9 'Pearls appear in **21** of Vermeer's pictures.' → 'Pearls appear in **about half** of Vermeer's pictures.' (21 is Wikipedia only; a museum feature says 18 of 36).",
+    "'Secret will' supported by the Mauritshuis (search summary); 'nobody knows' supported by the 2020 results coverage (PBS: 'but not her identity'). Both kept.",
+    "mauritshuis.nl and pbs.org unreachable here; Met API reachable (Study of a Young Woman, Young Woman with a Water Pitcher confirmed as Vermeer, PD).",
+    "Proof: 'recognised' British; tronie in quotes on slide 5 only, fine; no em dashes; en dash only in dates."
+   ]
+  },
   "flags": [
    "Every Mauritshuis line (dirty painting, De Stuers not bidding, 'secret will', 'not her name', costume) was read only through web-search summaries (mauritshuis.nl is blocked here). Wikipedia confirms the sale, price, poor condition, De Stuers' advice, the 1902 bequest, tronie, eyelashes, curtain, and no hook. Check the Mauritshuis blog before boosting.",
    "Bequest date: Des Tombe died 16 December 1902; the Mauritshuis provenance (search summary) gives 1903 for the bequest taking effect. The script says he 'died in 1902' and left her in a will, which is true either way.",
@@ -1577,8 +1892,157 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Painted The Starry Night while living in an asylum (Saint-Rémy, 1889)",
+    "source": "S1, S9, S14",
+    "url": "vangoghletters.org/en/let782",
+    "status": "confirmed"
+   },
+   {
+    "claim": "In May 1889, he asked to be admitted",
+    "source": "S2",
+    "url": "vangoghletters.org/en/let772",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Through his barred window, a square of wheat",
+    "source": "S7",
+    "url": "vangoghletters.org/en/let776",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Not allowed to paint in his bedroom; painted the view downstairs, in daylight",
+    "source": "S3, S15",
+    "url": "britannica.com/topic/The-Starry-Night (search); moma.org Thomson PDF (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Morning star, very big, in the painting",
+    "source": "S4, S8",
+    "url": "vangoghletters.org/en/let777",
+    "status": "confirmed"
+   },
+   {
+    "claim": "The village wasn’t in his view; he added it",
+    "source": "S5, S14",
+    "url": "moma.org/collection/works/79802 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "September list: six paintings; the rest says nothing to me",
+    "source": "S10",
+    "url": "vangoghletters.org/en/let805",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Theo: search for style loses the real feeling of things",
+    "source": "S11",
+    "url": "vangoghletters.org/en/let813",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Later he called his stars too big; a setback",
+    "source": "S12",
+    "url": "vangoghletters.org/en/let822",
+    "status": "confirmed"
+   },
+   {
+    "claim": "MoMA; one of the best-known paintings in Western art",
+    "source": "S1, S13",
+    "url": "moma.org/collection/works/79802; MoMA 1941 press release (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Cover: painted in an asylum; then said the stars were too big",
+    "source": "S9, S12",
+    "url": "vangoghletters.org/en/let782, 822",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Self-Portrait, that September; 8 May 1889 admitted",
+    "source": "S2",
+    "url": "vangoghletters.org/en/let772",
+    "status": "confirmed"
+   },
+   {
+    "claim": "'Through the iron-barred window I can make out a square of wheat.' (about 23 May 1889)",
+    "source": "S7",
+    "url": "vangoghletters.org/en/let776",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Not allowed to paint in bedroom; painted downstairs, in studio, daylight",
+    "source": "S3, S15",
+    "url": "britannica (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Morning star '…which looked very big'; brightest star in the painting",
+    "source": "S4, S8",
+    "url": "vangoghletters.org/en/let777",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Village wasn't in the view; added from a sketch",
+    "source": "S5",
+    "url": "en.wikipedia.org; moma.org (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'…and also a new study of a starry sky.' (18 June 1889)",
+    "source": "S9",
+    "url": "vangoghletters.org/en/let782",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Six paintings 'a little good'; 'The rest says nothing to me.'",
+    "source": "S10",
+    "url": "vangoghletters.org/en/let805",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Theo, 22 October 1889: 'The search for style takes away the real sentiment of things.'",
+    "source": "S11",
+    "url": "vangoghletters.org/en/let813",
+    "status": "confirmed"
+   },
+   {
+    "claim": "November, to a painter friend: 'Once again I'm allowing myself to do stars too big, &c., new setback.'",
+    "source": "S12",
+    "url": "vangoghletters.org/en/let822",
+    "status": "confirmed"
+   },
+   {
+    "claim": "At MoMA since 1941",
+    "source": "S1",
+    "url": "MoMA press release 1941-09-29 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "All letter quotes and dates (776, 777, 782, 805, 813, 822)",
+    "source": "S7–S12",
+    "url": "vangoghletters.org",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Ground-floor studio by day; village from a sketch; brightest star = morning star; MoMA since 1941",
+    "source": "S1, S3–S5, S14",
+    "url": "en.wikipedia.org; moma.org; britannica (search)",
+    "status": "unconfirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-03",
+   "by": "independent fact-check agent",
+   "notes": [
+    "No text changed.",
+    "vangoghletters.org reachable (JS app, rendered with Playwright): letters 772, 776, 777, 782, 805, 813, 816, 822 read; every quoted line matches the French original and the edition dates. Theo letter 813 = Paris, Tuesday 22 October 1889 (settled).",
+    "Letter 816 (c. 3 Nov 1889) answers Theo on 'style' but does not name The Starry Night; the script's restraint (no 'he hated it') is right.",
+    "Hosts unreachable: moma.org, britannica.com; MoMA and Britannica lines rest on search summaries.",
+    "Proof: 'Émile Bernard' with accent in caption (edition writes Emile) fine; ellipses use … consistently; British spelling; no em dashes."
+   ]
+  },
   "flags": [
    "All Van Gogh and Theo quotes are word for word from the official English translations on vangoghletters.org (rendered with a browser; the site is reachable). Wikipedia's 'failure' for letter 822 is NOT the edition's wording: the edition says 'new setback', so the script uses 'setback'.",
    "Letter 822 note 15 says he 'seems to be referring' to The Starry Night, and that he 'even defended it to Theo (see letters 813 and 816)'. The script says only what he wrote; it does not claim he hated it. If the owner wants the twist that he defended it, letter 816 needs reading first.",
@@ -1685,7 +2149,9 @@ window.STORIES = [
      "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg",
+     "w": 1263,
+     "h": 1600
     }
    },
    {
@@ -1827,7 +2293,9 @@ window.STORIES = [
      "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg",
+     "w": 1263,
+     "h": 1600
     }
    },
    {
@@ -1861,7 +2329,9 @@ window.STORIES = [
      "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg",
+     "w": 1263,
+     "h": 1600
     }
    },
    {
@@ -1890,8 +2360,151 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "1994: two men stole The Scream from the National Gallery in Oslo",
+    "source": "S2, S10",
+    "url": "history.com/this-day-in-history/the-scream-recovered; moneyweek.com/426358 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "12 Feb 1994, the day the Winter Olympics opened; note thanking for poor security",
+    "source": "S2",
+    "url": "moneyweek.com/426358; history.com/this-day-in-history/the-scream-recovered (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Asked for a million dollars; gallery refused",
+    "source": "S3",
+    "url": "futurelearn.com art-crime step 11878; westportlibrary guide (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "7 May 1994, nearly three months later, turned up in a hotel in Åsgårdstrand",
+    "source": "S3, S10",
+    "url": "history.com/this-day-in-history/the-scream-recovered; nysun.com; patch.com (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Where Munch spent his summers",
+    "source": "S9",
+    "url": "munchmuseet.no/en/edvard-munch/asgardstrand; vestfoldmuseene.no (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "22 Aug 2004, daylight, masked gunmen, Munch Museum; another Scream and Madonna",
+    "source": "S4, S12",
+    "url": "nbcnews.com wbna5787000; euronews 2023-08-22 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Madonna image = the one stolen (MM.M.00068)",
+    "source": "Commons search; Wikidata link munchmuseet.no/en/object/MM.M.00068",
+    "url": "commons.wikimedia.org (API search)",
+    "status": "confirmed"
+   },
+   {
+    "claim": "'The Scream, 1910' screen text",
+    "source": "S4",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Two years missing; feared burned",
+    "source": "S5",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "31 Aug 2006 found both; damp stain in one corner",
+    "source": "S6, S11",
+    "url": "aljazeera.com/news/2006/9/1/stolen-munch-can-be-mended; cbc.ca (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Four Screams; both painted ones stolen; both came back",
+    "source": "S1",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Cover: two men walked out with The Scream; ten years later again",
+    "source": "S2, S4",
+    "url": "history.com/this-day-in-history/the-scream-recovered",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Olympics opening day; 12 Feb 1994; note",
+    "source": "S2",
+    "url": "moneyweek.com (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Million dollars; gallery refused",
+    "source": "S3",
+    "url": "futurelearn.com (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Norwegian and British police set a trap",
+    "source": "S3",
+    "url": "futurelearn.com; spyscape.com; irishtimes.com (Charley Hill obituary) (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'Nearly three months later, it turned up in a hotel. Undamaged.'",
+    "source": "S3, S10",
+    "url": "history.com/this-day-in-history/the-scream-recovered (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "The town was Åsgårdstrand; Munch spent his summers there",
+    "source": "S9, S10",
+    "url": "munchmuseet.no (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "2004 daylight, masked gunmen, Munch Museum; another Scream and Madonna",
+    "source": "S4",
+    "url": "nbcnews.com (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Two years, nobody knew; feared burned",
+    "source": "S5",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "2006 found; damp stain; thousands came to see them damaged before repairs",
+    "source": "S6, S7, S11",
+    "url": "cbc.ca fans-flock-to-munch-museum (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Four Screams: two painted, two pastel; both painted stolen and returned",
+    "source": "S1",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "All caption facts as above (dates, Lillehammer, ransom, sting with British police and the Getty, Åsgårdstrand hotel, 2004 gunmen, rumours of burning, 31 Aug 2006, four Screams)",
+    "source": "S1–S12",
+    "url": "history.com/this-day-in-history/the-scream-recovered; futurelearn; nbcnews; cbc",
+    "status": "unconfirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-03",
+   "by": "independent fact-check agent",
+   "notes": [
+    "No text changed.",
+    "Open point 'hotel in Åsgårdstrand': AP-based reports (History.com, NY Sun, Patch) say hotel; one minor source says a cellar. Kept; if in doubt cut to 'it turned up in Åsgårdstrand' in reel beat 4, 'it turned up. Undamaged.' on slide 4 and 'recovered undamaged in Åsgårdstrand' in the caption.",
+    "Madonna MM.M.00068 confirmed as the Munch Museum painted Madonna (1894), the one stolen in 2004.",
+    "Hosts unreachable here: history.com, munchmuseet.no, nasjonalmuseet.no, cbc.ca, nbcnews, euronews, edvard-munch.com. Everything rests on Wikipedia + web-search summaries of these pages; no contradictions found.",
+    "Proof: Åsgårdstrand spelled consistently with ring and å; British spelling; no em dashes; reel 'thanks for the poor security' is unquoted paraphrase, fine."
+   ]
+  },
   "flags": [
    "The note: Wikipedia quotes 'Thanks for the poor security'; other reports give 'Thousand thanks for the bad security!' (the note was in Norwegian). The script never puts it in quotation marks: 'a note thanking the gallery for its poor security'.",
    "The hotel in Åsgårdstrand rests on History.com and other reports read only as web-search summaries (S10); Wikipedia says only 'recovered undamaged'. 'Munch spent his summers there' is Wikipedia (S9). Check History.com before boosting, or cut the town name.",
@@ -1988,7 +2601,9 @@ window.STORIES = [
      "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg",
+     "w": 1278,
+     "h": 1600
     }
    },
    {
@@ -2019,7 +2634,7 @@ window.STORIES = [
    {
     "type": "plate",
     "bg": "white",
-    "head": "Some never left his **studio.**",
+    "head": "Some were left in his **studio.**",
     "line": "This one stayed there until the 1950s.",
     "image": {
      "path": "art/pd/water-lilies/monet-irises-4887.jpg",
@@ -2134,7 +2749,9 @@ window.STORIES = [
      "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg"
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg",
+     "w": 1278,
+     "h": 1600
     }
    },
    {
@@ -2206,8 +2823,151 @@ window.STORIES = [
     "image": null
    }
   ],
-  "checks": [],
-  "proof": null,
+  "checks": [
+   {
+    "claim": "Many Water Lilies painted while cataracts clouded his eyes",
+    "source": "S1, S3",
+    "url": "bjgp.org/content/65/634/254 (search); en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "He made the pond himself",
+    "source": "S10",
+    "url": "api.artic.edu/api/v1/artworks/87088",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Painted it around 250 times",
+    "source": "S11",
+    "url": "api.artic.edu/api/v1/artworks/16568",
+    "status": "confirmed"
+   },
+   {
+    "claim": "By 1913 sight clouding; refused surgery",
+    "source": "S3",
+    "url": "bjgp.org (search); PMC4408507 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Urged again, would rather see badly than give up 'a little of these things that I love'",
+    "source": "S4",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Paintings grew huge, broad, almost abstract",
+    "source": "S6, S11",
+    "url": "api.artic.edu/api/v1/artworks/16568",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1923 operation; 'see the real colours'; destroyed some canvases, repainted others bluer",
+    "source": "S5, S15",
+    "url": "en.wikipedia.org; theophthalmologist.com 2024; partsight.org.uk (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'Right eye' screen text",
+    "source": "S3, S15",
+    "url": "bjgp.org; PMC4408507 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Some stayed in his studio until the 1950s (Irises)",
+    "source": "S13",
+    "url": "api.artic.edu/api/v1/artworks/4887",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Died December 1926; months later Water Lilies on show in Paris",
+    "source": "S2, S7, S14",
+    "url": "musee-orangerie.fr/en/node/33 (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'Few people came'",
+    "source": "S8",
+    "url": "en.wikipedia.org; bonjourparis.com \"not always so beloved\" (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Cover: painted while his eyes were failing; destroyed canvases when he could see again",
+    "source": "S1, S5",
+    "url": "see reel",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "1893 turned marshy ground into a pond with a Japanese-style bridge",
+    "source": "S10",
+    "url": "api.artic.edu/api/v1/artworks/87088",
+    "status": "confirmed"
+   },
+   {
+    "claim": "~250 times; called those paintings 'an obsession'",
+    "source": "S11, S11b",
+    "url": "api.artic.edu/api/v1/artworks/16568",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Cataracts; 1913 London doctor, new glasses, refused surgery",
+    "source": "S3",
+    "url": "bjgp.org (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Urged again, still said no; 'a little of these things that I love'",
+    "source": "S4",
+    "url": "en.wikipedia.org",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "Broad and abstract; built a large new studio for canvases of the pond",
+    "source": "S6, S9, S12",
+    "url": "api.artic.edu/api/v1/artworks/97933",
+    "status": "confirmed"
+   },
+   {
+    "claim": "1923 operation; 'see the real colours'; destroyed canvases; bluer water lilies",
+    "source": "S5",
+    "url": "en.wikipedia.org; search summaries",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'Some never left his studio. This one stayed there until the 1950s.'",
+    "source": "S13",
+    "url": "api.artic.edu/api/v1/artworks/4887",
+    "status": "confirmed"
+   },
+   {
+    "claim": "Died Dec 1926; months later murals opened in two oval rooms at the Orangerie; few people came",
+    "source": "S2, S7, S8, S14",
+    "url": "musee-orangerie.fr (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "'In May 1927 eight murals opened in two oval rooms'",
+    "source": "S2, S14",
+    "url": "musee-orangerie.fr/en/node/33 (search); visitparisregion.com (search)",
+    "status": "unconfirmed"
+   },
+   {
+    "claim": "1893 pond, ~250 paintings, 1913 London, quote, 1923 operation, destroyed and repainted, died Dec 1926 technically unfinished, few came, rediscovered 1950s",
+    "source": "S3–S13",
+    "url": "api.artic.edu/api/v1/artworks/87088, 16568, 4887; en.wikipedia.org",
+    "status": "unconfirmed"
+   }
+  ],
+  "proof": {
+   "at": "2026-12-03",
+   "by": "independent fact-check agent",
+   "notes": [
+    "Changed: carousel slide 8 'Some never left his **studio.**' → 'Some were left in his **studio.**' (they left in the 1950s; the old head contradicted its own line).",
+    "'Eight murals' in the caption kept: the Orangerie's own site (search summary) says 8 compositions in two oval rooms.",
+    "Still unconfirmed outside Wikipedia: the quote 'a little of these things that I love', 'see the real colours', 'bluer water lilies', and 'Few people came' (one secondary source agrees: 'the public stayed away in droves').",
+    "Reachable: AIC API (artworks 87088, 16568, 4887, 97933 read directly). Unreachable: musee-orangerie.fr, musee-orsay.fr, PMC/NCBI, pbs.org, bjgp.org.",
+    "Proof: British 'colours'; hook 'Monet’s' and 'Musée de l’Orangerie' use curly apostrophes while others are straight — harmless; en dashes only in dates; no em dashes."
+   ]
+  },
   "flags": [
    "Opening date: Wikipedia's Water Lilies article says 16 May 1927, the Orangerie article says inaugurated 17 May 1927, and the Monet article says '27 panel paintings' were shown in May 1927 while the others say eight murals. The script says 'May 1927' and 'his murals' / 'eight murals' (caption) — fact-checker to settle the count; drop 'eight' if unsure.",
    "'Few people came' rests on one Wikipedia sentence (S8); the Orangerie's own chronology (musee-orangerie.fr, blocked) should confirm before boosting.",

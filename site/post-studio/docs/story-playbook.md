@@ -54,4 +54,5 @@ White/Pink, ink subtitles under it) · `text` (caps statement on Pink/Burgundy/W
 
 ## Results (fill in after each story is posted)
 - Mona Lisa theft (Dec 2026): not posted yet.
+- Batch 1 (Dec 3 2026, built + fact-checked, not posted): Night Watch, The Scream, Starry Night, Pearl Earring, Water Lilies.
 - Rejected (Dec 2 2026): six 'format' posts (Letters to Theo etc.) that invented framings and coached artists. Withdrawn to `docs/series/withdrawn/`. Lesson: real story, general art lovers, nothing invented.

@@ -209,7 +209,7 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_van_Delft_-_Young_Woman_with_a_Pearl_Necklace_-_Google_Art_Project.jpg"
         },
-        "head": "Pearls appear in **21** of Vermeer's pictures.",
+        "head": "Pearls appear in **about half** of Vermeer's pictures.",
         "line": "The maid in the 1999 novel and the film was made up."
       },
       {
@@ -297,5 +297,177 @@
     "'Nobody knows who she was': Wikipedia says the identity is 'disputed' and names theories (Vermeer's daughter Maria; Magdalena van Ruijven per Andrew Graham-Dixon). The museum's own study did not identify her (S11). Hook kept; fact-checker to agree the wording.",
     "Study of a Young Woman (Met) is shown as another Vermeer tronie (S8). Young Woman with a Water Pitcher (Met) sits under the costume line as another Vermeer woman; the text makes no claim about her clothes.",
     "Hosts blocked here: mauritshuis.nl, essentialvermeer.com, artsandculture.google.com."
-  ]
+  ],
+  "checks": {
+    "reel": [
+      {
+        "claim": "'Nobody knows who the Girl with a Pearl Earring was'",
+        "source": "S2, S11",
+        "url": "pbs.org/newshour \"hi-tech scans uncover new details … but not her identity\"; mauritshuis.nl girl-in-the-spotlight (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Mauritshuis 2020 results: who she was 'still remains a mystery'. Theories exist (Maria Vermeer, Magdalena van Ruijven) but none accepted. Wording kept."
+      },
+      {
+        "claim": "1881 auction, so dirty you could hardly see her; two guilders thirty cents",
+        "source": "S3, S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Mauritshuis blog: 'so dirty that its subject was hard to make out'; 'two guilders…plus a 30 cent commission'."
+      },
+      {
+        "claim": "The buyer's friend knew it was a Vermeer, agreed not to bid",
+        "source": "S3, S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "1902: when the buyer died, a secret will left her to the Mauritshuis",
+        "source": "S3, S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth; mauritshuis.nl history-of-the-collection (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Mauritshuis: Des Tombe died 16 Dec 1902; 'secret will bequeathing twelve paintings'. Bequest recorded 1903 — script only says he died in 1902. 'Secret will' open point SETTLED as supported."
+      },
+      {
+        "claim": "Not a portrait; a tronie",
+        "source": "S1, S8, S9, S11, S12",
+        "url": "mauritshuis.nl (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Study of a Young Woman (Met) as another Vermeer tronie",
+        "source": "S8",
+        "url": "collectionapi.metmuseum.org object 437879",
+        "status": "confirmed",
+        "note": "Met API: Johannes Vermeer, ca. 1665–67, public domain."
+      },
+      {
+        "claim": "No hook holding the pearl",
+        "source": "S4",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": "Wikipedia quoting Mauritshuis/Wadum; widely repeated."
+      },
+      {
+        "claim": "2018, two weeks; eyelashes; green curtain; not her name",
+        "source": "S4, S5",
+        "url": "mauritshuis.nl press releases; dutchnews.nl 2020-04 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Study 26 Feb–11 Mar 2018 in public; results (eyelashes, faded green curtain) published April 2020. Script wording fine."
+      }
+    ],
+    "carousel": [
+      {
+        "claim": "Cover: nobody knows who she was; sold for two guilders in 1881",
+        "source": "S2, S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Auction in The Hague 1881; dirty; 2 guilders 30 cents",
+        "source": "S3, S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Buyer's friend (De Stuers) knew; agreed not to bid",
+        "source": "S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Des Tombe died 1902; secret will left her to the Mauritshuis",
+        "source": "S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Tronie; 'Vermeer painted another, now in New York'",
+        "source": "S8",
+        "url": "Met API 437879",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Turban and huge pearl = costume, not worn by Dutch girls then",
+        "source": "S11, S12",
+        "url": "mauritshuis.nl stories/the-girl-our-most-famous-painting (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Curator Buvelot quote."
+      },
+      {
+        "claim": "No hook on the pearl",
+        "source": "S4",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": ""
+      },
+      {
+        "claim": "2018 study: two weeks, eyelashes, green curtain, not her name",
+        "source": "S4, S5",
+        "url": "mauritshuis.nl; pbs.org (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "'Pearls appear in 21 of Vermeer's pictures'",
+        "source": "S6",
+        "url": "en.wikipedia.org; artsandculture.google.com story LAXh0Fkfg9m6Lg (search)",
+        "status": "corrected",
+        "note": "Only Wikipedia gives 21; Google Arts & Culture (museum feature) says 18 of the 36 known paintings. → 'Pearls appear in **about half** of Vermeer's pictures.' (true on either count; emphasis kept on the number phrase)."
+      },
+      {
+        "claim": "Maid in the 1999 novel and the film was made up",
+        "source": "S7",
+        "url": "en.wikipedia.org",
+        "status": "confirmed",
+        "note": "Chevalier novel (1999) and film (2003) are fiction by definition."
+      }
+    ],
+    "caption": [
+      {
+        "claim": "1881 auction, De Stuers, Des Tombe, 2 guilders + 30 cents, died 1902, secret will",
+        "source": "S3, S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Tronie, turban and pearl no Dutch girl would wear, no hook, 2018 two weeks, eyelashes, green curtain",
+        "source": "S1, S4, S5, S11, S12",
+        "url": "mauritshuis.nl (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "'Victor de Stuers … art expert'",
+        "source": "S10",
+        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "unconfirmed",
+        "note": "Civil servant and connoisseur; Mauritshuis says he recognised it at once. Fine."
+      },
+      {
+        "claim": "Novel 1999, film 2003, fiction",
+        "source": "S7",
+        "url": "en.wikipedia.org",
+        "status": "confirmed",
+        "note": ""
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-03",
+    "by": "independent fact-check agent",
+    "notes": [
+      "Changed: carousel slide 9 'Pearls appear in **21** of Vermeer's pictures.' → 'Pearls appear in **about half** of Vermeer's pictures.' (21 is Wikipedia only; a museum feature says 18 of 36).",
+      "'Secret will' supported by the Mauritshuis (search summary); 'nobody knows' supported by the 2020 results coverage (PBS: 'but not her identity'). Both kept.",
+      "mauritshuis.nl and pbs.org unreachable here; Met API reachable (Study of a Young Woman, Young Woman with a Water Pitcher confirmed as Vermeer, PD).",
+      "Proof: 'recognised' British; tronie in quotes on slide 5 only, fine; no em dashes; en dash only in dates."
+    ]
+  }
 }

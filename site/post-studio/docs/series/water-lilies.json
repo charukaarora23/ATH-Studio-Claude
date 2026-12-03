@@ -227,7 +227,7 @@
           "licence": "Public domain",
           "page": "https://www.artic.edu/artworks/4887"
         },
-        "head": "Some never left his **studio.**",
+        "head": "Some were left in his **studio.**",
         "line": "This one stayed there until the 1950s."
       },
       {
@@ -355,5 +355,178 @@
     "Reel screen text 'Right eye' (beat 6): Wikipedia says he rejected surgery 'for the right eye' in 1913 (S3); the PMC review (search summary, S15) says the 1923 operation was on the right eye.",
     "PICTURE NOT YET SAVED: art/pd/water-lilies/self-portrait-1917.jpg (Monet, Self-Portrait, 1917, Musée d'Orsay; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later.",
     "Hosts blocked here: musee-orangerie.fr, musee-orsay.fr (403), pmc.ncbi.nlm.nih.gov, pbs.org."
-  ]
+  ],
+  "checks": {
+    "reel": [
+      {
+        "claim": "Many Water Lilies painted while cataracts clouded his eyes",
+        "source": "S1, S3",
+        "url": "bjgp.org/content/65/634/254 (search); en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "He made the pond himself",
+        "source": "S10",
+        "url": "api.artic.edu/api/v1/artworks/87088",
+        "status": "confirmed",
+        "note": "AIC read directly: 'began transforming the marshy ground behind his home into a pond' (1893) and (16568) 'the water garden he created'. He had workmen dig it; 'made… himself' read as 'his own creation' — keep, or 'He created the pond' if she wants it literal."
+      },
+      {
+        "claim": "Painted it around 250 times",
+        "source": "S11",
+        "url": "api.artic.edu/api/v1/artworks/16568",
+        "status": "confirmed",
+        "note": "AIC: 'These paintings, numbering around 250'."
+      },
+      {
+        "claim": "By 1913 sight clouding; refused surgery",
+        "source": "S3",
+        "url": "bjgp.org (search); PMC4408507 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); 1913 London, Liebreich, new glasses, declined surgery on right eye."
+      },
+      {
+        "claim": "Urged again, would rather see badly than give up 'a little of these things that I love'",
+        "source": "S4",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": "Clemenceau urging confirmed (PMC, search); the quoted words found only on Wikipedia. CHECK BEFORE BOOSTING."
+      },
+      {
+        "claim": "Paintings grew huge, broad, almost abstract",
+        "source": "S6, S11",
+        "url": "api.artic.edu/api/v1/artworks/16568",
+        "status": "confirmed",
+        "note": "AIC: 'monumental and near-abstract series'."
+      },
+      {
+        "claim": "1923 operation; 'see the real colours'; destroyed some canvases, repainted others bluer",
+        "source": "S5, S15",
+        "url": "en.wikipedia.org; theophthalmologist.com 2024; partsight.org.uk (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Operation 1923 (right eye, two stages) and destroying pre-operation canvases agree across sources; the 'real colours' quote and 'bluer' retouching found only on Wikipedia."
+      },
+      {
+        "claim": "'Right eye' screen text",
+        "source": "S3, S15",
+        "url": "bjgp.org; PMC4408507 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Some stayed in his studio until the 1950s (Irises)",
+        "source": "S13",
+        "url": "api.artic.edu/api/v1/artworks/4887",
+        "status": "confirmed",
+        "note": "AIC: 'remained in the artist’s Giverny studio long after his death in 1926 and was only rediscovered in the 1950s'."
+      },
+      {
+        "claim": "Died December 1926; months later Water Lilies on show in Paris",
+        "source": "S2, S7, S14",
+        "url": "musee-orangerie.fr/en/node/33 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Died 5 Dec 1926; opened May 1927 (16 or 17 May; script says only months later / May 1927)."
+      },
+      {
+        "claim": "'Few people came'",
+        "source": "S8",
+        "url": "en.wikipedia.org; bonjourparis.com \"not always so beloved\" (search)",
+        "status": "unconfirmed",
+        "note": "Wikipedia: 'few attended'; Bonjour Paris: 'the public stayed away in droves'; Orangerie history page notes rediscovery only from 1952. No attendance figures found. Kept; CHECK BEFORE BOOSTING."
+      }
+    ],
+    "carousel": [
+      {
+        "claim": "Cover: painted while his eyes were failing; destroyed canvases when he could see again",
+        "source": "S1, S5",
+        "url": "see reel",
+        "status": "unconfirmed",
+        "note": ""
+      },
+      {
+        "claim": "1893 turned marshy ground into a pond with a Japanese-style bridge",
+        "source": "S10",
+        "url": "api.artic.edu/api/v1/artworks/87088",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "~250 times; called those paintings 'an obsession'",
+        "source": "S11, S11b",
+        "url": "api.artic.edu/api/v1/artworks/16568",
+        "status": "confirmed",
+        "note": "AIC: 'he considered these works “an obsession”' (about the 1903–08 group)."
+      },
+      {
+        "claim": "Cataracts; 1913 London doctor, new glasses, refused surgery",
+        "source": "S3",
+        "url": "bjgp.org (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Urged again, still said no; 'a little of these things that I love'",
+        "source": "S4",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": "Quote only on Wikipedia."
+      },
+      {
+        "claim": "Broad and abstract; built a large new studio for canvases of the pond",
+        "source": "S6, S9, S12",
+        "url": "api.artic.edu/api/v1/artworks/97933",
+        "status": "confirmed",
+        "note": "AIC: 'Building a large studio… he began a group of monumental paintings of water lilies'."
+      },
+      {
+        "claim": "1923 operation; 'see the real colours'; destroyed canvases; bluer water lilies",
+        "source": "S5",
+        "url": "en.wikipedia.org; search summaries",
+        "status": "unconfirmed",
+        "note": "See reel."
+      },
+      {
+        "claim": "'Some never left his studio. This one stayed there until the 1950s.'",
+        "source": "S13",
+        "url": "api.artic.edu/api/v1/artworks/4887",
+        "status": "corrected",
+        "note": "They did leave (rediscovered and sold in the 1950s; AIC bought Irises in 1956). 'never left' contradicted the next line → 'Some were left in his **studio.**' (emphasis kept)."
+      },
+      {
+        "claim": "Died Dec 1926; months later murals opened in two oval rooms at the Orangerie; few people came",
+        "source": "S2, S7, S8, S14",
+        "url": "musee-orangerie.fr (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Two oval rooms confirmed by the Orangerie (search). 'Few people came' see reel."
+      }
+    ],
+    "caption": [
+      {
+        "claim": "'In May 1927 eight murals opened in two oval rooms'",
+        "source": "S2, S14",
+        "url": "musee-orangerie.fr/en/node/33 (search); visitparisregion.com (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Orangerie: '8 of the great Nymphéas compositions… created from various panels assembled side by side' (22 panels). 'Eight murals' = eight compositions: kept. Wikipedia Monet article's '27 panel paintings' counts canvases differently."
+      },
+      {
+        "claim": "1893 pond, ~250 paintings, 1913 London, quote, 1923 operation, destroyed and repainted, died Dec 1926 technically unfinished, few came, rediscovered 1950s",
+        "source": "S3–S13",
+        "url": "api.artic.edu/api/v1/artworks/87088, 16568, 4887; en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": "AIC lines confirmed; quotes and reception from Wikipedia/search only."
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-03",
+    "by": "independent fact-check agent",
+    "notes": [
+      "Changed: carousel slide 8 'Some never left his **studio.**' → 'Some were left in his **studio.**' (they left in the 1950s; the old head contradicted its own line).",
+      "'Eight murals' in the caption kept: the Orangerie's own site (search summary) says 8 compositions in two oval rooms.",
+      "Still unconfirmed outside Wikipedia: the quote 'a little of these things that I love', 'see the real colours', 'bluer water lilies', and 'Few people came' (one secondary source agrees: 'the public stayed away in droves').",
+      "Reachable: AIC API (artworks 87088, 16568, 4887, 97933 read directly). Unreachable: musee-orangerie.fr, musee-orsay.fr, PMC/NCBI, pbs.org, bjgp.org.",
+      "Proof: British 'colours'; hook 'Monet’s' and 'Musée de l’Orangerie' use curly apostrophes while others are straight — harmless; en dashes only in dates; no em dashes."
+    ]
+  }
 }

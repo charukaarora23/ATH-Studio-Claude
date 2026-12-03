@@ -336,5 +336,178 @@
     "Madonna shows a nude figure (a painting); Instagram allows nudity in paintings, but the owner may prefer to keep the Madonna slide for the carousel only.",
     "PICTURE NOT YET SAVED: art/pd/scream/scream-1910.jpg (The Scream, 1910, MUNCH MM.M.00514; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later, then open it to check it.",
     "Hosts blocked here: munchmuseet.no, nasjonalmuseet.no, history.com, cbc.ca, euronews.com."
-  ]
+  ],
+  "checks": {
+    "reel": [
+      {
+        "claim": "1994: two men stole The Scream from the National Gallery in Oslo",
+        "source": "S2, S10",
+        "url": "history.com/this-day-in-history/the-scream-recovered; moneyweek.com/426358 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); History.com, MoneyWeek, EBSCO agree."
+      },
+      {
+        "claim": "12 Feb 1994, the day the Winter Olympics opened; note thanking for poor security",
+        "source": "S2",
+        "url": "moneyweek.com/426358; history.com/this-day-in-history/the-scream-recovered (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Note wording reported as 'Thanks for the poor security'; script paraphrases, no quote marks needed."
+      },
+      {
+        "claim": "Asked for a million dollars; gallery refused",
+        "source": "S3",
+        "url": "futurelearn.com art-crime step 11878; westportlibrary guide (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); US$1 million demand about a month after the theft; gallery refused and went to Scotland Yard."
+      },
+      {
+        "claim": "7 May 1994, nearly three months later, turned up in a hotel in Åsgårdstrand",
+        "source": "S3, S10",
+        "url": "history.com/this-day-in-history/the-scream-recovered; nysun.com; patch.com (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Most reports (AP-based: History.com, NY Sun, Patch) say a hotel in Åsgårdstrand, ~40 miles south of Oslo. One minor account says a cellar. Kept; re-read History.com before boosting, or drop 'a hotel in'."
+      },
+      {
+        "claim": "Where Munch spent his summers",
+        "source": "S9",
+        "url": "munchmuseet.no/en/edvard-munch/asgardstrand; vestfoldmuseene.no (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); MUNCH: 'in 1889 Edvard Munch spent the first of many summers in Åsgårdstrand'; bought a house there in 1898. Low risk."
+      },
+      {
+        "claim": "22 Aug 2004, daylight, masked gunmen, Munch Museum; another Scream and Madonna",
+        "source": "S4, S12",
+        "url": "nbcnews.com wbna5787000; euronews 2023-08-22 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Madonna image = the one stolen (MM.M.00068)",
+        "source": "Commons search; Wikidata link munchmuseet.no/en/object/MM.M.00068",
+        "url": "commons.wikimedia.org (API search)",
+        "status": "confirmed",
+        "note": "MM.M.00068 is MUNCH's own oil Madonna, 1894 (90 × 68 cm). News reports say 'the Munch Museum's versions of Madonna and The Scream' were stolen; the museum owns this one painted Madonna. Credit date 1894 matches."
+      },
+      {
+        "claim": "'The Scream, 1910' screen text",
+        "source": "S4",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": "MUNCH dates its painted version 1910 (sometimes 1910?)."
+      },
+      {
+        "claim": "Two years missing; feared burned",
+        "source": "S5",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": "Only Wikipedia read for the burning rumour; widely repeated. Script says 'some feared', which is safe."
+      },
+      {
+        "claim": "31 Aug 2006 found both; damp stain in one corner",
+        "source": "S6, S11",
+        "url": "aljazeera.com/news/2006/9/1/stolen-munch-can-be-mended; cbc.ca (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Moisture damage lower left corner."
+      },
+      {
+        "claim": "Four Screams; both painted ones stolen; both came back",
+        "source": "S1",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": "Two paintings + two pastels (plus the lithograph). Standard; MUNCH site blocked."
+      }
+    ],
+    "carousel": [
+      {
+        "claim": "Cover: two men walked out with The Scream; ten years later again",
+        "source": "S2, S4",
+        "url": "history.com/this-day-in-history/the-scream-recovered",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Olympics opening day; 12 Feb 1994; note",
+        "source": "S2",
+        "url": "moneyweek.com (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Million dollars; gallery refused",
+        "source": "S3",
+        "url": "futurelearn.com (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Norwegian and British police set a trap",
+        "source": "S3",
+        "url": "futurelearn.com; spyscape.com; irishtimes.com (Charley Hill obituary) (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Sting with Scotland Yard art squad, Hill posing as a Getty buyer."
+      },
+      {
+        "claim": "'Nearly three months later, it turned up in a hotel. Undamaged.'",
+        "source": "S3, S10",
+        "url": "history.com/this-day-in-history/the-scream-recovered (search)",
+        "status": "unconfirmed",
+        "note": "See reel note on the hotel."
+      },
+      {
+        "claim": "The town was Åsgårdstrand; Munch spent his summers there",
+        "source": "S9, S10",
+        "url": "munchmuseet.no (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "2004 daylight, masked gunmen, Munch Museum; another Scream and Madonna",
+        "source": "S4",
+        "url": "nbcnews.com (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Two years, nobody knew; feared burned",
+        "source": "S5",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": ""
+      },
+      {
+        "claim": "2006 found; damp stain; thousands came to see them damaged before repairs",
+        "source": "S6, S7, S11",
+        "url": "cbc.ca fans-flock-to-munch-museum (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); 5,500 people in five days from 27 Sept 2006 (Wikipedia); CBC headline confirms crowds."
+      },
+      {
+        "claim": "Four Screams: two painted, two pastel; both painted stolen and returned",
+        "source": "S1",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": ""
+      }
+    ],
+    "caption": [
+      {
+        "claim": "All caption facts as above (dates, Lillehammer, ransom, sting with British police and the Getty, Åsgårdstrand hotel, 2004 gunmen, rumours of burning, 31 Aug 2006, four Screams)",
+        "source": "S1–S12",
+        "url": "history.com/this-day-in-history/the-scream-recovered; futurelearn; nbcnews; cbc",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Consistent with carousel and reel. Image credits: Madonna MM.M.00068 = stolen version (confirmed)."
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-03",
+    "by": "independent fact-check agent",
+    "notes": [
+      "No text changed.",
+      "Open point 'hotel in Åsgårdstrand': AP-based reports (History.com, NY Sun, Patch) say hotel; one minor source says a cellar. Kept; if in doubt cut to 'it turned up in Åsgårdstrand' in reel beat 4, 'it turned up. Undamaged.' on slide 4 and 'recovered undamaged in Åsgårdstrand' in the caption.",
+      "Madonna MM.M.00068 confirmed as the Munch Museum painted Madonna (1894), the one stolen in 2004.",
+      "Hosts unreachable here: history.com, munchmuseet.no, nasjonalmuseet.no, cbc.ca, nbcnews, euronews, edvard-munch.com. Everything rests on Wikipedia + web-search summaries of these pages; no contradictions found.",
+      "Proof: Åsgårdstrand spelled consistently with ring and å; British spelling; no em dashes; reel 'thanks for the poor security' is unquoted paraphrase, fine."
+    ]
+  }
 }

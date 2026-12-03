@@ -36,7 +36,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg"
         },
         "text": "Rembrandt, 1640",
-        "vo": "In 1642, a militia company paid him sixteen hundred guilders to paint them, for their banquet hall."
+        "vo": "A militia company paid him sixteen hundred guilders to paint them, for their banquet hall."
       },
       {
         "kind": "art",
@@ -117,7 +117,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
         },
         "text": "",
-        "vo": "In the 1940s, the varnish finally came off. The name stayed."
+        "vo": "In the 1940s, the painting was finally cleaned. The name stayed."
       },
       {
         "kind": "text",
@@ -214,7 +214,7 @@
       {
         "type": "heart",
         "head": "The missing pieces have never been found.",
-        "line": "The museum's director still hopes the left side survived somewhere."
+        "line": "The biggest piece was cut from the left side."
       },
       {
         "type": "plate",
@@ -244,7 +244,7 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
         },
-        "head": "In the 1940s, the varnish came off.",
+        "head": "In the 1940s, it was finally cleaned.",
         "line": "The name **stayed.**"
       },
       {
@@ -261,7 +261,7 @@
       }
     ]
   },
-  "caption": "Rembrandt's Night Watch isn't a night scene. And part of it is missing.\n\nIn 1642 Rembrandt finished a huge group portrait of Captain Frans Banninck Cocq's militia company, made for the banquet hall of their meeting house in Amsterdam. Over the years a dark varnish made the daylight look like night, and the name 'The Night Watch' appears in a document from 1797. In 1715 the painting was moved to the town hall and cut down to fit its new place; figures on the left, the top of the arch and the edge of the step were lost. A 17th-century copy by Gerrit Lundens shows the whole scene. The missing pieces have never been found. In 1911 a man attacked the painting with a knife, and the thick varnish protected it. The varnish came off in the 1940s. The name stayed.\n\nHave you seen it in Amsterdam?\n\nImages (all public domain): Rembrandt van Rijn, The Night Watch, 1642, Rijksmuseum (on loan from the City of Amsterdam), with two details · Rembrandt, Self Portrait at the Age of 34, 1640, The National Gallery, London · Gerrit Adriaensz. Berckheyde, The Town Hall on the Dam, Amsterdam, Rijksmuseum · Gerrit Lundens, copy after The Night Watch, after 1642, The National Gallery, London (on loan to the Rijksmuseum). Via Wikimedia Commons.\n\n#TheNightWatch #Rembrandt #Rijksmuseum #ArtHistory #Amsterdam",
+  "caption": "Rembrandt's Night Watch isn't a night scene. And part of it is missing.\n\nIn 1642 Rembrandt finished a huge group portrait of Captain Frans Banninck Cocq's militia company, made for the banquet hall of their meeting house in Amsterdam. Over the years a dark varnish made the daylight look like night, and the name 'The Night Watch' appears in a document from 1797. In 1715 the painting was moved to the town hall and cut down to fit its new place; figures on the left, the top of the arch and the edge of the step were lost. A 17th-century copy by Gerrit Lundens shows the whole scene. The missing pieces have never been found. In 1911 a man attacked the painting with a knife, and the thick varnish protected it. The painting was cleaned in the 1940s. The name stayed.\n\nHave you seen it in Amsterdam?\n\nImages (all public domain): Rembrandt van Rijn, The Night Watch, 1642, Rijksmuseum (on loan from the City of Amsterdam), with two details · Rembrandt, Self Portrait at the Age of 34, 1640, The National Gallery, London · Gerrit Adriaensz. Berckheyde, The Town Hall on the Dam, Amsterdam, Rijksmuseum · Gerrit Lundens, copy after The Night Watch, after 1642, The National Gallery, London (on loan to the Rijksmuseum). Via Wikimedia Commons.\n\n#TheNightWatch #Rembrandt #Rijksmuseum #ArtHistory #Amsterdam",
   "pin": "Have you seen The Night Watch in Amsterdam? Tell us how big it felt in person, and what you looked at first 👇 (Picture credits and sources are in the caption.)",
   "sources": [
     {
@@ -344,5 +344,213 @@
     "Varnish removal: Wikipedia 'only in the 1940s'; Rijksmuseum Bulletin (search summary) '1946–47, when part of the varnish was removed and new varnish applied'. Script says 'came off in the 1940s'. Strictly, part of it came off; change to 'was cleaned off' if the fact-checker prefers.",
     "Hosts blocked from this container: rijksmuseum.nl, nationalgallery.org.uk, britannica.com, bulletin.rijksmuseum.nl, web.archive.org. Every non-Wikipedia line is from a search summary.",
     "Self Portrait at the Age of 34 (1640) is used only as 'the painter'; it is not connected to the commission in the text."
-  ]
+  ],
+  "checks": {
+    "reel": [
+      {
+        "claim": "Not a night scene",
+        "source": "S1, S5, S10, S11",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch; britannica.com/topic/Night-Watch",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Rijksmuseum and Britannica agree the dark varnish made it look like night. Low risk."
+      },
+      {
+        "claim": "'Amsterdam, 1642'",
+        "source": "S2",
+        "url": "en.wikipedia.org/wiki/The_Night_Watch",
+        "status": "confirmed",
+        "note": "Date universal (signed and dated 1642)."
+      },
+      {
+        "claim": "'In 1642, a militia company paid him 1,600 guilders'",
+        "source": "S3",
+        "url": "en.wikipedia.org; dailyartmagazine (search)",
+        "status": "corrected",
+        "note": "Commissioned c. 1639, finished 1642; the payment year is not known. Dropped 'In 1642,' → 'A militia company paid him sixteen hundred guilders…'. 1,600 guilders = Wikipedia + 'according to the Rijksmuseum' (Daily Art, search summary); Artnet gives 2,000–4,000. Unconfirmed figure, low risk."
+      },
+      {
+        "claim": "For their banquet hall",
+        "source": "S4",
+        "url": "en.wikipedia.org; Kloveniersdoelen article",
+        "status": "unconfirmed",
+        "note": "Great Hall of the Kloveniersdoelen; only Wikipedia + secondary search results."
+      },
+      {
+        "claim": "Varnish darkened it; 'Later, people called it the Night Watch'",
+        "source": "S5, S10",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Rijksmuseum: name first used in a document in 1797."
+      },
+      {
+        "claim": "1715, moved to the town hall, too big, cut down",
+        "source": "S6, S10",
+        "url": "rijksmuseum.nl press release \"For the first time in 300 years The Night Watch is complete again\" (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Rijksmuseum: trimmed on all four sides in 1715, biggest strip from the left, to fit between two doors (Wikipedia: columns). 'Too big for its new spot' fits both."
+      },
+      {
+        "claim": "A small copy from the same century shows what was lost: figures on the left, top of the arch",
+        "source": "S6, S8, S12",
+        "url": "nationalgallery.org.uk/paintings/NG289 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Lundens copy, after 1642, National Gallery London; used by the Rijksmuseum for its 2021 reconstruction."
+      },
+      {
+        "claim": "Missing pieces never found",
+        "source": "S7, S10",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch; Rijksmuseum press release 2021 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Rijksmuseum: 'These pieces have never been found.'"
+      },
+      {
+        "claim": "1911 knife attack; thick varnish protected it",
+        "source": "S9",
+        "url": "rijksmuseum.nl/en/stories/operation-night-watch/story/how-the-night-watch-survived-a-knife-attack (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Rijksmuseum: attacked 13 Jan 1911, 'only the varnish was damaged'."
+      },
+      {
+        "claim": "'In the 1940s, the varnish finally came off'",
+        "source": "S9, S13",
+        "url": "bulletin.rijksmuseum.nl/article/download/20955/22585/51268 (search); time.com/archive/6617776 (search)",
+        "status": "corrected",
+        "note": "1946–47 treatment removed PART of the old varnish and applied new varnish (Rijksmuseum Bulletin: restorer not allowed to remove all layers). → 'In the 1940s, the painting was finally cleaned.'"
+      },
+      {
+        "claim": "The name stayed",
+        "source": "S1",
+        "url": "mentalfloss; dailyartmagazine (search)",
+        "status": "confirmed",
+        "note": ""
+      }
+    ],
+    "carousel": [
+      {
+        "claim": "Cover: isn't set at night; part of it is missing",
+        "source": "S1, S7, S10",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); see reel."
+      },
+      {
+        "claim": "Rembrandt, two years earlier (Self Portrait at 34, 1640)",
+        "source": "S14",
+        "url": "Commons record",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "1,600 guilders, a large sum at the time",
+        "source": "S3",
+        "url": "en.wikipedia.org; dailyartmagazine (search)",
+        "status": "unconfirmed",
+        "note": "No year attached on the slide, so no change. Artnet gives 2,000–4,000; the 1,600 figure is the common one."
+      },
+      {
+        "claim": "Painted for a banquet hall in 1642; dark varnish made it look like night",
+        "source": "S4, S5",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "At first, it had no title; 'The Night Watch' first appears in a document from 1797",
+        "source": "S10, S11",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch; britannica.com/topic/Night-Watch",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Both say exactly this ('Originally the painting had no title'; 'first used in a document in 1797'). Low risk, but the pages themselves were not opened. Google Arts & Culture says the name was 'probably' applied early 18th c. — minority view."
+      },
+      {
+        "claim": "In 1715, moved to the town hall; too big for its new wall; cut down",
+        "source": "S6, S10",
+        "url": "rijksmuseum.nl 2021 press release (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Copy shows what was lost: figures on the left, top of the arch, edge of the step",
+        "source": "S6, S8, S12",
+        "url": "nationalgallery.org.uk NG289 (search)",
+        "status": "unconfirmed",
+        "note": "Wikipedia lists 'two characters on the left side, the top of the arch, the balustrade, and the edge of the step'."
+      },
+      {
+        "claim": "Missing pieces have never been found",
+        "source": "S7, S10",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "'The museum's director still hopes the left side survived somewhere'",
+        "source": "S7",
+        "url": "en.wikipedia.org (sentence tagged [citation needed])",
+        "status": "corrected",
+        "note": "Only source is a Wikipedia sentence marked citation needed; no current statement from the director found. → 'The biggest piece was cut from the left side.' (Rijksmuseum 10 things + 2021 press release, search summary; left strip 64.4 cm per NL Times)."
+      },
+      {
+        "claim": "1911 knife attack; varnish protected it",
+        "source": "S9",
+        "url": "rijksmuseum.nl operation-night-watch story (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "'In the 1940s, the varnish came off'",
+        "source": "S13",
+        "url": "bulletin.rijksmuseum.nl (search)",
+        "status": "corrected",
+        "note": "Only part removed in 1946–47. → 'In the 1940s, it was finally cleaned.' Line 'The name stayed.' kept."
+      }
+    ],
+    "caption": [
+      {
+        "claim": "1642, Banninck Cocq militia, banquet hall of their meeting house",
+        "source": "S2, S4",
+        "url": "en.wikipedia.org",
+        "status": "unconfirmed",
+        "note": ""
+      },
+      {
+        "claim": "Name 'The Night Watch' appears in a document from 1797",
+        "source": "S10, S11",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "1715 moved and cut; figures on left, top of arch, edge of step lost; Lundens copy; never found",
+        "source": "S6, S8, S10, S12",
+        "url": "rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch; nationalgallery.org.uk NG289",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "1911 knife, varnish protected",
+        "source": "S9",
+        "url": "rijksmuseum.nl (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "'The varnish came off in the 1940s'",
+        "source": "S13",
+        "url": "bulletin.rijksmuseum.nl (search)",
+        "status": "corrected",
+        "note": "→ 'The painting was cleaned in the 1940s.'"
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-03",
+    "by": "independent fact-check agent",
+    "notes": [
+      "Changed: reel beat 2 'In 1642, a militia company paid him…' → 'A militia company paid him…' (commission c. 1639, payment year unknown).",
+      "Changed: reel beat 8 'the varnish finally came off' → 'the painting was finally cleaned'; carousel slide 9 'In the 1940s, the varnish came off.' → 'In the 1940s, it was finally cleaned.'; caption 'The varnish came off in the 1940s.' → 'The painting was cleaned in the 1940s.' (1946–47 removed only part of the varnish).",
+      "Changed: carousel slide 7 line 'The museum's director still hopes the left side survived somewhere.' → 'The biggest piece was cut from the left side.' (original rests on a Wikipedia sentence tagged citation needed).",
+      "Hosts unreachable from this container (DNS/proxy): rijksmuseum.nl, bulletin.rijksmuseum.nl, britannica.com, nationalgallery.org.uk, time.com, web.archive.org. Every museum line was read through web-search summaries; nothing contradicts the script beyond the three corrections.",
+      "Proof: British spelling; apostrophes mix curly (hook 'isn’t') and straight elsewhere — harmless, renderer shows both; no em dashes, no 'Did you know', no coaching."
+    ]
+  }
 }

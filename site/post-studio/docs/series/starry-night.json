@@ -364,5 +364,185 @@
     "Cypresses (Met, June 1889) is shown with Theo's line as a painting from the same weeks; the text doesn't claim Theo was writing about it.",
     "The window slide shows Wheat Field with Cypresses (Met, 1889), a wheat field at Saint-Rémy, not the barred-window view itself; the text does not say it is the view. A window-view painting (Enclosed Wheat Field with Rising Sun) would fit better but Commons refused the download; swap it in later if wanted.",
     "Hosts blocked here: moma.org, britannica.com, vangoghmuseum.nl pages not needed (letters site reachable)."
-  ]
+  ],
+  "checks": {
+    "reel": [
+      {
+        "claim": "Painted The Starry Night while living in an asylum (Saint-Rémy, 1889)",
+        "source": "S1, S9, S14",
+        "url": "vangoghletters.org/en/let782",
+        "status": "confirmed",
+        "note": "Letter 782 (Saint-Rémy, c. 18 June 1889) mentions 'une nouvelle étude de ciel étoilé'; note 8 identifies it as F 612."
+      },
+      {
+        "claim": "In May 1889, he asked to be admitted",
+        "source": "S2",
+        "url": "vangoghletters.org/en/let772",
+        "status": "confirmed",
+        "note": "Letter 772 is written from Saint-Rémy on Thursday 9 May 1889 (edition date line read directly); 8 May admission per Wikipedia/MoMA."
+      },
+      {
+        "claim": "Through his barred window, a square of wheat",
+        "source": "S7",
+        "url": "vangoghletters.org/en/let776",
+        "status": "confirmed",
+        "note": "French original read directly: 'à travers la fenêtre barrée de fer j’apercois un carré de blé'; letter dated c. 23 May 1889."
+      },
+      {
+        "claim": "Not allowed to paint in his bedroom; painted the view downstairs, in daylight",
+        "source": "S3, S15",
+        "url": "britannica.com/topic/The-Starry-Night (search); moma.org Thomson PDF (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Britannica: not allowed to paint in his bedroom. 'Ground-floor studio, by day' is Wikipedia (citing Thomson/MoMA); Mental Floss says first floor — minority."
+      },
+      {
+        "claim": "Morning star, very big, in the painting",
+        "source": "S4, S8",
+        "url": "vangoghletters.org/en/let777",
+        "status": "confirmed",
+        "note": "Quote confirmed in French original ('l’etoile du matin laquelle paraissait tres grande'). That the brightest 'star' is Venus rests on Wikipedia (astronomers' studies) — unconfirmed but widely repeated."
+      },
+      {
+        "claim": "The village wasn’t in his view; he added it",
+        "source": "S5, S14",
+        "url": "moma.org/collection/works/79802 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); MoMA/Wikipedia: imaginary village, based on a sketch."
+      },
+      {
+        "claim": "September list: six paintings; the rest says nothing to me",
+        "source": "S10",
+        "url": "vangoghletters.org/en/let805",
+        "status": "confirmed",
+        "note": "French original read: 'un peu bien que le champ de blé, la montagne, le verger, les oliviers…, le portrait et l’entrée de carriere, et le reste ne me dit rien' = six works; letter c. 20 Sept 1889."
+      },
+      {
+        "claim": "Theo: search for style loses the real feeling of things",
+        "source": "S11",
+        "url": "vangoghletters.org/en/let813",
+        "status": "confirmed",
+        "note": "Letter page read directly: 'Theo van Gogh to Vincent van Gogh. Paris, Tuesday, 22 October 1889'; French 'la recherche du style enlève au sentiment vrai des choses'. Date open point SETTLED."
+      },
+      {
+        "claim": "Later he called his stars too big; a setback",
+        "source": "S12",
+        "url": "vangoghletters.org/en/let822",
+        "status": "confirmed",
+        "note": "French: 'je me laisse aller à faire des étoiles trop grande &c., nouvel echec' (to Bernard, c. 26 Nov 1889). Edition note: he 'seems to be referring' to The Starry Night."
+      },
+      {
+        "claim": "MoMA; one of the best-known paintings in Western art",
+        "source": "S1, S13",
+        "url": "moma.org/collection/works/79802; MoMA 1941 press release (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); Acquired through the Lillie P. Bliss Bequest (by exchange), 1941."
+      }
+    ],
+    "carousel": [
+      {
+        "claim": "Cover: painted in an asylum; then said the stars were too big",
+        "source": "S9, S12",
+        "url": "vangoghletters.org/en/let782, 822",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Self-Portrait, that September; 8 May 1889 admitted",
+        "source": "S2",
+        "url": "vangoghletters.org/en/let772",
+        "status": "confirmed",
+        "note": "See reel."
+      },
+      {
+        "claim": "'Through the iron-barred window I can make out a square of wheat.' (about 23 May 1889)",
+        "source": "S7",
+        "url": "vangoghletters.org/en/let776",
+        "status": "confirmed",
+        "note": "Edition translation; date matches edition."
+      },
+      {
+        "claim": "Not allowed to paint in bedroom; painted downstairs, in studio, daylight",
+        "source": "S3, S15",
+        "url": "britannica (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      },
+      {
+        "claim": "Morning star '…which looked very big'; brightest star in the painting",
+        "source": "S4, S8",
+        "url": "vangoghletters.org/en/let777",
+        "status": "unconfirmed",
+        "note": "Quote confirmed; Venus = brightest star rests on Wikipedia."
+      },
+      {
+        "claim": "Village wasn't in the view; added from a sketch",
+        "source": "S5",
+        "url": "en.wikipedia.org; moma.org (search)",
+        "status": "unconfirmed",
+        "note": "Sketch F1541v per Wikipedia."
+      },
+      {
+        "claim": "'…and also a new study of a starry sky.' (18 June 1889)",
+        "source": "S9",
+        "url": "vangoghletters.org/en/let782",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Six paintings 'a little good'; 'The rest says nothing to me.'",
+        "source": "S10",
+        "url": "vangoghletters.org/en/let805",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Theo, 22 October 1889: 'The search for style takes away the real sentiment of things.'",
+        "source": "S11",
+        "url": "vangoghletters.org/en/let813",
+        "status": "confirmed",
+        "note": "Date read from the letter page itself."
+      },
+      {
+        "claim": "November, to a painter friend: 'Once again I'm allowing myself to do stars too big, &c., new setback.'",
+        "source": "S12",
+        "url": "vangoghletters.org/en/let822",
+        "status": "confirmed",
+        "note": "Edition translation; Wikipedia's 'failure' is not the edition wording, script correctly uses 'setback'."
+      },
+      {
+        "claim": "At MoMA since 1941",
+        "source": "S1",
+        "url": "MoMA press release 1941-09-29 (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      }
+    ],
+    "caption": [
+      {
+        "claim": "All letter quotes and dates (776, 777, 782, 805, 813, 822)",
+        "source": "S7–S12",
+        "url": "vangoghletters.org",
+        "status": "confirmed",
+        "note": "French originals + edition dates read directly."
+      },
+      {
+        "claim": "Ground-floor studio by day; village from a sketch; brightest star = morning star; MoMA since 1941",
+        "source": "S1, S3–S5, S14",
+        "url": "en.wikipedia.org; moma.org; britannica (search)",
+        "status": "unconfirmed",
+        "note": "read via web-search summary only (host blocked here); "
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-03",
+    "by": "independent fact-check agent",
+    "notes": [
+      "No text changed.",
+      "vangoghletters.org reachable (JS app, rendered with Playwright): letters 772, 776, 777, 782, 805, 813, 816, 822 read; every quoted line matches the French original and the edition dates. Theo letter 813 = Paris, Tuesday 22 October 1889 (settled).",
+      "Letter 816 (c. 3 Nov 1889) answers Theo on 'style' but does not name The Starry Night; the script's restraint (no 'he hated it') is right.",
+      "Hosts unreachable: moma.org, britannica.com; MoMA and Britannica lines rest on search summaries.",
+      "Proof: 'Émile Bernard' with accent in caption (edition writes Emile) fine; ellipses use … consistently; British spelling; no em dashes."
+    ]
+  }
 }
