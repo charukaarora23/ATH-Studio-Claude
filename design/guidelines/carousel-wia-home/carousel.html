@@ -4,51 +4,42 @@
 <meta charset="utf-8">
 <title>Women in Arts Network: Issue 02 open call, carousel</title>
 <style>
-  @font-face { font-family: "Inter ATH"; src: url("fonts/Inter-Regular.otf"); font-weight: 400; }
-  @font-face { font-family: "Inter ATH"; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
-  @font-face { font-family: "Inter ATH"; src: url("fonts/Inter-ExtraBold.otf"); font-weight: 800; }
-  @font-face { font-family: "Instrument ATH"; src: url("fonts/InstrumentSerif-Regular.ttf"); font-style: normal; }
-  @font-face { font-family: "Instrument ATH"; src: url("fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+  @font-face { font-family: "Grot"; src: url("fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Grot"; src: url("fonts/BricolageGrotesque-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+  @font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif-Regular.ttf"); font-style: normal; }
+  @font-face { font-family: "Gloock"; src: url("fonts/Gloock-Regular.ttf"); }
 
-  :root { --cream: #F9EEE5; --peony: #FAD2E1; --lemon: #FFF3B2; }
+  :root { --cream: #F9EEE5; --peony: #FAD2E1; --lemon: #FFF3B2; --ink: #111; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #111; font-family: "Inter ATH", system-ui, sans-serif; color: var(--cream); }
+  body { background: #111; font-family: "Grot", sans-serif; color: var(--cream); }
 
-  .slide {
-    position: relative; width: 1080px; height: 1350px; overflow: hidden;
-    background: #000; margin: 0 auto 40px;
-  }
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #000; margin: 0 auto 40px; }
   .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* Black overlay only, over the full-bleed artwork */
-  .shade { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.38); }
+  .shade { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.42); }
 
-  .content { position: absolute; inset: 0; padding: 70px 72px 84px; display: flex; flex-direction: column; }
+  .frame { position: absolute; inset: 64px; display: flex; flex-direction: column; }
 
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
-  .org { font-weight: 600; font-size: 26px; line-height: 1.2; text-align: right; }
-  .kicker { font-weight: 600; font-size: 22px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; }
-  .kicker.lemon { color: var(--lemon); }
+  /* Pinterest-style tag: a cream sticker, square-ish corners, never a pill */
+  .tag {
+    display: inline-block; background: var(--cream); color: var(--ink);
+    font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: 0.01em;
+    padding: 14px 18px 12px; border-radius: 12px; align-self: flex-start;
+  }
+  .tag.lemon { background: var(--lemon); }
+  .tag.peony { background: var(--peony); }
 
-  .big { font-weight: 800; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.03em; }
-  .serif { font-family: "Instrument ATH", serif; font-style: italic; color: var(--peony); line-height: 0.95; }
-  .lead { font-size: 36px; line-height: 1.42; max-width: 860px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .org { font-weight: 700; font-size: 26px; }
 
-  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-top: 2px solid var(--cream); padding-top: 22px; }
-  .facts .k { font-size: 19px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lemon); }
-  .facts .v { font-size: 30px; font-weight: 600; line-height: 1.2; margin-top: 8px; }
+  .display { font-weight: 700; text-transform: uppercase; line-height: 0.84; letter-spacing: -0.035em; }
+  .script { font-family: "Serif", serif; font-style: italic; font-weight: 400; line-height: 0.95; color: var(--peony); }
+  .credit { position: absolute; left: 64px; bottom: 30px; font-size: 16px; opacity: .85; }
+  .pg { position: absolute; right: 64px; bottom: 30px; font-size: 16px; opacity: .85; }
 
-  .credit { position: absolute; left: 72px; right: 72px; bottom: 36px; font-size: 17px; line-height: 22px; opacity: 0.85; display: flex; justify-content: space-between; }
-  .credit em { font-family: "Instrument ATH", serif; font-size: 20px; }
-
-  .list { list-style: none; }
-  .list li { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; border-top: 2px solid rgba(249,238,229,.55); padding: 26px 0; }
-  .list li:last-child { border-bottom: 2px solid rgba(249,238,229,.55); }
-  .list .n { font-weight: 600; font-size: 24px; letter-spacing: .06em; color: var(--lemon); }
-  .list .t { font-size: 40px; font-weight: 600; line-height: 1.15; }
-  .list .t small { display: block; font-size: 26px; font-weight: 400; opacity: .9; margin-top: 6px; line-height: 1.35; }
-
-  .q { font-family: "Instrument ATH", serif; font-style: italic; font-size: 92px; line-height: 1.02; color: var(--cream); }
-  .q span { color: var(--peony); }
+  .num { font-family: "Gloock", serif; line-height: .8; }
+  .row { display: flex; align-items: baseline; gap: 26px; border-top: 3px solid var(--cream); padding: 26px 0 28px; }
+  .row .big { font-size: 96px; }
 </style>
 </head>
 <body>
@@ -57,139 +48,104 @@
 <section class="slide" id="slide-1">
   <img class="bg" src="img/art-17.jpg" alt="">
   <div class="shade"></div>
-  <div class="content">
+  <div class="frame">
     <div class="top">
-      <div class="kicker">Women in Arts Magazine<br>Issue 02</div>
-      <div class="org">Women in Arts Network</div>
+      <div class="org" style="font-size:24px;">Issue 02 · Women in Arts Magazine</div>
+      <div class="tag">Women in Arts Network</div>
     </div>
     <div style="margin-top:auto;">
-      <div class="big" style="font-size:250px;">Open<br>call</div>
-      <div class="serif" style="font-size:112px; margin-top:14px;">for women artists</div>
-    </div>
-    <div class="facts" style="margin-top:56px;">
-      <div><div class="k">Theme</div><div class="v">Home</div></div>
-      <div><div class="k">Works</div><div class="v">Up to 3</div></div>
-      <div><div class="k">Fee</div><div class="v">$35</div></div>
-      <div><div class="k">Deadline</div><div class="v">15 Dec 2026</div></div>
+      <div class="display" style="font-size:300px; margin-left:-12px;">Open<br>call</div>
+      <div class="script" style="font-size:150px; margin-top:12px;">for women artists</div>
+      <div style="margin-top:50px;"><span class="tag lemon" style="font-size:30px;">Theme: Home &nbsp;·&nbsp; Deadline 15 Dec 2026</span></div>
     </div>
   </div>
-  <div class="credit"><span>Artwork: <em>Confidence</em>, G. Muss-Arnolt</span><span>1 / 6</span></div>
+  <div class="credit">Artwork: <i style="font-family:Serif;font-size:19px;">Confidence</i>, G. Muss-Arnolt</div>
+  <div class="pg">1 / 6</div>
 </section>
 
 <!-- 2. THEME -->
 <section class="slide" id="slide-2">
   <img class="bg" src="img/art-9.jpg" alt="">
   <div class="shade"></div>
-  <div class="content">
-    <div class="top">
-      <div class="kicker lemon">The theme</div>
-      <div class="org">Women in Arts Network</div>
-    </div>
+  <div class="frame">
+    <div class="top"><div class="tag peony">The theme</div><div class="org">Women in Arts Network</div></div>
     <div style="margin-top:auto;">
-      <div class="big" style="font-size:360px;">Home</div>
-      <div class="serif" style="font-size:74px; margin-top:18px;">is wider than a house.</div>
-      <p class="lead" style="margin-top:44px;">A person, a place, the life before and after it. Read it literally or loosely, with joy or with longing.</p>
+      <div class="display" style="font-size:440px; margin-left:-14px;">Home</div>
+      <div class="script" style="font-size:130px; margin-top:8px;">is wider than a house.</div>
     </div>
   </div>
-  <div class="credit"><span>Artwork: interior with plants (artist to confirm)</span><span>2 / 6</span></div>
+  <div class="credit">Artwork: interior with plants (artist to confirm)</div>
+  <div class="pg">2 / 6</div>
 </section>
 
-<!-- 3. ASK YOURSELF -->
+<!-- 3. QUESTION -->
 <section class="slide" id="slide-3">
   <img class="bg" src="img/art-10.jpg" alt="">
   <div class="shade"></div>
-  <div class="content">
-    <div class="top">
-      <div class="kicker lemon">Not sure where to start?</div>
-      <div class="org">Women in Arts Network</div>
-    </div>
+  <div class="frame">
+    <div class="top"><div class="tag">Ask yourself</div><div class="org">Women in Arts Network</div></div>
     <div style="margin-top:auto;">
-      <div class="big" style="font-size:150px;">Ask<br>yourself</div>
-      <div class="q" style="margin-top:50px;">
-        What do you miss?<br>
-        Who do you go back to?<br>
-        Where do you feel safe?<br>
-        What did you leave <span>behind?</span><br>
-        What would you save from a fire?
+      <div class="display" style="font-size:138px;">Who do you<br>go back to?</div>
+      <div class="script" style="font-size:96px; margin-top:34px;">Sometimes home is who is there.</div>
+    </div>
+  </div>
+  <div class="credit">Artwork: A. Tidemand, 1857 (signed)</div>
+  <div class="pg">3 / 6</div>
+</section>
+
+<!-- 4. WHAT YOU GET -->
+<section class="slide" id="slide-4">
+  <img class="bg" src="img/art-13.jpg" alt="" style="transform:scale(1.04);">
+  <div class="shade"></div>
+  <div class="frame">
+    <div class="top"><div class="tag lemon">Selected artists get</div><div class="org">Women in Arts Network</div></div>
+    <div style="margin-top:auto;">
+      <div class="row"><span class="num big">01</span><span class="display" style="font-size:72px;">A print feature</span></div>
+      <div class="row"><span class="num big">02</span><span class="display" style="font-size:72px;">Social promotion</span></div>
+      <div class="row"><span class="num big">03</span><span class="display" style="font-size:72px;">Newsletter feature</span></div>
+      <div class="row" style="border-bottom:3px solid var(--cream);"><span class="num big">04</span><span class="display" style="font-size:72px;">Award consideration</span></div>
+      <div class="script" style="font-size:64px; margin-top:44px;">No fees after selection.</div>
+    </div>
+  </div>
+  <div class="credit"><i style="font-family:Serif;font-size:19px;">God Bless Our Home</i>, Wm. Bros, N.Y., 1884</div>
+  <div class="pg">4 / 6</div>
+</section>
+
+<!-- 5. THE DETAILS -->
+<section class="slide" id="slide-5">
+  <img class="bg" src="img/art-15.jpg" alt="" style="transform:scale(1.14);">
+  <div class="shade"></div>
+  <div class="frame">
+    <div class="top"><div class="tag">The details</div><div class="org">Women in Arts Network</div></div>
+    <div style="margin-top:auto; display:grid; grid-template-columns: 1fr 1fr; gap: 30px 40px;">
+      <div><div class="num" style="font-size:250px;">3</div><div class="display" style="font-size:44px; margin-top:14px;">works, max</div></div>
+      <div><div class="num" style="font-size:250px;">$35</div><div class="display" style="font-size:44px; margin-top:14px;">one fee</div></div>
+      <div style="grid-column: 1 / 3; border-top:3px solid var(--cream); padding-top:26px;">
+        <div class="display" style="font-size:64px;">Women artists, 18+, worldwide</div>
+        <div class="script" style="font-size:72px; margin-top:16px;">Literal or abstract. Every medium.</div>
       </div>
     </div>
   </div>
-  <div class="credit"><span>Artwork: A. Tidemand, 1857 (signed)</span><span>3 / 6</span></div>
+  <div class="credit"><i style="font-family:Serif;font-size:19px;">Armenian Lady (at home)</i>, lith. C. Parsons, Endicott &amp; Co., N.Y.</div>
+  <div class="pg">5 / 6</div>
 </section>
 
-<!-- 4. SIX WAYS -->
-<section class="slide" id="slide-4">
+<!-- 6. APPLY -->
+<section class="slide" id="slide-6">
   <img class="bg" src="img/art-12.jpg" alt="">
   <div class="shade"></div>
-  <div class="content">
-    <div class="top">
-      <div class="kicker lemon">Six ways in</div>
-      <div class="org">Women in Arts Network</div>
-    </div>
+  <div class="frame">
+    <div class="top"><div class="tag lemon">Issue 02 · Women in Arts Magazine</div><div class="org">Women in Arts Network</div></div>
     <div style="margin-top:auto;">
-      <div class="big" style="font-size:120px;">Read it<br><span class="serif" style="font-size:132px; text-transform:none; font-weight:400;">your way.</span></div>
-      <ul class="list" style="margin-top:44px;">
-        <li><span class="n">01</span><span class="t">A place<small>Rooms, streets and cities you still carry.</small></span></li>
-        <li><span class="n">02</span><span class="t">A person<small>Sometimes home is simply who is there.</small></span></li>
-        <li><span class="n">03</span><span class="t">Before<small>Childhood, memory, family, heritage.</small></span></li>
-        <li><span class="n">04</span><span class="t">After<small>Leaving, and building again.</small></span></li>
-        <li><span class="n">05</span><span class="t">Within<small>Your body, your practice, your studio.</small></span></li>
-        <li><span class="n">06</span><span class="t">Belonging<small>Nature, community, the world you belong to.</small></span></li>
-      </ul>
-    </div>
-  </div>
-  <div class="credit"><span>Artwork: landscape with cottage and cattle (artist to confirm)</span><span>4 / 6</span></div>
-</section>
-
-<!-- 5. WHAT YOU RECEIVE -->
-<section class="slide" id="slide-5">
-  <img class="bg" src="img/art-13.jpg" alt="">
-  <div class="shade"></div>
-  <div class="content">
-    <div class="top">
-      <div class="kicker lemon">Selected artists receive</div>
-      <div class="org">Women in Arts Network</div>
-    </div>
-    <div style="margin-top:auto;">
-      <ul class="list">
-        <li><span class="n">01</span><span class="t">A feature in Issue 02<small>Your works in print, with title, year, medium and size.</small></span></li>
-        <li><span class="n">02</span><span class="t">Index of artists<small>Your name, country and links at the back of the magazine.</small></span></li>
-        <li><span class="n">03</span><span class="t">Social media promotion<small>A video feature and an editorial post on Instagram.</small></span></li>
-        <li><span class="n">04</span><span class="t">Newsletter feature<small>Your work sent to subscribers.</small></span></li>
-        <li><span class="n">05</span><span class="t">Award consideration<small>Top award: $500 + a 4-page spread.</small></span></li>
-      </ul>
-      <p class="lead" style="margin-top:36px; font-size:30px;">No fees after selection. Printed copies of Issue 02 at a contributor rate.</p>
-    </div>
-  </div>
-  <div class="credit"><span>Artwork: <em>God Bless Our Home</em>, Wm. Bros, N.Y., 1884</span><span>5 / 6</span></div>
-</section>
-
-<!-- 6. HOW TO APPLY -->
-<section class="slide" id="slide-6">
-  <img class="bg" src="img/art-15.jpg" alt="">
-  <div class="shade"></div>
-  <div class="content">
-    <div class="top">
-      <div class="kicker lemon">How to apply</div>
-      <div class="org">Women in Arts Network</div>
-    </div>
-    <div style="margin-top:auto;">
-      <div class="big" style="font-size:150px;">Submit<br>your work</div>
-      <div class="serif" style="font-size:64px; margin-top:18px;">Women artists, 18+, worldwide.</div>
-      <div class="facts" style="margin-top:50px; grid-template-columns: 1fr 1fr; row-gap:30px;">
-        <div><div class="k">Works</div><div class="v">Up to 3 · JPEG, max 5 MB</div></div>
-        <div><div class="k">Fee</div><div class="v">$35, non-refundable</div></div>
-        <div><div class="k">Biography</div><div class="v">Up to 100 words, third person</div></div>
-        <div><div class="k">Artist statement</div><div class="v">Up to 150 words</div></div>
-      </div>
-      <div style="margin-top:56px; background:var(--cream); color:#111; padding:30px 36px; border-radius:12px;">
-        <div style="font-weight:600; font-size:20px; letter-spacing:.12em; text-transform:uppercase;">Deadline 15 December 2026, 11:59 pm NY</div>
-        <div style="font-weight:800; font-size:42px; margin-top:12px;">submit.womeninartsnetwork.com</div>
-        <div style="font-size:24px; margin-top:8px;">info@womeninartsnetwork.com</div>
+      <div class="display" style="font-size:250px; margin-left:-10px;">Apply<br>now</div>
+      <div class="script" style="font-size:84px; margin-top:20px;">Closes 15 December 2026.</div>
+      <div style="margin-top:56px; background:var(--cream); color:var(--ink); border-radius:12px; padding:34px 38px;">
+        <div class="display" style="font-size:44px; letter-spacing:-0.01em;">submit.womeninartsnetwork.com</div>
       </div>
     </div>
   </div>
-  <div class="credit"><span>Artwork: <em>Armenian Lady (at home)</em>, lith. C. Parsons, Endicott &amp; Co., N.Y.</span><span>6 / 6</span></div>
+  <div class="credit"><i style="font-family:Serif;font-size:19px;">Artwork: landscape with cottage (artist to confirm)</i></div>
+  <div class="pg">6 / 6</div>
 </section>
 
 </body>
