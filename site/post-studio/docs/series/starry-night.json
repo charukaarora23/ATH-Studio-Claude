@@ -1,7 +1,7 @@
 {
   "title": "The Starry Night, from an asylum window",
   "audience": "Art lovers who know The Starry Night by heart; most don't know he painted it downstairs in daylight from a barred bedroom view, that the village isn't really there, or that he and his brother weren't sure it was any good.",
-  "story": "Five months after he cut off part of his ear, Van Gogh checked himself into an asylum. From a barred window he watched one bright star before sunrise, painted the night sky in daylight, wasn't sure it was any good, and died the next summer. Today it is one of the most famous paintings in the world.",
+  "story": "A few months after he cut off his ear, Van Gogh checked himself into an asylum. From a barred window he watched the morning star before sunrise, painted a starry sky that June, wasn't sure it was any good, and died the next summer. After his death his work became more and more famous.",
   "emotion": "Tenderness → wonder",
   "peak": "Reel beat 7–9 / carousel slides 8–10: his own words, 'the rest says nothing to me' and 'stars too big… new setback', then the painting whole as one of the best-known pictures in the world.",
   "why_share": "Everyone has this painting on a mug; hearing what Van Gogh himself thought of it, in his own letters, is the thing people pass on.",
@@ -35,7 +35,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg"
         },
         "text": "Vincent van Gogh, 1889",
-        "vo": "In May 1889, five months after he cut off part of his ear, he checked himself into an asylum."
+        "vo": "In May 1889, a few months after he cut off his ear, he checked himself into an asylum."
       },
       {
         "kind": "art",
@@ -55,14 +55,14 @@
         "kind": "art",
         "image": {
           "path": "art/pd/starry-night/starry-night-detail-venus.jpg",
-          "title": "The Starry Night (detail: the morning star)",
+          "title": "The Starry Night (detail)",
           "artist": "Vincent van Gogh",
           "date": "June 1889",
           "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
         },
-        "text": "The morning star",
+        "text": "The Starry Night (detail)",
         "vo": "One morning before sunrise, he watched one bright star. He told his brother it looked very big."
       },
       {
@@ -78,7 +78,7 @@
         },
         "bg": "pink",
         "text": "The Starry Night, June 1889",
-        "vo": "He wasn't allowed to paint in his room. So he painted the sky downstairs, in daylight, and added a village that wasn't there."
+        "vo": "The asylum gave him a second room to work in. In June, he told his brother about a new study of a starry sky."
       },
       {
         "kind": "art",
@@ -105,14 +105,14 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
         },
-        "text": "MoMA, New York",
-        "vo": "He died the next summer, at thirty-seven. Today it is one of the most famous paintings in the world."
+        "text": "The Starry Night, 1889",
+        "vo": "He died the next summer, at thirty-seven. After his death, his work became more and more famous."
       },
       {
         "kind": "text",
         "bg": "pink",
-        "text": "Have you seen it **in New York?**",
-        "vo": "Have you seen it in New York? Tell us below, and follow for more."
+        "text": "Have you seen it **in person?**",
+        "vo": "Have you seen it in person? Tell us below, and follow for more."
       }
     ]
   },
@@ -146,20 +146,20 @@
           "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg"
         },
         "head": "In May 1889, he checked himself **into an asylum.**",
-        "line": "It was five months after he cut off part of his ear."
+        "line": "It was a few months after he cut off his ear."
       },
       {
         "type": "caps",
         "bg": "pink",
         "head": "His window had **iron bars.**",
-        "line": "Through them he could see a wheat field and the hills behind it."
+        "line": "Through them he could see a wheat field."
       },
       {
         "type": "plate",
         "bg": "white",
         "image": {
           "path": "art/pd/starry-night/starry-night-detail-venus.jpg",
-          "title": "The Starry Night (detail: the morning star)",
+          "title": "The Starry Night (detail)",
           "artist": "Vincent van Gogh",
           "date": "June 1889",
           "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
@@ -172,8 +172,8 @@
       },
       {
         "type": "heart",
-        "head": "He wasn't allowed to paint in his bedroom.",
-        "line": "So he painted the night sky downstairs, in daylight. He added a village that wasn't in the view."
+        "head": "The asylum gave him a second room to work in.",
+        "line": "It had more than thirty empty rooms, he wrote to Theo."
       },
       {
         "type": "plate",
@@ -209,27 +209,12 @@
           "page": "https://www.metmuseum.org/art/collection/search/437980"
         },
         "head": "He died the next summer, **at 37.**",
-        "line": "He never saw what it would become."
-      },
-      {
-        "type": "plate",
-        "bg": "pink",
-        "image": {
-          "path": "art/pd/starry-night/starry-night.jpg",
-          "title": "The Starry Night",
-          "artist": "Vincent van Gogh",
-          "date": "June 1889",
-          "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
-        },
-        "head": "Today it hangs at **MoMA** in New York.",
-        "line": "One of the most famous paintings in the world."
+        "line": "After his death, his work became more and more famous."
       },
       {
         "type": "caps",
         "bg": "pink",
-        "head": "Have you seen it **in New York?**",
+        "head": "Have you seen it **in person?**",
         "line": "Tell us below, and save this for your next museum visit."
       },
       {
@@ -239,7 +224,7 @@
       }
     ]
   },
-  "caption": "Van Gogh painted The Starry Night in an asylum, and he wasn't sure it was any good.\n\nIn May 1889, five months after he cut off part of his ear, Vincent van Gogh checked himself into the asylum of Saint-Paul-de-Mausole at Saint-Rémy, in the south of France. His bedroom window had iron bars; through them he could see a wheat field and the hills. One morning before sunrise he watched the morning star, 'which looked very big', he wrote to his brother Theo. He wasn't allowed to paint in his bedroom, so he painted the night sky downstairs in his studio, in daylight, and added a village that wasn't in the view. He mentioned it to Theo in one line: 'a new study of a starry sky'. That September he named six paintings he thought 'a little good'. The Starry Night wasn't one of them, and later he wrote that he had made the stars too big. He died the next summer, at 37. Since 1941 it has hung at MoMA in New York.\n\nHave you seen it in New York?\n\nLetters quoted from vangoghletters.org (Van Gogh Museum / Huygens ING translations): 776, 777, 782, 805, 822.\nImages (all public domain): Vincent van Gogh, The Starry Night, June 1889, The Museum of Modern Art, New York, with a detail · Self-Portrait, September 1889, Musée d'Orsay · Wheat Field with Cypresses, 1889, and Cypresses, 1889, The Metropolitan Museum of Art. Via Wikimedia Commons and The Met Open Access.\n\n#TheStarryNight #VanGogh #MoMA #ArtHistory #VincentVanGogh",
+  "caption": "Van Gogh painted The Starry Night in an asylum, and he wasn't sure it was any good.\n\nIn May 1889, a few months after he cut off his left ear, Vincent van Gogh checked himself into the asylum of Saint-Paul-de-Mausole at Saint-Rémy, in the south of France. His bedroom window had iron bars; through them he could see a wheat field. One morning before sunrise he watched the morning star, 'which looked very big', he wrote to his brother Theo. The asylum had more than thirty empty rooms, so he had a second room to work in. In June he mentioned the painting to Theo in one line: 'a new study of a starry sky'. That September he named six paintings he thought 'a little good'. The Starry Night wasn't one of them, and later he wrote that he had made the stars too big. He died the next summer, at 37. After his death, his work became more and more famous.\n\nHave you seen it in person?\n\nLetters quoted from vangoghletters.org (Van Gogh Museum / Huygens ING translations): 776, 777, 782, 805, 822.\nImages (all public domain): Vincent van Gogh, The Starry Night, June 1889, The Museum of Modern Art, New York, with a detail · Self-Portrait, September 1889, Musée d'Orsay · Wheat Field with Cypresses, 1889, and Cypresses, 1889, The Metropolitan Museum of Art. Via Wikimedia Commons and The Met Open Access.\n\n#TheStarryNight #VanGogh #ArtHistory #VincentVanGogh",
   "pin": "Have you seen The Starry Night in New York? Tell us what surprised you most when you stood in front of it 👇 (Picture credits, letters and sources are in the caption.)",
   "sources": [
     {
@@ -322,89 +307,119 @@
       "claim": "Ear (23 Dec 1888) and death (29 July 1890, aged 37)",
       "source": "Wikipedia, Vincent van Gogh; Van Gogh Museum",
       "quote": "On 23 December 1888 … he severed his left ear … He died 29 July 1890 (aged 37)."
+    },
+    {
+      "id": "S17",
+      "url": "https://www.vangoghmuseum.nl/en/stories/on-the-verge-of-insanity",
+      "quote": "The situation came to a head on 23 December, 1888. After a heated argument, Vincent, in utter confusion, cut off his left ear. ... we now know for certain that Vincent cut off his entire ear. ... In May 1889, he voluntarily had himself admitted to the Saint-Paul-de-Mausole psychiatric hospital in Saint-Rémy. ... Vincent arrived at the psychiatric hospital on 8 May 1889."
+    },
+    {
+      "id": "S18",
+      "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/the-last-days-of-vincent-van-gogh",
+      "quote": "Vincent van Gogh died on 29 July 1890, just two months after he arrived in Auvers-sur-Oise."
+    },
+    {
+      "id": "S19",
+      "url": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890",
+      "quote": "Vincent van Gogh was born on 30 March 1853 ..."
+    },
+    {
+      "id": "S20",
+      "url": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/hospitalization",
+      "quote": "He was also given an extra room inside the clinic to use as a studio, where he produced a series of works, including copies of prints after paintings by artists like Rembrandt and Millet."
+    },
+    {
+      "id": "S21",
+      "url": "https://vangoghletters.org/vg/letters/let776/letter.html",
+      "quote": "Letter 776 (English translation, read 3 Dec 2026): \"With this — as there are more than 30 empty rooms — I have another room in which to work.\""
+    },
+    {
+      "id": "S22",
+      "url": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/after-vincents-death",
+      "quote": "The appreciation for Vincent's art increased and he became increasingly famous. (1890–1973, What Happened After Vincent Van Gogh's Death?)"
     }
   ],
   "flags": [
-    "Ear + age at death: widely documented; letters reachable, museum pages blocked from the container."
+    "Image credits still name MoMA (The Starry Night) and Musée d'Orsay (Self-Portrait) from the Wikimedia Commons file pages; the museums' own pages could not be opened (moma.org DNS-blocked, musee-orsay.fr 403). Credits only, no story claim; check on moma.org before boosting."
   ],
   "checks": {
     "story": [
       {
-        "claim": "Cut off part of his ear five months before the asylum (Dec 1888 → May 1889)",
-        "source": "S16",
-        "url": "",
-        "status": "confirmed",
-        "note": ""
+        "claim": "Cut off his ear (23 Dec 1888), a few months before the asylum (8 May 1889)",
+        "source": "Van Gogh Museum, 'Vincent's Illness and the Healing Power of Art' (S17)",
+        "url": "https://www.vangoghmuseum.nl/en/stories/on-the-verge-of-insanity",
+        "status": "corrected",
+        "note": "'The situation came to a head on 23 December, 1888. After a heated argument, Vincent, in utter confusion, cut off his left ear.' / 'we now know for certain that Vincent cut off his entire ear.' / 'Vincent arrived at the psychiatric hospital on 8 May 1889.' -> 'part of his ear' was wrong (whole ear) and 23 Dec to 8 May is about 4.5 months, so 'five months after he cut off part of his ear' became 'a few months after he cut off his ear'."
       },
       {
         "claim": "Checked himself into the asylum at Saint-Rémy, May 1889",
-        "source": "S2, letter 772",
-        "url": "https://vangoghletters.org",
+        "source": "Van Gogh Museum, 'Vincent's Illness and the Healing Power of Art' (S17); letter 776 dated from Saint-Rémy",
+        "url": "https://www.vangoghmuseum.nl/en/stories/on-the-verge-of-insanity",
         "status": "confirmed",
-        "note": ""
+        "note": "'In May 1889, he voluntarily had himself admitted to the Saint-Paul-de-Mausole psychiatric hospital in Saint-Rémy.'"
       },
       {
         "claim": "Window had iron bars; he could see a square of wheat",
-        "source": "S7 (letter 776)",
-        "url": "https://vangoghletters.org",
-        "status": "confirmed",
-        "note": ""
+        "source": "Van Gogh Letters (Van Gogh Museum / Huygens ING), letter 776, English translation",
+        "url": "https://vangoghletters.org/vg/letters/let776/letter.html",
+        "status": "corrected",
+        "note": "'Through the iron-barred window I can make out a square of wheat in an enclosure, a perspective in the manner of Van Goyen, above which in the morning I see the sun rise in its glory.' Letter 776 does not mention hills, so 'and the hills behind it' was cut from slide 3 and the caption."
       },
       {
         "claim": "Before sunrise he saw the morning star, which looked very big",
-        "source": "S8 (letter 777)",
-        "url": "https://vangoghletters.org",
+        "source": "Van Gogh Letters, letter 777, English translation",
+        "url": "https://vangoghletters.org/vg/letters/let777/letter.html",
         "status": "confirmed",
-        "note": ""
+        "note": "'This morning I saw the countryside from my window a long time before sunrise with nothing but the morning star, which looked very big.' (Screen label 'The morning star' over the painting detail removed: that the bright star in the painting is the morning star/Venus rests on Wikipedia only; label now 'The Starry Night (detail)'.)"
       },
       {
-        "claim": "Not allowed to paint in his bedroom; painted in the ground-floor studio by day",
-        "source": "S3, S15",
-        "url": "",
-        "status": "unconfirmed",
-        "note": "Wikipedia / search summaries only: check before boosting"
+        "claim": "He had a second room to work in at the asylum (replaces: not allowed to paint in his bedroom; painted downstairs in daylight)",
+        "source": "Van Gogh Letters, letter 776 (S21); Van Gogh Museum, Biography 1889-1890 Hospitalization (S20)",
+        "url": "https://vangoghletters.org/vg/letters/let776/letter.html",
+        "status": "corrected",
+        "note": "Letter 776: 'With this — as there are more than 30 empty rooms — I have another room in which to work.' VGM: 'He was also given an extra room inside the clinic to use as a studio.' 'Not allowed in the bedroom', 'downstairs' and 'in daylight' could not be confirmed outside Wikipedia (MoMA and Britannica pages unreachable: DNS blocked for both WebFetch and curl), so they were cut."
       },
       {
         "claim": "The village was not in the view; added from a sketch",
-        "source": "S5",
+        "source": "S5 (Wikipedia only)",
         "url": "",
-        "status": "unconfirmed",
-        "note": "Wikipedia / search summaries only: check before boosting"
+        "status": "cut",
+        "note": "No non-Wikipedia page could be opened that states the village was not in the view / came from a sketch (MoMA, Britannica unreachable). Cut from reel beat 5, carousel slide 5 and the caption."
       },
       {
         "claim": "Told Theo in one line: 'a new study of a starry sky'",
         "source": "S9 (letter 782)",
-        "url": "https://vangoghletters.org",
+        "url": "https://vangoghletters.org/vg/letters/let782/letter.html",
         "status": "confirmed",
-        "note": ""
+        "note": "Letter 782: 'At last I have a landscape with olive trees, and also a new study of a starry sky.' note 8: 'Starry night (F 612 / JH 1731).'"
       },
       {
         "claim": "September 1889: six paintings 'a little good'; Starry Night (Night study) not among them",
         "source": "S10 (letter 805)",
-        "url": "https://vangoghletters.org",
+        "url": "https://vangoghletters.org/vg/letters/let805/letter.html",
         "status": "confirmed",
-        "note": ""
+        "note": "Letter 805: 'All in all the only things I consider a little good in it are the Wheatfield, the Mountain, the Orchard, the Olive trees with the blue hills and the Portrait and the Entrance to the quarry, and the rest says nothing to me'; note 20 identifies the 'Night study' as Starry night (F 612 / JH 1731)."
       },
       {
         "claim": "Later: stars too big, new setback",
         "source": "S12 (letter 822)",
-        "url": "https://vangoghletters.org",
+        "url": "https://vangoghletters.org/vg/letters/let822/letter.html",
         "status": "confirmed",
-        "note": ""
+        "note": "Letter 822 (to Emile Bernard): 'However, once again I'm allowing myself to do stars too big, &c., new setback, and I've enough of that.' note 15: 'Van Gogh seems to be referring to Starry night (F 612 / JH 1731), which he had made in June of that year. When mentioning the work in earlier letters, however, he was not so negative about it; he even defended it to Theo (see letters 813 and 816).'"
       },
       {
         "claim": "Died the next summer, aged 37",
-        "source": "S16",
-        "url": "",
+        "source": "Van Gogh Museum, 'The Last Days of Vincent van Gogh' (S18) + 'The Life of Vincent van Gogh, 1853-1890' (S19)",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories/the-last-days-of-vincent-van-gogh",
         "status": "confirmed",
-        "note": ""
+        "note": "'Vincent van Gogh died on 29 July 1890' + 'Vincent van Gogh was born on 30 March 1853' = aged 37."
       },
       {
-        "claim": "At MoMA since 1941; one of the most famous paintings",
-        "source": "S13, S14",
-        "url": "",
-        "status": "unconfirmed",
-        "note": "Wikipedia / search summaries only: check before boosting"
+        "claim": "At MoMA since 1941; one of the most famous paintings in the world (replaced by: after his death his work became more and more famous)",
+        "source": "Van Gogh Museum, biography 'What Happened After Vincent Van Gogh's Death?' (S22)",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890",
+        "status": "corrected",
+        "note": "MoMA (moma.org) and Britannica could not be opened from this session, so 'Today it hangs at MoMA in New York', 'one of the most famous paintings in the world', 'Since 1941 it has hung at MoMA' and the 'in New York?' question were cut. Replaced by the Van Gogh Museum's own line: 'The appreciation for Vincent's art increased and he became increasingly famous.' Question now 'Have you seen it in person?'."
       }
     ]
   },
@@ -414,7 +429,8 @@
     "notes": [
       "Rewritten as a plain story in order (owner: v1 was confusing, bare dates on screen).",
       "Every claim comes from the sources already checked by the fact-check agent (letters 772, 776, 777, 782, 805, 822); Theo letter 813 dropped.",
-      "Ear and age at death added from Wikipedia / Van Gogh Museum."
+      "Ear and age at death added from Wikipedia / Van Gogh Museum.",
+      "Dec 3 2026 strict fact-check (no claim ships on Wikipedia alone): confirmed from Van Gogh Museum pages and the Van Gogh Letters edition (776, 777, 782, 805, 822, read in full): asylum May 1889, iron-barred window + square of wheat, morning star, 'new study of a starry sky', the six paintings, 'stars too big', death 29 July 1890 at 37, a second room to work in. Corrected: 'part of his ear' -> 'his ear' (VGM: he cut off his entire ear), 'five months' -> 'a few months' (23 Dec to 8 May), 'wheat field and the hills' -> 'wheat field'. Cut (Wikipedia only; MoMA/Britannica unreachable): not allowed to paint in his bedroom, painted downstairs in daylight, the imagined village, the morning star label on the detail, MoMA since 1941, 'one of the most famous paintings in the world' (slide 9 removed, question now 'in person?', #MoMA dropped)."
     ]
   }
 }

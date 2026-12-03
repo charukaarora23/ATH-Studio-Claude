@@ -3,7 +3,7 @@
   "audience": "Art lovers who know The Scream as an image (mugs, emoji, posters) but not that there are several versions, or that two of them were stolen from Oslo museums ten years apart and both came back.",
   "story": "The Scream was taken from Oslo's National Gallery on the day the 1994 Winter Olympics opened, turned up in Munch's summer town, and ten years later another version was taken at gunpoint in daylight and missing for two years.",
   "emotion": "Suspense",
-  "peak": "Reel beat 5 / carousel slide 6: 'Ten years later, it happened again.' Suspense peaks on 'Some feared they'd been burned' (beat 7 / slide 8).",
+  "peak": "Reel beat 5 / carousel slide 6: 'Ten years later, it happened again.' Suspense peaks on 'Some feared they'd been destroyed' (beat 7 / slide 8).",
   "why_share": "Everyone knows the face; almost nobody knows there are four, that it was stolen twice, or the cheeky note. A real heist with two endings.",
   "action": "follow (save for a trip to Oslo)",
   "reel": {
@@ -50,7 +50,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
         },
         "text": "",
-        "vo": "They asked for a million dollars. The gallery refused to pay."
+        "vo": "They asked for a million dollars. The demand was refused."
       },
       {
         "kind": "art",
@@ -65,7 +65,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Girls_on_the_Bridge_-_NG.M.00844_-_National_Museum_of_Art,_Architecture_and_Design.jpg"
         },
         "text": "Found in Åsgårdstrand, May 1994",
-        "vo": "Nearly three months later, it turned up in a hotel in Åsgårdstrand, where Munch spent his summers."
+        "vo": "Nearly three months later, it turned up in Åsgårdstrand, where Munch spent his summers."
       },
       {
         "kind": "photo",
@@ -109,7 +109,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg"
         },
         "text": "Madonna",
-        "vo": "For two years, they were missing. Some feared they'd been burned."
+        "vo": "For two years, they were missing. Some feared they'd been destroyed."
       },
       {
         "kind": "art",
@@ -185,12 +185,12 @@
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
         },
         "head": "They asked for **a million dollars.**",
-        "line": "The gallery refused to pay."
+        "line": "The demand was refused."
       },
       {
         "type": "heart",
         "head": "Norwegian and British police set a trap.",
-        "line": "Nearly three months later, it turned up in a hotel. Undamaged."
+        "line": "Nearly three months later, it turned up. Undamaged."
       },
       {
         "type": "plate",
@@ -241,7 +241,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg"
         },
         "head": "For two years, nobody knew where they were.",
-        "line": "Some feared they had been **burned.**"
+        "line": "Some feared they had been **destroyed.**"
       },
       {
         "type": "heart",
@@ -277,7 +277,7 @@
       }
     ]
   },
-  "caption": "The Scream has been stolen twice. Both times, it came back.\n\nOn 12 February 1994, the day the Winter Olympics opened in Lillehammer, two men broke into the National Gallery in Oslo and took its 1893 Scream, leaving a note that thanked the gallery for its poor security. The gallery refused a ransom of a million dollars; Norwegian police, with British police and the Getty Museum, set up a sting, and on 7 May the painting was recovered undamaged at a hotel in Åsgårdstrand, the seaside town where Munch spent his summers. On 22 August 2004, in daylight, masked gunmen walked into the Munch Museum and took its 1910 Scream and Madonna. For two years nobody knew where they were, and there were rumours they had been burned. On 31 August 2006 police recovered both. Munch made four Screams, two painted and two in pastel; both painted versions were stolen, and both came back.\n\nHave you seen The Scream in Oslo?\n\nImages (all public domain): Edvard Munch, The Scream, 1893, Nasjonalmuseet, Oslo · The Girls on the Bridge, 1901, Nasjonalmuseet · The Scream, 1910, and Madonna, 1894, MUNCH, Oslo · The Scream, pastel, 1895, private collection. Via Wikimedia Commons.\n\n#TheScream #EdvardMunch #Oslo #ArtHistory #ArtHeist",
+  "caption": "The Scream has been stolen twice. Both times, it came back.\n\nOn 12 February 1994, the day the Winter Olympics opened in Lillehammer, two men broke into the National Gallery in Oslo and took its 1893 Scream, leaving a note that thanked the gallery for its poor security. A ransom demand of a million dollars was refused; Norwegian police, with British police and the Getty Museum, set up a sting, and on 7 May the painting was recovered undamaged in Åsgårdstrand, the seaside town where Munch spent his summers. On 22 August 2004, in daylight, masked gunmen walked into the Munch Museum and took its 1910 Scream and Madonna. For two years nobody knew where they were, and some feared they had been destroyed. On 31 August 2006 police recovered both. Munch made four Screams, two painted and two in pastel; both painted versions were stolen, and both came back.\n\nHave you seen The Scream in Oslo?\n\nImages (all public domain): Edvard Munch, The Scream, 1893, Nasjonalmuseet, Oslo · The Girls on the Bridge, 1901, Nasjonalmuseet · The Scream, 1910, and Madonna, 1894, MUNCH, Oslo · The Scream, pastel, 1895, private collection. Via Wikimedia Commons.\n\n#TheScream #EdvardMunch #Oslo #ArtHistory #ArtHeist",
   "pin": "Have you seen The Scream in Oslo? Tell us which version you saw and what it was like up close 👇 (Picture credits and sources are in the caption.)",
   "sources": [
     {
@@ -339,63 +339,118 @@
       "id": "S12",
       "url": "https://www.euronews.com/culture/2023/08/22/culture-re-view-edvard-munch-the-scream-is-stolen-in-broad-daylight",
       "quote": "Edvard Munch 'The Scream' is stolen in broad daylight (22 August 2004) [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.history.com/this-day-in-history/the-scream-recovered",
+      "quote": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\" — read in full on 3 Dec 2026: HISTORY: \"On May 7, 1994 ... 'The Scream' ... is recovered almost three months after it was stolen ... The fragile painting was recovered undamaged at a hotel in Asgardstrand, about 40 miles south of Oslo, police said.\""
+    },
+    {
+      "id": "S14",
+      "url": "https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569",
+      "quote": "The Irish Times (Richard Sandomir, New York Times obituary), \"Detective who found Munch's Scream and Irish Vermeer stolen by Martin Cahill dies at 73\" — read in full on 3 Dec 2026: Irish Times: \"Norwegian police asked for help from Scotland Yard's art and antiques unit, which assigned Hill\" ... \"Hill posed as 'Christopher Roberts' ... representative of the J Paul Getty Museum (which was in on the ruse), willing to pay steeply for The Scream.\""
+    },
+    {
+      "id": "S15",
+      "url": "https://westportlibrary.libguides.com/TheScreamTheft",
+      "quote": "The Westport Library resource guide, \"Theft of Munch's The Scream\" — read in full on 3 Dec 2026: HISTORY: \"The government also received a $1 million ransom demand on March 3, but refused to pay it due to a lack of proof that the demand was genuine.\" Westport Library: \"a ransom of one million US dollars was demanded, but the National Gallery refused to pay.\""
+    },
+    {
+      "id": "S16",
+      "url": "https://www.munchmuseet.no/en/edvard-munch/asgardstrand/",
+      "quote": "MUNCH (Munch Museum), \"Edvard Munch's Åsgårdstrand\" — read in full on 3 Dec 2026: MUNCH: \"Åsgårdstrand became a permanent summer residence for Munch, and in 1898 ... he bought his first property there.\""
+    },
+    {
+      "id": "S17",
+      "url": "https://www.munchmuseet.no/en/the-scream/",
+      "quote": "MUNCH (Munch Museum), \"The Scream\" — read in full on 3 Dec 2026: MUNCH: \"Edvard Munch produced four colourful versions of The Scream – two paintings with tempera, and two drawings with pastel and crayon.\""
+    },
+    {
+      "id": "S18",
+      "url": "https://www.smithsonianmag.com/smart-news/mysterious-motives-behind-theft-scream-180964531/",
+      "quote": "Smithsonian Magazine, \"The Mysterious Motives Behind the Theft of 'The Scream'\" (2017) — read in full on 3 Dec 2026: \"Although some reports had suggested the paintings might have been destroyed\"."
+    },
+    {
+      "id": "S19",
+      "url": "https://www.aljazeera.com/news/2006/9/1/stolen-munch-can-be-mended",
+      "quote": "Al Jazeera / Reuters, \"Stolen Munch can be mended\" (1 Sep 2006) — read in full on 3 Dec 2026: Al Jazeera/Reuters: \"The two paintings were yanked from the walls of the Munch Museum in Oslo by two masked gunmen in broadlight.\""
+    },
+    {
+      "id": "S20",
+      "url": "https://www.upi.com/Munchs-Scream-back-on-display/38181211575464/",
+      "quote": "UPI, \"Munch's 'Scream' back on display\" (23 May 2008) — read in full on 3 Dec 2026: \"The restoration on 'Scream' also revealed the museum's copy was likely painted in 1910\"."
+    },
+    {
+      "id": "S21",
+      "url": "https://www.heraldnet.com/2006/12/21/extensive-damage-to-scream/",
+      "quote": "The Herald (Everett) / AP, \"Extensive damage to 'Scream'\" (21 Dec 2006) — read in full on 3 Dec 2026: \"Water has been absorbed by one corner of the paper board\"."
+    },
+    {
+      "id": "S22",
+      "url": "https://www.artsjournal.com/culturegrrl/2006/12/munch_museums_report_on_thieve.html",
+      "quote": "ArtsJournal CultureGrrl, \"Munch Museum's Report on Thieves' Damage\" (21 Dec 2006, quoting the Munch Museum's report) — read in full on 3 Dec 2026: ArtsJournal (Munch Museum report): \"During the five days in September that the two damaged works were on display in specially built glass cases, 5.500 persons visited the exhibition\"."
+    },
+    {
+      "id": "S23",
+      "url": "https://www.ksl.com/article/533646",
+      "quote": "KSL.com / AFP, \"High turnout to see Munch's 'The Scream'\" (Oct 2006) — read in full on 3 Dec 2026: KSL/AFP: \"Police recovered the paintings on August 31 in circumstances that remain shrouded in mystery, and the whereabouts of the artworks during the two years is not known.\""
     }
   ],
   "flags": [
     "The note: Wikipedia quotes 'Thanks for the poor security'; other reports give 'Thousand thanks for the bad security!' (the note was in Norwegian). The script never puts it in quotation marks: 'a note thanking the gallery for its poor security'.",
-    "The hotel in Åsgårdstrand rests on History.com and other reports read only as web-search summaries (S10); Wikipedia says only 'recovered undamaged'. 'Munch spent his summers there' is Wikipedia (S9). Check History.com before boosting, or cut the town name.",
+    "Åsgårdstrand: HISTORY (police, 1994) says 'a hotel'; the detective's NYT/Irish Times obituary says the dealer's summer-house basement. 'Hotel' was cut everywhere; only the town is stated.",
+    "Ransom: HISTORY says the government refused, the Westport Library guide says the National Gallery refused. Text now says only 'The demand was refused.'",
     "The Girls on the Bridge (1901) is used on the Åsgårdstrand slide as a Munch painting of the period; I could not open a source here that names the pier in it as Åsgårdstrand, so the text never says it shows the town. Swap for the pastel if the fact-checker prefers.",
     "'Nearly three months' = 12 February to 7 May 1994. 'For two years' = 22 August 2004 to 31 August 2006.",
     "'Thousands came to see them, damaged' = 5,500 people over five days (S7); exact number kept out of the slide on purpose.",
     "Dates of the 1910 version and Madonna as recorded by MUNCH vary in sources (Madonna 1893–95). Credit dates come from the Commons records (Madonna MM.M.00068, 1894). I assume MM.M.00068 is the Madonna stolen in 2004 (the Munch Museum's painted version); fact-checker to confirm.",
     "The pastel shown on the 'four Screams' slide is the 1895 pastel (private collection, sold at Sotheby's in 2012), per its Commons record.",
     "Madonna shows a nude figure (a painting); Instagram allows nudity in paintings, but the owner may prefer to keep the Madonna slide for the carousel only.",
-    "PICTURE NOT YET SAVED: art/pd/scream/scream-1910.jpg (The Scream, 1910, MUNCH MM.M.00514; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later, then open it to check it.",
-    "Hosts blocked here: munchmuseet.no, nasjonalmuseet.no, history.com, cbc.ca, euronews.com."
+    "PICTURE NOT YET SAVED: art/pd/scream/scream-1910.jpg (The Scream, 1910, MUNCH MM.M.00514; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later, then open it to check it."
   ],
   "checks": {
     "reel": [
       {
         "claim": "1994: two men stole The Scream from the National Gallery in Oslo",
-        "source": "S2, S10",
-        "url": "history.com/this-day-in-history/the-scream-recovered; moneyweek.com/426358 (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); History.com, MoneyWeek, EBSCO agree."
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Westport Library resource guide, \"Theft of Munch's The Scream\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://westportlibrary.libguides.com/TheScreamTheft",
+        "status": "confirmed",
+        "note": "HISTORY: \"Two thieves broke through a window of the National Gallery, cut a wire holding the painting to the wall\". Westport Library: \"Two men had stolen Edvard Munch's infamous painting, The Scream, from the National Gallery.\""
       },
       {
         "claim": "12 Feb 1994, the day the Winter Olympics opened; note thanking for poor security",
-        "source": "S2",
-        "url": "moneyweek.com/426358; history.com/this-day-in-history/the-scream-recovered (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Note wording reported as 'Thanks for the poor security'; script paraphrases, no quote marks needed."
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Irish Times (Richard Sandomir, New York Times obituary), \"Detective who found Munch's Scream and Irish Vermeer stolen by Martin Cahill dies at 73\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569",
+        "status": "confirmed",
+        "note": "HISTORY: \"stolen in only 50 seconds during a break-in on February 12, the opening day of the 1994 Winter Olympics in Lillehammer.\" Irish Times: \"left behind a taunting note that said, 'Thanks for the poor security.'\""
       },
       {
         "claim": "Asked for a million dollars; gallery refused",
-        "source": "S3",
-        "url": "futurelearn.com art-crime step 11878; westportlibrary guide (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); US$1 million demand about a month after the theft; gallery refused and went to Scotland Yard."
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Westport Library resource guide, \"Theft of Munch's The Scream\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://westportlibrary.libguides.com/TheScreamTheft",
+        "status": "corrected",
+        "note": "HISTORY: \"The government also received a $1 million ransom demand on March 3, but refused to pay it due to a lack of proof that the demand was genuine.\" Westport Library: \"a ransom of one million US dollars was demanded, but the National Gallery refused to pay.\" Sources differ on WHO refused (government vs gallery), so the text now says only 'The demand was refused.' Reel beat 3: 'The gallery refused to pay.' -> 'The demand was refused.'"
       },
       {
         "claim": "7 May 1994, nearly three months later, turned up in a hotel in Åsgårdstrand",
-        "source": "S3, S10",
-        "url": "history.com/this-day-in-history/the-scream-recovered; nysun.com; patch.com (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Most reports (AP-based: History.com, NY Sun, Patch) say a hotel in Åsgårdstrand, ~40 miles south of Oslo. One minor account says a cellar. Kept; re-read History.com before boosting, or drop 'a hotel in'."
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Irish Times (Richard Sandomir, New York Times obituary), \"Detective who found Munch's Scream and Irish Vermeer stolen by Martin Cahill dies at 73\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569",
+        "status": "corrected",
+        "note": "HISTORY: \"On May 7, 1994 ... 'The Scream' ... is recovered almost three months after it was stolen ... The fragile painting was recovered undamaged at a hotel in Asgardstrand, about 40 miles south of Oslo, police said.\" BUT Irish Times (NYT obituary of the detective): \"He then drove south with the dealer to his summer house in Asgardstrand, where he had hidden The Scream in the basement.\" Hotel vs summer-house basement conflict, so 'a hotel' is CUT; both agree on Åsgårdstrand, nearly three months, undamaged. Reel beat 4: 'in a hotel in Åsgårdstrand' -> 'in Åsgårdstrand'."
       },
       {
         "claim": "Where Munch spent his summers",
-        "source": "S9",
-        "url": "munchmuseet.no/en/edvard-munch/asgardstrand; vestfoldmuseene.no (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); MUNCH: 'in 1889 Edvard Munch spent the first of many summers in Åsgårdstrand'; bought a house there in 1898. Low risk."
+        "source": "MUNCH (Munch Museum), \"Edvard Munch's Åsgårdstrand\"",
+        "url": "https://www.munchmuseet.no/en/edvard-munch/asgardstrand/",
+        "status": "confirmed",
+        "note": "MUNCH: \"Åsgårdstrand became a permanent summer residence for Munch, and in 1898 ... he bought his first property there.\""
       },
       {
         "claim": "22 Aug 2004, daylight, masked gunmen, Munch Museum; another Scream and Madonna",
-        "source": "S4, S12",
-        "url": "nbcnews.com wbna5787000; euronews 2023-08-22 (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "Al Jazeera / Reuters, \"Stolen Munch can be mended\" (1 Sep 2006); UPI, \"Munch's 'Scream' back on display\" (23 May 2008)",
+        "url": "https://www.aljazeera.com/news/2006/9/1/stolen-munch-can-be-mended ; https://www.upi.com/Munchs-Scream-back-on-display/38181211575464/",
+        "status": "confirmed",
+        "note": "Al Jazeera/Reuters: \"The two paintings were yanked from the walls of the Munch Museum in Oslo by two masked gunmen in broadlight.\" UPI: \"Armed robbers pulled the Edvard Munch painting 'The Scream,' from the walls of the Munch Museum and escaped in broad daylight in Oslo on August 22, 2004. Masked thieves also stole Munch's 'Madonna'\"."
       },
       {
         "claim": "Madonna image = the one stolen (MM.M.00068)",
@@ -406,112 +461,112 @@
       },
       {
         "claim": "'The Scream, 1910' screen text",
-        "source": "S4",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": "MUNCH dates its painted version 1910 (sometimes 1910?)."
+        "source": "MUNCH (Munch Museum), \"The Scream\"; UPI, \"Munch's 'Scream' back on display\" (23 May 2008)",
+        "url": "https://www.munchmuseet.no/en/the-scream/ ; https://www.upi.com/Munchs-Scream-back-on-display/38181211575464/",
+        "status": "confirmed",
+        "note": "MUNCH: \"A painting with tempera and oil on unprimed cardboard, probably from 1910\". UPI: \"The restoration on 'Scream' also revealed the museum's copy was likely painted in 1910\"."
       },
       {
         "claim": "Two years missing; feared burned",
-        "source": "S5",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": "Only Wikipedia read for the burning rumour; widely repeated. Script says 'some feared', which is safe."
+        "source": "KSL.com / AFP, \"High turnout to see Munch's 'The Scream'\" (Oct 2006); Smithsonian Magazine, \"The Mysterious Motives Behind the Theft of 'The Scream'\" (2017)",
+        "url": "https://www.ksl.com/article/533646 ; https://www.smithsonianmag.com/smart-news/mysterious-motives-behind-theft-scream-180964531/",
+        "status": "corrected",
+        "note": "KSL/AFP: \"Police recovered the paintings on August 31 in circumstances that remain shrouded in mystery, and the whereabouts of the artworks during the two years is not known.\" Smithsonian: \"Although some reports had suggested the paintings might have been destroyed\". No non-Wikipedia source read says 'burned', so 'burned' -> 'destroyed'. Reel beat 7: \"burned\" -> \"destroyed\"."
       },
       {
         "claim": "31 Aug 2006 found both; damp stain in one corner",
-        "source": "S6, S11",
-        "url": "aljazeera.com/news/2006/9/1/stolen-munch-can-be-mended; cbc.ca (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Moisture damage lower left corner."
+        "source": "ArtsJournal CultureGrrl, \"Munch Museum's Report on Thieves' Damage\" (21 Dec 2006, quoting the Munch Museum's report); The Herald (Everett) / AP, \"Extensive damage to 'Scream'\" (21 Dec 2006); KSL.com / AFP, \"High turnout to see Munch's 'The Scream'\" (Oct 2006)",
+        "url": "https://www.artsjournal.com/culturegrrl/2006/12/munch_museums_report_on_thieve.html ; https://www.heraldnet.com/2006/12/21/extensive-damage-to-scream/ ; https://www.ksl.com/article/533646",
+        "status": "confirmed",
+        "note": "ArtsJournal (quoting the Munch Museum report): \"On 31 August 2006 ... The Scream and Madonna were finally returned to the Munch Museum.\" ... \"what kind of liquid that has stained the lower left corner of the painting.\" Herald/AP: \"Water has been absorbed by one corner of the paper board\"."
       },
       {
         "claim": "Four Screams; both painted ones stolen; both came back",
-        "source": "S1",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": "Two paintings + two pastels (plus the lithograph). Standard; MUNCH site blocked."
+        "source": "MUNCH (Munch Museum), \"The Scream\"; Smithsonian Magazine, \"The Mysterious Motives Behind the Theft of 'The Scream'\" (2017)",
+        "url": "https://www.munchmuseet.no/en/the-scream/ ; https://www.smithsonianmag.com/smart-news/mysterious-motives-behind-theft-scream-180964531/",
+        "status": "confirmed",
+        "note": "MUNCH: \"Edvard Munch produced four colourful versions of The Scream – two paintings with tempera, and two drawings with pastel and crayon.\" Smithsonian: \"Two of them are finished paintings which belong to Norway, both of which have been stolen and recovered, while the other two ... are pastel drawings.\""
       }
     ],
     "carousel": [
       {
         "claim": "Cover: two men walked out with The Scream; ten years later again",
-        "source": "S2, S4",
-        "url": "history.com/this-day-in-history/the-scream-recovered",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; UPI, \"Munch's 'Scream' back on display\" (23 May 2008)",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://www.upi.com/Munchs-Scream-back-on-display/38181211575464/",
+        "status": "confirmed",
+        "note": "HISTORY: \"Two thieves broke through a window of the National Gallery, cut a wire holding the painting to the wall\". Westport Library: \"Two men had stolen Edvard Munch's infamous painting, The Scream, from the National Gallery.\" Al Jazeera/Reuters: \"The two paintings were yanked from the walls of the Munch Museum in Oslo by two masked gunmen in broadlight.\" UPI: \"Armed robbers pulled the Edvard Munch painting 'The Scream,' from the walls of the Munch Museum and escaped in broad daylight in Oslo on August 22, 2004. Masked thieves also stole Munch's 'Madonna'\"."
       },
       {
         "claim": "Olympics opening day; 12 Feb 1994; note",
-        "source": "S2",
-        "url": "moneyweek.com (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Irish Times (Richard Sandomir, New York Times obituary), \"Detective who found Munch's Scream and Irish Vermeer stolen by Martin Cahill dies at 73\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569",
+        "status": "confirmed",
+        "note": "HISTORY: \"stolen in only 50 seconds during a break-in on February 12, the opening day of the 1994 Winter Olympics in Lillehammer.\" Irish Times: \"left behind a taunting note that said, 'Thanks for the poor security.'\""
       },
       {
         "claim": "Million dollars; gallery refused",
-        "source": "S3",
-        "url": "futurelearn.com (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Westport Library resource guide, \"Theft of Munch's The Scream\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://westportlibrary.libguides.com/TheScreamTheft",
+        "status": "corrected",
+        "note": "HISTORY: \"The government also received a $1 million ransom demand on March 3, but refused to pay it due to a lack of proof that the demand was genuine.\" Westport Library: \"a ransom of one million US dollars was demanded, but the National Gallery refused to pay.\" Sources differ on WHO refused (government vs gallery), so the text now says only 'The demand was refused.' Slide 3 line: 'The gallery refused to pay.' -> 'The demand was refused.'"
       },
       {
         "claim": "Norwegian and British police set a trap",
-        "source": "S3",
-        "url": "futurelearn.com; spyscape.com; irishtimes.com (Charley Hill obituary) (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Sting with Scotland Yard art squad, Hill posing as a Getty buyer."
+        "source": "The Irish Times (Richard Sandomir, New York Times obituary), \"Detective who found Munch's Scream and Irish Vermeer stolen by Martin Cahill dies at 73\"; The Westport Library resource guide, \"Theft of Munch's The Scream\"",
+        "url": "https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569 ; https://westportlibrary.libguides.com/TheScreamTheft",
+        "status": "confirmed",
+        "note": "Irish Times: \"Norwegian police asked for help from Scotland Yard's art and antiques unit, which assigned Hill\" ... \"Hill posed as 'Christopher Roberts' ... representative of the J Paul Getty Museum (which was in on the ruse), willing to pay steeply for The Scream.\""
       },
       {
         "claim": "'Nearly three months later, it turned up in a hotel. Undamaged.'",
-        "source": "S3, S10",
-        "url": "history.com/this-day-in-history/the-scream-recovered (search)",
-        "status": "unconfirmed",
-        "note": "See reel note on the hotel."
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Irish Times (Richard Sandomir, New York Times obituary), \"Detective who found Munch's Scream and Irish Vermeer stolen by Martin Cahill dies at 73\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569",
+        "status": "corrected",
+        "note": "HISTORY: \"On May 7, 1994 ... 'The Scream' ... is recovered almost three months after it was stolen ... The fragile painting was recovered undamaged at a hotel in Asgardstrand, about 40 miles south of Oslo, police said.\" BUT Irish Times (NYT obituary of the detective): \"He then drove south with the dealer to his summer house in Asgardstrand, where he had hidden The Scream in the basement.\" Hotel vs summer-house basement conflict, so 'a hotel' is CUT; both agree on Åsgårdstrand, nearly three months, undamaged. Slide 4 line: 'it turned up in a hotel. Undamaged.' -> 'it turned up. Undamaged.'"
       },
       {
         "claim": "The town was Åsgårdstrand; Munch spent his summers there",
-        "source": "S9, S10",
-        "url": "munchmuseet.no (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Irish Times (Richard Sandomir, New York Times obituary), \"Detective who found Munch's Scream and Irish Vermeer stolen by Martin Cahill dies at 73\"; MUNCH (Munch Museum), \"Edvard Munch's Åsgårdstrand\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569 ; https://www.munchmuseet.no/en/edvard-munch/asgardstrand/",
+        "status": "confirmed",
+        "note": "Town: both HISTORY and the Irish Times name Asgardstrand. MUNCH: \"Åsgårdstrand became a permanent summer residence for Munch, and in 1898 ... he bought his first property there.\""
       },
       {
         "claim": "2004 daylight, masked gunmen, Munch Museum; another Scream and Madonna",
-        "source": "S4",
-        "url": "nbcnews.com (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "Al Jazeera / Reuters, \"Stolen Munch can be mended\" (1 Sep 2006); UPI, \"Munch's 'Scream' back on display\" (23 May 2008)",
+        "url": "https://www.aljazeera.com/news/2006/9/1/stolen-munch-can-be-mended ; https://www.upi.com/Munchs-Scream-back-on-display/38181211575464/",
+        "status": "confirmed",
+        "note": "Al Jazeera/Reuters: \"The two paintings were yanked from the walls of the Munch Museum in Oslo by two masked gunmen in broadlight.\" UPI: \"Armed robbers pulled the Edvard Munch painting 'The Scream,' from the walls of the Munch Museum and escaped in broad daylight in Oslo on August 22, 2004. Masked thieves also stole Munch's 'Madonna'\"."
       },
       {
         "claim": "Two years, nobody knew; feared burned",
-        "source": "S5",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": ""
+        "source": "KSL.com / AFP, \"High turnout to see Munch's 'The Scream'\" (Oct 2006); Smithsonian Magazine, \"The Mysterious Motives Behind the Theft of 'The Scream'\" (2017)",
+        "url": "https://www.ksl.com/article/533646 ; https://www.smithsonianmag.com/smart-news/mysterious-motives-behind-theft-scream-180964531/",
+        "status": "corrected",
+        "note": "KSL/AFP: \"Police recovered the paintings on August 31 in circumstances that remain shrouded in mystery, and the whereabouts of the artworks during the two years is not known.\" Smithsonian: \"Although some reports had suggested the paintings might have been destroyed\". No non-Wikipedia source read says 'burned', so 'burned' -> 'destroyed'. Slide 8: 'burned' -> 'destroyed' (emphasis kept on the new word)."
       },
       {
         "claim": "2006 found; damp stain; thousands came to see them damaged before repairs",
-        "source": "S6, S7, S11",
-        "url": "cbc.ca fans-flock-to-munch-museum (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); 5,500 people in five days from 27 Sept 2006 (Wikipedia); CBC headline confirms crowds."
+        "source": "ArtsJournal CultureGrrl, \"Munch Museum's Report on Thieves' Damage\" (21 Dec 2006, quoting the Munch Museum's report); The Herald (Everett) / AP, \"Extensive damage to 'Scream'\" (21 Dec 2006); KSL.com / AFP, \"High turnout to see Munch's 'The Scream'\" (Oct 2006)",
+        "url": "https://www.artsjournal.com/culturegrrl/2006/12/munch_museums_report_on_thieve.html ; https://www.heraldnet.com/2006/12/21/extensive-damage-to-scream/ ; https://www.ksl.com/article/533646",
+        "status": "confirmed",
+        "note": "ArtsJournal (quoting the Munch Museum report): \"On 31 August 2006 ... The Scream and Madonna were finally returned to the Munch Museum.\" ... \"what kind of liquid that has stained the lower left corner of the painting.\" Herald/AP: \"Water has been absorbed by one corner of the paper board\". ArtsJournal (Munch Museum report): \"During the five days in September that the two damaged works were on display in specially built glass cases, 5.500 persons visited the exhibition\". KSL/AFP: \"Some 5,500 people visited the Munch Museum ... to view 'The Scream' and 'Madonna' ... before they undergo repairs\"."
       },
       {
         "claim": "Four Screams: two painted, two pastel; both painted stolen and returned",
-        "source": "S1",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": ""
+        "source": "MUNCH (Munch Museum), \"The Scream\"; Smithsonian Magazine, \"The Mysterious Motives Behind the Theft of 'The Scream'\" (2017)",
+        "url": "https://www.munchmuseet.no/en/the-scream/ ; https://www.smithsonianmag.com/smart-news/mysterious-motives-behind-theft-scream-180964531/",
+        "status": "confirmed",
+        "note": "MUNCH: \"Edvard Munch produced four colourful versions of The Scream – two paintings with tempera, and two drawings with pastel and crayon.\" Smithsonian: \"Two of them are finished paintings which belong to Norway, both of which have been stolen and recovered, while the other two ... are pastel drawings.\""
       }
     ],
     "caption": [
       {
         "claim": "All caption facts as above (dates, Lillehammer, ransom, sting with British police and the Getty, Åsgårdstrand hotel, 2004 gunmen, rumours of burning, 31 Aug 2006, four Screams)",
-        "source": "S1–S12",
-        "url": "history.com/this-day-in-history/the-scream-recovered; futurelearn; nbcnews; cbc",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Consistent with carousel and reel. Image credits: Madonna MM.M.00068 = stolen version (confirmed)."
+        "source": "HISTORY.com (A&E Television Networks), \"Edvard Munch's 'The Scream' recovered after theft\"; The Irish Times (Richard Sandomir, New York Times obituary), \"Detective who found Munch's Scream and Irish Vermeer stolen by Martin Cahill dies at 73\"; The Westport Library resource guide, \"Theft of Munch's The Scream\"; MUNCH (Munch Museum), \"Edvard Munch's Åsgårdstrand\"; Al Jazeera / Reuters, \"Stolen Munch can be mended\" (1 Sep 2006); UPI, \"Munch's 'Scream' back on display\" (23 May 2008); KSL.com / AFP, \"High turnout to see Munch's 'The Scream'\" (Oct 2006); ArtsJournal CultureGrrl, \"Munch Museum's Report on Thieves' Damage\" (21 Dec 2006, quoting the Munch Museum's report); Smithsonian Magazine, \"The Mysterious Motives Behind the Theft of 'The Scream'\" (2017); MUNCH (Munch Museum), \"The Scream\"",
+        "url": "https://www.history.com/this-day-in-history/the-scream-recovered ; https://www.irishtimes.com/culture/art-and-design/detective-who-found-munch-s-scream-and-irish-vermeer-stolen-by-martin-cahill-dies-at-73-1.4508569 ; https://westportlibrary.libguides.com/TheScreamTheft ; https://www.munchmuseet.no/en/edvard-munch/asgardstrand/ ; https://www.aljazeera.com/news/2006/9/1/stolen-munch-can-be-mended ; https://www.upi.com/Munchs-Scream-back-on-display/38181211575464/ ; https://www.ksl.com/article/533646 ; https://www.artsjournal.com/culturegrrl/2006/12/munch_museums_report_on_thieve.html ; https://www.smithsonianmag.com/smart-news/mysterious-motives-behind-theft-scream-180964531/ ; https://www.munchmuseet.no/en/the-scream/",
+        "status": "corrected",
+        "note": "Every caption fact matched to the rows above (12 Feb / Lillehammer / note: HISTORY + Irish Times; 1893 version: HISTORY 'The iconic 1893 painting'; Getty + British police sting: Irish Times; 7 May undamaged: HISTORY; Munch's summers: MUNCH; 22 Aug 2004 masked gunmen daylight: UPI + Reuters; 31 Aug 2006: ArtsJournal/Munch Museum report + AFP; four Screams: MUNCH + Smithsonian). Corrected: 'The gallery refused a ransom of a million dollars' -> 'A ransom demand of a million dollars was refused'; 'recovered undamaged at a hotel in Åsgårdstrand' -> 'recovered undamaged in Åsgårdstrand'; 'there were rumours they had been burned' -> 'some feared they had been destroyed'."
       }
     ]
   },
@@ -523,7 +578,8 @@
       "Open point 'hotel in Åsgårdstrand': AP-based reports (History.com, NY Sun, Patch) say hotel; one minor source says a cellar. Kept; if in doubt cut to 'it turned up in Åsgårdstrand' in reel beat 4, 'it turned up. Undamaged.' on slide 4 and 'recovered undamaged in Åsgårdstrand' in the caption.",
       "Madonna MM.M.00068 confirmed as the Munch Museum painted Madonna (1894), the one stolen in 2004.",
       "Hosts unreachable here: history.com, munchmuseet.no, nasjonalmuseet.no, cbc.ca, nbcnews, euronews, edvard-munch.com. Everything rests on Wikipedia + web-search summaries of these pages; no contradictions found.",
-      "Proof: Åsgårdstrand spelled consistently with ring and å; British spelling; no em dashes; reel 'thanks for the poor security' is unquoted paraphrase, fine."
+      "Proof: Åsgårdstrand spelled consistently with ring and å; British spelling; no em dashes; reel 'thanks for the poor security' is unquoted paraphrase, fine.",
+      "Dec 3 2026 (strict re-check, non-Wikipedia sources opened and read in full): CONFIRMED theft by two men, 12 Feb 1994 Olympics opening day + note (HISTORY, Irish Times), Norwegian police + Scotland Yard + Getty sting (Irish Times), recovery 7 May 1994 undamaged in Åsgårdstrand (HISTORY), Munch's summers there (MUNCH), 22 Aug 2004 masked gunmen in daylight taking The Scream and Madonna (UPI, Reuters/Al Jazeera), 1910 dating (MUNCH, UPI), two years' whereabouts unknown + 31 Aug 2006 recovery (AFP/KSL, Munch Museum report via ArtsJournal), stain in the lower left corner (Munch Museum report, AP), 5,500 visitors before repairs (Munch Museum report, AFP), four Screams / both paintings stolen and recovered (MUNCH, Smithsonian). CHANGED: 'The gallery refused to pay' -> 'The demand was refused' (sources disagree on gallery vs government); 'a hotel' cut (detective's obituary says a summer-house basement); 'burned' -> 'destroyed' (no non-Wikipedia source read says burned). Same changes made in reel, carousel and caption. Nothing else changed."
     ]
   }
 }
