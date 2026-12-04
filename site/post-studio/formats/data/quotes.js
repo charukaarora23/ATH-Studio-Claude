@@ -2,6 +2,352 @@
 window.QUOTES = [
  {
   "style": "topic",
+  "topic": "Courage",
+  "person": "",
+  "mood": "gallery",
+  "cover": {
+   "head": "Shakespeare knew what **fear really costs.**",
+   "sub": "So did Jane Austen, Beethoven and Charlotte Brontë. Here they are, in their own words.",
+   "image": {
+    "path": "art/pd/quotes/shakespeare-chandos.jpg",
+    "title": "William Shakespeare (the Chandos portrait)",
+    "artist": "Attributed to John Taylor",
+    "date": "c. 1600–1610",
+    "source": "National Portrait Gallery, London (NPG 1), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art",
+    "w": 1280,
+    "h": 1631,
+    "lum": 39
+   }
+  },
+  "slides": [
+   {
+    "name": "Jane Austen",
+    "lesson": "Let pushback make you bolder",
+    "quote": "My courage always rises with every attempt to intimidate me.",
+    "quote_source": "Jane Austen, Pride and Prejudice (1813), chapter XXXI (spoken by Elizabeth Bennet)",
+    "quote_url": "https://www.gutenberg.org/ebooks/1342",
+    "image": {
+     "path": "art/pd/quotes/austen-cassandra-c1810.jpg",
+     "title": "Jane Austen",
+     "artist": "Cassandra Austen",
+     "date": "c. 1810",
+     "source": "National Portrait Gallery, London (NPG 3630), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1280,
+     "h": 1651,
+     "lum": 214
+    }
+   },
+   {
+    "name": "Ludwig van Beethoven",
+    "lesson": "Wrestle back. Then live.",
+    "quote": "I will grapple with Fate; it shall not quite bear me down. O, it is lovely to live life a thousand times!",
+    "quote_source": "Beethoven, letter to Franz Wegeler, 16 November 1801 (Kerst gives 1800 or 1801), in Beethoven, the Man and the Artist, as Revealed in His Own Words, ed. Friedrich Kerst, trans. Henry Edward Krehbiel (1905), no. 177",
+    "quote_url": "https://www.gutenberg.org/ebooks/3528",
+    "image": {
+     "path": "art/pd/quotes/beethoven-stieler-1820.jpg",
+     "title": "Ludwig van Beethoven composing the Missa solemnis",
+     "artist": "Joseph Karl Stieler",
+     "date": "1820",
+     "source": "Beethoven-Haus Bonn, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Beethoven.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1200,
+     "h": 1443,
+     "lum": 58
+    }
+   },
+   {
+    "name": "Charlotte Brontë",
+    "lesson": "Leaving can be the brave part",
+    "quote": "I am no bird; and no net ensnares me; I am a free human being with an independent will, which I now exert to leave you.",
+    "quote_source": "Charlotte Brontë, Jane Eyre (1847), chapter XXIII (spoken by Jane)",
+    "quote_url": "https://www.gutenberg.org/ebooks/1260",
+    "image": {
+     "path": "art/pd/quotes/bronte-charlotte-richmond-1850.jpg",
+     "title": "Charlotte Brontë",
+     "artist": "George Richmond",
+     "date": "1850",
+     "source": "National Portrait Gallery, London (NPG 1452), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Charlotte_Brontë_by_George_Richmond,_1850.png",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 960,
+     "h": 1239,
+     "lum": 184
+    }
+   },
+   {
+    "name": "Kahlil Gibran",
+    "lesson": "Fear lives in you, not them",
+    "quote": "And if it is a fear you would dispel, the seat of that fear is in your heart and not in the hand of the feared.",
+    "quote_source": "Kahlil Gibran, The Prophet (1923), 'On Freedom'",
+    "quote_url": "https://www.gutenberg.org/ebooks/58585",
+    "image": {
+     "path": "art/pd/quotes/gibran-holland-day-1896.jpg",
+     "title": "Kahlil Gibran with Book",
+     "artist": "F. Holland Day",
+     "date": "1896",
+     "source": "The Metropolitan Museum of Art (Alfred Stieglitz Collection, 1933), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_with_Book_MET_DP114605.jpg",
+     "license": "Public domain (photograph of 1896; CC0 on Wikimedia Commons, Met donation)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 1753,
+     "lum": 97
+    }
+   },
+   {
+    "name": "Louisa May Alcott",
+    "lesson": "Storms are how you learn",
+    "quote": "I’m not afraid of storms, for I’m learning how to sail my ship.",
+    "quote_source": "Louisa May Alcott, Little Women (1868–69), chapter 44, 'My Lord and Lady' (spoken by Amy)",
+    "quote_url": "https://www.gutenberg.org/ebooks/514",
+    "image": {
+     "path": "art/pd/quotes/alcott-warren-c1870.jpg",
+     "title": "Louisa May Alcott",
+     "artist": "Warren's Portraits, Boston",
+     "date": "c. 1870",
+     "source": "Library of Congress (restoration by Adam Cuerden), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Louisa_May_Alcott,_c._1870_-_Warren's_Portraits,_Boston.jpg",
+     "license": "Public domain (PD-US-expired)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 2085,
+     "lum": 103
+    }
+   },
+   {
+    "name": "Ralph Waldo Emerson",
+    "lesson": "Bravery starts with trusting yourself",
+    "quote": "Self-trust is the essence of heroism.",
+    "quote_source": "Ralph Waldo Emerson, 'Heroism', Essays: First Series (1841)",
+    "quote_url": "https://www.gutenberg.org/ebooks/2944",
+    "image": {
+     "path": "art/pd/quotes/emerson-hawes-c1857.jpg",
+     "title": "Ralph Waldo Emerson",
+     "artist": "Josiah Johnson Hawes",
+     "date": "c. 1857 (Commons record also gives 1880)",
+     "source": "George Eastman Museum, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ralph_Waldo_Emerson_by_Josiah_Johnson_Hawes_1857.jpg",
+     "license": "Public domain (PD-old, photographer died 1901)",
+     "kind": "photo",
+     "w": 960,
+     "h": 1301,
+     "lum": 35
+    }
+   },
+   {
+    "name": "William Shakespeare",
+    "lesson": "Fear costs more than courage",
+    "quote": "Cowards die many times before their deaths; / The valiant never taste of death but once.",
+    "quote_source": "William Shakespeare, Julius Caesar (1599), Act II, Scene 2 (spoken by Caesar)",
+    "quote_url": "https://www.gutenberg.org/ebooks/1522",
+    "image": {
+     "path": "art/pd/quotes/shakespeare-chandos.jpg",
+     "title": "William Shakespeare (the Chandos portrait)",
+     "artist": "Attributed to John Taylor",
+     "date": "c. 1600–1610",
+     "source": "National Portrait Gallery, London (NPG 1), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1280,
+     "h": 1631,
+     "lum": 39
+    }
+   }
+  ],
+  "question": "Which line gives **you courage?**",
+  "caption": "Quotes about courage from artists and writers: what Shakespeare, Austen and Beethoven said about being brave.\n\nSeven people who did brave things with a pen, a brush or a piano, on where courage really comes from.\nBeethoven wrote his while he was losing his hearing.\n\nWhich line gives you courage today?\n\nPicture credits:\nJane Austen: Jane Austen by Cassandra Austen, c. 1810, National Portrait Gallery, London\nLudwig van Beethoven: Ludwig van Beethoven composing the Missa solemnis by Joseph Karl Stieler, 1820, Beethoven-Haus Bonn\nCharlotte Brontë: Charlotte Brontë by George Richmond, 1850, National Portrait Gallery, London\nKahlil Gibran: photographed by F. Holland Day, 1896, The Metropolitan Museum of Art\nLouisa May Alcott: photographed by Warren's Portraits, Boston, c. 1870, Library of Congress\nRalph Waldo Emerson: photographed by Josiah Johnson Hawes, c. 1857, George Eastman Museum\nWilliam Shakespeare: William Shakespeare (the Chandos portrait), attributed to John Taylor, c. 1600–1610, National Portrait Gallery, London\n\nQuote sources:\nJane Austen: Jane Austen, Pride and Prejudice (1813), chapter XXXI (spoken by Elizabeth Bennet)\nLudwig van Beethoven: Beethoven, letter to Franz Wegeler, 16 November 1801 (Kerst gives 1800 or 1801), in Beethoven, the Man and the Artist, as Revealed in His Own Words, ed. Friedrich Kerst, trans. Henry Edward Krehbiel (1905), no. 177\nCharlotte Brontë: Charlotte Brontë, Jane Eyre (1847), chapter XXIII (spoken by Jane)\nKahlil Gibran: Kahlil Gibran, The Prophet (1923), 'On Freedom'\nLouisa May Alcott: Louisa May Alcott, Little Women (1868–69), chapter 44, 'My Lord and Lady' (spoken by Amy)\nRalph Waldo Emerson: Ralph Waldo Emerson, 'Heroism', Essays: First Series (1841)\nWilliam Shakespeare: William Shakespeare, Julius Caesar (1599), Act II, Scene 2 (spoken by Caesar)\n\n#Courage #QuotesAboutCourage #BeBrave #ArtAndLife #ArtsToHeartsProject",
+  "pin": "Ours is Alcott's: nobody starts out knowing how to sail, you learn in the storm. What's one brave thing you did this year?",
+  "checks": {
+   "quotes": "Each quote copied word for word from the original text on Project Gutenberg (Dec 4 2026). Verse line breaks (Shakespeare) shown as ' / '. Austen, Brontë, Alcott and Shakespeare lines are spoken by their characters (said so in quote_source). Beethoven's words are Krehbiel's 1905 English translation of the letter to Wegeler. Gibran's lines are one sentence set as verse in the book, joined here.",
+   "pictures": "All portraits public domain: paintings/drawings by artists dead 100+ years, photographs from 1870 and earlier plus Gibran by F. Holland Day (1896, CC0 Met donation on Commons). Emerson's Commons record gives both 1857 (title) and 1880 (date field); credited as c. 1857. Licence per image in art/pd/quotes/*.json."
+  },
+  "id": "qt-courage"
+ },
+ {
+  "style": "topic",
+  "topic": "Failure",
+  "person": "",
+  "mood": "gallery",
+  "cover": {
+   "head": "Oscar Wilde had a **better word for mistakes.**",
+   "sub": "So did John Keats, Goethe and Emily Dickinson. Here they are, in their own words.",
+   "image": {
+    "path": "art/pd/quotes/wilde-sarony-1882.jpg",
+    "title": "Oscar Wilde",
+    "artist": "Napoleon Sarony",
+    "date": "1882",
+    "source": "The Metropolitan Museum of Art, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_MET_DP312880.jpg",
+    "license": "Public domain (PD-old, published 1882)",
+    "kind": "photo",
+    "w": 1280,
+    "h": 2185,
+    "lum": 91
+   }
+  },
+  "slides": [
+   {
+    "name": "John Keats",
+    "lesson": "Fail big rather than never",
+    "quote": "I was never afraid of failure; for I would sooner fail than not be among the greatest",
+    "quote_source": "John Keats, letter to James Augustus Hessey, Hampstead, 9 October 1818, in Letters of John Keats to His Family and Friends, ed. Sidney Colvin (1891), no. LXXII",
+    "quote_url": "https://www.gutenberg.org/ebooks/35698",
+    "image": {
+     "path": "art/pd/quotes/keats-hilton-c1822.jpg",
+     "title": "John Keats",
+     "artist": "William Hilton",
+     "date": "c. 1822",
+     "source": "National Portrait Gallery, London (NPG 194), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:John_Keats_by_William_Hilton_circa_1822.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1280,
+     "h": 1550,
+     "lum": 33
+    }
+   },
+   {
+    "name": "Joshua Reynolds",
+    "lesson": "Effort fills the gaps",
+    "quote": "If you have great talents, industry will improve them: if you have but moderate abilities, industry will supply their deficiency.",
+    "quote_source": "Sir Joshua Reynolds, Discourse II, delivered to the students of the Royal Academy, 11 December 1769, in Sir Joshua Reynolds' Discourses",
+    "quote_url": "https://www.gutenberg.org/ebooks/47610",
+    "image": {
+     "path": "art/pd/quotes/reynolds-self-portrait-c1748.jpg",
+     "title": "Self-portrait (shading the eyes)",
+     "artist": "Joshua Reynolds",
+     "date": "c. 1747–1749",
+     "source": "National Portrait Gallery, London (NPG 41), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Self-portrait_c.1747-9_by_Joshua_Reynolds.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1280,
+     "h": 1074,
+     "lum": 36
+    }
+   },
+   {
+    "name": "Johann Wolfgang von Goethe",
+    "lesson": "If you're trying, you'll slip",
+    "quote": "While Man’s desires and aspirations stir, / He cannot choose but err.",
+    "quote_source": "Goethe, Faust, Part One (1808), 'Prologue in Heaven' (spoken by the Lord), translated by Bayard Taylor (1870)",
+    "quote_url": "https://www.gutenberg.org/ebooks/14591",
+    "image": {
+     "path": "art/pd/quotes/goethe-stieler-1828.jpg",
+     "title": "Johann Wolfgang von Goethe",
+     "artist": "Joseph Karl Stieler",
+     "date": "1828",
+     "source": "Neue Pinakothek, Munich, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Goethe_(Stieler_1828).jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1280,
+     "h": 1579,
+     "lum": 47
+    }
+   },
+   {
+    "name": "Emily Dickinson",
+    "lesson": "Losing teaches what winning means",
+    "quote": "Success is counted sweetest / By those who ne'er succeed.",
+    "quote_source": "Emily Dickinson, 'Success' (first published 1878), Poems by Emily Dickinson, First Series (1890), Life, no. I",
+    "quote_url": "https://www.gutenberg.org/ebooks/12242",
+    "image": {
+     "path": "art/pd/quotes/dickinson-daguerreotype-c1847.jpg",
+     "title": "Emily Dickinson (daguerreotype)",
+     "artist": "Unknown photographer",
+     "date": "c. 1846–1847",
+     "source": "Amherst College Archives & Special Collections, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Black-white_photograph_of_Emily_Dickinson2.png",
+     "license": "Public domain (PD-old)",
+     "kind": "photo",
+     "w": 960,
+     "h": 1177,
+     "lum": 49
+    }
+   },
+   {
+    "name": "William Blake",
+    "lesson": "Keep going. Get wiser.",
+    "quote": "If the fool would persist in his folly he would become wise.",
+    "quote_source": "William Blake, 'Proverbs of Hell', The Marriage of Heaven and Hell (c. 1790–93)",
+    "quote_url": "https://www.gutenberg.org/ebooks/45315",
+    "image": {
+     "path": "art/pd/quotes/blake-phillips-1807.jpg",
+     "title": "William Blake",
+     "artist": "Thomas Phillips",
+     "date": "1807",
+     "source": "National Portrait Gallery, London (NPG 212), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:William_Blake_by_Thomas_Phillips.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1196,
+     "h": 1536,
+     "lum": 41
+    }
+   },
+   {
+    "name": "Robert Browning",
+    "lesson": "Aim past your reach",
+    "quote": "Ah, but a man's reach should exceed his grasp, / Or what's a heaven for?",
+    "quote_source": "Robert Browning, 'Andrea del Sarto (called \"The Faultless Painter\")', Men and Women (1855)",
+    "quote_url": "https://www.gutenberg.org/ebooks/17393",
+    "image": {
+     "path": "art/pd/quotes/browning-barraud-c1888.jpg",
+     "title": "Robert Browning",
+     "artist": "Herbert Rose Barraud",
+     "date": "c. 1888",
+     "source": "Wikimedia Commons (print sold at Bonhams)",
+     "page": "https://commons.wikimedia.org/wiki/File:Robert_Browning_by_Herbert_Rose_Barraud,_circa_1888.jpg",
+     "license": "Public domain (PD-old, photographer died 1896)",
+     "kind": "photo",
+     "w": 960,
+     "h": 1332,
+     "lum": 49
+    }
+   },
+   {
+    "name": "Oscar Wilde",
+    "lesson": "Mistakes are just experience",
+    "quote": "Experience is the name every one gives to their mistakes.",
+    "quote_source": "Oscar Wilde, Lady Windermere's Fan (1892), Act III (spoken by Dumby)",
+    "quote_url": "https://www.gutenberg.org/ebooks/790",
+    "image": {
+     "path": "art/pd/quotes/wilde-sarony-1882.jpg",
+     "title": "Oscar Wilde",
+     "artist": "Napoleon Sarony",
+     "date": "1882",
+     "source": "The Metropolitan Museum of Art, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_MET_DP312880.jpg",
+     "license": "Public domain (PD-old, published 1882)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 2185,
+     "lum": 91
+    }
+   }
+  ],
+  "question": "Which line will **get you back up?**",
+  "caption": "Quotes about failure from artists and writers: what Oscar Wilde, Keats and Emily Dickinson said about trying again.\n\nSeven people who got it wrong plenty of times before they made the work we still love.\nKeats wrote his after critics tore apart his first long poem.\n\nWhich line will get you back up today?\n\nPicture credits:\nJohn Keats: John Keats by William Hilton, c. 1822, National Portrait Gallery, London\nJoshua Reynolds: Self-portrait (shading the eyes) by Joshua Reynolds, c. 1747–1749, National Portrait Gallery, London\nJohann Wolfgang von Goethe: Johann Wolfgang von Goethe by Joseph Karl Stieler, 1828, Neue Pinakothek, Munich\nEmily Dickinson: photographer unknown, c. 1846–1847, Amherst College Archives & Special Collections\nWilliam Blake: William Blake by Thomas Phillips, 1807, National Portrait Gallery, London\nRobert Browning: photographed by Herbert Rose Barraud, c. 1888, Wikimedia Commons\nOscar Wilde: photographed by Napoleon Sarony, 1882, The Metropolitan Museum of Art\n\nQuote sources:\nJohn Keats: John Keats, letter to James Augustus Hessey, Hampstead, 9 October 1818, in Letters of John Keats to His Family and Friends, ed. Sidney Colvin (1891), no. LXXII\nJoshua Reynolds: Sir Joshua Reynolds, Discourse II, delivered to the students of the Royal Academy, 11 December 1769, in Sir Joshua Reynolds' Discourses\nJohann Wolfgang von Goethe: Goethe, Faust, Part One (1808), 'Prologue in Heaven' (spoken by the Lord), translated by Bayard Taylor (1870)\nEmily Dickinson: Emily Dickinson, 'Success' (first published 1878), Poems by Emily Dickinson, First Series (1890), Life, no. I\nWilliam Blake: William Blake, 'Proverbs of Hell', The Marriage of Heaven and Hell (c. 1790–93)\nRobert Browning: Robert Browning, 'Andrea del Sarto (called \"The Faultless Painter\")', Men and Women (1855)\nOscar Wilde: Oscar Wilde, Lady Windermere's Fan (1892), Act III (spoken by Dumby)\n\n#Failure #QuotesAboutFailure #KeepGoing #ArtAndLife #ArtsToHeartsProject",
+  "pin": "Ours is Blake's: keep at the thing you keep getting wrong, and one day it turns into what you know best. What's something you failed at before you got it right?",
+  "checks": {
+   "quotes": "Each quote copied word for word from the original text on Project Gutenberg (Dec 4 2026). Verse line breaks (Goethe, Dickinson, Browning) shown as ' / '. Keats's sentence runs on with a dash in the letter ('--But I am nigh getting into a rant'), so it is shown without a closing full stop. Goethe is Bayard Taylor's verse translation. Wilde's and Goethe's lines are spoken by characters (said so in quote_source). Browning's line is spoken by the painter Andrea del Sarto in the poem.",
+   "pictures": "All portraits public domain: paintings by artists dead 100+ years, photographs made 1847–1888 (Commons marks PD). Licence per image in art/pd/quotes/*.json."
+  },
+  "id": "qt-failure"
+ },
+ {
+  "style": "topic",
   "topic": "Joy",
   "person": "",
   "cover": {
@@ -17,7 +363,8 @@ window.QUOTES = [
     "license": "Public domain (PD-US-expired)",
     "kind": "photo",
     "w": 1066,
-    "h": 1328
+    "h": 1328,
+    "lum": 65
    }
   },
   "slides": [
@@ -37,7 +384,8 @@ window.QUOTES = [
      "license": "Public domain (PD-old-100)",
      "kind": "photo",
      "w": 1280,
-     "h": 1272
+     "h": 1272,
+     "lum": 85
     }
    },
    {
@@ -56,7 +404,8 @@ window.QUOTES = [
      "license": "Public domain (PD-Art, PD-old-100)",
      "kind": "art",
      "w": 898,
-     "h": 1400
+     "h": 1400,
+     "lum": 191
     }
    },
    {
@@ -75,7 +424,8 @@ window.QUOTES = [
      "license": "Public domain (PD-old-100-expired)",
      "kind": "photo",
      "w": 1131,
-     "h": 1400
+     "h": 1400,
+     "lum": 74
     }
    },
    {
@@ -94,7 +444,8 @@ window.QUOTES = [
      "license": "Public domain (PD-old-100-1923)",
      "kind": "photo",
      "w": 1000,
-     "h": 1400
+     "h": 1400,
+     "lum": 146
     }
    },
    {
@@ -113,7 +464,8 @@ window.QUOTES = [
      "license": "Public domain (PD-Australia)",
      "kind": "photo",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "lum": 64
     }
    },
    {
@@ -132,7 +484,8 @@ window.QUOTES = [
      "license": "Public domain (PD-1923, PD-US)",
      "kind": "photo",
      "w": 1124,
-     "h": 1400
+     "h": 1400,
+     "lum": 210
     }
    },
    {
@@ -151,7 +504,8 @@ window.QUOTES = [
      "license": "Public domain (PD-US-expired)",
      "kind": "photo",
      "w": 1066,
-     "h": 1328
+     "h": 1328,
+     "lum": 65
     }
    }
   ],
@@ -181,7 +535,8 @@ window.QUOTES = [
     "license": "Public domain (PD-old-70)",
     "kind": "art",
     "w": 1152,
-    "h": 1400
+    "h": 1400,
+    "lum": 86
    }
   },
   "slides": [
@@ -201,7 +556,8 @@ window.QUOTES = [
      "license": "Public domain (PD-old)",
      "kind": "art",
      "w": 1133,
-     "h": 1400
+     "h": 1400,
+     "lum": 107
     }
    },
    {
@@ -220,7 +576,8 @@ window.QUOTES = [
      "license": "Public domain",
      "kind": "art",
      "w": 1098,
-     "h": 1400
+     "h": 1400,
+     "lum": 72
     }
    },
    {
@@ -239,7 +596,8 @@ window.QUOTES = [
      "license": "Public domain (PD-Art, PD-old-100)",
      "kind": "art",
      "w": 1059,
-     "h": 1400
+     "h": 1400,
+     "lum": 122
     }
    },
    {
@@ -258,7 +616,8 @@ window.QUOTES = [
      "license": "Public domain (PD-old-70)",
      "kind": "art",
      "w": 1152,
-     "h": 1400
+     "h": 1400,
+     "lum": 86
     }
    },
    {
@@ -277,7 +636,8 @@ window.QUOTES = [
      "license": "Public domain",
      "kind": "art",
      "w": 1114,
-     "h": 1394
+     "h": 1394,
+     "lum": 138
     }
    },
    {
@@ -296,7 +656,8 @@ window.QUOTES = [
      "license": "Public domain (CC0, NGA open access)",
      "kind": "art",
      "w": 1074,
-     "h": 1400
+     "h": 1400,
+     "lum": 103
     }
    },
    {
@@ -315,7 +676,8 @@ window.QUOTES = [
      "license": "Public domain (PD-old-100)",
      "kind": "art",
      "w": 985,
-     "h": 1400
+     "h": 1400,
+     "lum": 155
     }
    }
   ],

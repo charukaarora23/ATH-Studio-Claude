@@ -14,12 +14,17 @@ function qtWhole(im, slot, box, reveal){
 // the words block at the bottom: takeaway (Pink), quote (white), name (small caps); returns html + its height
 function qtWords(s, w, fsL, fsQ){
   const L = s.lesson ? `<p style="${T_MED};font-weight:700;font-size:${fsL}px;line-height:.96;letter-spacing:-.02em;color:#FFFFFF;${QT_SH}">${esc(s.lesson)}</p>` : '';
-  const Q = s.quote ? `<p style="${T_MED};font-size:${fsQ}px;line-height:1.16;letter-spacing:-.02em;color:#FFFFFF;margin-top:22px;text-indent:-.4em;${QT_SH}">${/^[“"]/.test(s.quote) ? esc(s.quote) : '“' + esc(s.quote) + '”'}</p>` : '';
+  const Q = s.quote ? `<p style="${T_MED};font-size:${fsQ}px;line-height:1.16;letter-spacing:-.02em;color:#FFFFFF;margin-top:22px;text-indent:-.4em;${QT_SH}">${(/^[“"]/.test(s.quote) ? esc(s.quote) : '“' + esc(s.quote) + '”').replace(/ \/ /g, '<br>')}</p>` : '';
   const N = s.name ? `<p class="cn" style="position:static;color:rgba(255,255,255,.85);margin-top:22px;${QT_SH}">${esc(s.name)}</p>` : '';
   const html = `<div>${L}${Q}${N}</div>`; return {html, h: stH(html, w)};
 }
 // the picture: a photograph fills the frame (people, not artworks); a painting fills it as far as it can while staying WHOLE, on its own blur
+// pale pictures (drawings, faded prints) get a flat, even darkening so white words stay readable (no gradients, no bands)
+const qtDim = im => { const l = im.lum || 0; return l > 170 ? .42 : l > 135 ? .3 : l > 90 ? .16 : 0; };
 function qtPic(im, slot, H, reveal){
+  return qtPic0(im, slot, H, reveal) + (reveal || !qtDim(im) ? '' : `<div class="a" style="inset:0;background:rgba(20,9,12,${qtDim(im)})"></div>`);
+}
+function qtPic0(im, slot, H, reveal){
   if (im.kind === 'photo') return `<div class="a img" data-slot="${slot}" data-nolabel style="inset:0;background-image:url(${bkPic(slot, im.path)});background-size:cover;background-position:center 20%"></div>`;
   return `${qtBlur(im, slot)}${qtWhole(im, slot, {x: 0, y: 0, w: 1080, h: H}, reveal)}`;
 }

@@ -1,0 +1,148 @@
+{
+ "style": "topic",
+ "topic": "Courage",
+ "person": "",
+ "mood": "gallery",
+ "cover": {
+  "head": "Shakespeare knew what **fear really costs.**",
+  "sub": "So did Jane Austen, Beethoven and Charlotte Brontë. Here they are, in their own words.",
+  "image": {
+   "path": "art/pd/quotes/shakespeare-chandos.jpg",
+   "title": "William Shakespeare (the Chandos portrait)",
+   "artist": "Attributed to John Taylor",
+   "date": "c. 1600–1610",
+   "source": "National Portrait Gallery, London (NPG 1), via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+   "license": "Public domain (PD-Art, PD-old-100)",
+   "kind": "art"
+  }
+ },
+ "slides": [
+  {
+   "name": "Jane Austen",
+   "lesson": "Let pushback make you bolder",
+   "quote": "My courage always rises with every attempt to intimidate me.",
+   "quote_source": "Jane Austen, Pride and Prejudice (1813), chapter XXXI (spoken by Elizabeth Bennet)",
+   "quote_url": "https://www.gutenberg.org/ebooks/1342",
+   "image": {
+    "path": "art/pd/quotes/austen-cassandra-c1810.jpg",
+    "title": "Jane Austen",
+    "artist": "Cassandra Austen",
+    "date": "c. 1810",
+    "source": "National Portrait Gallery, London (NPG 3630), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Ludwig van Beethoven",
+   "lesson": "Wrestle back. Then live.",
+   "quote": "I will grapple with Fate; it shall not quite bear me down. O, it is lovely to live life a thousand times!",
+   "quote_source": "Beethoven, letter to Franz Wegeler, 16 November 1801 (Kerst gives 1800 or 1801), in Beethoven, the Man and the Artist, as Revealed in His Own Words, ed. Friedrich Kerst, trans. Henry Edward Krehbiel (1905), no. 177",
+   "quote_url": "https://www.gutenberg.org/ebooks/3528",
+   "image": {
+    "path": "art/pd/quotes/beethoven-stieler-1820.jpg",
+    "title": "Ludwig van Beethoven composing the Missa solemnis",
+    "artist": "Joseph Karl Stieler",
+    "date": "1820",
+    "source": "Beethoven-Haus Bonn, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Beethoven.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Charlotte Brontë",
+   "lesson": "Leaving can be the brave part",
+   "quote": "I am no bird; and no net ensnares me; I am a free human being with an independent will, which I now exert to leave you.",
+   "quote_source": "Charlotte Brontë, Jane Eyre (1847), chapter XXIII (spoken by Jane)",
+   "quote_url": "https://www.gutenberg.org/ebooks/1260",
+   "image": {
+    "path": "art/pd/quotes/bronte-charlotte-richmond-1850.jpg",
+    "title": "Charlotte Brontë",
+    "artist": "George Richmond",
+    "date": "1850",
+    "source": "National Portrait Gallery, London (NPG 1452), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Charlotte_Brontë_by_George_Richmond,_1850.png",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Kahlil Gibran",
+   "lesson": "Fear lives in you, not them",
+   "quote": "And if it is a fear you would dispel, the seat of that fear is in your heart and not in the hand of the feared.",
+   "quote_source": "Kahlil Gibran, The Prophet (1923), 'On Freedom'",
+   "quote_url": "https://www.gutenberg.org/ebooks/58585",
+   "image": {
+    "path": "art/pd/quotes/gibran-holland-day-1896.jpg",
+    "title": "Kahlil Gibran with Book",
+    "artist": "F. Holland Day",
+    "date": "1896",
+    "source": "The Metropolitan Museum of Art (Alfred Stieglitz Collection, 1933), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_with_Book_MET_DP114605.jpg",
+    "license": "Public domain (photograph of 1896; CC0 on Wikimedia Commons, Met donation)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "Louisa May Alcott",
+   "lesson": "Storms are how you learn",
+   "quote": "I’m not afraid of storms, for I’m learning how to sail my ship.",
+   "quote_source": "Louisa May Alcott, Little Women (1868–69), chapter 44, 'My Lord and Lady' (spoken by Amy)",
+   "quote_url": "https://www.gutenberg.org/ebooks/514",
+   "image": {
+    "path": "art/pd/quotes/alcott-warren-c1870.jpg",
+    "title": "Louisa May Alcott",
+    "artist": "Warren's Portraits, Boston",
+    "date": "c. 1870",
+    "source": "Library of Congress (restoration by Adam Cuerden), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Louisa_May_Alcott,_c._1870_-_Warren's_Portraits,_Boston.jpg",
+    "license": "Public domain (PD-US-expired)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "Ralph Waldo Emerson",
+   "lesson": "Bravery starts with trusting yourself",
+   "quote": "Self-trust is the essence of heroism.",
+   "quote_source": "Ralph Waldo Emerson, 'Heroism', Essays: First Series (1841)",
+   "quote_url": "https://www.gutenberg.org/ebooks/2944",
+   "image": {
+    "path": "art/pd/quotes/emerson-hawes-c1857.jpg",
+    "title": "Ralph Waldo Emerson",
+    "artist": "Josiah Johnson Hawes",
+    "date": "c. 1857 (Commons record also gives 1880)",
+    "source": "George Eastman Museum, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ralph_Waldo_Emerson_by_Josiah_Johnson_Hawes_1857.jpg",
+    "license": "Public domain (PD-old, photographer died 1901)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "William Shakespeare",
+   "lesson": "Fear costs more than courage",
+   "quote": "Cowards die many times before their deaths; / The valiant never taste of death but once.",
+   "quote_source": "William Shakespeare, Julius Caesar (1599), Act II, Scene 2 (spoken by Caesar)",
+   "quote_url": "https://www.gutenberg.org/ebooks/1522",
+   "image": {
+    "path": "art/pd/quotes/shakespeare-chandos.jpg",
+    "title": "William Shakespeare (the Chandos portrait)",
+    "artist": "Attributed to John Taylor",
+    "date": "c. 1600–1610",
+    "source": "National Portrait Gallery, London (NPG 1), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  }
+ ],
+ "question": "Which line gives **you courage?**",
+ "caption": "Quotes about courage from artists and writers: what Shakespeare, Austen and Beethoven said about being brave.\n\nSeven people who did brave things with a pen, a brush or a piano, on where courage really comes from.\nBeethoven wrote his while he was losing his hearing.\n\nWhich line gives you courage today?\n\nPicture credits:\nJane Austen: Jane Austen by Cassandra Austen, c. 1810, National Portrait Gallery, London\nLudwig van Beethoven: Ludwig van Beethoven composing the Missa solemnis by Joseph Karl Stieler, 1820, Beethoven-Haus Bonn\nCharlotte Brontë: Charlotte Brontë by George Richmond, 1850, National Portrait Gallery, London\nKahlil Gibran: photographed by F. Holland Day, 1896, The Metropolitan Museum of Art\nLouisa May Alcott: photographed by Warren's Portraits, Boston, c. 1870, Library of Congress\nRalph Waldo Emerson: photographed by Josiah Johnson Hawes, c. 1857, George Eastman Museum\nWilliam Shakespeare: William Shakespeare (the Chandos portrait), attributed to John Taylor, c. 1600–1610, National Portrait Gallery, London\n\nQuote sources:\nJane Austen: Jane Austen, Pride and Prejudice (1813), chapter XXXI (spoken by Elizabeth Bennet)\nLudwig van Beethoven: Beethoven, letter to Franz Wegeler, 16 November 1801 (Kerst gives 1800 or 1801), in Beethoven, the Man and the Artist, as Revealed in His Own Words, ed. Friedrich Kerst, trans. Henry Edward Krehbiel (1905), no. 177\nCharlotte Brontë: Charlotte Brontë, Jane Eyre (1847), chapter XXIII (spoken by Jane)\nKahlil Gibran: Kahlil Gibran, The Prophet (1923), 'On Freedom'\nLouisa May Alcott: Louisa May Alcott, Little Women (1868–69), chapter 44, 'My Lord and Lady' (spoken by Amy)\nRalph Waldo Emerson: Ralph Waldo Emerson, 'Heroism', Essays: First Series (1841)\nWilliam Shakespeare: William Shakespeare, Julius Caesar (1599), Act II, Scene 2 (spoken by Caesar)\n\n#Courage #QuotesAboutCourage #BeBrave #ArtAndLife #ArtsToHeartsProject",
+ "pin": "Ours is Alcott's: nobody starts out knowing how to sail, you learn in the storm. What's one brave thing you did this year?",
+ "checks": {
+  "quotes": "Each quote copied word for word from the original text on Project Gutenberg (Dec 4 2026). Verse line breaks (Shakespeare) shown as ' / '. Austen, Brontë, Alcott and Shakespeare lines are spoken by their characters (said so in quote_source). Beethoven's words are Krehbiel's 1905 English translation of the letter to Wegeler. Gibran's lines are one sentence set as verse in the book, joined here.",
+  "pictures": "All portraits public domain: paintings/drawings by artists dead 100+ years, photographs from 1870 and earlier plus Gibran by F. Holland Day (1896, CC0 Met donation on Commons). Emerson's Commons record gives both 1857 (title) and 1880 (date field); credited as c. 1857. Licence per image in art/pd/quotes/*.json."
+ }
+}

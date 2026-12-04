@@ -12,7 +12,8 @@ def pic(im):
         return im
     try:
         with Image.open(os.path.join(HERE, im['path'])) as i:
-            im = {**im, 'w': i.size[0], 'h': i.size[1]}
+            g = i.convert('L'); w, h = g.size; lower = g.crop((0, h // 2, w, h)).resize((64, 32))
+            im = {**im, 'w': i.size[0], 'h': i.size[1], 'lum': round(sum(lower.getdata()) / (64 * 32))}   # brightness of the lower half, where the words sit
     except Exception:
         print('MISSING picture', im['path'])
     return im

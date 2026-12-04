@@ -1,0 +1,148 @@
+{
+ "style": "topic",
+ "topic": "Failure",
+ "person": "",
+ "mood": "gallery",
+ "cover": {
+  "head": "Oscar Wilde had a **better word for mistakes.**",
+  "sub": "So did John Keats, Goethe and Emily Dickinson. Here they are, in their own words.",
+  "image": {
+   "path": "art/pd/quotes/wilde-sarony-1882.jpg",
+   "title": "Oscar Wilde",
+   "artist": "Napoleon Sarony",
+   "date": "1882",
+   "source": "The Metropolitan Museum of Art, via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_MET_DP312880.jpg",
+   "license": "Public domain (PD-old, published 1882)",
+   "kind": "photo"
+  }
+ },
+ "slides": [
+  {
+   "name": "John Keats",
+   "lesson": "Fail big rather than never",
+   "quote": "I was never afraid of failure; for I would sooner fail than not be among the greatest",
+   "quote_source": "John Keats, letter to James Augustus Hessey, Hampstead, 9 October 1818, in Letters of John Keats to His Family and Friends, ed. Sidney Colvin (1891), no. LXXII",
+   "quote_url": "https://www.gutenberg.org/ebooks/35698",
+   "image": {
+    "path": "art/pd/quotes/keats-hilton-c1822.jpg",
+    "title": "John Keats",
+    "artist": "William Hilton",
+    "date": "c. 1822",
+    "source": "National Portrait Gallery, London (NPG 194), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:John_Keats_by_William_Hilton_circa_1822.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Joshua Reynolds",
+   "lesson": "Effort fills the gaps",
+   "quote": "If you have great talents, industry will improve them: if you have but moderate abilities, industry will supply their deficiency.",
+   "quote_source": "Sir Joshua Reynolds, Discourse II, delivered to the students of the Royal Academy, 11 December 1769, in Sir Joshua Reynolds' Discourses",
+   "quote_url": "https://www.gutenberg.org/ebooks/47610",
+   "image": {
+    "path": "art/pd/quotes/reynolds-self-portrait-c1748.jpg",
+    "title": "Self-portrait (shading the eyes)",
+    "artist": "Joshua Reynolds",
+    "date": "c. 1747–1749",
+    "source": "National Portrait Gallery, London (NPG 41), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Self-portrait_c.1747-9_by_Joshua_Reynolds.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Johann Wolfgang von Goethe",
+   "lesson": "If you're trying, you'll slip",
+   "quote": "While Man’s desires and aspirations stir, / He cannot choose but err.",
+   "quote_source": "Goethe, Faust, Part One (1808), 'Prologue in Heaven' (spoken by the Lord), translated by Bayard Taylor (1870)",
+   "quote_url": "https://www.gutenberg.org/ebooks/14591",
+   "image": {
+    "path": "art/pd/quotes/goethe-stieler-1828.jpg",
+    "title": "Johann Wolfgang von Goethe",
+    "artist": "Joseph Karl Stieler",
+    "date": "1828",
+    "source": "Neue Pinakothek, Munich, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Goethe_(Stieler_1828).jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Emily Dickinson",
+   "lesson": "Losing teaches what winning means",
+   "quote": "Success is counted sweetest / By those who ne'er succeed.",
+   "quote_source": "Emily Dickinson, 'Success' (first published 1878), Poems by Emily Dickinson, First Series (1890), Life, no. I",
+   "quote_url": "https://www.gutenberg.org/ebooks/12242",
+   "image": {
+    "path": "art/pd/quotes/dickinson-daguerreotype-c1847.jpg",
+    "title": "Emily Dickinson (daguerreotype)",
+    "artist": "Unknown photographer",
+    "date": "c. 1846–1847",
+    "source": "Amherst College Archives & Special Collections, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Black-white_photograph_of_Emily_Dickinson2.png",
+    "license": "Public domain (PD-old)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "William Blake",
+   "lesson": "Keep going. Get wiser.",
+   "quote": "If the fool would persist in his folly he would become wise.",
+   "quote_source": "William Blake, 'Proverbs of Hell', The Marriage of Heaven and Hell (c. 1790–93)",
+   "quote_url": "https://www.gutenberg.org/ebooks/45315",
+   "image": {
+    "path": "art/pd/quotes/blake-phillips-1807.jpg",
+    "title": "William Blake",
+    "artist": "Thomas Phillips",
+    "date": "1807",
+    "source": "National Portrait Gallery, London (NPG 212), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:William_Blake_by_Thomas_Phillips.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Robert Browning",
+   "lesson": "Aim past your reach",
+   "quote": "Ah, but a man's reach should exceed his grasp, / Or what's a heaven for?",
+   "quote_source": "Robert Browning, 'Andrea del Sarto (called \"The Faultless Painter\")', Men and Women (1855)",
+   "quote_url": "https://www.gutenberg.org/ebooks/17393",
+   "image": {
+    "path": "art/pd/quotes/browning-barraud-c1888.jpg",
+    "title": "Robert Browning",
+    "artist": "Herbert Rose Barraud",
+    "date": "c. 1888",
+    "source": "Wikimedia Commons (print sold at Bonhams)",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_Browning_by_Herbert_Rose_Barraud,_circa_1888.jpg",
+    "license": "Public domain (PD-old, photographer died 1896)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "Oscar Wilde",
+   "lesson": "Mistakes are just experience",
+   "quote": "Experience is the name every one gives to their mistakes.",
+   "quote_source": "Oscar Wilde, Lady Windermere's Fan (1892), Act III (spoken by Dumby)",
+   "quote_url": "https://www.gutenberg.org/ebooks/790",
+   "image": {
+    "path": "art/pd/quotes/wilde-sarony-1882.jpg",
+    "title": "Oscar Wilde",
+    "artist": "Napoleon Sarony",
+    "date": "1882",
+    "source": "The Metropolitan Museum of Art, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_MET_DP312880.jpg",
+    "license": "Public domain (PD-old, published 1882)",
+    "kind": "photo"
+   }
+  }
+ ],
+ "question": "Which line will **get you back up?**",
+ "caption": "Quotes about failure from artists and writers: what Oscar Wilde, Keats and Emily Dickinson said about trying again.\n\nSeven people who got it wrong plenty of times before they made the work we still love.\nKeats wrote his after critics tore apart his first long poem.\n\nWhich line will get you back up today?\n\nPicture credits:\nJohn Keats: John Keats by William Hilton, c. 1822, National Portrait Gallery, London\nJoshua Reynolds: Self-portrait (shading the eyes) by Joshua Reynolds, c. 1747–1749, National Portrait Gallery, London\nJohann Wolfgang von Goethe: Johann Wolfgang von Goethe by Joseph Karl Stieler, 1828, Neue Pinakothek, Munich\nEmily Dickinson: photographer unknown, c. 1846–1847, Amherst College Archives & Special Collections\nWilliam Blake: William Blake by Thomas Phillips, 1807, National Portrait Gallery, London\nRobert Browning: photographed by Herbert Rose Barraud, c. 1888, Wikimedia Commons\nOscar Wilde: photographed by Napoleon Sarony, 1882, The Metropolitan Museum of Art\n\nQuote sources:\nJohn Keats: John Keats, letter to James Augustus Hessey, Hampstead, 9 October 1818, in Letters of John Keats to His Family and Friends, ed. Sidney Colvin (1891), no. LXXII\nJoshua Reynolds: Sir Joshua Reynolds, Discourse II, delivered to the students of the Royal Academy, 11 December 1769, in Sir Joshua Reynolds' Discourses\nJohann Wolfgang von Goethe: Goethe, Faust, Part One (1808), 'Prologue in Heaven' (spoken by the Lord), translated by Bayard Taylor (1870)\nEmily Dickinson: Emily Dickinson, 'Success' (first published 1878), Poems by Emily Dickinson, First Series (1890), Life, no. I\nWilliam Blake: William Blake, 'Proverbs of Hell', The Marriage of Heaven and Hell (c. 1790–93)\nRobert Browning: Robert Browning, 'Andrea del Sarto (called \"The Faultless Painter\")', Men and Women (1855)\nOscar Wilde: Oscar Wilde, Lady Windermere's Fan (1892), Act III (spoken by Dumby)\n\n#Failure #QuotesAboutFailure #KeepGoing #ArtAndLife #ArtsToHeartsProject",
+ "pin": "Ours is Blake's: keep at the thing you keep getting wrong, and one day it turns into what you know best. What's something you failed at before you got it right?",
+ "checks": {
+  "quotes": "Each quote copied word for word from the original text on Project Gutenberg (Dec 4 2026). Verse line breaks (Goethe, Dickinson, Browning) shown as ' / '. Keats's sentence runs on with a dash in the letter ('--But I am nigh getting into a rant'), so it is shown without a closing full stop. Goethe is Bayard Taylor's verse translation. Wilde's and Goethe's lines are spoken by characters (said so in quote_source). Browning's line is spoken by the painter Andrea del Sarto in the poem.",
+  "pictures": "All portraits public domain: paintings by artists dead 100+ years, photographs made 1847–1888 (Commons marks PD). Licence per image in art/pd/quotes/*.json."
+ }
+}
