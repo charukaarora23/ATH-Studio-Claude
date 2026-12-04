@@ -25,11 +25,11 @@
       },
       {
         "kind": "photo",
-        "text": "National Gallery, Oslo, 1994",
+        "text": "Detail: The Scream, 1893",
         "vo": "It was the day the Winter Olympics opened. They left a note: thanks for the poor security.",
         "image": {
-          "path": "art/pd/scream/scream-1893.jpg",
-          "title": "The Scream",
+          "path": "art/pd/scream/scream-1893-detail-face.jpg",
+          "title": "The Scream (detail: the face)",
           "artist": "Edvard Munch",
           "date": "1893",
           "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
@@ -41,15 +41,15 @@
         "kind": "art",
         "bg": "white",
         "image": {
-          "path": "art/pd/scream/scream-1893.jpg",
+          "path": "art/pd/scream/munch-the-scream-17229.jpg",
           "title": "The Scream",
           "artist": "Edvard Munch",
-          "date": "1893",
-          "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+          "date": "1895",
+          "source": "The Art Institute of Chicago",
           "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+          "page": "https://www.artic.edu/artworks/17229"
         },
-        "text": "",
+        "text": "The Scream as a print, 1895",
         "vo": "They asked for a million dollars. The demand was refused."
       },
       {
@@ -64,12 +64,12 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Girls_on_the_Bridge_-_NG.M.00844_-_National_Museum_of_Art,_Architecture_and_Design.jpg"
         },
-        "text": "Found in Åsgårdstrand, May 1994",
+        "text": "Munch, The Girls on the Bridge, 1901",
         "vo": "Nearly three months later, it turned up in Åsgårdstrand, where Munch spent his summers."
       },
       {
-        "kind": "photo",
-        "text": "Munch Museum, Oslo, 2004",
+        "kind": "art",
+        "text": "The Scream, 1910, Munch Museum",
         "vo": "Ten years later, it happened again. In daylight, masked gunmen walked into the Munch Museum.",
         "image": {
           "path": "art/pd/scream/scream-1910.jpg",
@@ -79,22 +79,8 @@
           "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
-        }
-      },
-      {
-        "kind": "art",
-        "bg": "white",
-        "image": {
-          "path": "art/pd/scream/scream-1910.jpg",
-          "title": "The Scream",
-          "artist": "Edvard Munch",
-          "date": "1910",
-          "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
         },
-        "text": "The Scream, 1910",
-        "vo": "They took another Scream, and his Madonna."
+        "bg": "white"
       },
       {
         "kind": "art",
@@ -108,22 +94,37 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_MM.M.00068_-_Munch_Museum.jpg"
         },
-        "text": "Madonna",
+        "text": "Madonna, Munch Museum",
+        "vo": "They took another Scream, and his Madonna."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/scream/munch-madonna-111372.jpg",
+          "title": "Madonna",
+          "artist": "Edvard Munch",
+          "date": "1895/96",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/111372"
+        },
+        "text": "Madonna as a print, 1895–96",
         "vo": "For two years, they were missing. Some feared they'd been destroyed."
       },
       {
         "kind": "art",
         "bg": "white",
         "image": {
-          "path": "art/pd/scream/scream-1910.jpg",
-          "title": "The Scream",
+          "path": "art/pd/scream/scream-1910-detail-corner.jpg",
+          "title": "The Scream (detail: lower left corner)",
           "artist": "Edvard Munch",
           "date": "1910",
           "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg"
         },
-        "text": "Found by police, August 2006",
+        "text": "Detail: lower left corner, The Scream, 1910",
         "vo": "Then police found them both. The Scream had a damp stain in one corner."
       },
       {
@@ -138,7 +139,7 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:The_Scream_Pastel.jpg"
         },
-        "text": "",
+        "text": "The Scream, pastel, 1895",
         "vo": "Munch made four Screams. Both painted ones were stolen. Both came back."
       },
       {

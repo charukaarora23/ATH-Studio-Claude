@@ -26,45 +26,45 @@
       {
         "kind": "art",
         "bg": "pink",
-        "text": "Sold at auction in The Hague, 1881",
+        "text": "The Hague, drawn in 1712",
         "vo": "In 1881, she came up at auction, so dirty you could hardly see her. She sold for two guilders and thirty cents.",
         "image": {
-          "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
-          "title": "Girl with a Pearl Earring",
-          "artist": "Johannes Vermeer",
-          "date": "c. 1665",
-          "source": "Mauritshuis, The Hague, via Wikimedia Commons",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+          "path": "art/pd/pearl-earring/the-hague-hofvijver-1712.jpg",
+          "title": "Buildings Along the Hofvijver in The Hague",
+          "artist": "Valentijn Klotz",
+          "date": "1712",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain (Met Open Access, CC0)",
+          "page": "https://www.metmuseum.org/art/collection/search/459352"
         }
       },
       {
-        "kind": "photo",
+        "kind": "art",
         "image": {
-          "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
-          "title": "Girl with a Pearl Earring",
+          "path": "art/pd/pearl-earring/vermeer-young-woman-with-a-water-pitcher-437881.jpg",
+          "title": "Young Woman with a Water Pitcher",
           "artist": "Johannes Vermeer",
-          "date": "c. 1665",
-          "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+          "date": "ca. 1662",
+          "source": "The Metropolitan Museum of Art",
           "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+          "page": "https://www.metmuseum.org/art/collection/search/437881"
         },
-        "text": "Bought for two guilders",
+        "text": "Vermeer, Young Woman with a Water Pitcher",
         "vo": "The buyer and his friend, both art experts, had agreed not to bid against each other."
       },
       {
         "kind": "art",
         "bg": "pink",
-        "text": "Left to the Mauritshuis, The Hague",
+        "text": "The Hague with the Mauritshuis, a print of 1660",
         "vo": "When the buyer died, a secret will left her to the Mauritshuis.",
         "image": {
-          "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
-          "title": "Girl with a Pearl Earring",
-          "artist": "Johannes Vermeer",
-          "date": "c. 1665",
-          "source": "Mauritshuis, The Hague, via Wikimedia Commons",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+          "path": "art/pd/pearl-earring/the-hague-1660-mauritshuis-print.jpg",
+          "title": "Charles II entering The Hague in a carriage with the Mauritshuis on the right, from \"Verhael van de Reys van Carel II, Coning van Groot-Brittannië, in Hollandt van 25 Mey tot 2 Junij 1660\"",
+          "artist": "Pieter Philippe",
+          "date": "1660",
+          "source": "The Metropolitan Museum of Art",
+          "licence": "Public domain (Met Open Access, CC0)",
+          "page": "https://www.metmuseum.org/art/collection/search/394181"
         }
       },
       {
@@ -94,22 +94,22 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
         },
-        "text": "The pearl, close up",
+        "text": "Detail: the pearl",
         "vo": "Look at the pearl. There's no hook holding it to her ear."
       },
       {
         "kind": "art",
         "bg": "pink",
         "image": {
-          "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
-          "title": "Girl with a Pearl Earring",
+          "path": "art/pd/pearl-earring/girl-detail-eye.jpg",
+          "title": "Girl with a Pearl Earring (detail: her eyes)",
           "artist": "Johannes Vermeer",
           "date": "c. 1665",
           "source": "Mauritshuis, The Hague, via Wikimedia Commons",
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
         },
-        "text": "The Girl in the Spotlight",
+        "text": "Detail: her eyes",
         "vo": "In 2018, scientists studied her for two weeks. They found eyelashes, and a green curtain. Not her name."
       },
       {

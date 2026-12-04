@@ -1981,6 +1981,21 @@ window.PD = {
 "title": "Rabbit Warren at Pontoise, Snow",
 "w": 1400
 },
+"art/pd/pearl-earring/girl-detail-eye.jpg": {
+"artist": "Johannes Vermeer",
+"commons_credit": "https://www.mauritshuis.nl/",
+"commons_date": "1665",
+"commons_description": "Megapixel Girl with a Pearl Earring by Johannes Vermeer.",
+"commons_licence": "Public domain",
+"date": "c. 1665",
+"h": 540,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+"museum": "Mauritshuis, The Hague, via Wikimedia Commons",
+"note": "Detail cropped by ATH from the public-domain file; label it \"Detail\".",
+"title": "Girl with a Pearl Earring (detail: her eyes)",
+"w": 432
+},
 "art/pd/pearl-earring/girl-detail-pearl.jpg": {
 "artist": "Johannes Vermeer",
 "commons_credit": "https://www.mauritshuis.nl/",
@@ -2009,6 +2024,26 @@ window.PD = {
 "museum": "Mauritshuis, The Hague, via Wikimedia Commons",
 "title": "Girl with a Pearl Earring",
 "w": 1920
+},
+"art/pd/pearl-earring/the-hague-1660-mauritshuis-print.jpg": {
+"artist": "Pieter Philippe",
+"date": "1660",
+"h": 1265,
+"license": "Public domain (Met Open Access, CC0)",
+"link": "https://www.metmuseum.org/art/collection/search/394181",
+"museum": "The Metropolitan Museum of Art",
+"title": "Charles II entering The Hague in a carriage with the Mauritshuis on the right, from \"Verhael van de Reys van Carel II, Coning van Groot-Brittannië, in Hollandt van 25 Mey tot 2 Junij 1660\"",
+"w": 1600
+},
+"art/pd/pearl-earring/the-hague-hofvijver-1712.jpg": {
+"artist": "Valentijn Klotz",
+"date": "1712",
+"h": 1263,
+"license": "Public domain (Met Open Access, CC0)",
+"link": "https://www.metmuseum.org/art/collection/search/459352",
+"museum": "The Metropolitan Museum of Art",
+"title": "Buildings Along the Hofvijver in The Hague",
+"w": 1600
 },
 "art/pd/pearl-earring/vermeer-study-of-a-young-woman-437879.jpg": {
 "artist": "Johannes Vermeer",
@@ -2262,6 +2297,41 @@ window.PD = {
 "title": "Madonna",
 "w": 1280
 },
+"art/pd/scream/munch-madonna-111372.jpg": {
+"artist": "Edvard Munch",
+"date": "1895/96",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/111372",
+"medium": "Handcolored lithograph in black on mottled gray-blue wove paper (discolored to gray-green), laid down on white wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "Madonna",
+"w": 1025
+},
+"art/pd/scream/munch-the-scream-17229.jpg": {
+"artist": "Edvard Munch",
+"date": "1895",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/17229",
+"medium": "Lithograph in black ink on cream card",
+"museum": "The Art Institute of Chicago",
+"title": "The Scream",
+"w": 1026
+},
+"art/pd/scream/scream-1893-detail-face.jpg": {
+"artist": "Edvard Munch",
+"commons_credit": "National Museum of Art, Architecture and Design ",
+"commons_licence": "Public domain",
+"date": "1893",
+"h": 450,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+"museum": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+"note": "Detail cropped by ATH from the public-domain file; label it \"Detail\".",
+"title": "The Scream (detail: the face)",
+"w": 360
+},
 "art/pd/scream/scream-1893.jpg": {
 "artist": "Edvard Munch",
 "commons_credit": "National Museum of Art, Architecture and Design ",
@@ -2273,6 +2343,17 @@ window.PD = {
 "museum": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
 "title": "The Scream",
 "w": 1280
+},
+"art/pd/scream/scream-1910-detail-corner.jpg": {
+"artist": "Edvard Munch",
+"date": "1910",
+"h": 550,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg",
+"museum": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
+"note": "Detail cropped by ATH from the public-domain file; label it \"Detail\".",
+"title": "The Scream (detail: lower left corner)",
+"w": 440
 },
 "art/pd/scream/scream-1910.jpg": {
 "artist": "Edvard Munch",
