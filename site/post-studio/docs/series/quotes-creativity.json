@@ -1,0 +1,148 @@
+{
+ "style": "topic",
+ "topic": "Creativity",
+ "person": "",
+ "mood": "gallery",
+ "cover": {
+  "head": "Mary Shelley knew where **ideas come from.**",
+  "sub": "So did Edgar Allan Poe, Lewis Carroll and Whistler. Here they are, in their own words.",
+  "image": {
+   "path": "art/pd/quotes/mary-shelley-rothwell.jpg",
+   "title": "Mary Wollstonecraft Shelley",
+   "artist": "Richard Rothwell",
+   "date": "c. 1840",
+   "source": "National Portrait Gallery, London (NPG 1235), via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Richard_Rothwell_(1800-1868)_-_Mary_Wollstonecraft_Shelley_-_NPG_1235_-_National_Portrait_Gallery.jpg",
+   "license": "Public domain (PD-Art, PD-old-100)",
+   "kind": "art"
+  }
+ },
+ "slides": [
+  {
+   "name": "Edgar Allan Poe",
+   "lesson": "Keep your head in the clouds",
+   "quote": "They who dream by day are cognizant of many things which escape those who dream only by night.",
+   "quote_source": "Edgar Allan Poe, 'Eleonora' (1842), in The Works of Edgar Allan Poe, Volume 2 (Raven Edition)",
+   "quote_url": "https://www.gutenberg.org/ebooks/2148",
+   "image": {
+    "path": "art/pd/quotes/poe-1849.jpg",
+    "title": "Edgar Allan Poe",
+    "artist": "Photographer unknown",
+    "date": "June 1849",
+    "source": "Daguerreotype (restored scan), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Edgar_Allan_Poe,_circa_1849,_restored,_squared_off.jpg",
+    "license": "Public domain (PD-old, photograph of 1849)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "Camille Corot",
+   "lesson": "Don’t be anyone’s echo",
+   "quote": "Follow your convictions. It is better not to exist than to be the echo of other painters.",
+   "quote_source": "Camille Corot, as quoted in Sidney Allnutt, Corot (Masterpieces in Colour series, early 1900s)",
+   "quote_url": "https://www.gutenberg.org/ebooks/41674",
+   "image": {
+    "path": "art/pd/quotes/corot-nadar.jpg",
+    "title": "Camille Corot",
+    "artist": "Nadar",
+    "date": "c. 1855–1860",
+    "source": "Bibliothèque nationale de France (Gallica), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Camille_Corot_à_mi-corps,_assis,_de_profil_à_gauche_-_Nadar.jpg",
+    "license": "Public domain (PD-old-100)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "James McNeill Whistler",
+   "lesson": "You choose the notes",
+   "quote": "Nature contains the elements, in colour and form, of all pictures, as the keyboard contains the notes of all music.",
+   "quote_source": "James McNeill Whistler, 'Mr. Whistler's Ten O'Clock' (lecture, London, 20 February 1885), in The Gentle Art of Making Enemies (1890)",
+   "quote_url": "https://www.gutenberg.org/ebooks/24650",
+   "image": {
+    "path": "art/pd/quotes/whistler-carjat-1863.jpg",
+    "title": "James McNeill Whistler",
+    "artist": "Étienne Carjat",
+    "date": "c. 1863",
+    "source": "National Gallery of Art Library, Washington, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:James_Abbott_McNeill_Whistler_by_Etienne_Carjat.jpg",
+    "license": "Public domain (PD-old-100)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "John Ruskin",
+   "lesson": "See like a child again",
+   "quote": "The whole technical power of painting depends on our recovery of what may be called the innocence of the eye",
+   "quote_source": "John Ruskin, The Elements of Drawing (1857), Letter I, footnote",
+   "quote_url": "https://www.gutenberg.org/ebooks/30325",
+   "image": {
+    "path": "art/pd/quotes/ruskin-hollyer-1880s.jpg",
+    "title": "John Ruskin",
+    "artist": "Frederick Hollyer",
+    "date": "c. 1880s",
+    "source": "National Gallery of Art, Washington (open access), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Frederick_Hollyer,_John_Ruskin,_c._1880s,_NGA_135499.jpg",
+    "license": "Public domain (photograph before 1929; CC0 from the National Gallery of Art)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "Lewis Carroll",
+   "lesson": "Practise the impossible",
+   "quote": "When I was your age, I always did it for half-an-hour a day. Why, sometimes I’ve believed as many as six impossible things before breakfast.",
+   "quote_source": "Lewis Carroll, Through the Looking-Glass (1871), chapter V, 'Wool and Water' (the White Queen to Alice)",
+   "quote_url": "https://www.gutenberg.org/ebooks/12",
+   "image": {
+    "path": "art/pd/quotes/carroll-rejlander-1863.jpg",
+    "title": "Lewis Carroll (Charles Lutwidge Dodgson)",
+    "artist": "Oscar Gustave Rejlander",
+    "date": "1863",
+    "source": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Lewis_Carroll_1863.jpg",
+    "license": "Public domain (PD-old-100)",
+    "kind": "photo"
+   }
+  },
+  {
+   "name": "Henry James",
+   "lesson": "Notice everything",
+   "quote": "Try to be one of the people on whom nothing is lost!",
+   "quote_source": "Henry James, 'The Art of Fiction' (1884), in Partial Portraits (1888)",
+   "quote_url": "https://www.gutenberg.org/ebooks/58471",
+   "image": {
+    "path": "art/pd/quotes/henry-james-sargent-1913.jpg",
+    "title": "Henry James",
+    "artist": "John Singer Sargent",
+    "date": "1913",
+    "source": "National Portrait Gallery, London, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Henry_James_by_John_Singer_Sargent_cleaned.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Mary Shelley",
+   "lesson": "Ideas grow out of mess",
+   "quote": "Invention, it must be humbly admitted, does not consist in creating out of void, but out of chaos",
+   "quote_source": "Mary Shelley, Introduction to Frankenstein (1831 edition)",
+   "quote_url": "https://www.gutenberg.org/ebooks/42324",
+   "image": {
+    "path": "art/pd/quotes/mary-shelley-rothwell.jpg",
+    "title": "Mary Wollstonecraft Shelley",
+    "artist": "Richard Rothwell",
+    "date": "c. 1840",
+    "source": "National Portrait Gallery, London (NPG 1235), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Richard_Rothwell_(1800-1868)_-_Mary_Wollstonecraft_Shelley_-_NPG_1235_-_National_Portrait_Gallery.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  }
+ ],
+ "question": "Where do **your best ideas** come from?",
+ "caption": "Quotes about creativity from artists and writers: what great minds said about ideas and imagination.\n\nSeven people who made things that outlived them, on where ideas really come from.\nPoe trusted daydreams, Mary Shelley trusted the mess.\n\nWhere do your best ideas come from?\n\nPicture credits:\nEdgar Allan Poe: photographer unknown, June 1849\nCamille Corot: photographed by Nadar, c. 1855–1860, Bibliothèque nationale de France\nJames McNeill Whistler: photographed by Étienne Carjat, c. 1863, National Gallery of Art Library, Washington\nJohn Ruskin: photographed by Frederick Hollyer, c. 1880s, National Gallery of Art, Washington\nLewis Carroll: photographed by Oscar Gustave Rejlander, 1863\nHenry James: Henry James by John Singer Sargent, 1913, National Portrait Gallery, London\nMary Shelley (also the cover): Mary Wollstonecraft Shelley by Richard Rothwell, c. 1840, National Portrait Gallery, London\n\nQuote sources:\nEdgar Allan Poe: Edgar Allan Poe, 'Eleonora' (1842), in The Works of Edgar Allan Poe, Volume 2 (Raven Edition)\nCamille Corot: Camille Corot, as quoted in Sidney Allnutt, Corot (Masterpieces in Colour series, early 1900s)\nJames McNeill Whistler: James McNeill Whistler, 'Mr. Whistler's Ten O'Clock' (lecture, London, 20 February 1885), in The Gentle Art of Making Enemies (1890)\nJohn Ruskin: John Ruskin, The Elements of Drawing (1857), Letter I, footnote\nLewis Carroll: Lewis Carroll, Through the Looking-Glass (1871), chapter V, 'Wool and Water' (the White Queen to Alice)\nHenry James: Henry James, 'The Art of Fiction' (1884), in Partial Portraits (1888)\nMary Shelley: Mary Shelley, Introduction to Frankenstein (1831 edition)\n\n#Creativity #CreativityQuotes #Imagination #ArtAndLife #ArtsToHeartsProject",
+ "pin": "Ours is Mary Shelley’s: the messy desk counts. Where was the strangest place a good idea found you?",
+ "checks": {
+  "quotes": "Each quote copied word for word from the original text on Project Gutenberg (Dec 4 2026). Ruskin's and Mary Shelley's lines are the first part of a longer sentence (the sentence goes on after a semicolon); shown without a closing full stop, as with Whitman in the joy post. Carroll's line is spoken by the White Queen in Through the Looking-Glass. Corot's words are in an English translation quoted by Sidney Allnutt (Corot spoke French). Henry James's line is the advice he gives in the essay, shown with his exclamation mark.",
+  "pictures": "All photographs made before 1929 or paintings in public domain; licence per image in art/pd/quotes/*.json."
+ }
+}

@@ -175,6 +175,179 @@ window.QUOTES = [
  },
  {
   "style": "topic",
+  "topic": "Creativity",
+  "person": "",
+  "mood": "gallery",
+  "cover": {
+   "head": "Mary Shelley knew where **ideas come from.**",
+   "sub": "So did Edgar Allan Poe, Lewis Carroll and Whistler. Here they are, in their own words.",
+   "image": {
+    "path": "art/pd/quotes/mary-shelley-rothwell.jpg",
+    "title": "Mary Wollstonecraft Shelley",
+    "artist": "Richard Rothwell",
+    "date": "c. 1840",
+    "source": "National Portrait Gallery, London (NPG 1235), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Richard_Rothwell_(1800-1868)_-_Mary_Wollstonecraft_Shelley_-_NPG_1235_-_National_Portrait_Gallery.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art",
+    "w": 655,
+    "h": 800,
+    "lum": 38
+   }
+  },
+  "slides": [
+   {
+    "name": "Edgar Allan Poe",
+    "lesson": "Keep your head in the clouds",
+    "quote": "They who dream by day are cognizant of many things which escape those who dream only by night.",
+    "quote_source": "Edgar Allan Poe, 'Eleonora' (1842), in The Works of Edgar Allan Poe, Volume 2 (Raven Edition)",
+    "quote_url": "https://www.gutenberg.org/ebooks/2148",
+    "image": {
+     "path": "art/pd/quotes/poe-1849.jpg",
+     "title": "Edgar Allan Poe",
+     "artist": "Photographer unknown",
+     "date": "June 1849",
+     "source": "Daguerreotype (restored scan), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Edgar_Allan_Poe,_circa_1849,_restored,_squared_off.jpg",
+     "license": "Public domain (PD-old, photograph of 1849)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 1800,
+     "lum": 43
+    }
+   },
+   {
+    "name": "Camille Corot",
+    "lesson": "Don’t be anyone’s echo",
+    "quote": "Follow your convictions. It is better not to exist than to be the echo of other painters.",
+    "quote_source": "Camille Corot, as quoted in Sidney Allnutt, Corot (Masterpieces in Colour series, early 1900s)",
+    "quote_url": "https://www.gutenberg.org/ebooks/41674",
+    "image": {
+     "path": "art/pd/quotes/corot-nadar.jpg",
+     "title": "Camille Corot",
+     "artist": "Nadar",
+     "date": "c. 1855–1860",
+     "source": "Bibliothèque nationale de France (Gallica), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Camille_Corot_à_mi-corps,_assis,_de_profil_à_gauche_-_Nadar.jpg",
+     "license": "Public domain (PD-old-100)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 1614,
+     "lum": 108
+    }
+   },
+   {
+    "name": "James McNeill Whistler",
+    "lesson": "You choose the notes",
+    "quote": "Nature contains the elements, in colour and form, of all pictures, as the keyboard contains the notes of all music.",
+    "quote_source": "James McNeill Whistler, 'Mr. Whistler's Ten O'Clock' (lecture, London, 20 February 1885), in The Gentle Art of Making Enemies (1890)",
+    "quote_url": "https://www.gutenberg.org/ebooks/24650",
+    "image": {
+     "path": "art/pd/quotes/whistler-carjat-1863.jpg",
+     "title": "James McNeill Whistler",
+     "artist": "Étienne Carjat",
+     "date": "c. 1863",
+     "source": "National Gallery of Art Library, Washington, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:James_Abbott_McNeill_Whistler_by_Etienne_Carjat.jpg",
+     "license": "Public domain (PD-old-100)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 2210,
+     "lum": 151
+    }
+   },
+   {
+    "name": "John Ruskin",
+    "lesson": "See like a child again",
+    "quote": "The whole technical power of painting depends on our recovery of what may be called the innocence of the eye",
+    "quote_source": "John Ruskin, The Elements of Drawing (1857), Letter I, footnote",
+    "quote_url": "https://www.gutenberg.org/ebooks/30325",
+    "image": {
+     "path": "art/pd/quotes/ruskin-hollyer-1880s.jpg",
+     "title": "John Ruskin",
+     "artist": "Frederick Hollyer",
+     "date": "c. 1880s",
+     "source": "National Gallery of Art, Washington (open access), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Frederick_Hollyer,_John_Ruskin,_c._1880s,_NGA_135499.jpg",
+     "license": "Public domain (photograph before 1929; CC0 from the National Gallery of Art)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 1107,
+     "lum": 76
+    }
+   },
+   {
+    "name": "Lewis Carroll",
+    "lesson": "Practise the impossible",
+    "quote": "When I was your age, I always did it for half-an-hour a day. Why, sometimes I’ve believed as many as six impossible things before breakfast.",
+    "quote_source": "Lewis Carroll, Through the Looking-Glass (1871), chapter V, 'Wool and Water' (the White Queen to Alice)",
+    "quote_url": "https://www.gutenberg.org/ebooks/12",
+    "image": {
+     "path": "art/pd/quotes/carroll-rejlander-1863.jpg",
+     "title": "Lewis Carroll (Charles Lutwidge Dodgson)",
+     "artist": "Oscar Gustave Rejlander",
+     "date": "1863",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lewis_Carroll_1863.jpg",
+     "license": "Public domain (PD-old-100)",
+     "kind": "photo",
+     "w": 960,
+     "h": 1461,
+     "lum": 85
+    }
+   },
+   {
+    "name": "Henry James",
+    "lesson": "Notice everything",
+    "quote": "Try to be one of the people on whom nothing is lost!",
+    "quote_source": "Henry James, 'The Art of Fiction' (1884), in Partial Portraits (1888)",
+    "quote_url": "https://www.gutenberg.org/ebooks/58471",
+    "image": {
+     "path": "art/pd/quotes/henry-james-sargent-1913.jpg",
+     "title": "Henry James",
+     "artist": "John Singer Sargent",
+     "date": "1913",
+     "source": "National Portrait Gallery, London, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Henry_James_by_John_Singer_Sargent_cleaned.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1280,
+     "h": 1601,
+     "lum": 27
+    }
+   },
+   {
+    "name": "Mary Shelley",
+    "lesson": "Ideas grow out of mess",
+    "quote": "Invention, it must be humbly admitted, does not consist in creating out of void, but out of chaos",
+    "quote_source": "Mary Shelley, Introduction to Frankenstein (1831 edition)",
+    "quote_url": "https://www.gutenberg.org/ebooks/42324",
+    "image": {
+     "path": "art/pd/quotes/mary-shelley-rothwell.jpg",
+     "title": "Mary Wollstonecraft Shelley",
+     "artist": "Richard Rothwell",
+     "date": "c. 1840",
+     "source": "National Portrait Gallery, London (NPG 1235), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Richard_Rothwell_(1800-1868)_-_Mary_Wollstonecraft_Shelley_-_NPG_1235_-_National_Portrait_Gallery.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 655,
+     "h": 800,
+     "lum": 38
+    }
+   }
+  ],
+  "question": "Where do **your best ideas** come from?",
+  "caption": "Quotes about creativity from artists and writers: what great minds said about ideas and imagination.\n\nSeven people who made things that outlived them, on where ideas really come from.\nPoe trusted daydreams, Mary Shelley trusted the mess.\n\nWhere do your best ideas come from?\n\nPicture credits:\nEdgar Allan Poe: photographer unknown, June 1849\nCamille Corot: photographed by Nadar, c. 1855–1860, Bibliothèque nationale de France\nJames McNeill Whistler: photographed by Étienne Carjat, c. 1863, National Gallery of Art Library, Washington\nJohn Ruskin: photographed by Frederick Hollyer, c. 1880s, National Gallery of Art, Washington\nLewis Carroll: photographed by Oscar Gustave Rejlander, 1863\nHenry James: Henry James by John Singer Sargent, 1913, National Portrait Gallery, London\nMary Shelley (also the cover): Mary Wollstonecraft Shelley by Richard Rothwell, c. 1840, National Portrait Gallery, London\n\nQuote sources:\nEdgar Allan Poe: Edgar Allan Poe, 'Eleonora' (1842), in The Works of Edgar Allan Poe, Volume 2 (Raven Edition)\nCamille Corot: Camille Corot, as quoted in Sidney Allnutt, Corot (Masterpieces in Colour series, early 1900s)\nJames McNeill Whistler: James McNeill Whistler, 'Mr. Whistler's Ten O'Clock' (lecture, London, 20 February 1885), in The Gentle Art of Making Enemies (1890)\nJohn Ruskin: John Ruskin, The Elements of Drawing (1857), Letter I, footnote\nLewis Carroll: Lewis Carroll, Through the Looking-Glass (1871), chapter V, 'Wool and Water' (the White Queen to Alice)\nHenry James: Henry James, 'The Art of Fiction' (1884), in Partial Portraits (1888)\nMary Shelley: Mary Shelley, Introduction to Frankenstein (1831 edition)\n\n#Creativity #CreativityQuotes #Imagination #ArtAndLife #ArtsToHeartsProject",
+  "pin": "Ours is Mary Shelley’s: the messy desk counts. Where was the strangest place a good idea found you?",
+  "checks": {
+   "quotes": "Each quote copied word for word from the original text on Project Gutenberg (Dec 4 2026). Ruskin's and Mary Shelley's lines are the first part of a longer sentence (the sentence goes on after a semicolon); shown without a closing full stop, as with Whitman in the joy post. Carroll's line is spoken by the White Queen in Through the Looking-Glass. Corot's words are in an English translation quoted by Sidney Allnutt (Corot spoke French). Henry James's line is the advice he gives in the essay, shown with his exclamation mark.",
+   "pictures": "All photographs made before 1929 or paintings in public domain; licence per image in art/pd/quotes/*.json."
+  },
+  "id": "qt-creativity"
+ },
+ {
+  "style": "topic",
   "topic": "Failure",
   "person": "",
   "mood": "gallery",
@@ -517,6 +690,179 @@ window.QUOTES = [
    "pictures": "All photographs made before 1929 or paintings/drawings in public domain; licence per image in art/pd/quotes/*.json."
   },
   "id": "qt-joy"
+ },
+ {
+  "style": "topic",
+  "topic": "Patience",
+  "person": "",
+  "mood": "gallery",
+  "cover": {
+   "head": "Longfellow knew the hardest part of any work: **the waiting.**",
+   "sub": "So did Tchaikovsky, George Sand and Hokusai. Here they are, in their own words.",
+   "image": {
+    "path": "art/pd/quotes/longfellow-cameron-1868.jpg",
+    "title": "Henry Wadsworth Longfellow",
+    "artist": "Julia Margaret Cameron",
+    "date": "1868",
+    "source": "George Eastman Museum, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Henry_Wadsworth_Longfellow,_photographed_by_Julia_Margaret_Cameron_in_1868.jpg",
+    "license": "Public domain (PD-old-100)",
+    "kind": "photo",
+    "w": 1280,
+    "h": 1768,
+    "lum": 58
+   }
+  },
+  "slides": [
+   {
+    "name": "Henry Wadsworth Longfellow",
+    "lesson": "Work hard. Then wait.",
+    "quote": "Let us, then, be up and doing, / With a heart for any fate; / Still achieving, still pursuing, / Learn to labor and to wait.",
+    "quote_source": "Henry Wadsworth Longfellow, 'A Psalm of Life' (1838), last stanza, in The Complete Poetical Works of Henry Wadsworth Longfellow",
+    "quote_url": "https://www.gutenberg.org/ebooks/1365",
+    "image": {
+     "path": "art/pd/quotes/longfellow-cameron-1868.jpg",
+     "title": "Henry Wadsworth Longfellow",
+     "artist": "Julia Margaret Cameron",
+     "date": "1868",
+     "source": "George Eastman Museum, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Henry_Wadsworth_Longfellow,_photographed_by_Julia_Margaret_Cameron_in_1868.jpg",
+     "license": "Public domain (PD-old-100)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 1768,
+     "lum": 58
+    }
+   },
+   {
+    "name": "Jean de La Fontaine",
+    "lesson": "Slow beats strong",
+    "quote": "Patience and length of time may sever, / What strength and empty wrath could never.",
+    "quote_source": "Jean de La Fontaine, 'The Lion and the Rat', The Fables of La Fontaine, translated into English verse by Walter Thornbury (1886 edition)",
+    "quote_url": "https://www.gutenberg.org/ebooks/50316",
+    "image": {
+     "path": "art/pd/quotes/la-fontaine-rigaud.jpg",
+     "title": "Portrait of Jean de La Fontaine",
+     "artist": "Hyacinthe Rigaud",
+     "date": "1680s",
+     "source": "Musée Carnavalet, Paris (P2441), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Hyacinthe_Rigaud_-_Portrait_de_Jean_de_La_Fontaine_(1621-1695),_poète_-_P2441_-_Musée_Carnavalet.jpg",
+     "license": "Public domain (PD-Art, PD-old-100; Paris Musées open access)",
+     "kind": "art",
+     "w": 1280,
+     "h": 1516,
+     "lum": 65
+    }
+   },
+   {
+    "name": "Pyotr Ilyich Tchaikovsky",
+    "lesson": "Show up before the mood does",
+    "quote": "We must be patient, and believe that inspiration will come to those who can master their disinclination.",
+    "quote_source": "Tchaikovsky, letter to Nadezhda von Meck, Clarens, 5 (17) March 1878, in Modest Tchaikovsky, The Life & Letters of Peter Ilich Tchaikovsky, translated by Rosa Newmarch (1906)",
+    "quote_url": "https://www.gutenberg.org/ebooks/45259",
+    "image": {
+     "path": "art/pd/quotes/tchaikovsky-reutlinger-1888.jpg",
+     "title": "Pyotr Ilyich Tchaikovsky",
+     "artist": "Émile Reutlinger",
+     "date": "1888",
+     "source": "New York Public Library Digital Collections, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_by_Reutlinger.jpg",
+     "license": "Public domain (PD-old-100)",
+     "kind": "photo",
+     "w": 1000,
+     "h": 1450,
+     "lum": 112
+    }
+   },
+   {
+    "name": "George Sand",
+    "lesson": "Patience can be learned",
+    "quote": "Patience, there is everything in that, and that is acquired.",
+    "quote_source": "George Sand, letter CCV to Gustave Flaubert, Nohant, 7 December 1871, in The George Sand–Gustave Flaubert Letters, translated by Aimée L. McKenzie (1921)",
+    "quote_url": "https://www.gutenberg.org/ebooks/5115",
+    "image": {
+     "path": "art/pd/quotes/george-sand-nadar-1864.jpg",
+     "title": "George Sand",
+     "artist": "Nadar",
+     "date": "1864",
+     "source": "Galerie Contemporaine, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:George_Sand_by_Nadar,_1864.jpg",
+     "license": "Public domain (PD-old-100)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 1621,
+     "lum": 94
+    }
+   },
+   {
+    "name": "John Milton",
+    "lesson": "Waiting counts too",
+    "quote": "They also serve who only stand and wait.",
+    "quote_source": "John Milton, Sonnet XIX, 'On His Blindness' (published 1673), in Milton: Minor Poems, edited by Samuel Thurber",
+    "quote_url": "https://www.gutenberg.org/ebooks/31706",
+    "image": {
+     "path": "art/pd/quotes/milton-romney-engraving.jpg",
+     "title": "John Milton",
+     "artist": "John Romney (engraver)",
+     "date": "before 1863",
+     "source": "National Library of Wales, Welsh Portrait Collection, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Milton_(4672638).jpg",
+     "license": "Public domain (PD-old-100)",
+     "kind": "art",
+     "w": 960,
+     "h": 1392,
+     "lum": 107
+    }
+   },
+   {
+    "name": "Rudyard Kipling",
+    "lesson": "Wait without wearing out",
+    "quote": "If you can wait and not be tired by waiting",
+    "quote_source": "Rudyard Kipling, 'If—', in Rewards and Fairies (1910)",
+    "quote_url": "https://www.gutenberg.org/ebooks/556",
+    "image": {
+     "path": "art/pd/quotes/kipling-bourne-shepherd-1892.jpg",
+     "title": "Rudyard Kipling",
+     "artist": "Bourne & Shepherd",
+     "date": "c. 1892",
+     "source": "Beinecke Rare Book & Manuscript Library, Yale University, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rudyard_Kipling_three_quarter_length_portrait_(cropped).jpg",
+     "license": "Public domain (PD-old, photograph of c. 1892)",
+     "kind": "photo",
+     "w": 896,
+     "h": 1310,
+     "lum": 71
+    }
+   },
+   {
+    "name": "Katsushika Hokusai",
+    "lesson": "Your best work is still ahead",
+    "quote": "By the time I was fifty, I had published an infinity of designs, but all I have produced before the age of seventy is not worth taking into account.",
+    "quote_source": "Hokusai, postscript to One Hundred Views of Mount Fuji (1834), as translated in Dora Amsden, Impressions of Ukiyo-ye (1905), 'The Romance of Hokusai'",
+    "quote_url": "https://www.gutenberg.org/ebooks/69418",
+    "image": {
+     "path": "art/pd/quotes/hokusai-self-portrait-83.jpg",
+     "title": "Self-portrait at the age of eighty-three",
+     "artist": "Katsushika Hokusai",
+     "date": "c. 1842",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Hokusai_1760-1849,_Katsushika,_Japan_Selfportrait_at_the_age_of_eighty_three.jpg",
+     "license": "Public domain (PD-old-100-expired)",
+     "kind": "art",
+     "w": 1280,
+     "h": 2051,
+     "lum": 173
+    }
+   }
+  ],
+  "question": "What are you **patiently working on** right now?",
+  "caption": "Quotes about patience from artists, poets and composers: what great minds said about slow work and waiting.\n\nSeven people who made things that outlived them, on the long wait between starting and getting good.\nHokusai was still learning at seventy-five; Milton found that waiting counts too.\n\nWhat are you patiently working on right now?\n\nPicture credits:\nHenry Wadsworth Longfellow: photographed by Julia Margaret Cameron, 1868, George Eastman Museum\nJean de La Fontaine: Portrait of Jean de La Fontaine by Hyacinthe Rigaud, 1680s, Musée Carnavalet, Paris\nPyotr Ilyich Tchaikovsky: photographed by Émile Reutlinger, 1888, New York Public Library\nGeorge Sand: photographed by Nadar, 1864\nJohn Milton: John Milton by John Romney (engraver), before 1863, National Library of Wales\nRudyard Kipling: photographed by Bourne & Shepherd, c. 1892, Beinecke Rare Book & Manuscript Library, Yale University\nKatsushika Hokusai (also the cover): Self-portrait at the age of eighty-three by Katsushika Hokusai, c. 1842\n\nQuote sources:\nHenry Wadsworth Longfellow: Henry Wadsworth Longfellow, 'A Psalm of Life' (1838), last stanza, in The Complete Poetical Works of Henry Wadsworth Longfellow\nJean de La Fontaine: Jean de La Fontaine, 'The Lion and the Rat', The Fables of La Fontaine, translated into English verse by Walter Thornbury (1886 edition)\nPyotr Ilyich Tchaikovsky: Tchaikovsky, letter to Nadezhda von Meck, Clarens, 5 (17) March 1878, in Modest Tchaikovsky, The Life & Letters of Peter Ilich Tchaikovsky, translated by Rosa Newmarch (1906)\nGeorge Sand: George Sand, letter CCV to Gustave Flaubert, Nohant, 7 December 1871, in The George Sand–Gustave Flaubert Letters, translated by Aimée L. McKenzie (1921)\nJohn Milton: John Milton, Sonnet XIX, 'On His Blindness' (published 1673), in Milton: Minor Poems, edited by Samuel Thurber\nRudyard Kipling: Rudyard Kipling, 'If—', in Rewards and Fairies (1910)\nKatsushika Hokusai: Hokusai, postscript to One Hundred Views of Mount Fuji (1834), as translated in Dora Amsden, Impressions of Ukiyo-ye (1905), 'The Romance of Hokusai'\n\n#Patience #PatienceQuotes #SlowLiving #ArtAndLife #ArtsToHeartsProject",
+  "pin": "Ours is Hokusai’s: at seventy-five he said he had only just learned a little. What is the slow thing you are proud you kept going with?",
+  "checks": {
+   "quotes": "Each quote copied word for word from the original text on Project Gutenberg (Dec 4 2026). Kipling's line is the fifth line of 'If—' (the poem is one long sentence), shown without a closing mark, as with Whitman in the joy post. Longfellow's and La Fontaine's verse lines are split with ' / ' (line breaks on the slide); the comma after 'sever' is in Thornbury's translation. Hokusai's words are Amsden's English translation of his 1834 postscript (30 words, the longest quote). Tchaikovsky's 'disinclination' is italic in the book. Sand and Tchaikovsky wrote in French and Russian; English is the published translation named.",
+   "pictures": "All photographs made before 1929 or paintings/drawings/engravings in public domain; licence per image in art/pd/quotes/*.json."
+  },
+  "id": "qt-patience"
  },
  {
   "style": "person",
