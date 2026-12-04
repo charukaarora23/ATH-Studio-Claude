@@ -97,7 +97,7 @@ function stBeats(S){
   });
 }
 
-function stRegister(S){ fmtPost({
+function stRegister(S){ if (S.kind === 'oneword') { if (typeof ow2Register === 'function') ow2Register(S); else (window.OW2Q = window.OW2Q || []).push(S); return; } fmtPost({
   id: S.id, format: S.format || 'story', story: true, engine: !!S.draft, title: (S.draft ? 'DRAFT · ' : '') + S.title, keyword: S.keyword || '',
   what: `${S.audience ? 'For ' + S.audience.replace(/^For /i, '') + '. ' : ''}${S.emotion ? 'Emotion: ' + S.emotion + '.' : ''}`,
   cap: S.caption || '', pin: S.pin || '', question: ((S.slides || []).filter(x => /\?/.test(x.head || '')).pop() || {}).head || '', checks: S.checks && S.checks.length ? S.checks : undefined, proof: S.proof || undefined,

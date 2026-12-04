@@ -1,588 +1,587 @@
 {
-  "format": "one-word-reel",
-  "title": "Monet’s Haystacks, through his eyes",
-  "audience": "Art lovers who know Monet’s Haystacks from posters and museum walls but not how the series was made (the stacks by his farmhouse, the canvases he kept asking for, the one-room show that changed his life).",
-  "story": "In 1890 Monet painted the wheat stacks outside his farmhouse at Giverny, canvas after canvas as the light changed, from summer through winter into spring; in May 1891 fifteen hung in one Paris room, most sold within a month, and the money bought his house and began the water lily pond.",
-  "emotion": "Calm wonder",
-  "peak": "Reel beats 3–4 / carousel slide 3: he thought two canvases would do, then the light changed: another canvas, and another. The quiet payoff lands on beat 11 / slide 10: the stacks paid for his house and the water lily pond.",
-  "why_share": "A slow, beautiful look at one famous series in the order of the seasons, with a small human story (two canvases, then another, and another) and a link to the Water Lilies people already love. A post to save.",
-  "action": "save (and answer: which light would you hang at home?)",
-  "reel": {
-    "beats": [
-      {
-        "kind": "art",
-        "bg": "white",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stacks-of-wheat-end-of-summer-64818.jpg",
-          "title": "Stacks of Wheat (End of Summer)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/64818"
-        },
-        "text": "Stacks of Wheat (End of Summer), 1890–91",
-        "hook": "MONET’S HAYSTACKS, **through his eyes**",
-        "vo": "In 1890, Monet began painting the wheat stacks outside his farmhouse at Giverny."
-      },
-      {
-        "kind": "art",
-        "bg": "pink",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-grainstacks-in-bright-sunlight-hillstead.jpg",
-          "title": "Grainstacks in Bright Sunlight",
-          "artist": "Claude Monet",
-          "date": "1890",
-          "source": "Hill-Stead Museum (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Grainstacks_in_Bright_Sunlight_(1890)_Google_Art_Project.jpg"
-        },
-        "text": "Grainstacks in Bright Sunlight, 1890",
-        "vo": "They kept the grain dry until threshing, often not until spring."
-      },
-      {
-        "kind": "art",
-        "bg": "white",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stacks-end-of-summer-orsay.jpg",
-          "title": "Stacks, End of Summer",
-          "artist": "Claude Monet",
-          "date": "1891",
-          "source": "Musée d'Orsay (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet._Haystack._End_of_the_Summer._Morning._1891._Oil_on_canvas._Louvre,_Paris,_France.jpg"
-        },
-        "text": "Stacks, End of Summer, 1891",
-        "vo": "Monet later said he thought two canvases would do: one for sun, one for grey."
-      },
-      {
-        "kind": "art",
-        "bg": "pink",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stacks-of-wheat-end-of-day-autumn-14624.jpg",
-          "title": "Stacks of Wheat (End of Day, Autumn)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/14624"
-        },
-        "text": "Stacks of Wheat (End of Day, Autumn), 1890–91",
-        "vo": "Then the light changed. He sent his stepdaughter for another canvas. Another."
-      },
-      {
-        "kind": "art",
-        "bg": "white",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stack-of-wheat-111318.jpg",
-          "title": "Stack of Wheat",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/111318"
-        },
-        "text": "Stack of Wheat, 1890–91",
-        "vo": "He worked at several easels at once, following the light."
-      },
-      {
-        "kind": "art",
-        "bg": "pink",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-wheatstacks-snow-effect-morning-getty.jpg",
-          "title": "Wheatstacks, Snow Effect, Morning",
-          "artist": "Claude Monet",
-          "date": "1891",
-          "source": "The J. Paul Getty Museum (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Getty_monet_wheatstacks.jpg"
-        },
-        "text": "Wheatstacks, Snow Effect, Morning, 1891",
-        "vo": "Some effects of light lasted only a few minutes."
-      },
-      {
-        "kind": "art",
-        "bg": "white",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stack-of-wheat-snow-effect-overcast-day-16560.jpg",
-          "title": "Stack of Wheat (Snow Effect, Overcast Day)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/16560"
-        },
-        "text": "Stack of Wheat (Snow Effect, Overcast Day), 1890–91",
-        "vo": "Winter came, and the snow. He kept painting."
-      },
-      {
-        "kind": "art",
-        "bg": "pink",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-haystacks-snow-effect-scotland.jpg",
-          "title": "Haystacks, Snow Effect",
-          "artist": "Claude Monet",
-          "date": "1891",
-          "source": "National Galleries of Scotland (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Haystacks,_Snow_Effect_-_NG_2283_-_National_Galleries_of_Scotland.jpg"
-        },
-        "text": "Haystacks, Snow Effect, 1891",
-        "vo": "In the snow, the stacks look tucked in for the season."
-      },
-      {
-        "kind": "art",
-        "bg": "white",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stacks-of-wheat-sunset-snow-effect-81545.jpg",
-          "title": "Stacks of Wheat (Sunset, Snow Effect)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/81545"
-        },
-        "text": "Stacks of Wheat (Sunset, Snow Effect), 1890–91",
-        "vo": "In May 1891, fifteen hung side by side in one Paris room."
-      },
-      {
-        "kind": "art",
-        "bg": "pink",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stack-of-wheat-thaw-sunset-100191.jpg",
-          "title": "Stack of Wheat (Thaw, Sunset)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/100191"
-        },
-        "text": "Stack of Wheat (Thaw, Sunset), 1890–91",
-        "vo": "Most sold within a month. Camille Pissarro, the painter, said they breathe contentment."
-      },
-      {
-        "kind": "art",
-        "bg": "white",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-wheatstack-sun-in-the-mist-minneapolis.jpg",
-          "title": "Wheatstack (Sun in the Mist)",
-          "artist": "Claude Monet",
-          "date": "1891",
-          "source": "Minneapolis Institute of Art (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:1286_Wheatstack_(Sun_in_the_Mist),_1891,_65_x_100_cm;_25_5-8_x_39_3-8_in.,_Minneapolis_Institute_of_Arts.jpg"
-        },
-        "text": "Wheatstack (Sun in the Mist), 1891",
-        "vo": "With the money, he bought his house outright and began his water lily pond."
-      },
-      {
-        "kind": "text",
-        "bg": "pink",
-        "text": "Which light would you **hang at home?**",
-        "vo": "Which light would you hang at home?"
-      }
-    ]
-  },
-  "carousel": {
-    "slides": [
-      {
-        "type": "cover",
-        "label": "Giverny, 1890–91",
-        "head": "Monet’s **Haystacks**, through his own eyes.",
-        "line": "One field of wheat stacks, painted from summer into spring.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stacks-of-wheat-end-of-summer-64818.jpg",
-          "title": "Stacks of Wheat (End of Summer)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/64818"
-        }
-      },
-      {
-        "type": "plate",
-        "bg": "white",
-        "head": "The stacks stood just outside **his farmhouse.**",
-        "line": "They rose fifteen to twenty feet and belonged to a farmer next door. Monet began painting them in 1890.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-grainstacks-in-bright-sunlight-hillstead.jpg",
-          "title": "Grainstacks in Bright Sunlight",
-          "artist": "Claude Monet",
-          "date": "1890",
-          "source": "Hill-Stead Museum (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Grainstacks_in_Bright_Sunlight_(1890)_Google_Art_Project.jpg"
-        }
-      },
-      {
-        "type": "plate",
-        "bg": "pink",
-        "head": "He thought two canvases **would do.**",
-        "line": "One for sun, one for grey weather, Monet later said. Then the light changed.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stacks-end-of-summer-orsay.jpg",
-          "title": "Stacks, End of Summer",
-          "artist": "Claude Monet",
-          "date": "1891",
-          "source": "Musée d'Orsay (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet._Haystack._End_of_the_Summer._Morning._1891._Oil_on_canvas._Louvre,_Paris,_France.jpg"
-        }
-      },
-      {
-        "type": "plate",
-        "bg": "white",
-        "head": "He painted at **several easels** at once.",
-        "line": "He moved to whichever canvas matched the light of the moment. Some effects lasted only a few minutes.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stacks-of-wheat-end-of-day-autumn-14624.jpg",
-          "title": "Stacks of Wheat (End of Day, Autumn)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/14624"
-        }
-      },
-      {
-        "type": "heart",
-        "head": "The stacks kept the grain dry until the threshing machines came, often not until spring. So they stood in the field into winter, and Monet kept painting them.",
-        "line": ""
-      },
-      {
-        "type": "plate",
-        "bg": "pink",
-        "head": "Winter became **the heart** of the series.",
-        "line": "Most of the winter views form its core, the Art Institute of Chicago says.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-wheatstacks-snow-effect-morning-getty.jpg",
-          "title": "Wheatstacks, Snow Effect, Morning",
-          "artist": "Claude Monet",
-          "date": "1891",
-          "source": "The J. Paul Getty Museum (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Getty_monet_wheatstacks.jpg"
-        }
-      },
-      {
-        "type": "plate",
-        "bg": "white",
-        "head": "In the snow, they look **tucked in.**",
-        "line": "Wrapped in bands of hill and field, as if bedded down for the season.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stack-of-wheat-snow-effect-overcast-day-16560.jpg",
-          "title": "Stack of Wheat (Snow Effect, Overcast Day)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/16560"
-        }
-      },
-      {
-        "type": "plate",
-        "bg": "pink",
-        "head": "In May 1891, fifteen hung **side by side.**",
-        "line": "One small room at the Galerie Durand-Ruel in Paris. Most sold within a month.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stacks-of-wheat-sunset-snow-effect-81545.jpg",
-          "title": "Stacks of Wheat (Sunset, Snow Effect)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/81545"
-        }
-      },
-      {
-        "type": "plate",
-        "bg": "white",
-        "head": "The painter Camille Pissarro said these canvases **breathe contentment.**",
-        "line": "The show was a breakthrough for Monet, and his prices began to rise.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-stack-of-wheat-thaw-sunset-100191.jpg",
-          "title": "Stack of Wheat (Thaw, Sunset)",
-          "artist": "Claude Monet",
-          "date": "1890–91",
-          "source": "The Art Institute of Chicago",
-          "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/100191"
-        }
-      },
-      {
-        "type": "plate",
-        "bg": "pink",
-        "head": "He bought his house at Giverny **outright.**",
-        "line": "Then he began to make his water lily pond.",
-        "image": {
-          "path": "art/pd/monet-stacks/monet-grainstack-in-sunshine-zurich.jpg",
-          "title": "Grainstack in Sunshine",
-          "artist": "Claude Monet",
-          "date": "1891",
-          "source": "Kunsthaus Zürich (via Wikimedia Commons)",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Poss_1288_Grainstack_in_Sunshine,_1891,_Meule_au_soleil,_Oil_on_Canvas,_60_x_100_cm,_Zurich,_Kunsthaus_Zurich.jpg"
-        }
-      },
-      {
-        "type": "caps",
-        "bg": "pink",
-        "head": "Which light would you **hang at home?**",
-        "line": "Summer, autumn, snow or thaw. Tell us below."
-      },
-      {
-        "type": "end",
-        "head": "More art stories every week.",
-        "line": "@artstoheartsproject for more stories like this one."
-      }
-    ]
-  },
-  "caption": "Monet’s Haystacks (Stacks of Wheat), 1890–91: one field at Giverny, painted from the end of summer into spring.\n\nIn 1890 Monet began painting the tall stacks of wheat just outside his farmhouse, which kept the grain dry until the threshing machines came. He later said he thought two canvases would do, one for sun and one for grey weather. Then the light changed, and he sent his stepdaughter for another canvas, and another. He worked at several easels at once, through the winter snow and the thaw.\n\nIn May 1891 he hung fifteen of them side by side in one small room at the Galerie Durand-Ruel in Paris. Most sold within a month. The painter Camille Pissarro said: “These canvases breathe contentment.” With the money, Monet bought his house at Giverny outright and began his water lily pond.\n\nWhich light would you hang at home?\n\nPicture credits (all public domain, Claude Monet): Stacks of Wheat (End of Summer), Stacks of Wheat (End of Day, Autumn), Stack of Wheat, Stack of Wheat (Snow Effect, Overcast Day), Stacks of Wheat (Sunset, Snow Effect) and Stack of Wheat (Thaw, Sunset), all 1890–91, Art Institute of Chicago · Grainstacks in Bright Sunlight, 1890, Hill-Stead Museum · Stacks, End of Summer, 1891, Musée d’Orsay · Wheatstacks, Snow Effect, Morning, 1891, J. Paul Getty Museum · Haystacks, Snow Effect, 1891, National Galleries of Scotland · Wheatstack (Sun in the Mist), 1891, Minneapolis Institute of Art · Grainstack in Sunshine, 1891, Kunsthaus Zürich. Via the Art Institute of Chicago and Wikimedia Commons.\n\n#ClaudeMonet #Monet #Haystacks #Impressionism #ArtHistory",
-  "pin": "Which light would you hang at home: the end of summer, the snow, or the thaw at sunset? Tell us your favourite below 👇 (Picture credits and sources are in the caption.)",
-  "sources": [
-    {
-      "id": "S1",
-      "url": "https://www.artic.edu/artworks/64818",
-      "quote": "The monumental stacks that Claude Monet depicted in his series Stacks of Wheat rose fifteen to twenty feet and stood just outside the artist’s farmhouse at Giverny."
+ "title": "Monet’s Haystacks, through his eyes",
+ "audience": "Art lovers who know Monet’s Haystacks from posters and museum walls but not how the series was made (the stacks by his farmhouse, the canvases he kept asking for, the one-room show that changed his life).",
+ "story": "In 1890 Monet painted the wheat stacks outside his farmhouse at Giverny, canvas after canvas as the light changed, from summer through winter into spring; in May 1891 fifteen hung in one Paris room, most sold within a month, and the money bought his house and began the water lily pond.",
+ "emotion": "Calm wonder",
+ "peak": "Reel beats 3–4 / carousel slide 3: he thought two canvases would do, then the light changed: another canvas, and another. The quiet payoff lands on beat 11 / slide 10: the stacks paid for his house and the water lily pond.",
+ "why_share": "A slow, beautiful look at one famous series in the order of the seasons, with a small human story (two canvases, then another, and another) and a link to the Water Lilies people already love. A post to save.",
+ "action": "save (and answer: which light would you hang at home?)",
+ "reel": {
+  "beats": [
+   {
+    "kind": "art",
+    "bg": "white",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stacks-of-wheat-end-of-summer-64818.jpg",
+     "title": "Stacks of Wheat (End of Summer)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/64818"
     },
-    {
-      "id": "S2",
-      "url": "https://www.artic.edu/artworks/64818",
-      "quote": "Through 1890 and 1891, he worked on this series both in the field, painting simultaneously at several easels, and in the studio, refining pictorial harmonies."
+    "text": "Stacks of Wheat (End of Summer), 1890–91",
+    "hook": "MONET’S HAYSTACKS, **through his eyes**",
+    "vo": "In 1890, Monet began painting the wheat stacks outside his farmhouse at Giverny."
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-grainstacks-in-bright-sunlight-hillstead.jpg",
+     "title": "Grainstacks in Bright Sunlight",
+     "artist": "Claude Monet",
+     "date": "1890",
+     "source": "Hill-Stead Museum (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Grainstacks_in_Bright_Sunlight_(1890)_Google_Art_Project.jpg"
     },
-    {
-      "id": "S3",
-      "url": "https://www.artic.edu/artworks/64818",
-      "quote": "In May 1891, Monet hung fifteen of these canvases next to each other in one small room in the Galerie Durand-Ruel in Paris. An unprecedented critical and financial success, the exhibition marked a breakthrough in Monet’s career, as well as in the history of French art."
+    "text": "Grainstacks in Bright Sunlight, 1890",
+    "vo": "They kept the grain dry until threshing, often not until spring."
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stacks-end-of-summer-orsay.jpg",
+     "title": "Stacks, End of Summer",
+     "artist": "Claude Monet",
+     "date": "1891",
+     "source": "Musée d'Orsay (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet._Haystack._End_of_the_Summer._Morning._1891._Oil_on_canvas._Louvre,_Paris,_France.jpg"
     },
-    {
-      "id": "S4",
-      "url": "https://www.artic.edu/artworks/64818",
-      "quote": "But in most of the winter views, which constitute the core of the series, the stacks seem wrapped by bands of hill and field, as if bedded down for the season."
+    "text": "Stacks, End of Summer, 1891",
+    "vo": "Monet later said he thought two canvases would do: one for sun, one for grey."
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stacks-of-wheat-end-of-day-autumn-14624.jpg",
+     "title": "Stacks of Wheat (End of Day, Autumn)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/14624"
     },
-    {
-      "id": "S5",
-      "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-      "quote": "The title refers primarily to a twenty-five canvas series (Wildenstein Index Numbers 1266–1290) which Monet began near the end of the summer of 1890 and continued through the following spring"
+    "text": "Stacks of Wheat (End of Day, Autumn), 1890–91",
+    "vo": "Then the light changed. He sent his stepdaughter for another canvas. Another."
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stack-of-wheat-111318.jpg",
+     "title": "Stack of Wheat",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/111318"
     },
-    {
-      "id": "S6",
-      "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-      "quote": "The 10-to-20-foot (3.0 to 6.1 m) stacks were a way of keeping the sheafs dry until the grain could be separated from the stalks by threshing. ... Thus, although the grain was harvested and the stacks were built by July, it often took until the following spring or even later ... for all the stacks to be reached by the threshing-machines."
+    "text": "Stack of Wheat, 1890–91",
+    "vo": "He worked at several easels at once, following the light."
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-wheatstacks-snow-effect-morning-getty.jpg",
+     "title": "Wheatstacks, Snow Effect, Morning",
+     "artist": "Claude Monet",
+     "date": "1891",
+     "source": "The J. Paul Getty Museum (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Getty_monet_wheatstacks.jpg"
     },
-    {
-      "id": "S7",
-      "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-      "quote": "The stacks belonged to Monet's farmer-neighbour, Monsieur Quéruel."
+    "text": "Wheatstacks, Snow Effect, Morning, 1891",
+    "vo": "Some effects of light lasted only a few minutes."
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stack-of-wheat-snow-effect-overcast-day-16560.jpg",
+     "title": "Stack of Wheat (Snow Effect, Overcast Day)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/16560"
     },
-    {
-      "id": "S8",
-      "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-      "quote": "(note, quoting Forge and Gordon) \"When I began I was like the others; I believed that two canvases would suffice, one for gray weather and one for sun! At the time I was painting some stacks .... One day I saw that my light had changed. I said to my stepdaughter: 'Go to the house, if you don't mind, and bring me another canvas!'\" And so Monet worked on the story: another canvas! Another!"
+    "text": "Stack of Wheat (Snow Effect, Overcast Day), 1890–91",
+    "vo": "Winter came, and the snow. He kept painting."
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-haystacks-snow-effect-scotland.jpg",
+     "title": "Haystacks, Snow Effect",
+     "artist": "Claude Monet",
+     "date": "1891",
+     "source": "National Galleries of Scotland (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Haystacks,_Snow_Effect_-_NG_2283_-_National_Galleries_of_Scotland.jpg"
     },
-    {
-      "id": "S9",
-      "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-      "quote": "Monet's daily routine therefore came to involve carting paints, easels and many unfinished canvases back and forth, working on whichever canvas most closely resembled the scene of the moment as the conditions and light fluctuated."
+    "text": "Haystacks, Snow Effect, 1891",
+    "vo": "In the snow, the stacks look tucked in for the season."
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stacks-of-wheat-sunset-snow-effect-81545.jpg",
+     "title": "Stacks of Wheat (Sunset, Snow Effect)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/81545"
     },
-    {
-      "id": "S10",
-      "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-      "quote": "Certain effects of light only last for a few minutes, thus the canvases documenting such ephemera received attention for no more than a few minutes a day."
+    "text": "Stacks of Wheat (Sunset, Snow Effect), 1890–91",
+    "vo": "In May 1891, fifteen hung side by side in one Paris room."
+   },
+   {
+    "kind": "art",
+    "bg": "pink",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stack-of-wheat-thaw-sunset-100191.jpg",
+     "title": "Stack of Wheat (Thaw, Sunset)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/100191"
     },
-    {
-      "id": "S11",
-      "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-      "quote": "Fifteen of these were exhibited by Durand-Ruel in May 1891, and most of the paintings were sold within a month. ... Camille Pissarro said: \"These canvases breathe contentment.\" ... Additionally, Monet's prices, in general, began to rise steeply. As a result, he was able to buy outright the house and grounds at Giverny and to start constructing a waterlily pond."
+    "text": "Stack of Wheat (Thaw, Sunset), 1890–91",
+    "vo": "Most sold within a month. Camille Pissarro, the painter, said they breathe contentment."
+   },
+   {
+    "kind": "art",
+    "bg": "white",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-wheatstack-sun-in-the-mist-minneapolis.jpg",
+     "title": "Wheatstack (Sun in the Mist)",
+     "artist": "Claude Monet",
+     "date": "1891",
+     "source": "Minneapolis Institute of Art (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:1286_Wheatstack_(Sun_in_the_Mist),_1891,_65_x_100_cm;_25_5-8_x_39_3-8_in.,_Minneapolis_Institute_of_Arts.jpg"
     },
-    {
-      "id": "S12",
-      "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-      "quote": "Monet settled in Giverny in 1883. ... the stacks were just outside his door."
-    },
-    {
-      "id": "S13",
-      "url": "https://commons.wikimedia.org/wiki/Category:Haystacks_(Monet_series)",
-      "quote": "Commons file pages for the six non-Chicago pictures (Orsay, Getty, National Galleries of Scotland, Minneapolis, Kunsthaus Zürich, Hill-Stead) carry PD-Art / PD-old public-domain licences; titles and dates follow the captions on the Wikipedia article (S5)."
+    "text": "Wheatstack (Sun in the Mist), 1891",
+    "vo": "With the money, he bought his house outright and began his water lily pond."
+   },
+   {
+    "kind": "text",
+    "bg": "pink",
+    "text": "Which light would you **hang at home?**",
+    "vo": "Which light would you hang at home?"
+   }
+  ]
+ },
+ "carousel": {
+  "slides": [
+   {
+    "type": "cover",
+    "label": "Giverny, 1890–91",
+    "head": "Monet’s **Haystacks**, through his own eyes.",
+    "line": "One field of wheat stacks, painted from summer into spring.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stacks-of-wheat-end-of-summer-64818.jpg",
+     "title": "Stacks of Wheat (End of Summer)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/64818"
     }
-  ],
-  "flags": [
-    "The 'two canvases, then another' story is Monet's own later account, quoted in a Wikipedia note (Forge and Gordon), which also says its veracity has been doubted. The script says 'Monet later said' for that reason.",
-    "Pissarro's 'These canvases breathe contentment', 'most sold within a month', 'prices began to rise' and 'bought his house outright and began the pond' are confirmed on Wikipedia only (AIC confirms the May 1891 show and its success). Check a second source before boosting.",
-    "'Stood into winter' is our plain reading of S5/S6 (threshing often not until spring; the series ran through the winter into spring).",
-    "Six of the twelve pictures come from Wikimedia Commons (PD-Art); titles and dates follow the Wikipedia article captions, not the museums' own pages (not reachable here).",
-    "Cut: Blanche Hoschedé's wheelbarrow of canvases (Wikipedia body text, but the same article doubts the story); Kandinsky's reaction; the 2019 auction record; the 'symbol of sustenance and survival' museum line."
-  ],
-  "checks": {
-    "reel": [
-      {
-        "claim": "Monet began painting the stacks in 1890",
-        "source": "S5, S2",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series) ; https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "Wikipedia: began near the end of the summer of 1890; AIC: 'Through 1890 and 1891, he worked on this series'."
-      },
-      {
-        "claim": "The stacks stood just outside his farmhouse at Giverny",
-        "source": "S1",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "AIC museum text, word for word."
-      },
-      {
-        "claim": "The stacks kept the grain dry until the threshing machines came, often not until spring",
-        "source": "S6",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "'it often took until the following spring or even later'."
-      },
-      {
-        "claim": "Monet later said he thought two canvases would do: one for sun, one for grey days",
-        "source": "S8",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "Monet's own account quoted in the Wikipedia note (Forge and Gordon). The same note says the story's veracity has been doubted; we present it as what Monet said."
-      },
-      {
-        "claim": "The light changed; he sent his stepdaughter for another canvas, and another",
-        "source": "S8",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "Monet's own words: 'bring me another canvas!'; 'another canvas! Another!'. Told as his account (beat 3 says 'Monet later said')."
-      },
-      {
-        "claim": "He worked at several easels at once, following the light",
-        "source": "S2, S9",
-        "url": "https://www.artic.edu/artworks/64818 ; https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "AIC: 'painting simultaneously at several easels'."
-      },
-      {
-        "claim": "Some effects of light lasted only a few minutes",
-        "source": "S10",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "Wikipedia sentence."
-      },
-      {
-        "claim": "Winter came; he kept painting (the series ran into the next spring)",
-        "source": "S4, S5",
-        "url": "https://www.artic.edu/artworks/64818 ; https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "AIC: winter views constitute the core; Wikipedia: continued through the following spring."
-      },
-      {
-        "claim": "In the snow the stacks look tucked in for the season",
-        "source": "S4",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "AIC: 'as if bedded down for the season'."
-      },
-      {
-        "claim": "In May 1891 fifteen were hung side by side in one Paris room",
-        "source": "S3",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "AIC: fifteen canvases next to each other in one small room at Galerie Durand-Ruel."
-      },
-      {
-        "claim": "Most sold within a month",
-        "source": "S11",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "Wikipedia."
-      },
-      {
-        "claim": "Camille Pissarro said 'These canvases breathe contentment'",
-        "source": "S11",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "Wikipedia only; quote said of the Haystacks canvases."
-      },
-      {
-        "claim": "The money let Monet buy his house outright and begin his water lily pond",
-        "source": "S11",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "Wikipedia: 'As a result, he was able to buy outright the house and grounds at Giverny and to start constructing a waterlily pond.'"
-      },
-      {
-        "claim": "Every picture is a Monet stacks painting, public domain, with the right title and date",
-        "source": "S13 + AIC API",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "Six AIC works marked is_public_domain by the museum API; six Commons files PD-Art/PD-old."
-      }
-    ],
-    "carousel": [
-      {
-        "claim": "Stacks rose fifteen to twenty feet",
-        "source": "S1",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "AIC."
-      },
-      {
-        "claim": "They belonged to a farmer next door",
-        "source": "S7",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "Monsieur Quéruel, Monet's farmer-neighbour."
-      },
-      {
-        "claim": "The winter views form the core of the series (Art Institute of Chicago)",
-        "source": "S4",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "AIC wording: 'the winter views, which constitute the core of the series'."
-      },
-      {
-        "claim": "'Wrapped in bands of hill and field, as if bedded down for the season'",
-        "source": "S4",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "AIC wording ('wrapped by bands')."
-      },
-      {
-        "claim": "Galerie Durand-Ruel, one small room",
-        "source": "S3",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "AIC."
-      },
-      {
-        "claim": "The show was a breakthrough for Monet, and his prices began to rise",
-        "source": "S3, S11",
-        "url": "https://www.artic.edu/artworks/64818 ; https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "AIC: breakthrough in Monet's career; Wikipedia: prices began to rise steeply."
-      },
-      {
-        "claim": "Cover line: painted from summer into spring",
-        "source": "S5",
-        "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
-        "status": "confirmed",
-        "note": "Began end of summer 1890, continued through the following spring."
-      }
-    ],
-    "caption": [
-      {
-        "claim": "Caption repeats only the claims above; picture credits match the image files",
-        "source": "S1–S13",
-        "url": "https://www.artic.edu/artworks/64818",
-        "status": "confirmed",
-        "note": "Checked line by line."
-      }
-    ]
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "The stacks stood just outside **his farmhouse.**",
+    "line": "They rose fifteen to twenty feet and belonged to a farmer next door. Monet began painting them in 1890.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-grainstacks-in-bright-sunlight-hillstead.jpg",
+     "title": "Grainstacks in Bright Sunlight",
+     "artist": "Claude Monet",
+     "date": "1890",
+     "source": "Hill-Stead Museum (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Grainstacks_in_Bright_Sunlight_(1890)_Google_Art_Project.jpg"
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "He thought two canvases **would do.**",
+    "line": "One for sun, one for grey weather, Monet later said. Then the light changed.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stacks-end-of-summer-orsay.jpg",
+     "title": "Stacks, End of Summer",
+     "artist": "Claude Monet",
+     "date": "1891",
+     "source": "Musée d'Orsay (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet._Haystack._End_of_the_Summer._Morning._1891._Oil_on_canvas._Louvre,_Paris,_France.jpg"
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "He painted at **several easels** at once.",
+    "line": "He moved to whichever canvas matched the light of the moment. Some effects lasted only a few minutes.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stacks-of-wheat-end-of-day-autumn-14624.jpg",
+     "title": "Stacks of Wheat (End of Day, Autumn)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/14624"
+    }
+   },
+   {
+    "type": "heart",
+    "head": "The stacks kept the grain dry until the threshing machines came, often not until spring. So they stood in the field into winter, and Monet kept painting them.",
+    "line": ""
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "Winter became **the heart** of the series.",
+    "line": "Most of the winter views form its core, the Art Institute of Chicago says.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-wheatstacks-snow-effect-morning-getty.jpg",
+     "title": "Wheatstacks, Snow Effect, Morning",
+     "artist": "Claude Monet",
+     "date": "1891",
+     "source": "The J. Paul Getty Museum (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Getty_monet_wheatstacks.jpg"
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "In the snow, they look **tucked in.**",
+    "line": "Wrapped in bands of hill and field, as if bedded down for the season.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stack-of-wheat-snow-effect-overcast-day-16560.jpg",
+     "title": "Stack of Wheat (Snow Effect, Overcast Day)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/16560"
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "In May 1891, fifteen hung **side by side.**",
+    "line": "One small room at the Galerie Durand-Ruel in Paris. Most sold within a month.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stacks-of-wheat-sunset-snow-effect-81545.jpg",
+     "title": "Stacks of Wheat (Sunset, Snow Effect)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/81545"
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "white",
+    "head": "The painter Camille Pissarro said these canvases **breathe contentment.**",
+    "line": "The show was a breakthrough for Monet, and his prices began to rise.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-stack-of-wheat-thaw-sunset-100191.jpg",
+     "title": "Stack of Wheat (Thaw, Sunset)",
+     "artist": "Claude Monet",
+     "date": "1890–91",
+     "source": "The Art Institute of Chicago",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/100191"
+    }
+   },
+   {
+    "type": "plate",
+    "bg": "pink",
+    "head": "He bought his house at Giverny **outright.**",
+    "line": "Then he began to make his water lily pond.",
+    "image": {
+     "path": "art/pd/monet-stacks/monet-grainstack-in-sunshine-zurich.jpg",
+     "title": "Grainstack in Sunshine",
+     "artist": "Claude Monet",
+     "date": "1891",
+     "source": "Kunsthaus Zürich (via Wikimedia Commons)",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Poss_1288_Grainstack_in_Sunshine,_1891,_Meule_au_soleil,_Oil_on_Canvas,_60_x_100_cm,_Zurich,_Kunsthaus_Zurich.jpg"
+    }
+   },
+   {
+    "type": "caps",
+    "bg": "pink",
+    "head": "Which light would you **hang at home?**",
+    "line": "Summer, autumn, snow or thaw. Tell us below."
+   },
+   {
+    "type": "end",
+    "head": "More art stories every week.",
+    "line": "@artstoheartsproject for more stories like this one."
+   }
+  ]
+ },
+ "caption": "Monet’s Haystacks (Stacks of Wheat), 1890–91: one field at Giverny, painted from the end of summer into spring.\n\nIn 1890 Monet began painting the tall stacks of wheat just outside his farmhouse, which kept the grain dry until the threshing machines came. He later said he thought two canvases would do, one for sun and one for grey weather. Then the light changed, and he sent his stepdaughter for another canvas, and another. He worked at several easels at once, through the winter snow and the thaw.\n\nIn May 1891 he hung fifteen of them side by side in one small room at the Galerie Durand-Ruel in Paris. Most sold within a month. The painter Camille Pissarro said: “These canvases breathe contentment.” With the money, Monet bought his house at Giverny outright and began his water lily pond.\n\nWhich light would you hang at home?\n\nPicture credits (all public domain, Claude Monet): Stacks of Wheat (End of Summer), Stacks of Wheat (End of Day, Autumn), Stack of Wheat, Stack of Wheat (Snow Effect, Overcast Day), Stacks of Wheat (Sunset, Snow Effect) and Stack of Wheat (Thaw, Sunset), all 1890–91, Art Institute of Chicago · Grainstacks in Bright Sunlight, 1890, Hill-Stead Museum · Stacks, End of Summer, 1891, Musée d’Orsay · Wheatstacks, Snow Effect, Morning, 1891, J. Paul Getty Museum · Haystacks, Snow Effect, 1891, National Galleries of Scotland · Wheatstack (Sun in the Mist), 1891, Minneapolis Institute of Art · Grainstack in Sunshine, 1891, Kunsthaus Zürich. Via the Art Institute of Chicago and Wikimedia Commons.\n\n#ClaudeMonet #Monet #Haystacks #Impressionism #ArtHistory",
+ "pin": "Which light would you hang at home: the end of summer, the snow, or the thaw at sunset? Tell us your favourite below 👇 (Picture credits and sources are in the caption.)",
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://www.artic.edu/artworks/64818",
+   "quote": "The monumental stacks that Claude Monet depicted in his series Stacks of Wheat rose fifteen to twenty feet and stood just outside the artist’s farmhouse at Giverny."
   },
-  "proof": {
-    "at": "2026-12-04",
-    "by": "editor agent (self-check; independent fact-check still to run)",
-    "notes": [
-      "Every claim traced to the AIC museum text (api.artic.edu, read directly) or the Wikipedia article 'Haystacks (Monet series)' (read directly).",
-      "Reachable: AIC API, en.wikipedia.org, commons.wikimedia.org (slow, rate-limited). Not tried: museum sites of Orsay, Getty, Scotland, Minneapolis, Zürich, Hill-Stead.",
-      "British spelling checked (grey, favourite). No counts about ATH, no fees."
-    ]
+  {
+   "id": "S2",
+   "url": "https://www.artic.edu/artworks/64818",
+   "quote": "Through 1890 and 1891, he worked on this series both in the field, painting simultaneously at several easels, and in the studio, refining pictorial harmonies."
+  },
+  {
+   "id": "S3",
+   "url": "https://www.artic.edu/artworks/64818",
+   "quote": "In May 1891, Monet hung fifteen of these canvases next to each other in one small room in the Galerie Durand-Ruel in Paris. An unprecedented critical and financial success, the exhibition marked a breakthrough in Monet’s career, as well as in the history of French art."
+  },
+  {
+   "id": "S4",
+   "url": "https://www.artic.edu/artworks/64818",
+   "quote": "But in most of the winter views, which constitute the core of the series, the stacks seem wrapped by bands of hill and field, as if bedded down for the season."
+  },
+  {
+   "id": "S5",
+   "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+   "quote": "The title refers primarily to a twenty-five canvas series (Wildenstein Index Numbers 1266–1290) which Monet began near the end of the summer of 1890 and continued through the following spring"
+  },
+  {
+   "id": "S6",
+   "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+   "quote": "The 10-to-20-foot (3.0 to 6.1 m) stacks were a way of keeping the sheafs dry until the grain could be separated from the stalks by threshing. ... Thus, although the grain was harvested and the stacks were built by July, it often took until the following spring or even later ... for all the stacks to be reached by the threshing-machines."
+  },
+  {
+   "id": "S7",
+   "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+   "quote": "The stacks belonged to Monet's farmer-neighbour, Monsieur Quéruel."
+  },
+  {
+   "id": "S8",
+   "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+   "quote": "(note, quoting Forge and Gordon) \"When I began I was like the others; I believed that two canvases would suffice, one for gray weather and one for sun! At the time I was painting some stacks .... One day I saw that my light had changed. I said to my stepdaughter: 'Go to the house, if you don't mind, and bring me another canvas!'\" And so Monet worked on the story: another canvas! Another!"
+  },
+  {
+   "id": "S9",
+   "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+   "quote": "Monet's daily routine therefore came to involve carting paints, easels and many unfinished canvases back and forth, working on whichever canvas most closely resembled the scene of the moment as the conditions and light fluctuated."
+  },
+  {
+   "id": "S10",
+   "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+   "quote": "Certain effects of light only last for a few minutes, thus the canvases documenting such ephemera received attention for no more than a few minutes a day."
+  },
+  {
+   "id": "S11",
+   "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+   "quote": "Fifteen of these were exhibited by Durand-Ruel in May 1891, and most of the paintings were sold within a month. ... Camille Pissarro said: \"These canvases breathe contentment.\" ... Additionally, Monet's prices, in general, began to rise steeply. As a result, he was able to buy outright the house and grounds at Giverny and to start constructing a waterlily pond."
+  },
+  {
+   "id": "S12",
+   "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+   "quote": "Monet settled in Giverny in 1883. ... the stacks were just outside his door."
+  },
+  {
+   "id": "S13",
+   "url": "https://commons.wikimedia.org/wiki/Category:Haystacks_(Monet_series)",
+   "quote": "Commons file pages for the six non-Chicago pictures (Orsay, Getty, National Galleries of Scotland, Minneapolis, Kunsthaus Zürich, Hill-Stead) carry PD-Art / PD-old public-domain licences; titles and dates follow the captions on the Wikipedia article (S5)."
   }
+ ],
+ "flags": [
+  "The 'two canvases, then another' story is Monet's own later account, quoted in a Wikipedia note (Forge and Gordon), which also says its veracity has been doubted. The script says 'Monet later said' for that reason.",
+  "Pissarro's 'These canvases breathe contentment', 'most sold within a month', 'prices began to rise' and 'bought his house outright and began the pond' are confirmed on Wikipedia only (AIC confirms the May 1891 show and its success). Check a second source before boosting.",
+  "'Stood into winter' is our plain reading of S5/S6 (threshing often not until spring; the series ran through the winter into spring).",
+  "Six of the twelve pictures come from Wikimedia Commons (PD-Art); titles and dates follow the Wikipedia article captions, not the museums' own pages (not reachable here).",
+  "Cut: Blanche Hoschedé's wheelbarrow of canvases (Wikipedia body text, but the same article doubts the story); Kandinsky's reaction; the 2019 auction record; the 'symbol of sustenance and survival' museum line."
+ ],
+ "checks": {
+  "reel": [
+   {
+    "claim": "Monet began painting the stacks in 1890",
+    "source": "S5, S2",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series) ; https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "Wikipedia: began near the end of the summer of 1890; AIC: 'Through 1890 and 1891, he worked on this series'."
+   },
+   {
+    "claim": "The stacks stood just outside his farmhouse at Giverny",
+    "source": "S1",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "AIC museum text, word for word."
+   },
+   {
+    "claim": "The stacks kept the grain dry until the threshing machines came, often not until spring",
+    "source": "S6",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "'it often took until the following spring or even later'."
+   },
+   {
+    "claim": "Monet later said he thought two canvases would do: one for sun, one for grey days",
+    "source": "S8",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "Monet's own account quoted in the Wikipedia note (Forge and Gordon). The same note says the story's veracity has been doubted; we present it as what Monet said."
+   },
+   {
+    "claim": "The light changed; he sent his stepdaughter for another canvas, and another",
+    "source": "S8",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "Monet's own words: 'bring me another canvas!'; 'another canvas! Another!'. Told as his account (beat 3 says 'Monet later said')."
+   },
+   {
+    "claim": "He worked at several easels at once, following the light",
+    "source": "S2, S9",
+    "url": "https://www.artic.edu/artworks/64818 ; https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "AIC: 'painting simultaneously at several easels'."
+   },
+   {
+    "claim": "Some effects of light lasted only a few minutes",
+    "source": "S10",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "Wikipedia sentence."
+   },
+   {
+    "claim": "Winter came; he kept painting (the series ran into the next spring)",
+    "source": "S4, S5",
+    "url": "https://www.artic.edu/artworks/64818 ; https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "AIC: winter views constitute the core; Wikipedia: continued through the following spring."
+   },
+   {
+    "claim": "In the snow the stacks look tucked in for the season",
+    "source": "S4",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "AIC: 'as if bedded down for the season'."
+   },
+   {
+    "claim": "In May 1891 fifteen were hung side by side in one Paris room",
+    "source": "S3",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "AIC: fifteen canvases next to each other in one small room at Galerie Durand-Ruel."
+   },
+   {
+    "claim": "Most sold within a month",
+    "source": "S11",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "Wikipedia."
+   },
+   {
+    "claim": "Camille Pissarro said 'These canvases breathe contentment'",
+    "source": "S11",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "Wikipedia only; quote said of the Haystacks canvases."
+   },
+   {
+    "claim": "The money let Monet buy his house outright and begin his water lily pond",
+    "source": "S11",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "Wikipedia: 'As a result, he was able to buy outright the house and grounds at Giverny and to start constructing a waterlily pond.'"
+   },
+   {
+    "claim": "Every picture is a Monet stacks painting, public domain, with the right title and date",
+    "source": "S13 + AIC API",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "Six AIC works marked is_public_domain by the museum API; six Commons files PD-Art/PD-old."
+   }
+  ],
+  "carousel": [
+   {
+    "claim": "Stacks rose fifteen to twenty feet",
+    "source": "S1",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "AIC."
+   },
+   {
+    "claim": "They belonged to a farmer next door",
+    "source": "S7",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "Monsieur Quéruel, Monet's farmer-neighbour."
+   },
+   {
+    "claim": "The winter views form the core of the series (Art Institute of Chicago)",
+    "source": "S4",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "AIC wording: 'the winter views, which constitute the core of the series'."
+   },
+   {
+    "claim": "'Wrapped in bands of hill and field, as if bedded down for the season'",
+    "source": "S4",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "AIC wording ('wrapped by bands')."
+   },
+   {
+    "claim": "Galerie Durand-Ruel, one small room",
+    "source": "S3",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "AIC."
+   },
+   {
+    "claim": "The show was a breakthrough for Monet, and his prices began to rise",
+    "source": "S3, S11",
+    "url": "https://www.artic.edu/artworks/64818 ; https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "AIC: breakthrough in Monet's career; Wikipedia: prices began to rise steeply."
+   },
+   {
+    "claim": "Cover line: painted from summer into spring",
+    "source": "S5",
+    "url": "https://en.wikipedia.org/wiki/Haystacks_(Monet_series)",
+    "status": "confirmed",
+    "note": "Began end of summer 1890, continued through the following spring."
+   }
+  ],
+  "caption": [
+   {
+    "claim": "Caption repeats only the claims above; picture credits match the image files",
+    "source": "S1–S13",
+    "url": "https://www.artic.edu/artworks/64818",
+    "status": "confirmed",
+    "note": "Checked line by line."
+   }
+  ]
+ },
+ "proof": {
+  "at": "2026-12-04",
+  "by": "editor agent (self-check; independent fact-check still to run)",
+  "notes": [
+   "Every claim traced to the AIC museum text (api.artic.edu, read directly) or the Wikipedia article 'Haystacks (Monet series)' (read directly).",
+   "Reachable: AIC API, en.wikipedia.org, commons.wikimedia.org (slow, rate-limited). Not tried: museum sites of Orsay, Getty, Scotland, Minneapolis, Zürich, Hill-Stead.",
+   "British spelling checked (grey, favourite). No counts about ATH, no fees."
+  ]
+ }
 }

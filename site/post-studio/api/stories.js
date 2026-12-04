@@ -154,6 +154,43 @@ async function results(links){
   return out;
 }
 
+// ONE-WORD REEL (owner's @artlegado reference): one word over 12-14 real public-domain works, no story, no voice.
+// Haiku turns the word into a plan (painter or subject queries, question, caption lead) with no web search; the works come
+// straight from the Art Institute of Chicago's open-access search (public domain only), then Commons as a fallback.
+const OW_PLAN = {type: 'object', additionalProperties: false, required: ['word', 'artist', 'queries', 'question', 'lead', 'tags'], properties: {
+  word: {type: 'string'}, artist: {type: 'string'}, queries: {type: 'array', items: {type: 'string'}}, question: {type: 'string'}, lead: {type: 'string'}, tags: {type: 'string'}}};
+async function owPlan(topic, notes){
+  const r = await new Anthropic().messages.create({model: 'claude-haiku-5-5', max_tokens: 1500, output_config: {format: {type: 'json_schema', schema: OW_PLAN}},
+    system: 'You plan a one-word Instagram reel for Arts to Hearts Project: one word fixed on screen over 14 public-domain paintings shown fast. If the word is a painter, artist = their full name as museums write it (e.g. "Claude Monet") and queries = 16 exact titles of their famous public-domain works, varied subjects. If the word is a subject (SNOW, SEA, BLUE...), artist = "" and queries = 16 exact "Title Artist" pairs by different painters who died before 1955. question = an easy friendly closing question about the works, with ONE **phrase** marked (e.g. "Which one would you **hang at home?**"). lead = the caption\'s first line (searchable, plain). tags = 4-5 hashtags ending with #ArtsToHeartsProject. British spelling, no hype.',
+    messages: [{role: 'user', content: `Word: ${topic}${notes ? '\nNotes: ' + notes : ''}`}]});
+  const t = r.content.find(b => b.type === 'text'); if (!t) throw new Error('No plan came back.'); return JSON.parse(t.text);
+}
+async function aicArtist(artist, key, n){
+  const out = [], seen = new Set();
+  try { const s = await (await fetch('https://api.artic.edu/api/v1/artworks/search?limit=80&fields=id,title,artist_title,date_display,image_id,is_public_domain,thumbnail&query[term][is_public_domain]=true&q=' + encodeURIComponent(artist), {headers: UA})).json();
+    for (const o of s.data || []) { if (out.length >= n) break; if (!o.is_public_domain || !o.image_id || !String(o.artist_title || '').toLowerCase().includes(artist.toLowerCase().split(' ').pop())) continue;
+      const tk = String(o.title || '').toLowerCase().replace(/[^a-z]/g, ''); if (seen.has(tk)) continue;
+      const r = await fetch(`https://www.artic.edu/iiif/2/${o.image_id}/full/1280,/0/default.jpg`, {headers: UA}); if (!r.ok) continue; seen.add(tk);
+      const saved = await put(`stories/img/${key}-${out.length}.jpg`, Buffer.from(await r.arrayBuffer()), {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'image/jpeg', cacheControlMaxAge: 31536000});
+      const th = o.thumbnail || {};
+      out.push({path: 'api/img?u=' + encodeURIComponent(saved.url), title: o.title, artist: o.artist_title, date: o.date_display || '', museum: 'Art Institute of Chicago', source: 'Art Institute of Chicago', licence: 'Public domain (CC0)', page: `https://www.artic.edu/artworks/${o.id}`, ...(th.width ? {w: th.width, h: th.height} : {})}); } } catch {}
+  return out;
+}
+async function oneWord(topic, notes){
+  const plan = await owPlan(topic, notes), word = String(plan.word || topic).replace(/[^\p{L}\p{N}' -]/gu, '').trim().slice(0, 18) || topic;
+  const id = 'oneword-' + slug(word) + '-' + Date.now().toString(36).slice(-4), used = new Set(), paths = new Set();
+  let works = plan.artist ? await aicArtist(plan.artist, id, 14) : [];
+  for (let i = 0; works.length < 14 && i < (plan.queries || []).length; i++) { const q = plan.queries[i], k = `${id}-q${i}`;
+    let im = await aicPic(q, k); if (!im) im = await commonsPic(q, k, used);
+    if (im && !paths.has(im.path) && !works.some(w => w.title === im.title && w.artist === im.artist)) { paths.add(im.path); works.push({...im, museum: im.source}); } }
+  const problems = works.length < 8 ? [`Only ${works.length} public-domain works found (needs 8+). Try another word.`] : [];
+  const credits = works.map(w => `${w.title}, ${w.artist}${w.date ? ', ' + w.date : ''} (${w.museum || w.source}, public domain)`).join('\n');
+  return {id, draft: true, format: 'one-word-reel', kind: 'oneword', topic, word, title: word.toUpperCase(), ground: Math.random() < .5 ? 'white' : 'pink',
+    question: plan.question || 'Which one would you **hang at home?**', works,
+    caption: `${plan.lead || word.toUpperCase() + '. One word, ' + works.length + ' works.'}\n\n${String(plan.question || '').replace(/\*\*/g, '')} Tell us below, and follow for more art, one word at a time.\n\nAll public domain, with thanks to the museums that share them openly:\n${credits}\n\n${plan.tags || '#ArtHistory #ArtsToHeartsProject'}`,
+    pin: String(plan.question || 'Which one would you hang at home?').replace(/\*\*/g, '') + ' Tell us the title below.', problems, flags: problems, at: Date.now()};
+}
+
 export default async function handler(req, res){
   res.setHeader('Cache-Control', 'no-store');
   try {
@@ -182,6 +219,8 @@ export default async function handler(req, res){
       if (!paidOn('story')) return res.status(400).json({error: OFF_MSG});
       if (!process.env.ANTHROPIC_API_KEY) return res.status(400).json({error: 'ANTHROPIC_API_KEY is not set in Vercel.'});
       const fmt = formatOf(b.draft.fmt), topic = String(b.draft.topic || '').trim().slice(0, 300), notes = String(b.draft.notes || '').trim().slice(0, 1500); if (!topic) return res.status(400).json({error: 'Give the story a topic.'});
+      if (FORMATS[fmt] && FORMATS[fmt].kind === 'oneword') { const story = await oneWord(topic, notes); const st2 = (await readJSON(PATH)) || st; st2.drafts = st2.drafts || {}; st2.drafts[story.id] = story;
+        st2.suggestions = (st2.suggestions || []).filter(x => x.topic !== topic); await writeJSON(PATH, st2); return res.status(200).json({story}); }
       const {d, notesText} = await draftStory(topic, notes, fmt), id = (fmt === 'story' ? 'story-new-' : fmt + '-') + slug(d.title || topic) + '-' + Date.now().toString(36).slice(-4), used = new Set();
       let ver = {checks: [], fixes: []}; try { ver = await verify(d, notesText); } catch {}
       const fix = t => { let x = String(t || ''); for (const f of ver.fixes || []) if (f.old && x.includes(f.old)) x = x.replace(f.old, f.new); return x; };

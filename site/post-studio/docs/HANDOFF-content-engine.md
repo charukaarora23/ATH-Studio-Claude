@@ -51,6 +51,8 @@ the doc before every piece of work.
 ## Format engines (built Dec 4 2026)
 - Every library format (one-artist / one-word reel, themed artists, one subject many hands, in their own words, identity, manifesto, quiet recommendation, collectors running sentence) has its own engine box in its Formats section: suggest → tick → make all. Recipes in `api/_formats.js` (FORMATS[id].suggest / research / recipe), same pipeline + rules as the Story engine (`api/stories.js`, `b.suggest.fmt`, `b.draft.fmt`), drafts carry `format` and render with `formats/story.js`.
 
+- **One-word reel v2 (Dec 4 2026, owner: "as the references")**: @artlegado look: ONE word fixed over 12-14 public-domain works shown whole, ~0.55 s a beat, no voice, music bed; White/Pink ground, Ink word; Pink question end beat. Carousel same look (cover word + work → one work per slide → question → FOLLOW). Code `formats/one-word.js` (OWR2: MONET, VAN GOGH, HOKUSAI). Engine: format kind 'oneword' → `oneWord()` in api/stories.js (Haiku plan, works from AIC open access by artist, Commons fallback). NOT a narrated story: narrated one-artist pieces (Monet haystacks, Hokusai Fuji, Cassatt mothers) live under Stories.
+
 ## Not built yet (her order is open; suggested order)
 1. **Engines for every other pillar**, same pattern as the Story engine. Each needs its own recipe in the playbook and its own checks:
    - **One-artist reel** (the Monet reference).

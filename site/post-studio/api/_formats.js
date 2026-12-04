@@ -7,14 +7,8 @@
 export const FORMATS = {
   'story': {name: 'Stories', recipe: '', suggest: '', research: ''},
 
-  'one-word-reel': {name: 'One-artist reel',
-    suggest: `One-artist reels (owner's reference: a simple Monet reel with very high saves, no selling): ONE famous artist and ONE subject they returned to, seen through their own paintings ("Monet's garden through Monet's eyes", "Hokusai's waves", "Vermeer's windows", "Van Gogh's night skies", "Cassatt's mothers and children"). The artist must have died before 1955 so 10+ public-domain paintings exist on Wikimedia Commons or museum open access.`,
-    research: 'List 12-14 real, public-domain paintings by this artist on this subject (exact title, year, museum) and the true facts that link them (where, when, why the artist kept painting it).',
-    recipe: `FORMAT: ONE-ARTIST REEL (the owner's Monet reference). One artist, one subject, seen through the artist's own paintings, in date order. It sells nothing; it is a slow, beautiful look that people save.
-- Reel 11-13 beats: EVERY beat except the last is kind 'art' showing a DIFFERENT painting by THIS artist of this subject (image_query = exact painting title + artist). Beat 1 is kind 'photo' or 'art' with 'hook' = 2-5 words in caps with one **phrase** (e.g. "MONET'S GARDEN, **through his eyes**"). Label 'text' = the painting's title and year ("The Japanese Footbridge, 1899"). The voice tells the plain story of the artist and this subject in order (where, when, why he kept returning), 100-135 words.
-- Carousel 10-12 slides: cover (the most famous of these paintings, head = the artist + the subject), then plate slides (each a different painting whole, head = one fact about it), one heart slide with the story in two sentences in the middle, the easy question on a caps slide, end.
-- Never a painting by another artist; never the same painting twice.`},
-
+  'one-word-reel': {name: 'One-word reel', kind: 'oneword',
+    suggest: `One-word reels (owner's reference @artlegado "MONET": one word fixed on screen over a fast run of 12-14 paintings, music, no voice; very high saves). The word is either ONE famous painter's surname (died before 1955, with many public-domain works at the Art Institute of Chicago: Monet, Cassatt, Renoir, Degas, Cézanne, Pissarro, Morisot, Sargent, Homer, Caillebotte, Seurat, Hiroshige, Hokusai, Toulouse-Lautrec, Gauguin, Whistler, Corot, Rembrandt, Vermeer, Turner) or ONE subject word painted by many (SNOW, SEA, BLUE, GARDENS, CATS, NIGHT, FLOWERS, RAIN). In 'topic' put the word itself (e.g. "CASSATT" or "SNOW"); in hook say what the reel shows.`},
   'themed-artists': {name: 'Themed artists carousel',
     suggest: `Themed artists carousels (reference @tsz.arts "Studios"): ONE theme seen across 5-7 famous artists, one artist per slide (artists' studios, artists' gardens, artists who painted their mothers, artists' cats, the view from their window, painted letters, their last paintings). Artists who died before 1955 so pictures are public domain.`,
     research: 'For each of 6-7 famous artists, give one real artwork or period photograph on this theme (exact title, year, museum) and one true, little-known fact that ties the artist to the theme.',
