@@ -12,7 +12,8 @@
    "date": "1889",
    "source": "Musée d'Orsay, Paris (via Wikimedia Commons)",
    "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
-   "license": "Public domain (PD-Art, PD-old-100)"
+   "license": "Public domain (PD-Art, PD-old-100)",
+   "kind": "art"
   }
  },
  "slides": [
@@ -29,7 +30,8 @@
     "date": "1887",
     "source": "Rijksmuseum, Amsterdam, SK-A-3262 (via Wikimedia Commons)",
     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_mit_grauem_Filzhut.jpeg",
-    "license": "Public domain (PD-old)"
+    "license": "Public domain (PD-old)",
+    "kind": "art"
    }
   },
   {
@@ -45,7 +47,8 @@
     "date": "1887",
     "source": "The Art Institute of Chicago",
     "page": "https://www.artic.edu/artworks/80607",
-    "license": "Public domain"
+    "license": "Public domain",
+    "kind": "art"
    }
   },
   {
@@ -61,7 +64,8 @@
     "date": "1887–88",
     "source": "Van Gogh Museum, Amsterdam (via Wikimedia Commons)",
     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_vor_der_Staffelei.jpeg",
-    "license": "Public domain (PD-Art, PD-old-100)"
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
    }
   },
   {
@@ -77,7 +81,8 @@
     "date": "1889",
     "source": "The Courtauld, London (via Wikimedia Commons)",
     "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_with_Bandaged_Ear_1889_-_Google_Art_Project.jpg",
-    "license": "Public domain (PD-old-70)"
+    "license": "Public domain (PD-old-70)",
+    "kind": "art"
    }
   },
   {
@@ -93,7 +98,8 @@
     "date": "1887",
     "source": "The Metropolitan Museum of Art",
     "page": "https://www.metmuseum.org/art/collection/search/436532",
-    "license": "Public domain"
+    "license": "Public domain",
+    "kind": "art"
    }
   },
   {
@@ -109,7 +115,8 @@
     "date": "1889",
     "source": "National Gallery of Art, Washington (open access, via Wikimedia Commons)",
     "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh,_Self-Portrait,_1889,_NGA_106382.jpg",
-    "license": "Public domain (CC0, NGA open access)"
+    "license": "Public domain (CC0, NGA open access)",
+    "kind": "art"
    }
   },
   {
@@ -125,7 +132,8 @@
     "date": "1887",
     "source": "Van Gogh Museum, Amsterdam (via Wikimedia Commons)",
     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_mit_Strohhut_und_Pfeife2.jpeg",
-    "license": "Public domain (PD-old-100)"
+    "license": "Public domain (PD-old-100)",
+    "kind": "art"
    }
   }
  ],

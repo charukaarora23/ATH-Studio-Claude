@@ -12,7 +12,8 @@
    "date": "1881",
    "source": "The Art Institute of Chicago",
    "page": "https://www.artic.edu/artworks/14655",
-   "license": "Public domain"
+   "license": "Public domain",
+   "kind": "art"
   }
  },
  "slides": [
@@ -29,7 +30,8 @@
     "date": "1893",
     "source": "Wikimedia Commons",
     "page": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin_1893_Nadar.jpg",
-    "license": "Public domain (PD-old-100)"
+    "license": "Public domain (PD-old-100)",
+    "kind": "photo"
    }
   },
   {
@@ -45,7 +47,8 @@
     "date": "c. 1512",
     "source": "Biblioteca Reale, Turin (via Wikimedia Commons)",
     "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg",
-    "license": "Public domain (PD-Art, PD-old-100)"
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
    }
   },
   {
@@ -61,7 +64,8 @@
     "date": "1887",
     "source": "Library of Congress (ppmsca.07549), via Wikimedia Commons",
     "page": "https://commons.wikimedia.org/wiki/File:Walt_Whitman_-_George_Collins_Cox.jpg",
-    "license": "Public domain (PD-old-100-expired)"
+    "license": "Public domain (PD-old-100-expired)",
+    "kind": "photo"
    }
   },
   {
@@ -77,7 +81,8 @@
     "date": "1909",
     "source": "Wikimedia Commons",
     "page": "https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg",
-    "license": "Public domain (PD-old-100-1923)"
+    "license": "Public domain (PD-old-100-1923)",
+    "kind": "photo"
    }
   },
   {
@@ -93,7 +98,8 @@
     "date": "1893",
     "source": "State Library of New South Wales, via Wikimedia Commons",
     "page": "https://commons.wikimedia.org/wiki/File:Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg",
-    "license": "Public domain (PD-Australia)"
+    "license": "Public domain (PD-Australia)",
+    "kind": "photo"
    }
   },
   {
@@ -109,7 +115,8 @@
     "date": "c. 1904",
     "source": "Library of Congress (cph.3c12513), via Wikimedia Commons",
     "page": "https://commons.wikimedia.org/wiki/File:Helen_Keller_(circa_1904).jpg",
-    "license": "Public domain (PD-1923, PD-US)"
+    "license": "Public domain (PD-1923, PD-US)",
+    "kind": "photo"
    }
   },
   {
@@ -125,7 +132,8 @@
     "date": "1907",
     "source": "Library of Congress (LCCN 2004672770), via Wikimedia Commons",
     "page": "https://commons.wikimedia.org/wiki/File:Mark_Twain_LCCN2004672770.jpg",
-    "license": "Public domain (PD-US-expired)"
+    "license": "Public domain (PD-US-expired)",
+    "kind": "photo"
    }
   }
  ],

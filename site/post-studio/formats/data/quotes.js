@@ -15,6 +15,7 @@ window.QUOTES = [
     "source": "The Art Institute of Chicago",
     "page": "https://www.artic.edu/artworks/14655",
     "license": "Public domain",
+    "kind": "art",
     "w": 1128,
     "h": 1400
    }
@@ -34,6 +35,7 @@ window.QUOTES = [
      "source": "Wikimedia Commons",
      "page": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin_1893_Nadar.jpg",
      "license": "Public domain (PD-old-100)",
+     "kind": "photo",
      "w": 1280,
      "h": 1272
     }
@@ -52,6 +54,7 @@ window.QUOTES = [
      "source": "Biblioteca Reale, Turin (via Wikimedia Commons)",
      "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg",
      "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
      "w": 898,
      "h": 1400
     }
@@ -70,6 +73,7 @@ window.QUOTES = [
      "source": "Library of Congress (ppmsca.07549), via Wikimedia Commons",
      "page": "https://commons.wikimedia.org/wiki/File:Walt_Whitman_-_George_Collins_Cox.jpg",
      "license": "Public domain (PD-old-100-expired)",
+     "kind": "photo",
      "w": 1131,
      "h": 1400
     }
@@ -88,6 +92,7 @@ window.QUOTES = [
      "source": "Wikimedia Commons",
      "page": "https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg",
      "license": "Public domain (PD-old-100-1923)",
+     "kind": "photo",
      "w": 1000,
      "h": 1400
     }
@@ -106,6 +111,7 @@ window.QUOTES = [
      "source": "State Library of New South Wales, via Wikimedia Commons",
      "page": "https://commons.wikimedia.org/wiki/File:Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg",
      "license": "Public domain (PD-Australia)",
+     "kind": "photo",
      "w": 1050,
      "h": 1400
     }
@@ -124,6 +130,7 @@ window.QUOTES = [
      "source": "Library of Congress (cph.3c12513), via Wikimedia Commons",
      "page": "https://commons.wikimedia.org/wiki/File:Helen_Keller_(circa_1904).jpg",
      "license": "Public domain (PD-1923, PD-US)",
+     "kind": "photo",
      "w": 1124,
      "h": 1400
     }
@@ -142,6 +149,7 @@ window.QUOTES = [
      "source": "Library of Congress (LCCN 2004672770), via Wikimedia Commons",
      "page": "https://commons.wikimedia.org/wiki/File:Mark_Twain_LCCN2004672770.jpg",
      "license": "Public domain (PD-US-expired)",
+     "kind": "photo",
      "w": 1066,
      "h": 1328
     }
@@ -171,6 +179,7 @@ window.QUOTES = [
     "source": "Musée d'Orsay, Paris (via Wikimedia Commons)",
     "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
     "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art",
     "w": 1152,
     "h": 1400
    }
@@ -190,6 +199,7 @@ window.QUOTES = [
      "source": "Rijksmuseum, Amsterdam, SK-A-3262 (via Wikimedia Commons)",
      "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_mit_grauem_Filzhut.jpeg",
      "license": "Public domain (PD-old)",
+     "kind": "art",
      "w": 1133,
      "h": 1400
     }
@@ -208,6 +218,7 @@ window.QUOTES = [
      "source": "The Art Institute of Chicago",
      "page": "https://www.artic.edu/artworks/80607",
      "license": "Public domain",
+     "kind": "art",
      "w": 1098,
      "h": 1400
     }
@@ -226,6 +237,7 @@ window.QUOTES = [
      "source": "Van Gogh Museum, Amsterdam (via Wikimedia Commons)",
      "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_vor_der_Staffelei.jpeg",
      "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
      "w": 1059,
      "h": 1400
     }
@@ -244,6 +256,7 @@ window.QUOTES = [
      "source": "The Courtauld, London (via Wikimedia Commons)",
      "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_with_Bandaged_Ear_1889_-_Google_Art_Project.jpg",
      "license": "Public domain (PD-old-70)",
+     "kind": "art",
      "w": 1152,
      "h": 1400
     }
@@ -262,6 +275,7 @@ window.QUOTES = [
      "source": "The Metropolitan Museum of Art",
      "page": "https://www.metmuseum.org/art/collection/search/436532",
      "license": "Public domain",
+     "kind": "art",
      "w": 1114,
      "h": 1394
     }
@@ -280,6 +294,7 @@ window.QUOTES = [
      "source": "National Gallery of Art, Washington (open access, via Wikimedia Commons)",
      "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh,_Self-Portrait,_1889,_NGA_106382.jpg",
      "license": "Public domain (CC0, NGA open access)",
+     "kind": "art",
      "w": 1074,
      "h": 1400
     }
@@ -298,6 +313,7 @@ window.QUOTES = [
      "source": "Van Gogh Museum, Amsterdam (via Wikimedia Commons)",
      "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_mit_Strohhut_und_Pfeife2.jpeg",
      "license": "Public domain (PD-old-100)",
+     "kind": "art",
      "w": 985,
      "h": 1400
     }
