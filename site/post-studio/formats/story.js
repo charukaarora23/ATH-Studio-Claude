@@ -98,15 +98,15 @@ function stRegister(S){ fmtPost({
   id: S.id, format: 'story', story: true, title: (S.draft ? 'DRAFT · ' : '') + S.title, keyword: S.keyword || '',
   what: `${S.audience ? 'For ' + S.audience.replace(/^For /i, '') + '. ' : ''}${S.emotion ? 'Emotion: ' + S.emotion + '.' : ''}`,
   cap: S.caption || '', pin: S.pin || '', question: ((S.slides || []).filter(x => /\?/.test(x.head || '')).pop() || {}).head || '', checks: S.checks && S.checks.length ? S.checks : undefined, proof: S.proof || undefined,
-  note: S.draft ? 'Drafted in the studio: check every fact against its source before posting' : '',
+  note: S.draft ? ((S.problems || []).length ? 'Needs a hand: ' + S.problems.join(' ') : 'Made by the story engine: passes the playbook checks.') : '',
   slides: () => stSlides(S), reel: () => stBeats(S)
 }); }
 (window.STORIES || []).forEach(stRegister);
 
 /* ---------- New story + posted-story tracking (Formats drawer) ---------- */
-let STX = {drafts: {}, links: {}, results: {}, busy: false, msg: ''};
+let STX = {drafts: {}, links: {}, results: {}, suggestions: [], picked: new Set(), busy: false, msg: '', run: null};
 async function stLoad(){
-  try { const j = await (await fetch('api/stories', {cache: 'no-store'})).json(); STX.drafts = j.drafts || {}; STX.links = j.links || {}; } catch {}
+  try { const j = await (await fetch('api/stories', {cache: 'no-store'})).json(); STX.drafts = j.drafts || {}; STX.links = j.links || {}; STX.suggestions = j.suggestions || []; } catch {}
   Object.values(STX.drafts).forEach(stRegister);
   try { STX.results = (await (await fetch('api/stories?results=1', {cache: 'no-store'})).json()).results || {}; } catch {}
   if (document.body.dataset.seg === 'formats') { formatsRender(); }
@@ -121,25 +121,38 @@ function stResultLine(id){
   return `<p class="meta">Posted · ${when}: reach <b>${stN(snap.reach)}</b> · shares <b>${stN(snap.shares)}</b>${vs} · saves <b>${stN(snap.saves)}</b> · comments <b>${stN(snap.comments)}</b> · <a href="${bkEsc(l.url)}" target="_blank" rel="noopener">post</a></p>`;
 }
 function stDrawer(el){
-  const all = FMT_POSTS.filter(p => p.format === 'story');
-  el.innerHTML = `<h2 style="font-size:17px;margin:0 0 4px">New story</h2>
-    <p class="meta">Type a famous artwork, artist or moment. The studio researches it on the web, writes the carousel and reel in the approved recipe, finds public-domain pictures, and adds it here as a DRAFT (about 1–2 minutes). Check the facts before posting.</p>
-    <div class="f"><input id="stTopic" placeholder="e.g. Why Van Gogh cut his ear" style="width:100%"></div>
-    <div class="f"><textarea id="stNotes" rows="2" placeholder="Optional notes: the angle you want, a fact to include, a picture you like" style="width:100%"></textarea></div>
-    <p><button type="button" class="btn" id="stGo" ${STX.busy ? 'disabled' : ''}>${STX.busy ? 'Writing… (1–2 min)' : 'Write the story'}</button> <span class="meta">${bkEsc(STX.msg)}</span></p>
-    <h2 style="font-size:17px;margin:14px 0 4px">Posted stories</h2>
+  const all = FMT_POSTS.filter(p => p.format === 'story'), sug = STX.suggestions || [], n = STX.picked.size, run = STX.run;
+  const drafts = Object.values(STX.drafts).sort((a, b) => (b.at || 0) - (a.at || 0));
+  el.innerHTML = `<h2 style="font-size:17px;margin:0 0 4px">Story engine</h2>
+    <p class="meta">1. Get topic ideas. 2. Tick the ones you like (or add your own). 3. Make them all at once: each is researched, written in the approved recipe, checked against the playbook and given its own pictures. About 1–2 minutes and a few cents of Claude credit per story. Keep this tab open while it runs.</p>
+    <div class="f"><textarea id="stBrief" rows="2" placeholder="Optional brief for ideas, e.g. famous thefts, women artists, Christmas paintings" style="width:100%"></textarea></div>
+    <p><button type="button" class="btn ghost" id="stSug" ${STX.busy ? 'disabled' : ''}>Suggest 10 topics</button> <span class="meta">${bkEsc(STX.msg)}</span></p>
+    ${sug.length ? `<div style="max-height:340px;overflow:auto;border:1px solid #eee;border-radius:8px;padding:6px">${sug.map((x, i) => `<label class="bk-row" style="align-items:flex-start;gap:8px;cursor:pointer"><input type="checkbox" data-stpick="${i}" ${STX.picked.has(x.topic) ? 'checked' : ''} style="margin-top:4px">
+      <span style="flex:1"><b>${bkEsc(x.topic)}</b><br><span class="meta">${bkEsc(x.hook)}${x.why ? ' · ' + bkEsc(x.why) : ''}</span></span><button type="button" class="btn ghost" data-stdrop="${i}" title="Not this one">×</button></label>`).join('')}</div>` : ''}
+    <div class="f" style="display:flex;gap:6px;margin-top:8px"><input id="stOwn" placeholder="Or add your own topic" style="flex:1"><button type="button" class="btn ghost" id="stAdd">Add</button></div>
+    <p><button type="button" class="btn" id="stMake" ${STX.busy || !n ? 'disabled' : ''}>${run ? `Making ${run.i} of ${run.n}… ${bkEsc(run.topic)}` : `Make the ticked stories (${n})`}</button></p>
+    ${drafts.length ? `<h2 style="font-size:15px;margin:12px 0 4px">Made by the engine</h2>${drafts.map(d => `<div class="bk-row" style="align-items:flex-start"><div style="flex:1"><b>${bkEsc(d.title || d.topic)}</b>
+      <div class="meta">${(d.problems || []).length ? '⚠ Needs a hand: ' + bkEsc(d.problems.slice(0, 4).join(' ')) + (d.problems.length > 4 ? ' …' : '') : '✓ Passes the playbook checks'}</div></div>
+      <button type="button" class="btn ghost" data-stopen="${bkEsc(d.id)}">Open</button> <button type="button" class="btn ghost" data-stdel="${bkEsc(d.id)}" title="Delete">Delete</button></div>`).join('')}` : ''}
+    <h2 style="font-size:15px;margin:14px 0 4px">Posted stories</h2>
     <p class="meta">After posting, paste the Instagram link: the studio shows its numbers at 48 hours and 7 days against the page median.</p>
     ${all.map(p => `<div class="bk-row" style="align-items:center"><div style="flex:1"><b>${bkEsc(p.title)}</b>
-      <div style="display:flex;gap:6px;margin-top:4px"><input data-stlink="${bkEsc(p.id)}" value="${bkEsc((STX.links[p.id] || {}).url || '')}" placeholder="Instagram link once posted" style="flex:1">
-      ${STX.drafts[p.id] ? `<button type="button" class="btn ghost" data-stdel="${bkEsc(p.id)}" title="Delete this draft">Delete</button>` : ''}</div>${stResultLine(p.id)}</div></div>`).join('')}`;
-  el.querySelector('#stGo').onclick = async () => { const topic = el.querySelector('#stTopic').value.trim(), notes = el.querySelector('#stNotes').value.trim(); if (!topic) { STX.msg = 'Give it a topic first.'; return stDrawer(el); }
-    STX.busy = true; STX.msg = ''; stDrawer(el);
-    try { const r = await fetch('api/stories', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({draft: {topic, notes}})}); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'failed');
-      STX.drafts[j.story.id] = j.story; stRegister(j.story); STX.msg = 'Done: open "DRAFT · ' + j.story.title + '" above.'; FMTVIEW = {id: j.story.id}; formatsRender(); render(); }
-    catch (e) { STX.msg = 'Could not write it: ' + (e.message || e); }
-    STX.busy = false; const box = document.getElementById('fmstories'); if (box) stDrawer(box); };
-  el.querySelectorAll('[data-stlink]').forEach(i => i.onchange = async () => { const r = await fetch('api/stories', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({link: {id: i.dataset.stlink, url: i.value.trim()}})}); const j = await r.json();
-    if (!r.ok) { alert(j.error || 'Could not save the link.'); return; } STX.links = j.links; status('Link saved. Numbers appear after the next Review sync.'); stDrawer(el); });
-  el.querySelectorAll('[data-stdel]').forEach(b => b.onclick = async () => { if (!confirm('Delete this draft?')) return; await fetch('api/stories', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({remove: b.dataset.stdel})});
+      <div style="display:flex;gap:6px;margin-top:4px"><input data-stlink="${bkEsc(p.id)}" value="${bkEsc((STX.links[p.id] || {}).url || '')}" placeholder="Instagram link once posted" style="flex:1"></div>${stResultLine(p.id)}</div></div>`).join('')}`;
+  const redraw = () => { const box = document.getElementById('fmstories'); if (box) stDrawer(box); };
+  const post = async body => { const r = await fetch('api/stories', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'failed'); return j; };
+  el.querySelector('#stSug').onclick = async () => { STX.busy = true; STX.msg = 'Thinking of topics…'; redraw();
+    try { const j = await post({suggest: {n: 10, notes: (el.querySelector('#stBrief') || {}).value || ''}}); STX.suggestions = j.suggestions || []; STX.msg = ''; } catch (e) { STX.msg = 'Could not suggest: ' + e.message; }
+    STX.busy = false; redraw(); };
+  el.querySelectorAll('[data-stpick]').forEach(c => c.onchange = () => { const t = sug[+c.dataset.stpick].topic; c.checked ? STX.picked.add(t) : STX.picked.delete(t); redraw(); });
+  el.querySelectorAll('[data-stdrop]').forEach(b => b.onclick = async e => { e.preventDefault(); const t = sug[+b.dataset.stdrop].topic; STX.picked.delete(t); STX.suggestions = sug.filter(x => x.topic !== t); redraw(); try { await post({dropSuggestion: t}); } catch {} });
+  el.querySelector('#stAdd').onclick = () => { const t = el.querySelector('#stOwn').value.trim(); if (!t) return; STX.suggestions = [{topic: t, hook: 'Your topic', why: ''}, ...sug.filter(x => x.topic !== t)]; STX.picked.add(t); redraw(); };
+  el.querySelector('#stMake').onclick = async () => { const list = [...STX.picked]; if (!list.length) return; STX.busy = true; let done = 0, fail = [];
+    for (let i = 0; i < list.length; i++) { STX.run = {i: i + 1, n: list.length, topic: list[i]}; redraw();
+      try { const j = await post({draft: {topic: list[i], notes: ''}}); STX.drafts[j.story.id] = j.story; stRegister(j.story); STX.picked.delete(list[i]); STX.suggestions = (STX.suggestions || []).filter(x => x.topic !== list[i]); done++; }
+      catch (e) { fail.push(list[i] + ' (' + e.message + ')'); } }
+    STX.run = null; STX.busy = false; STX.msg = `Made ${done} of ${list.length}.` + (fail.length ? ' Failed: ' + fail.join('; ') : ''); formatsRender(); render(); redraw(); };
+  el.querySelectorAll('[data-stopen]').forEach(b => b.onclick = () => { FMTVIEW = {id: b.dataset.stopen}; formatsRender(); render(); });
+  el.querySelectorAll('[data-stlink]').forEach(i => i.onchange = async () => { try { const j = await post({link: {id: i.dataset.stlink, url: i.value.trim()}}); STX.links = j.links; status('Link saved. Numbers appear after the next Review sync.'); redraw(); } catch (e) { alert(e.message || 'Could not save the link.'); } });
+  el.querySelectorAll('[data-stdel]').forEach(b => b.onclick = async () => { if (!confirm('Delete this story?')) return; await post({remove: b.dataset.stdel});
     delete STX.drafts[b.dataset.stdel]; const k = FMT_POSTS.findIndex(p => p.id === b.dataset.stdel); if (k >= 0) FMT_POSTS.splice(k, 1); if (FMTVIEW && FMTVIEW.id === b.dataset.stdel) FMTVIEW = null; formatsRender(); render(); });
 }

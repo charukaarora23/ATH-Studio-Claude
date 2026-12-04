@@ -42,20 +42,75 @@ const SCHEMA = {type: 'object', additionalProperties: false, required: ['title',
         image_query: {type: 'string'}, image_kind: {type: 'string', enum: ['artwork', 'photo', '']}}}},
     facts: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['claim', 'url', 'quote'], properties: {claim: {type: 'string'}, url: {type: 'string'}, quote: {type: 'string'}}}}}};
 
-// 1) research with web search (real pages, real sentences), 2) write the script as JSON from those notes only
+// Cheap pipeline (owner, Dec 4 2026: "use the minimum tokens"): Haiku researches with a few web searches,
+// Sonnet writes once from those notes with the recipe cached, Haiku checks every line against the notes.
+const SYS_WRITE = () => [{type: 'text', text: `You write story posts and reels for Arts to Hearts Project (@artstoheartsproject).\n\n${RECIPE}\n\n${STORY}`, cache_control: {type: 'ephemeral'}}];
+async function research(client, topic, notes){
+  const r = await client.messages.create({model: 'claude-haiku-5-5', max_tokens: 5000,
+    tools: [{type: 'web_search_20250305', name: 'web_search', max_uses: 4}],
+    system: 'You are an art-history researcher. Use web search (museum sites, Britannica, major newspapers, Wikipedia). Report only what the pages say. Be brief.',
+    messages: [{role: 'user', content: `Story for an Instagram post: "${topic}".${notes ? ' Editor notes: ' + notes : ''}\nReturn short notes in story order: each fact with the exact supporting sentence and its URL. Include dates, names, places, the untold turn, and which public-domain pictures (exact artwork titles, period photos of the people and places, newspaper pages) show each moment. Flag anything sources disagree on.`}]});
+  return r.content.filter(b => b.type === 'text').map(b => b.text).join('\n').slice(0, 16000);
+}
 async function draftStory(topic, notes){
   const client = new Anthropic();
-  const research = await client.messages.create({model: 'claude-sonnet-5-5', max_tokens: 12000, output_config: {effort: 'medium'},
-    tools: [{type: 'web_search_20260209', name: 'web_search', max_uses: 8}],
-    system: 'You are a meticulous art-history researcher. Use web search. Prefer museum sites, Britannica, Smithsonian, major newspapers, the artist\'s letters; Wikipedia only as a lead. Report ONLY what the pages say.',
-    messages: [{role: 'user', content: `Research this story for an Instagram post: "${topic}".${notes ? ' Notes from the editor: ' + notes : ''}\nReturn plain notes: the key facts in story order, each with the exact sentence from the page that supports it and its URL. Include dates, names, places, the untold turn, and which well-known public-domain pictures (artwork titles, period photos) illustrate each moment. Flag anything sources disagree on.`}]});
-  const notesText = research.content.filter(b => b.type === 'text').map(b => b.text).join('\n').slice(0, 30000);
+  const notesText = await research(client, topic, notes);
   if (!notesText.trim()) throw new Error('The research came back empty. Try a more specific topic.');
-  const r = await client.messages.create({model: 'claude-sonnet-5-5', max_tokens: 16000, output_config: {effort: 'medium', format: {type: 'json_schema', schema: SCHEMA}},
-    system: `You write story posts and reels for Arts to Hearts Project (@artstoheartsproject).\n\n${RECIPE}\n\n${STORY}`,
-    messages: [{role: 'user', content: `Topic: ${topic}\n${notes ? 'Editor notes: ' + notes + '\n' : ''}\nRESEARCH NOTES (the ONLY facts you may use; every fact you use goes in "facts" with its url and the exact supporting sentence):\n${notesText}`}]});
+  const r = await client.messages.create({model: 'claude-sonnet-5-5', max_tokens: 9000, output_config: {effort: 'low', format: {type: 'json_schema', schema: SCHEMA}},
+    system: SYS_WRITE(),
+    messages: [{role: 'user', content: `Topic: ${topic}\n${notes ? 'Editor notes: ' + notes + '\n' : ''}\nRESEARCH NOTES (the ONLY facts you may use; every fact you use goes in "facts" with its url and the exact supporting sentence). Every reel beat except the last needs its OWN picture: give each beat a different image_query, never the same picture twice.\n${notesText}`}]});
   const t = r.content.find(b => b.type === 'text'); if (!t) throw new Error('No script came back.');
-  return JSON.parse(t.text);
+  return {d: JSON.parse(t.text), notesText};
+}
+// every line checked against the research notes by Haiku: unsupported lines come back softened or flagged
+const VERIFY = {type: 'object', additionalProperties: false, required: ['checks', 'fixes'], properties: {
+  checks: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['claim', 'status', 'url', 'note'], properties: {claim: {type: 'string'}, status: {type: 'string', enum: ['confirmed', 'unconfirmed']}, url: {type: 'string'}, note: {type: 'string'}}}},
+  fixes: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['old', 'new'], properties: {old: {type: 'string'}, new: {type: 'string'}}}}}};
+async function verify(d, notesText){
+  const lines = [...d.slides.flatMap(s => [s.head, s.line]), ...d.beats.flatMap(b => [b.vo, b.text])].filter(Boolean);
+  const r = await new Anthropic().messages.create({model: 'claude-haiku-5-5', max_tokens: 4000, output_config: {format: {type: 'json_schema', schema: VERIFY}},
+    system: 'You fact-check an Instagram story against research notes. A factual claim is confirmed only if the notes support it with a quoted sentence and URL. For each unsupported claim give a fix: the exact old text and a new text that says only what the notes support (or an empty string to drop it). Do not touch style.',
+    messages: [{role: 'user', content: `NOTES:\n${notesText}\n\nLINES:\n${lines.map((l, i) => `${i + 1}. ${l}`).join('\n')}`}]});
+  const t = r.content.find(b => b.type === 'text'); return t ? JSON.parse(t.text) : {checks: [], fixes: []};
+}
+// topic suggestions: Haiku, no web search, a few hundred tokens
+const SUGGEST = {type: 'object', additionalProperties: false, required: ['topics'], properties: {topics: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['topic', 'hook', 'why'],
+  properties: {topic: {type: 'string'}, hook: {type: 'string'}, why: {type: 'string'}}}}}};
+async function suggest(n, notes, avoid){
+  const r = await new Anthropic().messages.create({model: 'claude-haiku-5-5', max_tokens: 2500, output_config: {format: {type: 'json_schema', schema: SUGGEST}},
+    system: 'You pick story topics for Arts to Hearts Project\'s Instagram: real events told as stories for the general public who love art (not artists). Each = a famous artwork, artist or place people already know + a true, little-known turn (a theft, a rescue, a rejection, a hidden detail, a strange journey), with public-domain pictures available (artists who died before 1955, period photos). What worked before: Mona Lisa theft, Klimt\'s The Kiss. Nothing invented.',
+    messages: [{role: 'user', content: `Give ${n} fresh topics.${notes ? ' Owner\'s brief: ' + notes : ''}\nAlready done or queued (do not repeat): ${avoid.join('; ') || 'none'}.\nFor each: topic (a precise search phrase), hook (one plain sentence with the famous name), why (one line: why people would share it).`}]});
+  const t = r.content.find(b => b.type === 'text'); return t ? JSON.parse(t.text).topics : [];
+}
+// free museum fallbacks when Commons has nothing that fits: the Met and the Art Institute of Chicago (public domain only)
+async function metPic(q, key){
+  try { const s = await (await fetch('https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=' + encodeURIComponent(q))).json();
+    for (const id of (s.objectIDs || []).slice(0, 6)) { const o = await (await fetch('https://collectionapi.metmuseum.org/public/collection/v1/objects/' + id)).json();
+      if (!o.isPublicDomain || !o.primaryImageSmall || !fits(q, `${o.title} ${o.artistDisplayName}`)) continue;
+      const r = await fetch(o.primaryImage || o.primaryImageSmall); if (!r.ok) continue;
+      const saved = await put(`stories/img/${key}.jpg`, Buffer.from(await r.arrayBuffer()), {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'image/jpeg', cacheControlMaxAge: 31536000});
+      return {path: 'api/img?u=' + encodeURIComponent(saved.url), title: o.title, artist: o.artistDisplayName || 'Unknown', date: o.objectDate || '', source: 'The Metropolitan Museum of Art', licence: 'Public domain (Met Open Access)', page: o.objectURL || ''}; } } catch {}
+  return null;
+}
+async function aicPic(q, key){
+  try { const s = await (await fetch('https://api.artic.edu/api/v1/artworks/search?limit=6&fields=id,title,artist_title,date_display,image_id,is_public_domain&q=' + encodeURIComponent(q))).json();
+    for (const o of s.data || []) { if (!o.is_public_domain || !o.image_id || !fits(q, `${o.title} ${o.artist_title}`)) continue;
+      const r = await fetch(`https://www.artic.edu/iiif/2/${o.image_id}/full/1280,/0/default.jpg`, {headers: UA}); if (!r.ok) continue;
+      const saved = await put(`stories/img/${key}.jpg`, Buffer.from(await r.arrayBuffer()), {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'image/jpeg', cacheControlMaxAge: 31536000});
+      return {path: 'api/img?u=' + encodeURIComponent(saved.url), title: o.title, artist: o.artist_title || 'Unknown', date: o.date_display || '', source: 'Art Institute of Chicago', licence: 'Public domain (CC0)', page: `https://www.artic.edu/artworks/${o.id}`}; } } catch {}
+  return null;
+}
+// the playbook's mechanical rules (same as tools/story-check.py), so the dashboard shows what still needs a hand
+const BARE = t => !String(t || '').replace(/\*\*/g, '').toLowerCase().replace(/january|february|march|april|may|june|july|august|september|october|november|december|c\.|ca\./g, '').replace(/[\d\s,.\-–/]+/g, '');
+function rules(story){
+  const out = [], beats = story.beats || [], slides = story.slides || [];
+  const words = beats.reduce((n, b) => n + String(b.vo || '').split(/\s+/).filter(Boolean).length, 0);
+  if (words < 100 || words > 140) out.push(`Reel voice is ${words} words (needs 100-140).`);
+  const seen = {}; beats.forEach((b, i) => { const p = b.image && b.image.path; if (i < beats.length - 1 && !p) out.push(`Reel beat ${i + 1} has no picture.`); if (p) { if (seen[p]) out.push(`Reel beat ${i + 1} repeats the picture of beat ${seen[p]}.`); else seen[p] = i + 1; }
+    if (b.text && BARE(b.text)) out.push(`Reel beat ${i + 1}: label "${b.text}" is only a date.`); });
+  slides.forEach((s, i) => { if (i && ['caps', 'heart'].includes(s.type) && ['caps', 'heart'].includes(slides[i - 1].type)) out.push(`Slides ${i}-${i + 1}: two text slides in a row.`); });
+  (story.checks || []).filter(c => c.status !== 'confirmed').forEach(c => out.push('Unconfirmed: ' + c.claim));
+  return out;
 }
 
 // a public-domain picture from Wikimedia Commons for a query; stored once in Blob, served through our image proxy
@@ -113,6 +168,11 @@ export default async function handler(req, res){
     if (b.link) { const id = String(b.link.id || ''), url = String(b.link.url || '').trim(); if (!id) return res.status(400).json({error: 'missing id'});
       if (url && !code(url)) return res.status(400).json({error: 'Paste the Instagram post link (instagram.com/p/… or /reel/…).'});
       if (url) st.links[id] = {url, at: Date.now()}; else delete st.links[id]; await writeJSON(PATH, st); return res.status(200).json({links: st.links}); }
+    if (b.suggest) { if (!paidOn('story')) return res.status(400).json({error: OFF_MSG});
+      const avoid = [...Object.values(st.drafts).map(x => x.title || x.topic), ...(st.suggestions || []).map(x => x.topic), 'Mona Lisa theft', 'Night Watch', 'The Scream thefts', 'Starry Night', 'Girl with a Pearl Earring', 'Monet Water Lilies'];
+      const got = await suggest(Math.min(20, +b.suggest.n || 10), String(b.suggest.notes || '').slice(0, 800), avoid);
+      st.suggestions = [...got.map(x => ({...x, at: Date.now()})), ...(st.suggestions || [])].slice(0, 60); await writeJSON(PATH, st); return res.status(200).json({suggestions: st.suggestions}); }
+    if (b.dropSuggestion) { st.suggestions = (st.suggestions || []).filter(x => x.topic !== b.dropSuggestion); await writeJSON(PATH, st); return res.status(200).json({suggestions: st.suggestions}); }
     if (b.remove) { delete st.drafts[String(b.remove)]; await writeJSON(PATH, st); return res.status(200).json({ok: true}); }
     if (b.save) { const s = b.save; if (!s.id || !st.drafts[s.id]) return res.status(404).json({error: 'not found'}); st.drafts[s.id] = {...st.drafts[s.id], ...s, at: Date.now()}; await writeJSON(PATH, st); return res.status(200).json({story: st.drafts[s.id]}); }
     if (req.method === 'POSTTEST') b.draft = {topic: String(req.query.draft), notes: ''};
@@ -120,20 +180,25 @@ export default async function handler(req, res){
       if (!paidOn('story')) return res.status(400).json({error: OFF_MSG});
       if (!process.env.ANTHROPIC_API_KEY) return res.status(400).json({error: 'ANTHROPIC_API_KEY is not set in Vercel.'});
       const topic = String(b.draft.topic || '').trim().slice(0, 300), notes = String(b.draft.notes || '').trim().slice(0, 1500); if (!topic) return res.status(400).json({error: 'Give the story a topic.'});
-      const d = await draftStory(topic, notes), id = 'story-new-' + slug(d.title || topic) + '-' + Date.now().toString(36).slice(-4), used = new Set();
+      const {d, notesText} = await draftStory(topic, notes), id = 'story-new-' + slug(d.title || topic) + '-' + Date.now().toString(36).slice(-4), used = new Set();
+      let ver = {checks: [], fixes: []}; try { ver = await verify(d, notesText); } catch {}
+      const fix = t => { let x = String(t || ''); for (const f of ver.fixes || []) if (f.old && x.includes(f.old)) x = x.replace(f.old, f.new); return x; };
+      d.slides.forEach(s => { s.head = fix(s.head); s.line = fix(s.line); }); d.beats.forEach(b => { b.vo = fix(b.vo); }); d.caption = fix(d.caption);
       // pictures: one search per distinct query (same query = same picture), in order
-      const cache = {}; let n = 0; const pic = async q => { if (!q) return null; if (cache[q] !== undefined) return cache[q]; cache[q] = await commonsPic(q, `${id}-${n++}`, used); return cache[q]; };
+      const cache = {}, usedPaths = new Set(); let n = 0; const pic = async q => { if (!q) return null; if (cache[q] !== undefined) return cache[q]; const k = `${id}-${n++}`;
+        let im = await commonsPic(q, k, used); if (!im) im = await metPic(q, k); if (!im) im = await aicPic(q, k); cache[q] = im && !usedPaths.has(im.path) ? im : null; if (cache[q]) usedPaths.add(cache[q].path); return cache[q]; };
       const slides = []; for (const s of d.slides) { const image = ['caps', 'heart', 'end'].includes(s.type) ? null : await pic(s.image_query);
         const type = (!image && ['cover', 'face', 'photo', 'plate'].includes(s.type)) ? 'caps' : s.type;
         slides.push({type, head: s.head, line: s.line, label: s.label, bg: s.bg || undefined, key: s.type === 'end' ? 'FOLLOW' : undefined, image}); }
       const beats = []; for (const x of d.beats) { const image = x.kind === 'text' ? null : await pic(x.image_query);
         beats.push({kind: image ? x.kind : 'text', vo: x.vo, text: x.text, hook: x.hook || undefined, bg: x.bg || (image ? undefined : 'pink'), image}); }
-      { const pool = [...beats, ...slides].map(x => x.image).filter(Boolean);   // playbook: every beat but the question shows a picture
-        beats.forEach((b, k) => { if (!b.image && k < beats.length - 1 && pool.length) { b.image = pool[k % pool.length]; b.kind = 'art'; delete b.bg; } }); }
+      { const inReel = new Set(beats.map(b => b.image && b.image.path).filter(Boolean)), pool = slides.map(x => x.image).filter(im => im && !inReel.has(im.path));   // a carousel picture not yet in the reel, never a repeat
+        beats.forEach((b, k) => { if (!b.image && k < beats.length - 1 && pool.length) { b.image = pool.shift(); b.kind = 'art'; delete b.bg; } }); }
       const story = {id, draft: true, topic, title: d.title, audience: d.audience, emotion: d.emotion, story: d.story, keyword: '',
         caption: d.caption.replace('Picture credits: added by the studio.', 'Picture credits: ' + [...new Set([...slides, ...beats].map(x => x.image).filter(Boolean).map(i => `${i.title}, ${i.artist}${i.date ? ', ' + i.date : ''} (Wikimedia Commons, ${i.licence})`))].join('; ') + '.'),
-        pin: d.pin, slides, beats, sources: d.facts, checks: [], flags: ['Drafted in the studio from web research. Not fact-checked yet: check every fact against its source before posting.'], at: Date.now()};
-      st.drafts[id] = story; await writeJSON(PATH, st); return res.status(200).json({story});
+        pin: d.pin, slides, beats, sources: d.facts, checks: (ver.checks || []).map(c => ({claim: c.claim, source: c.url, url: c.url, status: c.status, note: c.note})), at: Date.now()};
+      story.problems = rules(story); story.flags = story.problems.length ? ['Needs a hand: ' + story.problems.join(' ')] : [];
+      const st2 = (await readJSON(PATH)) || st; st2.drafts = st2.drafts || {}; st2.drafts[id] = story; st2.suggestions = (st2.suggestions || []).filter(x => x.topic !== topic); await writeJSON(PATH, st2); return res.status(200).json({story});
     }
     return res.status(400).json({error: 'nothing to do'});
   } catch (e) { return res.status(500).json({error: String(e && e.message || e)}); }

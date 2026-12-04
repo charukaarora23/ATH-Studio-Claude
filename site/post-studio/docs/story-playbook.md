@@ -33,9 +33,7 @@ the storytelling ones are checked by reading the script aloud, in order, as if t
 
 **Facts**
 15. MONEY RULE (Dec 4 2026): anything that costs money = stop, tell the owner the exact amount, wait for her yes. Fact-checking uses free sources; if a page can't be reached for free, ask her.
-15a. NO unconfirmed claim ships (owner, Dec 3 2026: "claims not confirmed… very risky"). Every claim is confirmed by at least
-    one source that is not Wikipedia (museum, letters edition, major newspaper, Britannica, scholarly page), or it is cut from
-    the slides, the reel AND the caption. story-check.py fails on any `checks` row that is not confirmed/corrected/cut.
+15a. NO unconfirmed claim ships (owner, Dec 3 2026). Every claim is confirmed by a source page that was opened and read (Wikipedia counts, owner Dec 4 2026; museum pages, Britannica and newspapers are better), or it is cut from the slides, the reel AND the caption. story-check.py fails on any `checks` row that is not confirmed/corrected/cut.
 
 **Before showing her**
 15. `python3 tools/story-check.py` passes; render every slide and every reel frame and LOOK at them
