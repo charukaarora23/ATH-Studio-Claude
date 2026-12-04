@@ -77,6 +77,17 @@ window.PD = {
 "title": "Peasant Mother and Child",
 "w": 843
 },
+"art/pd/cassatt-mothers/cassatt-photograph-1913.jpg": {
+"artist": "Durand-Ruel (photograph)",
+"date": "1913",
+"h": 831,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_photograph_1913.jpg",
+"medium": "Photograph",
+"museum": "The Frick Collection Archives, via Wikimedia Commons",
+"title": "Mary Cassatt",
+"w": 960
+},
 "art/pd/cassatt-mothers/cassatt-repose-14865.jpg": {
 "artist": "Mary Cassatt",
 "date": "c. 1890",

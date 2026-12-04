@@ -1,0 +1,604 @@
+{
+  "title": "Mary Cassatt's mothers and children",
+  "format": "one-word-reel",
+  "audience": "People who love art and know Cassatt's tender mother-and-child pictures (The Child's Bath, the colour prints) but not the plain story behind them: an unmarried American in Paris, shown with the Impressionists, who made this one subject hers.",
+  "story": "Mary Cassatt, an American in Paris who never married, showed with the Impressionists from 1879; in the late 1880s she turned to mothers and children, made ten colour prints inspired by Japanese prints (1890–91), painted The Child's Bath in 1893, worked almost only on this subject after 1900, and stopped painting after 1914 when she was almost blind.",
+  "emotion": "Tenderness",
+  "peak": "Reel beat 8 / carousel slide 8: The Child's Bath, 1893, a woman washing a child's feet, seen from above. Tenderness lands on beat 11 / slide 10: almost blind, she had to stop painting.",
+  "why_share": "A slow, beautiful look at pictures of mothers and children that people want to send to their own mother, sister or friend.",
+  "action": "save",
+  "reel": {
+    "beats": [
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-mother-s-goodnight-kiss-81527.jpg",
+          "title": "Mother's Goodnight Kiss",
+          "artist": "Mary Cassatt",
+          "date": "1888",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/81527"
+        },
+        "text": "Mother's Goodnight Kiss, pastel, 1888",
+        "hook": "MARY CASSATT'S **mothers**",
+        "vo": "Mary Cassatt, an American in Paris, never married. Yet mothers and children became her subject."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-on-a-balcony-26650.jpg",
+          "title": "On a Balcony",
+          "artist": "Mary Cassatt",
+          "date": "1878–79",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/26650"
+        },
+        "text": "On a Balcony, 1878–79",
+        "vo": "In 1879 she joined the Impressionists' show, invited by Degas."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-mother-berthe-holding-her-child-14861.jpg",
+          "title": "Mother Berthe Holding Her Child",
+          "artist": "Mary Cassatt",
+          "date": "c. 1889",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/14861"
+        },
+        "text": "Mother Berthe Holding Her Child, about 1889",
+        "vo": "In the late 1880s she began drawing mothers and children, some of them family and friends."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-nursing-126128.jpg",
+          "title": "Nursing",
+          "artist": "Mary Cassatt",
+          "date": "c. 1890",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/126128"
+        },
+        "text": "Nursing, a drypoint, about 1890",
+        "vo": "She drew everyday moments: a feed, a kiss, a bath."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-maternal-caress-13531.jpg",
+          "title": "Maternal Caress",
+          "artist": "Mary Cassatt",
+          "date": "1890–91",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13531"
+        },
+        "text": "Maternal Caress, colour print, 1890–91",
+        "vo": "In 1890, Japanese prints shown in Paris inspired ten colour prints of her own."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-the-bath-13527.jpg",
+          "title": "The Bath",
+          "artist": "Mary Cassatt",
+          "date": "1890–91",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13527"
+        },
+        "text": "The Bath, colour print, 1890–91",
+        "vo": "Flat shapes, soft colours, no black."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-after-the-bath-13524.jpg",
+          "title": "After the Bath",
+          "artist": "Mary Cassatt",
+          "date": "1890–91",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13524"
+        },
+        "text": "After the Bath, colour print, 1890–91",
+        "vo": "An expert later wrote that, as colour prints, they have never been surpassed."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-the-child-s-bath-111442.jpg",
+          "title": "The Child's Bath",
+          "artist": "Mary Cassatt",
+          "date": "1893",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/111442"
+        },
+        "text": "The Child's Bath, oil, 1893",
+        "vo": "In 1893 came The Child's Bath: a woman washing a child's feet, seen from above."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-the-barefooted-child-61081.jpg",
+          "title": "The Barefooted Child",
+          "artist": "Mary Cassatt",
+          "date": "1896–98",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/61081"
+        },
+        "text": "The Barefooted Child, colour print, 1896–98",
+        "vo": "The 1890s were her busiest, most creative years."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-sleepy-nicolle-28826.jpg",
+          "title": "Sleepy Nicolle",
+          "artist": "Mary Cassatt",
+          "date": "c. 1900",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/28826"
+        },
+        "text": "Sleepy Nicolle, pastel, about 1900",
+        "vo": "After 1900, she painted almost only mothers and children."
+      },
+      {
+        "kind": "photo",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-photograph-1913.jpg",
+          "title": "Mary Cassatt",
+          "artist": "Durand-Ruel (photograph)",
+          "date": "1913",
+          "source": "The Frick Collection Archives, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_photograph_1913.jpg"
+        },
+        "text": "Mary Cassatt, photographed in 1913",
+        "vo": "After 1914, almost blind, she had to stop painting. She died in 1926."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Which one feels most like **home?**",
+        "vo": "Which one feels most like home?"
+      }
+    ]
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "The Child's Bath, 1893",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-the-child-s-bath-111442.jpg",
+          "title": "The Child's Bath",
+          "artist": "Mary Cassatt",
+          "date": "1893",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/111442"
+        },
+        "head": "Mary Cassatt's **mothers and children**",
+        "line": "She never married, yet this became her great subject."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-on-a-balcony-26650.jpg",
+          "title": "On a Balcony",
+          "artist": "Mary Cassatt",
+          "date": "1878–79",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/26650"
+        },
+        "head": "An American in **Paris.**",
+        "line": "Born in Pennsylvania in 1844, she moved to Paris in 1866. Degas invited her to show with the Impressionists."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-mother-s-goodnight-kiss-81527.jpg",
+          "title": "Mother's Goodnight Kiss",
+          "artist": "Mary Cassatt",
+          "date": "1888",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/81527"
+        },
+        "head": "In the late 1880s, she turned to **mothers and children.**",
+        "line": "Some of the people she drew were her own relatives and friends."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-nursing-126128.jpg",
+          "title": "Nursing",
+          "artist": "Mary Cassatt",
+          "date": "c. 1890",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/126128"
+        },
+        "head": "She drew the **everyday** moments.",
+        "line": "A feed, a kiss, a bath: the daily life of women at home."
+      },
+      {
+        "type": "heart",
+        "head": "In 1890, Japanese prints were shown in Paris, and Cassatt was drawn to their clear design and blocks of colour. She went on to make ten colour prints of her own.",
+        "line": ""
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-maternal-caress-13531.jpg",
+          "title": "Maternal Caress",
+          "artist": "Mary Cassatt",
+          "date": "1890–91",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13531"
+        },
+        "head": "Soft colours, flat shapes, **no black.**",
+        "line": "Maternal Caress is one of the ten, shown in Paris in 1891."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-the-bath-13527.jpg",
+          "title": "The Bath",
+          "artist": "Mary Cassatt",
+          "date": "1890–91",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13527"
+        },
+        "head": "Colour prints **never surpassed.**",
+        "line": "That is how Adelyn Breeskin, who catalogued her work, later described this series."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-the-child-s-bath-111442.jpg",
+          "title": "The Child's Bath",
+          "artist": "Mary Cassatt",
+          "date": "1893",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/111442"
+        },
+        "head": "In 1893, **The Child's Bath.**",
+        "line": "We look down as a woman washes a child's feet. In 1910 it became the first Cassatt bought by the Art Institute of Chicago."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-sleepy-nicolle-28826.jpg",
+          "title": "Sleepy Nicolle",
+          "artist": "Mary Cassatt",
+          "date": "c. 1900",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/28826"
+        },
+        "head": "After 1900, almost **only** mothers and children.",
+        "line": "She made many of her most important works in pastel, like this one."
+      },
+      {
+        "type": "face",
+        "label": "Photographed in 1913",
+        "image": {
+          "path": "art/pd/cassatt-mothers/cassatt-photograph-1913.jpg",
+          "title": "Mary Cassatt",
+          "artist": "Durand-Ruel (photograph)",
+          "date": "1913",
+          "source": "The Frick Collection Archives, via Wikimedia Commons",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_photograph_1913.jpg"
+        },
+        "head": "Mary Cassatt",
+        "line": "After 1914, almost blind, she had to stop painting. She died in France in 1926."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Which one feels most like **home?**",
+        "line": "Tell us below, and save this for a quiet moment."
+      },
+      {
+        "type": "end",
+        "head": "More art stories every week.",
+        "line": "@artstoheartsproject for more stories like this one."
+      }
+    ]
+  },
+  "caption": "Mary Cassatt's mothers and children: paintings, pastels and colour prints by the American Impressionist.\n\nMary Cassatt never married, yet mothers and children became the subject she is remembered for. An American in Paris, she first showed with the Impressionists in 1879, invited by Degas.\nFrom the late 1880s she drew mothers and children in everyday moments: a feed, a kiss, a bath. Japanese prints shown in Paris in 1890 inspired ten colour prints of her own, shown in 1891.\nIn 1893 she painted The Child's Bath, which in 1910 became the first Cassatt bought by the Art Institute of Chicago. After 1900 she worked almost only on mothers and children, until, almost blind, she had to stop painting after 1914.\n\nWhich one feels most like home?\n\nPicture credits: Mother's Goodnight Kiss, Mary Cassatt, 1888 · On a Balcony, Mary Cassatt, 1878–79 · Mother Berthe Holding Her Child, Mary Cassatt, c. 1889 · Nursing, Mary Cassatt, c. 1890 · Maternal Caress, Mary Cassatt, 1890–91 · The Bath, Mary Cassatt, 1890–91 · After the Bath, Mary Cassatt, 1890–91 · The Child's Bath, Mary Cassatt, 1893 · The Barefooted Child, Mary Cassatt, 1896–98 · Sleepy Nicolle, Mary Cassatt, c. 1900; all The Art Institute of Chicago, public domain. Photograph of Mary Cassatt, 1913, Durand-Ruel, The Frick Collection Archives via Wikimedia Commons, public domain.\n\n#MaryCassatt #Impressionism #MotherAndChild #ArtHistory #ArtInstituteofChicago",
+  "pin": "Which one feels most like home to you: the goodnight kiss, the bath, or sleepy Nicolle? Tell us below 👇 (Picture credits and sources are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "Mary Stevenson Cassatt (May 22, 1844 – June 14, 1926) was an American painter and printmaker. She was born in Allegheny, Pennsylvania ... but lived most of her adult life in France, where she befriended Edgar Degas and exhibited with the Impressionists. Cassatt often created images of the social and private lives of women, with particular emphasis on the intimate bonds between mothers and children."
+    },
+    {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "After overcoming her father's objections, she moved to Paris in 1866, with her mother and family friends acting as chaperones."
+    },
+    {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "In 1877, both her entries were rejected ... At this low point in her career, she was invited by Edgar Degas to show her works with the Impressionists ... She accepted Degas' invitation with enthusiasm and began preparing paintings for the next Impressionist show, planned for 1878, which (after a postponement because of the World's Fair) took place on April 10, 1879."
+    },
+    {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "As a successful, highly trained woman artist who never married, Cassatt ... personified the \"New Woman\"."
+    },
+    {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "Cassatt's reputation is based on an extensive series of rigorously drawn and tenderly observed paintings and prints on the theme of the mother and child. The earliest dated work on this subject is the drypoint Gardner Held by His Mother (an impression inscribed \"Jan/88\" is in the New York Public Library), although she had painted a few earlier works on the theme. Some of these works depict her own relatives, friends, or clients, although in her later years she generally used professional models"
+    },
+    {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "After 1900, she concentrated almost exclusively on mother-and-child subjects"
+    },
+    {
+      "id": "S7",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "Unlike the other Impressionists of the time who often painted street scenes and landscapes, Cassatt preferred to depict the everyday life of women and the domestic labors associated with the home."
+    },
+    {
+      "id": "S8",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "In 1891, she exhibited a series of highly original colored drypoint and aquatint prints, including Woman Bathing and The Coiffure, inspired by the Japanese masters shown in Paris the year before. ... Cassatt was attracted to the simplicity and clarity of Japanese design and the skillful use of blocks of color. In her interpretation, she used primarily light, delicate pastel colors and avoided black. Adelyn D. Breeskin, the author of two catalogue raisonnés of Cassatt's work, comments that these colored prints, \"now stand as her most original contribution... adding a new chapter to the history of graphic arts...technically, as color prints, they have never been surpassed\"."
+    },
+    {
+      "id": "S9",
+      "url": "https://www.artic.edu/artworks/13531",
+      "quote": "Mary Cassatt began a series of ten color prints in 1890 that were intended for an 1891 exhibition at the influential Galerie Durand-Ruel in Paris. These prints exemplify the influence of Japanese color woodblock printmaking on her choice of composition, subject matter, and technique. In Maternal Caress, Cassatt portrayed a woman embracing her infant child. She rendered the figures and furniture as simplified, flattened shapes"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.artic.edu/artworks/111442",
+      "quote": "In The Child's Bath, Cassatt centered two figures in a moment of physical closeness: a woman steadies a young charge on her lap as she holds the child's foot in the washbasin below. The steep angle from above creates a shallow picture plane ... The Art Institute of Chicago purchased the painting in 1910—making it the first work by Cassatt to enter the museum's collection."
+    },
+    {
+      "id": "S11",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "The 1890s were Cassatt's busiest and most creative period."
+    },
+    {
+      "id": "S12",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "She became extremely proficient in the use of pastels, eventually creating many of her most important works in this medium."
+    },
+    {
+      "id": "S13",
+      "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+      "quote": "Diagnosed with diabetes, rheumatism, neuralgia, and cataracts in 1911, she did not slow down, but after 1914, she was forced to stop painting as she became almost blind. ... Cassatt died on June 14, 1926, at Château de Beaufresne, near Paris"
+    },
+    {
+      "id": "S14",
+      "url": "https://api.artic.edu/api/v1/artworks/<id>?fields=title,date_display,medium_display,is_public_domain",
+      "quote": "Titles, dates and media read from the AIC API for 81527 (Mother's Goodnight Kiss, 1888, pastel), 26650 (On a Balcony, 1878–79, oil), 14861 (Mother Berthe Holding Her Child, c. 1889, drypoint), 126128 (Nursing, c. 1890, drypoint), 13531 (Maternal Caress, 1890–91, colour aquatint and drypoint), 13527 (The Bath, 1890–91, colour aquatint), 13524 (After the Bath, 1890–91, colour aquatint and drypoint), 111442 (The Child's Bath, 1893, oil on canvas), 61081 (The Barefooted Child, 1896–98, drypoint and aquatint in colour), 28826 (Sleepy Nicolle, c. 1900, pastel); all is_public_domain = true."
+    },
+    {
+      "id": "S15",
+      "url": "https://commons.wikimedia.org/wiki/File:Mary_Cassatt_photograph_1913.jpg",
+      "quote": "Cassatt seated in a chair with an umbrella. Verso reads \"The only photograph for which she ever posed. Courtesy of Durand-Ruel.\" Date 1913. Licence: Public domain (PD US expired). Source: The Frick Collection/Frick Art Reference Library Archives."
+    }
+  ],
+  "flags": [
+    "Every claim rests on Wikipedia's Mary Cassatt article (counts as a source, owner Dec 4 2026) and the Art Institute of Chicago's own pages (The Child's Bath 111442 and Maternal Caress 13531 descriptions, read via api.artic.edu). The Met API is blocked here. Worth a second non-Wikipedia check before boosting: 'never married', 'in 1879 ... invited by Degas', the 1890 Japanese prints, Breeskin's 'never been surpassed', 'busiest and most creative' 1890s, 'almost blind after 1914'.",
+    "The Child's Bath: AIC says 'a woman' and 'a young charge', not mother and daughter, so the script says 'a woman' and 'a child'.",
+    "'Turned to mothers and children in the late 1880s': Wikipedia gives Jan 1888 as the earliest dated work on the theme but says she had painted a few earlier works; the script says 'began drawing' / 'turned to', not 'first'.",
+    "'After the Bath' (AIC 13524) is the AIC's title for this 1890–91 colour print; it is used as the museum names it.",
+    "Cut while writing: 'she never had children' (not stated in the sources), 'more tenderness than anyone' (opinion), the 2026 AIC centenary exhibition (not needed).",
+    "1913 photograph from Wikimedia Commons (PD US expired; verso: 'The only photograph for which she ever posed'). That verso line was not used on the slides."
+  ],
+  "checks": {
+    "reel": [
+      {
+        "claim": "Beat 1: American in Paris; never married; mothers and children became her subject",
+        "source": "S1, S4, S5",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": "'never married' (S4); 'lived most of her adult life in France' (S1); 'reputation is based on ... the theme of the mother and child' (S5)."
+      },
+      {
+        "claim": "Beat 2: joined the Impressionists' show in 1879, invited by Degas",
+        "source": "S3",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": "Invited 1877; the show took place on 10 April 1879."
+      },
+      {
+        "claim": "Beat 3: late 1880s began drawing mothers and children; some family and friends",
+        "source": "S5",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": "Earliest dated work Jan 1888 (a few earlier works existed, so 'began' = began the series). 'Some ... depict her own relatives, friends, or clients'."
+      },
+      {
+        "claim": "Beat 4: everyday moments: a feed, a kiss, a bath",
+        "source": "S7, S14",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt ; api.artic.edu/api/v1/artworks/126128",
+        "status": "confirmed",
+        "note": "Everyday life of women at home (S7); the three examples are what the works on screen show (Nursing, Mother's Goodnight Kiss, The Bath)."
+      },
+      {
+        "claim": "Beat 5: 1890, Japanese prints shown in Paris inspired ten colour prints",
+        "source": "S8, S9",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt ; https://www.artic.edu/artworks/13531",
+        "status": "confirmed",
+        "note": "Wikipedia: prints exhibited 1891 'inspired by the Japanese masters shown in Paris the year before'; AIC: 'a series of ten color prints in 1890'."
+      },
+      {
+        "claim": "Beat 6: flat shapes, soft colours, no black",
+        "source": "S8, S9",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt ; https://www.artic.edu/artworks/13531",
+        "status": "confirmed",
+        "note": "'light, delicate pastel colors and avoided black' (Wikipedia); 'simplified, flattened shapes' (AIC)."
+      },
+      {
+        "claim": "Beat 7: an expert later wrote that as colour prints they have never been surpassed",
+        "source": "S8",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": "Adelyn D. Breeskin, author of two catalogues raisonnés."
+      },
+      {
+        "claim": "Beat 8: 1893 The Child's Bath, a woman washing a child's feet, seen from above",
+        "source": "S10",
+        "url": "https://www.artic.edu/artworks/111442",
+        "status": "confirmed",
+        "note": "AIC: 'a woman steadies a young charge on her lap as she holds the child's foot in the washbasin' + 'steep angle from above'. AIC says 'woman', not 'mother', so the script says 'a woman'."
+      },
+      {
+        "claim": "Beat 9: the 1890s were her busiest, most creative years",
+        "source": "S11",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Beat 10: after 1900 almost only mothers and children",
+        "source": "S6",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": "'concentrated almost exclusively on mother-and-child subjects'."
+      },
+      {
+        "claim": "Beat 11: after 1914, almost blind, stopped painting; died 1926",
+        "source": "S13",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Screen labels: titles, media, dates of every work",
+        "source": "S14, S15",
+        "url": "api.artic.edu/api/v1/artworks/<id>",
+        "status": "confirmed",
+        "note": "Read from the AIC API for each object; photo date/licence from the Commons file page."
+      }
+    ],
+    "carousel": [
+      {
+        "claim": "Cover: Cassatt never married, yet mothers and children became her great subject",
+        "source": "S4, S5",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Slide 2: born Pennsylvania 1844, moved to Paris 1866, Degas invited her to show with the Impressionists",
+        "source": "S1, S2, S3",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Slide 3: late 1880s turned to mothers and children; some sitters relatives and friends",
+        "source": "S5",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Slide 4: everyday moments, daily life of women at home",
+        "source": "S7",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Slide 5 (heart): 1890 Japanese prints in Paris; drawn to clear design and blocks of colour; ten colour prints",
+        "source": "S8, S9",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt ; https://www.artic.edu/artworks/13531",
+        "status": "confirmed",
+        "note": "'attracted to the simplicity and clarity of Japanese design and the skillful use of blocks of color'."
+      },
+      {
+        "claim": "Slide 6: soft colours, flat shapes, no black; Maternal Caress one of the ten, shown in Paris 1891",
+        "source": "S8, S9",
+        "url": "https://www.artic.edu/artworks/13531",
+        "status": "confirmed",
+        "note": "AIC: series of ten 'intended for an 1891 exhibition at ... Galerie Durand-Ruel in Paris'; Wikipedia: 'In 1891, she exhibited' the series. The Bath (AIC 13527) is one of the same 1890–91 set."
+      },
+      {
+        "claim": "Slide 7: Breeskin, who catalogued her work: as colour prints never surpassed",
+        "source": "S8",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Slide 8: 1893 The Child's Bath; seen from above; first Cassatt bought by the AIC, 1910",
+        "source": "S10",
+        "url": "https://www.artic.edu/artworks/111442",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Slide 9: after 1900 almost only mothers and children; many of her most important works in pastel; Sleepy Nicolle is pastel",
+        "source": "S6, S12, S14",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt ; api.artic.edu/api/v1/artworks/28826",
+        "status": "confirmed",
+        "note": ""
+      },
+      {
+        "claim": "Slide 10: photographed 1913; after 1914 almost blind, stopped painting; died in France 1926",
+        "source": "S13, S15",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "status": "confirmed",
+        "note": ""
+      }
+    ],
+    "caption": [
+      {
+        "claim": "Caption body repeats only the facts above (never married; American in Paris; Degas/Impressionists 1879; late 1880s mothers and children; ten colour prints after Japanese prints, shown 1891; The Child's Bath 1893, AIC's first Cassatt in 1910; after 1900 almost only this subject; stopped painting after 1914; died 1926)",
+        "source": "S1–S13",
+        "url": "https://en.wikipedia.org/wiki/Mary_Cassatt ; https://www.artic.edu/artworks/111442 ; https://www.artic.edu/artworks/13531",
+        "status": "confirmed",
+        "note": ""
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-04",
+    "by": "editor agent (self-check; independent fact-check still to run)",
+    "notes": [
+      "Every claim in reel, slides and caption was matched to a sentence on a page opened in this session (Wikipedia Mary Cassatt, AIC API for 111442 and 13531, AIC API metadata for every picture, Commons file page for the photo).",
+      "British spelling: colour(s). Curly apostrophes not used; straight apostrophes throughout. En dashes only in date ranges."
+    ]
+  }
+}
