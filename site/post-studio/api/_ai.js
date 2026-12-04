@@ -1,3 +1,4 @@
+import { paidOn } from './_paid.js';
 // One read per book with Claude Haiku 5.5: who and what is inside (cover artist, curator, invited voices, interviews, editor's note).
 // Runs only when a new or changed PDF is read on Sync, and only if ANTHROPIC_API_KEY is set. Quotes must be word for word from the book.
 import Anthropic from '@anthropic-ai/sdk';
@@ -15,7 +16,7 @@ const SCHEMA = {type: 'object', additionalProperties: false, required: ['cover',
   articles: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['title', 'by', 'page'], properties: {title: {type: 'string'}, by: {type: 'string'}, page: {type: 'integer'}}}}}};
 const SYSTEM = 'You read the final text of an art book or magazine published by Arts to Hearts Project and list what is inside. Use only what is printed. Copy names, titles and quotes exactly; never invent or reword. If something is not in the text, leave it empty.';
 export async function aiInside(pages){
-  if (!process.env.ANTHROPIC_API_KEY) return null;
+  if (!process.env.ANTHROPIC_API_KEY || !paidOn('books')) return null;   // money rule: off unless the owner switches it on
   const text = pages.map((p, i) => `[Page ${i + 1}]\n${p.replace(/\n{2,}/g, '\n')}`).join('\n\n').slice(0, 900000);
   const client = new Anthropic();
   const r = await client.messages.create({model: 'claude-haiku-5-5', max_tokens: 8000, output_config: {effort: 'low', format: {type: 'json_schema', schema: SCHEMA}},

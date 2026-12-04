@@ -1,3 +1,4 @@
+import { paidOn, OFF_MSG } from './_paid.js';
 import { STORY } from './_story.js';
 // Growth engine: Pages, Format library and the weekly Planner (the Review lives in api/review.js, ManyChat in api/manychat.js).
 //
@@ -157,6 +158,7 @@ const PLAN_SCHEMA = {type: 'object', additionalProperties: false, required: ['go
   mix: {type: 'string', description: 'The week\'s mix in two or three sentences'}, volume: {type: 'string', description: 'How many posts on which pages and why'},
   posts: {type: 'array', items: slotSchema}, watch: {type: 'array', items: {type: 'string'}, description: 'What to watch this week'}}};
 async function ask(system, text, schema, max){
+  if (!paidOn('plan')) throw new Error(OFF_MSG);
   if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not set in Vercel.');
   const r = await new Anthropic().messages.create({model: 'claude-sonnet-5-5', max_tokens: max, output_config: {effort: 'medium', format: {type: 'json_schema', schema}}, system, messages: [{role: 'user', content: [{type: 'text', text}]}]});
   if (r.stop_reason === 'refusal') throw new Error('Claude declined.');

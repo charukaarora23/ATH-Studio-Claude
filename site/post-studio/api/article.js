@@ -1,3 +1,4 @@
+import { paidOn } from './_paid.js';
 import { STORY } from './_story.js';
 // Import an interview from its article link.
 // POST { url } -> { url, title, text, images: [{ url, alt, cap }], ai: {...} | null, aiError? }
@@ -143,7 +144,7 @@ export default async function handler(req, res){
         out.push(got); }
       return res.status(200).json({images: out}); }
     if (!body.url && typeof body.text === 'string') {   // text already read from a PDF in the browser: only write the copy
-      if (!process.env.ANTHROPIC_API_KEY) return res.status(200).json({ai: null, aiAvailable: false});
+      if (!process.env.ANTHROPIC_API_KEY || !paidOn('article')) return res.status(200).json({ai: null, aiAvailable: false});
       const imgs = Array.isArray(body.images) ? body.images.slice(0, 20).map(i => ({alt: String(i.alt || ''), cap: String(i.cap || '')})) : [];
       try { return res.status(200).json({ai: await structure(body.text.slice(0, 120000), imgs, (body.text.match(/(^|\n)\s*Q\d+[.,]/g) || []).length, body.kind), aiAvailable: true}); }
       catch (e) { return res.status(200).json({ai: null, aiAvailable: true, aiError: e instanceof Anthropic.APIError ? `Claude error ${e.status}.` : String(e && e.message || e)}); }
@@ -156,12 +157,12 @@ export default async function handler(req, res){
     if (!page || page.text.length < 800) return res.status(422).json({error: (why ? why + ' ' : '') + 'Could not read the article from the link. Copy and paste it instead: open the article, press Ctrl+A then Ctrl+C, and paste it in the box.'});
     const images = await rehost(page.images);
     let ai = null, aiError = '';
-    if (process.env.ANTHROPIC_API_KEY) {
+    if (process.env.ANTHROPIC_API_KEY && paidOn('article')) {
       try { ai = await structure(page.text, images, (page.text.match(/(^|\n)\s*Q\d+\./g) || []).length); }
       catch (e) {
         aiError = e instanceof Anthropic.AuthenticationError ? 'The Anthropic key was rejected.' : e instanceof Anthropic.RateLimitError ? 'Claude is busy, try again in a minute.' : e instanceof Anthropic.APIError ? `Claude error ${e.status}.` : String(e && e.message || e);
       }
     }
-    return res.status(200).json({url: url.href, title: page.title, text: page.text, images, ai, aiError, aiAvailable: !!process.env.ANTHROPIC_API_KEY});
+    return res.status(200).json({url: url.href, title: page.title, text: page.text, images, ai, aiError, aiAvailable: !!process.env.ANTHROPIC_API_KEY && paidOn('article')});
   } catch (e) { return res.status(500).json({error: String(e && e.message || e)}); }
 }

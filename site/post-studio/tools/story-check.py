@@ -56,6 +56,20 @@ def check(path):
         p = (b.get('image') or {}).get('path')
         if p and not os.path.exists(os.path.join(HERE, p)):
             errs.append(f'reel beat {j}: picture missing on disk: {p}')
+    seen = {}
+    for j, b in enumerate(beats, 1):
+        p = (b.get('image') or {}).get('path')
+        if p:
+            if p in seen:
+                errs.append(f'reel beat {j}: same picture as beat {seen[p]} ({os.path.basename(p)}). Every beat needs its own picture (owner, Dec 4 2026)')
+            else:
+                seen[p] = j
+    cs = [(s.get('image') or {}).get('path') for s in slides]
+    for j in range(1, len(cs)):
+        if cs[j] and cs[j] == cs[j - 1]:
+            errs.append(f'slides {j}-{j + 1}: same picture twice in a row')
+    if len([x for x in cs if x]) - len({x for x in cs if x}) > 1:
+        errs.append('carousel: a picture is used more than twice in total; find more pictures')
     if beats and '?' not in plain(beats[-1].get('text') or beats[-1].get('vo')):
         errs.append('reel: last beat must be the easy question')
 

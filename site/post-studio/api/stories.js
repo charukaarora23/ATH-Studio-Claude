@@ -1,3 +1,4 @@
+import { paidOn, OFF_MSG } from './_paid.js';
 // Stories made in the studio ("New story") + posted-story tracking.
 // GET  /api/stories                       -> {drafts:{id:story}, links:{id:{url,at}}}
 // GET  /api/stories?results=1             -> {results:{id:{posted, now, h48, d7, median}}}   (from the Review tab's data)
@@ -116,6 +117,7 @@ export default async function handler(req, res){
     if (b.save) { const s = b.save; if (!s.id || !st.drafts[s.id]) return res.status(404).json({error: 'not found'}); st.drafts[s.id] = {...st.drafts[s.id], ...s, at: Date.now()}; await writeJSON(PATH, st); return res.status(200).json({story: st.drafts[s.id]}); }
     if (req.method === 'POSTTEST') b.draft = {topic: String(req.query.draft), notes: ''};
     if (b.draft) {
+      if (!paidOn('story')) return res.status(400).json({error: OFF_MSG});
       if (!process.env.ANTHROPIC_API_KEY) return res.status(400).json({error: 'ANTHROPIC_API_KEY is not set in Vercel.'});
       const topic = String(b.draft.topic || '').trim().slice(0, 300), notes = String(b.draft.notes || '').trim().slice(0, 1500); if (!topic) return res.status(400).json({error: 'Give the story a topic.'});
       const d = await draftStory(topic, notes), id = 'story-new-' + slug(d.title || topic) + '-' + Date.now().toString(36).slice(-4), used = new Set();

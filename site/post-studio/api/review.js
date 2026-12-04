@@ -1,3 +1,4 @@
+import { paidOn, OFF_MSG } from './_paid.js';
 import { STORY } from './_story.js';
 // Growth engine, phase 2: the Review tab.
 // Reads every post of the Instagram pages in the Meta Business (META_SYSTEM_TOKEN), keeps each post's numbers at about
@@ -145,6 +146,7 @@ const RULES_SCHEMA = {type: 'object', additionalProperties: false, required: ['s
     evidence: {type: 'array', items: {type: 'string'}, description: 'Post ids that show the pattern'},
     confidence: enumS(['high', 'medium', 'low'])}}}}};
 async function ask(system, content, schema, max = 3000){
+  if (!paidOn('review')) throw new Error(OFF_MSG);
   if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not set in Vercel.');
   const client = new Anthropic();
   const r = await client.messages.create({model: 'claude-sonnet-5-5', max_tokens: max, output_config: {effort: 'medium', format: {type: 'json_schema', schema}}, system, messages: [{role: 'user', content}]});
