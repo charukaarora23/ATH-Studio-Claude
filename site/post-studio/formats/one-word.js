@@ -41,11 +41,11 @@ const OW2_N = 6;   // eight works, ~4 s each: time to look (owner: "a speed wher
 function ow2Reel(R){
   const fs = ow2Fs(R.word, 900, 170), works = R.works.slice(0, OW2_N), mood = R.mood || 'gallery';
   const beats = works.map((w, j) => { const key = `rfm_${R.id}_${j}`, a = ow2Whole(w, key, {x: 130, y: 520, w: 820, h: 1080}, true);
-    return {h: 1920, bg: FC.ink, photoKey: key, vo: '', bed: mood, fixedText: j > 0, xf: 1.4, dur: j === 0 ? 3.4 : 3.2, label: j === 0 ? 'Cover beat' : undefined,
+    return {h: 1920, bg: FC.ink, photoKey: key, vo: '', bed: mood, fixedText: j > 0, xf: 2, dur: j === 0 ? 4.8 : 4.5, label: j === 0 ? 'Cover beat' : undefined,
       html: `${ow2Blur(w, key)}${a.html}${j === 0 ? ivMono('white', 'left:484px;top:120px;width:112px;height:63px') : ''}${ow2Big(R.word, 210, fs)}${ow2CredW(w, 1640)}`}; });
   const q = R.question || 'Which one would you **hang at home?**';
   const qt = `<p style="${T_MED};font-size:${q.length > 40 ? 100 : 112}px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:#FFFFFF">${stEm(q, FC.pink)}</p>`, qH = stH(qt, 960), qTop = Math.round((1920 - qH) / 2) - 40;
-  beats.push({h: 1920, bg: FC.burg, vo: '', bed: mood, xf: 1.2, dur: 2.4, label: 'End',
+  beats.push({h: 1920, bg: FC.burg, vo: '', bed: mood, xf: 1.6, dur: 3, label: 'End',
     html: `${ivMono('white', 'left:430px;width:220px;top:300px;height:124px')}<div class="a" style="left:60px;width:960px;top:${qTop}px">${qt}</div>
       <p class="a" style="left:60px;width:960px;top:${qTop + qH + 60}px;${T_MED};font-size:46px;color:${FC.pink}">Follow @artstoheartsproject</p>`});
   return beats;
@@ -91,7 +91,7 @@ function ow2Slides(R){
 
 function ow2Register(R){
   fmtPost({id: R.id, format: 'one-word-reel', story: true, engine: !!R.draft, title: (R.draft ? 'DRAFT · ' : '') + R.word.toUpperCase(),
-    what: `${R.word.toUpperCase()} fixed on screen over ${R.works.length} paintings, each whole, a new one every half second, then the question. Carousel in the same look. Six paintings, each whole and still on a soft blur of itself, fading slowly into the next (~3 s each), the reel as long as the music (~22 s), music that fits the painter, no voice.`,
+    what: `${R.word.toUpperCase()} fixed on screen over ${R.works.length} paintings, each whole, a new one every half second, then the question. Carousel in the same look. Six paintings, each whole and still on a soft blur of itself, fading slowly into the next (~4.5 s each, Pace in the reel header makes it slower), the reel as long as its music (~30 s), music that fits the painter, no voice.`,
     cap: R.caption || '', pin: R.pin || '', question: String(R.question || '').replace(/\*\*/g, ''),
     checks: [{claim: 'All pictures public domain, credited', status: 'confirmed'}], note: (R.problems || []).length ? 'Needs a hand: ' + R.problems.join(' ') : R.draft ? 'Made by the engine: public-domain works, credited on every frame and in the caption.' : 'Pictures: public domain, credited on every frame and in the caption.',
     slides: () => ow2Slides(R), reel: () => ow2Reel(R)});

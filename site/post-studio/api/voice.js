@@ -66,17 +66,17 @@ export default async function handler(req, res){
           bed: {text: 'Soft cinematic underscore, slow mysterious piano notes over warm low strings, gentle and elegant, no drums, seamless loop', duration_seconds: 22, loop: true},
           whoosh: {text: 'Very soft short cinematic whoosh transition, airy, subtle', duration_seconds: 1},
           // one-word reels: music that fits the painter, never the story bed (owner, Dec 4 2026)
-          impressionist: {text: 'Gentle solo piano in the style of Debussy and Satie, dreamy, slow, light and airy, French impressionist, soft sustain, no drums, seamless loop', duration_seconds: 22, loop: true},
-          postimp: {text: 'Warm slow solo cello with soft piano, tender and emotional, late nineteenth century romantic, gentle, no drums, seamless loop', duration_seconds: 22, loop: true},
-          japan: {text: 'Calm traditional Japanese koto with soft shakuhachi flute, sparse, peaceful, slow, gentle, no drums, seamless loop', duration_seconds: 22, loop: true},
-          gallery: {text: 'Soft calm ambient piano, slow and spacious, quiet museum mood, gentle, no drums, seamless loop', duration_seconds: 22, loop: true},
+          impressionist: {text: 'Gentle solo piano in the style of Debussy and Satie, dreamy, slow, light and airy, French impressionist, soft sustain, no drums, seamless loop', duration_seconds: 30, loop: true, v: 2},
+          postimp: {text: 'Warm slow solo cello with soft piano, tender and emotional, late nineteenth century romantic, gentle, no drums, seamless loop', duration_seconds: 30, loop: true, v: 2},
+          japan: {text: 'Calm traditional Japanese koto with soft shakuhachi flute, sparse, peaceful, slow, gentle, no drums, seamless loop', duration_seconds: 30, loop: true, v: 2},
+          gallery: {text: 'Soft calm ambient piano, slow and spacious, quiet museum mood, gentle, no drums, seamless loop', duration_seconds: 30, loop: true, v: 2},
           hit: {text: 'Soft low cinematic boom with a gentle tail, subtle', duration_seconds: 2}};
         const n = String(req.query.sfx), spec = SFX[n]; if (!spec) return res.status(400).json({error: 'unknown sound'});
-        const path = `sfx/${n}-v1.mp3`, u = blobUrl(path);
+        const {v: ver = 1, ...spec0} = spec, path = `sfx/${n}-v${ver}.mp3`, u = blobUrl(path);
         if (u) { const r = await fetch(u, {method: 'HEAD'}).catch(() => null); if (r && r.ok) return res.status(200).json({url: u, cached: true}); }
         if (!key()) return res.status(200).json({error: 'nokey'});
-        let r; try { r = await el('/sound-generation', {method: 'POST', headers: {Accept: 'audio/mpeg'}, body: JSON.stringify({...spec, prompt_influence: .5})}); }
-        catch (e) { if (!spec.loop) throw e; const {loop, ...rest} = spec; r = await el('/sound-generation', {method: 'POST', headers: {Accept: 'audio/mpeg'}, body: JSON.stringify({...rest, prompt_influence: .5})}); }
+        let r; try { r = await el('/sound-generation', {method: 'POST', headers: {Accept: 'audio/mpeg'}, body: JSON.stringify({...spec0, prompt_influence: .5})}); }
+        catch (e) { if (!spec0.loop) throw e; const {loop, ...rest} = spec0; r = await el('/sound-generation', {method: 'POST', headers: {Accept: 'audio/mpeg'}, body: JSON.stringify({...rest, prompt_influence: .5})}); }
         const buf = Buffer.from(await r.arrayBuffer()); const saved = await put(path, buf, {access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'audio/mpeg', cacheControlMaxAge: 31536000});
         return res.status(200).json({url: saved.url, cached: false}); }
       if (req.query.shortlist) { if (!key()) return res.status(200).json({error: 'nokey', voices: []}); return res.status(200).json({voices: await shortlist(), voice: cfg.voice || null}); }
