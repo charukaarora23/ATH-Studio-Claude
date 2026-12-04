@@ -8,7 +8,6 @@
    - the carousel is the same look: cover (the word + the most famous work) → one painting per slide, the word fixed → question → FOLLOW end card
    Data: OWR2 below (made here) + engine drafts from api/stories.js (format 'one-word-reel', kind 'oneword'). Local prefix ow2. */
 
-const OW2_G = {white: FC.white, pink: FC.pink};
 let OW2M = null;
 // font size that makes the word fill the width on one line
 function ow2Fs(word, maxW, maxFs){
@@ -25,34 +24,43 @@ function ow2Art(w, slot, box){
   return {x, y, w: n.w, h: n.h, html: `<div class="a img" data-slot="${slot}" data-fit="contain" data-box="${box.x},${box.y},${box.w},${box.h}" style="left:${x}px;top:${y}px;width:${n.w}px;height:${n.h}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>`};
 }
 
-/* ---------- reel: 1080x1920 ---------- */
+/* ---------- reel: 1080x1920, every painting full frame (the engine adds the slow zoom, the cross-fade, the music bed and a whoosh) ---------- */
+const OW2_SH = 'text-shadow:0 2px 4px rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.45)';
+const ow2Big = (word, top, fs) => `<p class="a" style="left:0;right:0;top:${top}px;text-align:center;${T_MED};font-size:${fs}px;line-height:.9;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;color:#FFFFFF;${OW2_SH}">${esc(word)}</p>`;
+const ow2T = t => String(t || '').replace(/,? from the series.*$/i, '').replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();   // short title on screen (full title stays in the caption)
+const ow2CredW = (w, y) => `<p class="a" style="left:60px;right:60px;top:${y}px;text-align:center;${T_REG};font-size:24px;line-height:1.3;color:rgba(255,255,255,.88);${OW2_SH}">${esc(w.artist || '')}${w.title ? ', ' + fmIt(esc(ow2T(w.title))) : ''}${w.date ? ', ' + esc(w.date) : ''}</p>`;
+const ow2Bleed = (w, slot) => `<div class="a img" data-slot="${slot}" data-nolabel style="inset:0;background-image:url(${bkPic(slot, w.path)});background-size:cover;background-position:center"></div>`;
+const ow2Shade = (a = .18) => `<div class="a" style="inset:0;background:rgba(20,9,12,${a})"></div>`;
 function ow2Reel(R){
-  const g = OW2_G[R.ground] || FC.white, fs = ow2Fs(R.word, 960, 300), top = 300, box = {x: 60, y: top + Math.round(fs * .86) + 90, w: 960, h: 0};
-  box.h = 1640 - box.y;
-  const beats = R.works.map((w, j) => { const key = `rfm_${R.id}_${j}`, a = ow2Art(w, key, box);
-    return {h: 1920, bg: g, photoKey: key, vo: '', dur: j === 0 ? 1.2 : .55, label: j === 0 ? 'Cover beat' : undefined,
-      html: `${fdBrand(FC.burg).replace('top:48px', 'top:220px')}${ow2Word(R.word, top, fs)}${a.html}${ow2Cred(w, a.x, a.y + a.h + 18, Math.max(a.w, 640))}`}; });
-  const q = R.question || 'Which one would you hang at home?', qt = `<p style="${T_MED};font-size:${q.length > 40 ? 104 : 118}px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:${FC.ink}">${stEm(q, FC.burg)}</p>`, qH = stH(qt, 960), qTop = Math.round((1920 - qH) / 2) - 60;
-  beats.push({h: 1920, bg: FC.pink, photoKey: `rfm_${R.id}_end`, vo: '', dur: 2.6, label: 'End',
-    html: `${ivMono('burgundy', 'left:430px;width:220px;top:300px;height:124px')}<div class="a" style="left:60px;width:960px;top:${qTop}px">${qt}</div>
-      <p class="a" style="left:60px;width:960px;top:${qTop + qH + 60}px;${T_MED};font-size:44px;color:${FC.burg}">Follow @artstoheartsproject</p>`});
+  const fs = ow2Fs(R.word, 940, 260), top = Math.round(960 - fs * .45), n = R.works.length;
+  const beats = R.works.map((w, j) => { const key = `rfm_${R.id}_${j}`;
+    return {h: 1920, bg: FC.ink, photoKey: key, vo: '', bed: true, fixedText: j > 0, dur: j === 0 ? 2.2 : 1.25, label: j === 0 ? 'Cover beat' : undefined,
+      html: `${ow2Bleed(w, key)}${ow2Shade()}${j === 0 ? ivMono('white', 'left:484px;top:230px;width:112px;height:63px') : ''}${ow2Big(R.word, top, fs)}${ow2CredW(w, 1640)}`}; });
+  const last = R.works[n > 1 ? 1 : 0], q = R.question || 'Which one would you **hang at home?**';
+  const qt = `<p style="${T_MED};font-size:${q.length > 40 ? 100 : 112}px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:#FFFFFF;${OW2_SH}">${stEm(q, FC.pink)}</p>`, qH = stH(qt, 960), qTop = Math.round((1920 - qH) / 2) - 40;
+  beats.push({h: 1920, bg: FC.burg, vo: '', bed: true, dur: 2.8, label: 'End',
+    html: `${ivMono('white', 'left:430px;width:220px;top:300px;height:124px')}<div class="a" style="left:60px;width:960px;top:${qTop}px">${qt}</div>
+      <p class="a" style="left:60px;width:960px;top:${qTop + qH + 60}px;${T_MED};font-size:46px;color:${FC.pink};${OW2_SH}">Follow @artstoheartsproject</p>`});
   return beats;
 }
 
-/* ---------- carousel: 1080x1350 (max 10 slides: cover, up to 7 paintings, question, end) ---------- */
+/* ---------- carousel: 1080x1350, full bleed like the reel (cover, up to 7 paintings, question, end) ---------- */
 function ow2Slides(R){
-  const g = OW2_G[R.ground] || FC.white, fs = ow2Fs(R.word, 960, 260), top = 150, box = {x: 72, y: top + Math.round(fs * .86) + 70, w: 936, h: 0};
-  box.h = 1350 - 200 - box.y;
-  const out = R.works.slice(0, 8).map((w, j) => { const slot = `ow2_${R.id}_${j}`, a = ow2Art(w, slot, box);
-    return {bg: g, html: `${j === 0 ? ivMono('burgundy', 'right:52px;top:40px;width:112px;height:63px') : ''}${ow2Word(R.word, top, fs)}${a.html}${ow2Cred(w, a.x, a.y + a.h + 14, Math.max(a.w, 640))}${ivCorners({})}`}; });
-  out.push(stCaps(R.question || 'Which one would you **hang at home?**', 'Tell us below.', 'pink'));
+  const fsC = ow2Fs(R.word, 940, 300), fs = ow2Fs(R.word, 700, 150);
+  const out = R.works.slice(0, 8).map((w, j) => { const slot = `ow2_${R.id}_${j}`;
+    if (j === 0) return {bg: FC.ink, html: `${ow2Bleed(w, slot)}${ow2Shade(.22)}${ow2Big(R.word, Math.round(675 - fsC * .45), fsC)}${ow2CredW(w, 1105)}${ivCorners({mono: true}, '#FFFFFF', FC.burg)}`};
+    return {bg: FC.ink, html: `${ow2Bleed(w, slot)}${ow2Shade(.12)}${ow2Big(R.word, 110, fs)}${ow2CredW(w, 1105)}${ivCorners({}, '#FFFFFF', FC.burg).replace(/<p class="a cn"[^>]*>Arts to Hearts Project<\/p>/, '')}`}; });
+  const qw = R.works[Math.min(R.works.length - 1, 8)] || R.works[0], q = R.question || 'Which one would you **hang at home?**';
+  const qt = `<p style="${T_MED};font-size:104px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:#FFFFFF;${OW2_SH}">${stEm(q, FC.pink)}</p>`, qH = stH(qt, 940);
+  out.push({bg: FC.ink, html: `${ow2Bleed(qw, `ow2_${R.id}_q`)}${ow2Shade(.42)}<div class="a" style="left:70px;width:940px;top:${Math.round((1350 - qH) / 2) - 30}px">${qt}</div>
+    <p class="a" style="left:70px;top:${Math.round((1350 + qH) / 2) + 10}px;${BASK};font-size:40px;color:#FFFFFF;${OW2_SH}">Tell us below.</p>${ivCorners({}, '#FFFFFF', FC.burg)}`});
   out.push(BKT.keyEnd({head: R.endHead || 'One word, one painter, every week.', key: 'FOLLOW', offer: '@artstoheartsproject for more art like this.'}));
   return out;
 }
 
 function ow2Register(R){
   fmtPost({id: R.id, format: 'one-word-reel', story: true, engine: !!R.draft, title: (R.draft ? 'DRAFT · ' : '') + R.word.toUpperCase(),
-    what: `${R.word.toUpperCase()} fixed on screen over ${R.works.length} paintings, each whole, a new one every half second, then the question. Carousel in the same look. Add music in the reel header (no voice).`,
+    what: `${R.word.toUpperCase()} fixed on screen over ${R.works.length} paintings, each whole, a new one every half second, then the question. Carousel in the same look. Full-frame paintings, slow zoom and cross-fades, ATH music bed (or your own music in the reel header), no voice.`,
     cap: R.caption || '', pin: R.pin || '', question: String(R.question || '').replace(/\*\*/g, ''),
     checks: [{claim: 'All pictures public domain, credited', status: 'confirmed'}], note: (R.problems || []).length ? 'Needs a hand: ' + R.problems.join(' ') : R.draft ? 'Made by the engine: public-domain works, credited on every frame and in the caption.' : 'Pictures: public domain, credited on every frame and in the caption.',
     slides: () => ow2Slides(R), reel: () => ow2Reel(R)});

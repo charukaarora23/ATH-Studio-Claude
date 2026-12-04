@@ -779,7 +779,8 @@ async function prepareReel(id, opt, progress, forRecord){
   // the ATH signature voice: each beat may carry a voiceover line (s.vo, edited per beat in state.vo)
   const mix = {voice: 1, fx: .32, pace: 1, ...((state.rlmix || {})[id] || {})}, pace = +mix.pace || 1;
   const vos = items.map(r => String(((state.vo || {})[r.s.photoKey] ?? r.s.vo) || '').trim()), useVoice = !opt.novoice && vos.some(Boolean);
-  let ac = null, dest = null; if ((forRecord && opt.sound) || mus || useVoice) { ac = new (window.AudioContext || window.webkitAudioContext)(); if (forRecord) dest = ac.createMediaStreamDestination(); }
+  const wantsBed = items.some(r => r.s.bed);   // music-only reels (one-word reels): the ATH music bed and whooshes without a voice
+  let ac = null, dest = null; if ((forRecord && opt.sound) || mus || useVoice || wantsBed) { ac = new (window.AudioContext || window.webkitAudioContext)(); if (forRecord) dest = ac.createMediaStreamDestination(); }
   const beats = [];
   for (let i = 0; i < items.length; i++) { progress && progress(`Preparing ${i + 1}/${items.length}…`); const s = items[i].s;
     const t = document.createElement('template'); t.innerHTML = s.html; const subEl = t.content.querySelector('[data-sub]'); const subY = subEl ? (parseInt(subEl.style.top) || 1300) + 60 : 1360, subInk = !!(subEl && subEl.dataset.sub === 'ink'); if (subEl) subEl.remove(); const ph = t.content.querySelector('[data-slot^="r"]'); let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
@@ -791,7 +792,7 @@ async function prepareReel(id, opt, progress, forRecord){
         if (ac && dest && opt.sound) ac.createMediaElementSource(vid).connect(dest); }
       else { const u = (ph.getAttribute('style').match(/url\(([^)]*)\)/) || [])[1]; img = await loadImg((u || '').replace(/^["']|["']$/g, '')); }
       ph.remove(); }
-    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subY, subInk, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
+    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, fixed: !!s.fixedText, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subY, subInk, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
   let voiceNote = '', narr = null;
   // every beat has a line: ONE continuous take with word timings (natural voice, beats cut on the voice, subtitles on the words)
   if (useVoice && ac && vos.every(Boolean)) { progress && progress('Making the voice…');
@@ -817,7 +818,7 @@ async function prepareReel(id, opt, progress, forRecord){
   let music = null; if (mus && ac) { progress && progress('Preparing the music…'); try { music = await ac.decodeAudioData(await (await fetch(mus.url)).arrayBuffer()); } catch { throw new Error('The music file could not be read. Try an MP3 or M4A.'); } }
   // voiced reels with no music of their own get the ATH music bed and soft transition sounds (made once with ElevenLabs, kept)
   let bed = false, whoosh = null; const voiced = !!narr || beats.some(b => b.voice);
-  if (ac && voiced && !opt.nosfx) { const sfx = async n => { try { const j = await (await fetch('api/voice?sfx=' + n)).json(); return j.url ? await ac.decodeAudioData(await (await fetch(j.url)).arrayBuffer()) : null; } catch { return null; } };
+  if (ac && (voiced || wantsBed) && !opt.nosfx) { const sfx = async n => { try { const j = await (await fetch('api/voice?sfx=' + n)).json(); return j.url ? await ac.decodeAudioData(await (await fetch(j.url)).arrayBuffer()) : null; } catch { return null; } };
     progress && progress('Adding the sound…'); if (!music) { music = await sfx('bed'); bed = !!music; } whoosh = await sfx('whoosh'); }
   return {beats, ac, dest, music, narr, whoosh, voiceNote, mix, vol: mix.music ?? (mus ? (mus.vol ?? (voiced ? .45 : .8)) : bed ? .55 : 0), total: beats.reduce((a, b) => a + b.dur, 0)};
 }
@@ -848,7 +849,7 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
     else if (b.vid || b.img) { ctx.fillStyle = '#14090c'; ctx.fillRect(0, 0, W, H);
       if (b.vid) cover(b.vid, b.vid.videoWidth || W, b.vid.videoHeight || H, 1.02 + .03 * p, b.fx, b.fy, 0);
       else { const z = i % 2 ? 1.12 - .08 * p : 1.04 + .08 * p; cover(b.img, b.img.width, b.img.height, z, b.fx, b.fy, (i % 2 ? -1 : 1) * 12 * p); }
-      const e = ease(lt / .5); ctx.globalAlpha = alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 46, W, H); ctx.globalAlpha = alpha; drawSub(ctx, b, lt); }
+      const e = b.fixed ? 1 : ease(lt / .5); ctx.globalAlpha = b.fixed ? 1 : alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 46, W, H); ctx.globalAlpha = alpha; drawSub(ctx, b, lt); }
     else { const e = ease(lt / .4); ctx.drawImage(b.over, 0, 0, W, H); if (e < 1) { ctx.globalAlpha = alpha * (1 - e); ctx.fillStyle = '#14090c'; ctx.fillRect(0, 0, W, H); } }
     ctx.globalAlpha = 1; };
   const starts = []; beats.reduce((a, b, i) => (starts[i] = a, a + b.dur), 0);
