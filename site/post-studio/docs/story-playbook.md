@@ -95,3 +95,12 @@ White/Pink, ink subtitles under it) · `text` (caps statement on Pink/Burgundy/W
 - Batch 1 (Dec 3 2026, built + fact-checked, not posted): Night Watch, The Scream, Starry Night, Pearl Earring, Water Lilies.
 - Rejected (Dec 3 2026): Starry Night v1 (confusing fragments, archive words, quotes without context) and reels with bare-date text beats, too few pictures, missing subtitles. Rewritten; checklist §0 + tools/story-check.py added.
 - Rejected (Dec 2 2026): six 'format' posts (Letters to Theo etc.) that invented framings and coached artists. Withdrawn to `docs/series/withdrawn/`. Lesson: real story, general art lovers, nothing invented.
+
+## One-word reel (APPROVED by the owner, Dec 4 2026: "this is ok now")
+Reference @artlegado "MONET". Code `formats/one-word.js`; engine kind 'oneword' in api/stories.js.
+- One word (a painter, or a subject) fixed SMALL at the top, white, never moving, never over the art.
+- Six works, each WHOLE and still on a soft blur of itself (no zoom, no pan), ~4.5 s each, slow 2 s dissolves; ~30 s total.
+- No voice. Music made for the painter (`api/voice?sfx=impressionist|postimp|japan|gallery`, 30 s), never the story bed; no whooshes.
+- Pace in the reel header slows/quickens the whole reel; Length per beat.
+- Carousel: cover = the work full bleed + the word; then each work whole on its blur, nothing on it, credit under it; the easy question; last slide = newsletter (`fmNewsletter`, @tsz.arts reference: painting full bleed, laptop + phone with our real stories, "Join our newsletter", Link in bio).
+- Rejected on the way: narrated stories called one-word reels; works small on Pink; 0.5 s cuts; zoom-out transitions that split the work; the story music; big words over the paintings.
