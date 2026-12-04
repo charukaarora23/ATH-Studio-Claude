@@ -157,11 +157,12 @@ async function results(links){
 // ONE-WORD REEL (owner's @artlegado reference): one word over 12-14 real public-domain works, no story, no voice.
 // Haiku turns the word into a plan (painter or subject queries, question, caption lead) with no web search; the works come
 // straight from the Art Institute of Chicago's open-access search (public domain only), then Commons as a fallback.
-const OW_PLAN = {type: 'object', additionalProperties: false, required: ['word', 'artist', 'queries', 'question', 'lead', 'tags'], properties: {
+const OW_PLAN = {type: 'object', additionalProperties: false, required: ['word', 'artist', 'queries', 'question', 'lead', 'tags', 'mood'], properties: {
+  mood: {type: 'string', enum: ['impressionist', 'postimp', 'japan', 'gallery']},
   word: {type: 'string'}, artist: {type: 'string'}, queries: {type: 'array', items: {type: 'string'}}, question: {type: 'string'}, lead: {type: 'string'}, tags: {type: 'string'}}};
 async function owPlan(topic, notes){
   const r = await new Anthropic().messages.create({model: 'claude-haiku-5-5', max_tokens: 1500, output_config: {format: {type: 'json_schema', schema: OW_PLAN}},
-    system: 'You plan a one-word Instagram reel for Arts to Hearts Project: one word fixed on screen over 14 public-domain paintings shown fast. If the word is a painter, artist = their full name as museums write it (e.g. "Claude Monet") and queries = 16 exact titles of their famous public-domain works, varied subjects. If the word is a subject (SNOW, SEA, BLUE...), artist = "" and queries = 16 exact "Title Artist" pairs by different painters who died before 1955. question = an easy friendly closing question about the works, with ONE **phrase** marked (e.g. "Which one would you **hang at home?**"). lead = the caption\'s first line (searchable, plain). tags = 4-5 hashtags ending with #ArtsToHeartsProject. British spelling, no hype.',
+    system: 'You plan a one-word Instagram reel for Arts to Hearts Project: one word fixed on screen over 14 public-domain paintings shown fast. If the word is a painter, artist = their full name as museums write it (e.g. "Claude Monet") and queries = 16 exact titles of their famous public-domain works, varied subjects. If the word is a subject (SNOW, SEA, BLUE...), artist = "" and queries = 16 exact "Title Artist" pairs by different painters who died before 1955. question = an easy friendly closing question about the works, with ONE **phrase** marked (e.g. "Which one would you **hang at home?**"). lead = the caption\'s first line (searchable, plain). tags = 4-5 hashtags ending with #ArtsToHeartsProject. mood = the music that fits: impressionist (Monet, Renoir, Morisot, Cassatt, Degas, Pissarro, Sisley), postimp (Van Gogh, Gauguin, Cézanne, Munch, Toulouse-Lautrec), japan (Hokusai, Hiroshige, Japanese prints), gallery (anything else). British spelling, no hype.',
     messages: [{role: 'user', content: `Word: ${topic}${notes ? '\nNotes: ' + notes : ''}`}]});
   const t = r.content.find(b => b.type === 'text'); if (!t) throw new Error('No plan came back.'); return JSON.parse(t.text);
 }
@@ -179,13 +180,13 @@ async function aicArtist(artist, key, n){
 async function oneWord(topic, notes){
   const plan = await owPlan(topic, notes), word = String(plan.word || topic).replace(/[^\p{L}\p{N}' -]/gu, '').trim().slice(0, 18) || topic;
   const id = 'oneword-' + slug(word) + '-' + Date.now().toString(36).slice(-4), used = new Set(), paths = new Set();
-  let works = plan.artist ? await aicArtist(plan.artist, id, 14) : [];
-  for (let i = 0; works.length < 14 && i < (plan.queries || []).length; i++) { const q = plan.queries[i], k = `${id}-q${i}`;
+  let works = plan.artist ? await aicArtist(plan.artist, id, 10) : [];
+  for (let i = 0; works.length < 10 && i < (plan.queries || []).length; i++) { const q = plan.queries[i], k = `${id}-q${i}`;
     let im = await aicPic(q, k); if (!im) im = await commonsPic(q, k, used);
     if (im && !paths.has(im.path) && !works.some(w => w.title === im.title && w.artist === im.artist)) { paths.add(im.path); works.push({...im, museum: im.source}); } }
   const problems = works.length < 8 ? [`Only ${works.length} public-domain works found (needs 8+). Try another word.`] : [];
   const credits = works.map(w => `${w.title}, ${w.artist}${w.date ? ', ' + w.date : ''} (${w.museum || w.source}, public domain)`).join('\n');
-  return {id, draft: true, format: 'one-word-reel', kind: 'oneword', topic, word, title: word.toUpperCase(), ground: Math.random() < .5 ? 'white' : 'pink',
+  return {id, draft: true, format: 'one-word-reel', kind: 'oneword', topic, word, title: word.toUpperCase(), mood: plan.mood || 'gallery',
     question: plan.question || 'Which one would you **hang at home?**', works,
     caption: `${plan.lead || word.toUpperCase() + '. One word, ' + works.length + ' works.'}\n\n${String(plan.question || '').replace(/\*\*/g, '')} Tell us below, and follow for more art, one word at a time.\n\nAll public domain, with thanks to the museums that share them openly:\n${credits}\n\n${plan.tags || '#ArtHistory #ArtsToHeartsProject'}`,
     pin: String(plan.question || 'Which one would you hang at home?').replace(/\*\*/g, '') + ' Tell us the title below.', problems, flags: problems, at: Date.now()};

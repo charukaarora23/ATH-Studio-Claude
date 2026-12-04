@@ -779,11 +779,11 @@ async function prepareReel(id, opt, progress, forRecord){
   // the ATH signature voice: each beat may carry a voiceover line (s.vo, edited per beat in state.vo)
   const mix = {voice: 1, fx: .32, pace: 1, ...((state.rlmix || {})[id] || {})}, pace = +mix.pace || 1;
   const vos = items.map(r => String(((state.vo || {})[r.s.photoKey] ?? r.s.vo) || '').trim()), useVoice = !opt.novoice && vos.some(Boolean);
-  const wantsBed = items.some(r => r.s.bed);   // music-only reels (one-word reels): the ATH music bed and whooshes without a voice
+  const wantsBed = (items.find(r => r.s.bed) || {s: {}}).s.bed;   // music-only reels (one-word reels): their own music bed (a mood name), no whooshes
   let ac = null, dest = null; if ((forRecord && opt.sound) || mus || useVoice || wantsBed) { ac = new (window.AudioContext || window.webkitAudioContext)(); if (forRecord) dest = ac.createMediaStreamDestination(); }
   const beats = [];
   for (let i = 0; i < items.length; i++) { progress && progress(`Preparing ${i + 1}/${items.length}…`); const s = items[i].s;
-    const t = document.createElement('template'); t.innerHTML = s.html; const subEl = t.content.querySelector('[data-sub]'); const subY = subEl ? (parseInt(subEl.style.top) || 1300) + 60 : 1360, subInk = !!(subEl && subEl.dataset.sub === 'ink'); if (subEl) subEl.remove(); const ph = t.content.querySelector('[data-slot^="r"]'); let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
+    const t = document.createElement('template'); t.innerHTML = s.html; const subEl = t.content.querySelector('[data-sub]'); const subY = subEl ? (parseInt(subEl.style.top) || 1300) + 60 : 1360, subInk = !!(subEl && subEl.dataset.sub === 'ink'); if (subEl) subEl.remove(); t.content.querySelectorAll('[data-rbg]').forEach(e => e.remove()); const ph = t.content.querySelector('[data-slot^="r"]'); const reveal = !!(ph && ph.dataset.reveal); let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
     let fit = false, box = null;
     if (ph) { const bp = parsePos(ph.style.backgroundPosition); fx = bp.x; fy = bp.y; const vm = (state.vids || {})[s.photoKey];
       if (ph.dataset.fit === 'contain') { fit = true; box = (ph.dataset.box || '0,0,1080,1920').split(',').map(Number); }
@@ -792,7 +792,7 @@ async function prepareReel(id, opt, progress, forRecord){
         if (ac && dest && opt.sound) ac.createMediaElementSource(vid).connect(dest); }
       else { const u = (ph.getAttribute('style').match(/url\(([^)]*)\)/) || [])[1]; img = await loadImg((u || '').replace(/^["']|["']$/g, '')); }
       ph.remove(); }
-    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, fixed: !!s.fixedText, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subY, subInk, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
+    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, fixed: !!s.fixedText, reveal, xf: s.xf, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subY, subInk, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
   let voiceNote = '', narr = null;
   // every beat has a line: ONE continuous take with word timings (natural voice, beats cut on the voice, subtitles on the words)
   if (useVoice && ac && vos.every(Boolean)) { progress && progress('Making the voice…');
@@ -819,8 +819,8 @@ async function prepareReel(id, opt, progress, forRecord){
   // voiced reels with no music of their own get the ATH music bed and soft transition sounds (made once with ElevenLabs, kept)
   let bed = false, whoosh = null; const voiced = !!narr || beats.some(b => b.voice);
   if (ac && (voiced || wantsBed) && !opt.nosfx) { const sfx = async n => { try { const j = await (await fetch('api/voice?sfx=' + n)).json(); return j.url ? await ac.decodeAudioData(await (await fetch(j.url)).arrayBuffer()) : null; } catch { return null; } };
-    progress && progress('Adding the sound…'); if (!music) { music = await sfx('bed'); bed = !!music; } whoosh = await sfx('whoosh'); }
-  return {beats, ac, dest, music, narr, whoosh, voiceNote, mix, vol: mix.music ?? (mus ? (mus.vol ?? (voiced ? .45 : .8)) : bed ? .55 : 0), total: beats.reduce((a, b) => a + b.dur, 0)};
+    progress && progress('Adding the sound…'); if (!music) { music = await sfx(!voiced && typeof wantsBed === 'string' ? wantsBed : 'bed'); bed = !!music; } if (voiced) whoosh = await sfx('whoosh'); }
+  return {beats, ac, dest, music, narr, whoosh, voiceNote, mix, vol: mix.music ?? (mus ? (mus.vol ?? (voiced ? .45 : .8)) : bed ? (voiced ? .55 : .85) : 0), total: beats.reduce((a, b) => a + b.dur, 0)};
 }
 function wordPhrases(ws){ const out = []; let cur = []; ws.forEach((w, k) => { cur.push(w); if (/[.,?!;:…]["”’]?$/.test(w.w) || cur.length >= 6 || k === ws.length - 1) { out.push({t: cur.map(x => x.w).join(' '), s: cur[0].s, e: cur[cur.length - 1].e}); cur = []; } }); return out; }
 const VO_LEAD = .2, VO_TAIL = .4, VO_DUCK = .3;
@@ -846,6 +846,12 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
     if (b.fit && (b.img || b.vid)) { ctx.fillStyle = b.bg || '#FFFFFF'; ctx.fillRect(0, 0, W, H); const src = b.img || b.vid, sw = src.width || src.videoWidth, sh = src.height || src.videoHeight;
       const [bx, by, bw, bh] = b.box, z = 1 + .035 * p, sc = Math.min(bw / sw, bh / sh) * z, iw = sw * sc, ih = sh * sc; ctx.drawImage(src, bx + (bw - iw) / 2, by + (bh - ih) / 2, iw, ih);
       const e = ease(lt / .5); ctx.globalAlpha = alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 30, W, H); ctx.globalAlpha = alpha; drawSub(ctx, b, lt); }
+    else if (b.reveal && b.img) {   // one-word reels: start full frame, slowly zoom out to the WHOLE artwork over a soft blur of itself, then hold
+      const src = b.img, sw = src.width, sh = src.height, cov = Math.max(W / sw, H / sh), con = Math.min(1000 / sw, 1360 / sh), cy0 = H / 2, cy1 = 1060;
+      ctx.save(); ctx.filter = 'blur(40px) brightness(.72)'; const s0 = cov * 1.15; ctx.drawImage(src, (W - sw * s0) / 2, (H - sh * s0) / 2, sw * s0, sh * s0); ctx.restore();
+      const k = ease(Math.min(1, lt / Math.max(.8, b.dur * .5))), sc = cov + (con - cov) * k, cy = cy0 + (cy1 - cy0) * k, iw = sw * sc, ih = sh * sc;
+      ctx.drawImage(src, (W - iw) / 2, cy - ih / 2, iw, ih);
+      ctx.globalAlpha = b.fixed ? 1 : alpha; ctx.drawImage(b.over, 0, 0, W, H); ctx.globalAlpha = alpha; }
     else if (b.vid || b.img) { ctx.fillStyle = '#14090c'; ctx.fillRect(0, 0, W, H);
       if (b.vid) cover(b.vid, b.vid.videoWidth || W, b.vid.videoHeight || H, 1.02 + .03 * p, b.fx, b.fy, 0);
       else { const z = i % 2 ? 1.12 - .08 * p : 1.04 + .08 * p; cover(b.img, b.img.width, b.img.height, z, b.fx, b.fy, (i % 2 ? -1 : 1) * 12 * p); }
@@ -878,7 +884,7 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
       const i = starts.findIndex((s, k) => t >= s && (k === beats.length - 1 || t < starts[k + 1]));
       if (i !== cur) { if (cur >= 0 && beats[cur].vid) beats[cur].vid.pause(); cur = i; if (beats[i].vid) { beats[i].vid.currentTime = beats[i].start; beats[i].vid.playbackRate = beats[i].speed || 1; beats[i].vid.play().catch(() => {}); } }
       draw(beats[i], t - starts[i], i, 1);
-      const end = starts[i] + beats[i].dur; if (i + 1 < beats.length && t > end - XF) draw(beats[i + 1], 0, i + 1, (t - (end - XF)) / XF);
+      const end = starts[i] + beats[i].dur, xf = (beats[i + 1] && beats[i + 1].xf) || XF; if (i + 1 < beats.length && t > end - xf) draw(beats[i + 1], 0, i + 1, (t - (end - xf)) / xf);
       if (opt.bar) { ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(48, 150, W - 96, 6); ctx.fillStyle = '#ffffff'; ctx.fillRect(48, 150, (W - 96) * (t / total), 6); }
       onProgress && onProgress(t / total, t); requestAnimationFrame(tick); }; tick(); });
 }

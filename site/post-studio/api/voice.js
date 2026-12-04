@@ -65,6 +65,11 @@ export default async function handler(req, res){
       if (req.query.sfx) { const SFX = {
           bed: {text: 'Soft cinematic underscore, slow mysterious piano notes over warm low strings, gentle and elegant, no drums, seamless loop', duration_seconds: 22, loop: true},
           whoosh: {text: 'Very soft short cinematic whoosh transition, airy, subtle', duration_seconds: 1},
+          // one-word reels: music that fits the painter, never the story bed (owner, Dec 4 2026)
+          impressionist: {text: 'Gentle solo piano in the style of Debussy and Satie, dreamy, slow, light and airy, French impressionist, soft sustain, no drums, seamless loop', duration_seconds: 22, loop: true},
+          postimp: {text: 'Warm slow solo cello with soft piano, tender and emotional, late nineteenth century romantic, gentle, no drums, seamless loop', duration_seconds: 22, loop: true},
+          japan: {text: 'Calm traditional Japanese koto with soft shakuhachi flute, sparse, peaceful, slow, gentle, no drums, seamless loop', duration_seconds: 22, loop: true},
+          gallery: {text: 'Soft calm ambient piano, slow and spacious, quiet museum mood, gentle, no drums, seamless loop', duration_seconds: 22, loop: true},
           hit: {text: 'Soft low cinematic boom with a gentle tail, subtle', duration_seconds: 2}};
         const n = String(req.query.sfx), spec = SFX[n]; if (!spec) return res.status(400).json({error: 'unknown sound'});
         const path = `sfx/${n}-v1.mp3`, u = blobUrl(path);
