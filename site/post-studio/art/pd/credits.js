@@ -957,6 +957,39 @@ window.PD = {
 "title": "The Mona Lisa at the Uffizi, with director Giovanni Poggi (right)",
 "w": 960
 },
+"art/pd/monet-stacks/monet-grainstack-in-sunshine-zurich.jpg": {
+"artist": "Claude Monet",
+"date": "1891",
+"h": 761,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Poss_1288_Grainstack_in_Sunshine,_1891,_Meule_au_soleil,_Oil_on_Canvas,_60_x_100_cm,_Zurich,_Kunsthaus_Zurich.jpg",
+"medium": "Oil on canvas",
+"museum": "Kunsthaus Zürich",
+"title": "Grainstack in Sunshine",
+"w": 1280
+},
+"art/pd/monet-stacks/monet-grainstacks-in-bright-sunlight-hillstead.jpg": {
+"artist": "Claude Monet",
+"date": "1890",
+"h": 774,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Grainstacks_in_Bright_Sunlight_(1890)_Google_Art_Project.jpg",
+"medium": "Oil on canvas",
+"museum": "Hill-Stead Museum",
+"title": "Grainstacks in Bright Sunlight",
+"w": 1280
+},
+"art/pd/monet-stacks/monet-haystacks-snow-effect-scotland.jpg": {
+"artist": "Claude Monet",
+"date": "1891",
+"h": 910,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Haystacks,_Snow_Effect_-_NG_2283_-_National_Galleries_of_Scotland.jpg",
+"medium": "Oil on canvas",
+"museum": "National Galleries of Scotland",
+"title": "Haystacks, Snow Effect",
+"w": 1280
+},
 "art/pd/monet-stacks/monet-stack-of-wheat-111318.jpg": {
 "artist": "Claude Monet",
 "date": "1890–91",
@@ -989,6 +1022,17 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Stack of Wheat (Thaw, Sunset)",
 "w": 1400
+},
+"art/pd/monet-stacks/monet-stacks-end-of-summer-orsay.jpg": {
+"artist": "Claude Monet",
+"date": "1891",
+"h": 776,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Claude_Monet._Haystack._End_of_the_Summer._Morning._1891._Oil_on_canvas._Louvre,_Paris,_France.jpg",
+"medium": "Oil on canvas",
+"museum": "Musée d'Orsay",
+"title": "Stacks, End of Summer",
+"w": 1280
 },
 "art/pd/monet-stacks/monet-stacks-of-wheat-186316.jpg": {
 "artist": "Claude Monet",
@@ -1033,6 +1077,28 @@ window.PD = {
 "museum": "The Art Institute of Chicago",
 "title": "Stacks of Wheat (Sunset, Snow Effect)",
 "w": 1400
+},
+"art/pd/monet-stacks/monet-wheatstack-sun-in-the-mist-minneapolis.jpg": {
+"artist": "Claude Monet",
+"date": "1891",
+"h": 836,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:1286_Wheatstack_(Sun_in_the_Mist),_1891,_65_x_100_cm;_25_5-8_x_39_3-8_in.,_Minneapolis_Institute_of_Arts.jpg",
+"medium": "Oil on canvas",
+"museum": "Minneapolis Institute of Art",
+"title": "Wheatstack (Sun in the Mist)",
+"w": 1400
+},
+"art/pd/monet-stacks/monet-wheatstacks-snow-effect-morning-getty.jpg": {
+"artist": "Claude Monet",
+"date": "1891",
+"h": 622,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Getty_monet_wheatstacks.jpg",
+"medium": "Oil on canvas",
+"museum": "The J. Paul Getty Museum",
+"title": "Wheatstacks, Snow Effect, Morning",
+"w": 960
 },
 "art/pd/monet/monet-apples-and-grapes-16549.jpg": {
 "artist": "Claude Monet",

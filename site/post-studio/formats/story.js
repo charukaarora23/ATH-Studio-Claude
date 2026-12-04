@@ -83,11 +83,14 @@ function stBeats(S){
     const tag = b.text ? `<p class="a cn" style="left:60px;top:250px;font-size:30px;color:#FFFFFF;${ST_SHADOW}">${esc(b.text)}</p>` : '';
     const hook = b.hook ? `<p class="a" style="left:60px;width:960px;top:330px;${T_MED};font-size:112px;line-height:.98;letter-spacing:-.035em;text-transform:uppercase;color:#FFFFFF;${ST_SHADOW}">${stEm(b.hook, FC.pink)}</p>` : '';
     if (kind === 'art') {   // the artwork whole and as big as the frame allows, on White or Pink
-      const g = b.bg || 'white', u = bkPic(key, b.image.path), nn = b.image.w ? bkFitBox({w: b.image.w, h: b.image.h}, 1000, 1240) : fmFit(u, 1000, 1240);
-      const x = Math.round((1080 - nn.w) / 2), y = Math.round(220 + (1240 - nn.h) / 2);
+      // the hook (beat 1) sits in big caps above the artwork, never over it: the work stays whole and clear
+      const hk = b.hook ? `<p style="${T_MED};font-size:96px;line-height:.98;letter-spacing:-.035em;text-transform:uppercase;color:${FC.ink}">${stEm(b.hook, FC.burg)}</p>` : '', hkH = hk ? stH(hk, 960) : 0;
+      const top0 = hk ? 230 + hkH + 50 : 220, boxH = 1460 - top0;
+      const g = b.bg || 'white', u = bkPic(key, b.image.path), nn = b.image.w ? bkFitBox({w: b.image.w, h: b.image.h}, 1000, boxH) : fmFit(u, 1000, boxH);
+      const x = Math.round((1080 - nn.w) / 2), y = Math.round(top0 + (boxH - nn.h) / 2);
       return {h: 1920, bg: ST_G[g], photoKey: key, vo: b.vo || '', dur: 3, label,
-        html: `<div class="a img" data-slot="${key}" data-fit="contain" data-box="40,220,1000,1240" style="left:${x}px;top:${y}px;width:${nn.w}px;height:${nn.h}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>
-          ${b.text ? `<p class="a cn" style="left:60px;top:170px;font-size:30px;color:${FC.burg}">${esc(b.text)}</p>` : ''}${stSubPreview(b.vo, 1500, true)}${stCred(b.image, 'rgba(28,19,16,.55)', 'left:60px;width:960px;top:1700px;text-align:center')}`};
+        html: `<div class="a img" data-slot="${key}" data-fit="contain" data-box="40,${top0},1000,${boxH}" style="left:${x}px;top:${y}px;width:${nn.w}px;height:${nn.h}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>
+          ${b.text ? `<p class="a cn" style="left:60px;top:170px;font-size:30px;color:${FC.burg}">${esc(b.text)}</p>` : ''}${hk ? `<div class="a" style="left:60px;width:960px;top:230px">${hk}</div>` : ''}${stSubPreview(b.vo, 1500, true)}${stCred(b.image, 'rgba(28,19,16,.55)', 'left:60px;width:960px;top:1700px;text-align:center')}`};
     }
     return {h: 1920, bg: FC.ink, photoKey: key, vo: b.vo || '', dur: 3, label,
       html: `${fmBleed(b.image.path, key)}${j === 0 ? ivMono('white', 'right:52px;top:236px;width:112px;height:63px') : ''}${tag}${hook}${stSubPreview(b.vo)}${stCred(b.image, 'rgba(255,255,255,.6)', 'left:60px;width:960px;top:1660px;text-align:center')}`};
