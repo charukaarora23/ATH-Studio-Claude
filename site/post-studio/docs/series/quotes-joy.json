@@ -1,0 +1,139 @@
+{
+ "style": "topic",
+ "topic": "Joy",
+ "person": "",
+ "cover": {
+  "head": "What great minds said about joy",
+  "sub": "Seven artists and writers on the small things that made them happy",
+  "image": {
+   "path": "art/pd/quotes/renoir-two-sisters-on-the-terrace-14655.jpg",
+   "title": "Two Sisters (On the Terrace)",
+   "artist": "Pierre-Auguste Renoir",
+   "date": "1881",
+   "source": "The Art Institute of Chicago",
+   "page": "https://www.artic.edu/artworks/14655",
+   "license": "Public domain"
+  }
+ },
+ "slides": [
+  {
+   "name": "Auguste Rodin",
+   "lesson": "Make time to dream",
+   "quote": "As for me, I call useful all that gives us happiness. Well, there is nothing in the world that makes us happier than contemplation and dreams.",
+   "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter XII, 'On the Usefulness of the Artist'",
+   "quote_url": "https://www.gutenberg.org/ebooks/59799",
+   "image": {
+    "path": "art/pd/quotes/rodin-nadar-1893.jpg",
+    "title": "Auguste Rodin",
+    "artist": "Nadar",
+    "date": "1893",
+    "source": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin_1893_Nadar.jpg",
+    "license": "Public domain (PD-old-100)"
+   }
+  },
+  {
+   "name": "Leonardo da Vinci",
+   "lesson": "Spend the day well",
+   "quote": "As a day well spent procures a happy sleep, so a life well employed procures a happy death.",
+   "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1173",
+   "quote_url": "https://www.gutenberg.org/ebooks/5000",
+   "image": {
+    "path": "art/pd/quotes/leonardo-self-portrait-red-chalk.jpg",
+    "title": "Portrait of a Man in Red Chalk (presumed self-portrait)",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1512",
+    "source": "Biblioteca Reale, Turin (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)"
+   }
+  },
+  {
+   "name": "Walt Whitman",
+   "lesson": "Joy is here, now",
+   "quote": "Happiness, knowledge, not in another place but this place, not for another hour but this hour",
+   "quote_source": "Walt Whitman, 'A Song for Occupations', section 6, Leaves of Grass (1891–92 edition)",
+   "quote_url": "https://www.gutenberg.org/ebooks/1322",
+   "image": {
+    "path": "art/pd/quotes/whitman-cox-1887.jpg",
+    "title": "Walt Whitman",
+    "artist": "George C. Cox",
+    "date": "1887",
+    "source": "Library of Congress (ppmsca.07549), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Walt_Whitman_-_George_Collins_Cox.jpg",
+    "license": "Public domain (PD-old-100-expired)"
+   }
+  },
+  {
+   "name": "Rabindranath Tagore",
+   "lesson": "Give it all gladly",
+   "quote": "“I give my whole water in joy,” sings the waterfall, “though little of it is enough for the thirsty.”",
+   "quote_source": "Rabindranath Tagore, Stray Birds (1916), no. 69",
+   "quote_url": "https://www.gutenberg.org/ebooks/6524",
+   "image": {
+    "path": "art/pd/quotes/tagore-1909.jpg",
+    "title": "Rabindranath Tagore in Kolkata",
+    "artist": "Photographer unknown",
+    "date": "1909",
+    "source": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg",
+    "license": "Public domain (PD-old-100-1923)"
+   }
+  },
+  {
+   "name": "Robert Louis Stevenson",
+   "lesson": "Being happy helps others",
+   "quote": "There is no duty we so much underrate as the duty of being happy.",
+   "quote_source": "Robert Louis Stevenson, 'An Apology for Idlers' (1877), in Virginibus Puerisque (1881)",
+   "quote_url": "https://www.gutenberg.org/ebooks/386",
+   "image": {
+    "path": "art/pd/quotes/stevenson-barnett-1893.jpg",
+    "title": "Robert Louis Stevenson",
+    "artist": "Henry Walter Barnett",
+    "date": "1893",
+    "source": "State Library of New South Wales, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_Louis_Stevenson_by_Henry_Walter_Barnett_bw.jpg",
+    "license": "Public domain (PD-Australia)"
+   }
+  },
+  {
+   "name": "Helen Keller",
+   "lesson": "Small tasks, done greatly",
+   "quote": "I long to accomplish a great and noble task; but it is my chief duty and joy to accomplish humble tasks as though they were great and noble.",
+   "quote_source": "Helen Keller, Optimism: An Essay (1903)",
+   "quote_url": "https://www.gutenberg.org/ebooks/31622",
+   "image": {
+    "path": "art/pd/quotes/keller-c1904.jpg",
+    "title": "Helen Keller in profile",
+    "artist": "Photographer unknown",
+    "date": "c. 1904",
+    "source": "Library of Congress (cph.3c12513), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Helen_Keller_(circa_1904).jpg",
+    "license": "Public domain (PD-1923, PD-US)"
+   }
+  },
+  {
+   "name": "Mark Twain",
+   "lesson": "Joy grows when shared",
+   "quote": "Grief can take care of itself; but to get the full value of a joy you must have somebody to divide it with.",
+   "quote_source": "Mark Twain, Following the Equator (1897), epigraph to chapter XLVIII ('Pudd'nhead Wilson's New Calendar')",
+   "quote_url": "https://www.gutenberg.org/ebooks/2895",
+   "image": {
+    "path": "art/pd/quotes/twain-1907.jpg",
+    "title": "Mark Twain",
+    "artist": "Photographer unknown",
+    "date": "1907",
+    "source": "Library of Congress (LCCN 2004672770), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Mark_Twain_LCCN2004672770.jpg",
+    "license": "Public domain (PD-US-expired)"
+   }
+  }
+ ],
+ "question": "Which one did you need to hear today?",
+ "caption": "Quotes about joy from artists, writers and thinkers: what great minds said about happiness.\n\nSeven people who made things that outlived them, on the small, ordinary joys that kept them going.\nRodin found it in dreaming, Twain in sharing it with someone.\n\nWhich one did you need to hear today?\n\nPicture credits:\nCover: Two Sisters (On the Terrace) by Pierre-Auguste Renoir, 1881, The Art Institute of Chicago\nAuguste Rodin: photographed by Nadar, 1893\nLeonardo da Vinci: Portrait of a Man in Red Chalk (presumed self-portrait), c. 1512, Biblioteca Reale, Turin\nWalt Whitman: photographed by George C. Cox, 1887, Library of Congress\nRabindranath Tagore: photographer unknown, 1909\nRobert Louis Stevenson: photographed by Henry Walter Barnett, 1893, State Library of New South Wales\nHelen Keller: photographer unknown, c. 1904, Library of Congress\nMark Twain: photographer unknown, 1907, Library of Congress\n\nQuote sources:\nAuguste Rodin: Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter XII, 'On the Usefulness of the Artist'\nLeonardo da Vinci: The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1173\nWalt Whitman: Walt Whitman, 'A Song for Occupations', section 6, Leaves of Grass (1891–92 edition)\nRabindranath Tagore: Rabindranath Tagore, Stray Birds (1916), no. 69\nRobert Louis Stevenson: Robert Louis Stevenson, 'An Apology for Idlers' (1877), in Virginibus Puerisque (1881)\nHelen Keller: Helen Keller, Optimism: An Essay (1903)\nMark Twain: Mark Twain, Following the Equator (1897), epigraph to chapter XLVIII ('Pudd'nhead Wilson's New Calendar')\n\n#Joy #Happiness #QuotesAboutJoy #ArtAndLife #ArtsToHeartsProject",
+ "pin": "Ours is Twain's: a good day is always better once you tell someone about it. Who do you share your good news with first?",
+ "checks": {
+  "quotes": "Each quote copied word for word from the original text on Project Gutenberg (Dec 4 2026). Whitman's line is part of a longer sentence (ends in a comma in the poem); shown without a closing full stop. Rodin's 'useful all that gives us happiness' is italic in the book.",
+  "pictures": "All photographs made before 1929 or paintings/drawings in public domain; licence per image in art/pd/quotes/*.json."
+ }
+}

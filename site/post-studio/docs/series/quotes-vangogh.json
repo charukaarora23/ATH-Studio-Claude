@@ -1,0 +1,139 @@
+{
+ "style": "person",
+ "topic": "Lessons from his letters",
+ "person": "Vincent van Gogh",
+ "cover": {
+  "head": "7 lessons from Van Gogh's letters",
+  "sub": "What he wrote to his brother, long before the world knew his name",
+  "image": {
+   "path": "art/pd/quotes/vangogh-self-portrait-orsay-1889.jpg",
+   "title": "Self-Portrait",
+   "artist": "Vincent van Gogh",
+   "date": "1889",
+   "source": "Musée d'Orsay, Paris (via Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
+   "license": "Public domain (PD-Art, PD-old-100)"
+  }
+ },
+ "slides": [
+  {
+   "name": "Vincent van Gogh",
+   "lesson": "Dare to begin",
+   "quote": "What would life be if we didn’t dare to take things in hand?",
+   "quote_source": "Letter 194, to Theo van Gogh, The Hague, 29 December 1881 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
+   "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let194",
+   "image": {
+    "path": "art/pd/quotes/vangogh-self-portrait-grey-felt-hat-1887.jpg",
+    "title": "Self-Portrait with Grey Felt Hat",
+    "artist": "Vincent van Gogh",
+    "date": "1887",
+    "source": "Rijksmuseum, Amsterdam, SK-A-3262 (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_mit_grauem_Filzhut.jpeg",
+    "license": "Public domain (PD-old)"
+   }
+  },
+  {
+   "name": "Vincent van Gogh",
+   "lesson": "Great things take small steps",
+   "quote": "For the great doesn’t happen through impulse alone, and is a succession of little things that are brought together.",
+   "quote_source": "Letter 274, to Theo van Gogh, The Hague, 22 October 1882 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
+   "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let274",
+   "image": {
+    "path": "art/pd/quotes/gogh-self-portrait-80607.jpg",
+    "title": "Self-Portrait",
+    "artist": "Vincent van Gogh",
+    "date": "1887",
+    "source": "The Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/80607",
+    "license": "Public domain"
+   }
+  },
+  {
+   "name": "Vincent van Gogh",
+   "lesson": "Paint through the doubt",
+   "quote": "If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT, old chap, and that voice will be silenced too",
+   "quote_source": "Letter 400, to Theo van Gogh, Nieuw-Amsterdam, 28 October 1883 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
+   "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let400",
+   "image": {
+    "path": "art/pd/quotes/vangogh-self-portrait-as-a-painter-1888.jpg",
+    "title": "Self-Portrait as a Painter",
+    "artist": "Vincent van Gogh",
+    "date": "1887–88",
+    "source": "Van Gogh Museum, Amsterdam (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_vor_der_Staffelei.jpeg",
+    "license": "Public domain (PD-Art, PD-old-100)"
+   }
+  },
+  {
+   "name": "Vincent van Gogh",
+   "lesson": "If you fall, get up",
+   "quote": "But if we fall, we get up again!",
+   "quote_source": "Letter 178, to Anthon van Rappard, Etten, 2 November 1881 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
+   "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let178",
+   "image": {
+    "path": "art/pd/quotes/vangogh-self-portrait-bandaged-ear-1889.jpg",
+    "title": "Self-Portrait with Bandaged Ear",
+    "artist": "Vincent van Gogh",
+    "date": "1889",
+    "source": "The Courtauld, London (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_with_Bandaged_Ear_1889_-_Google_Art_Project.jpg",
+    "license": "Public domain (PD-old-70)"
+   }
+  },
+  {
+   "name": "Vincent van Gogh",
+   "lesson": "Beauty is everywhere",
+   "quote": "If one truly loves nature one finds beauty everywhere.",
+   "quote_source": "Letter 22, to Theo van Gogh, London, 30 April 1874 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
+   "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let022",
+   "image": {
+    "path": "art/pd/quotes/gogh-self-portrait-with-a-straw-hat-obverse-the-potato-peele-436532.jpg",
+    "title": "Self-Portrait with a Straw Hat",
+    "artist": "Vincent van Gogh",
+    "date": "1887",
+    "source": "The Metropolitan Museum of Art",
+    "page": "https://www.metmuseum.org/art/collection/search/436532",
+    "license": "Public domain"
+   }
+  },
+  {
+   "name": "Vincent van Gogh",
+   "lesson": "Every heart has pearls",
+   "quote": "The heart of man is very much like the sea, it has its storms, it has its tides and in its depths it has its pearls too.",
+   "quote_source": "Letter 96, to Theo van Gogh, Isleworth, 3 November 1876: from the sermon Vincent wrote out in the letter, in his own English",
+   "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let096",
+   "image": {
+    "path": "art/pd/quotes/vangogh-self-portrait-nga-1889.jpg",
+    "title": "Self-Portrait",
+    "artist": "Vincent van Gogh",
+    "date": "1889",
+    "source": "National Gallery of Art, Washington (open access, via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh,_Self-Portrait,_1889,_NGA_106382.jpg",
+    "license": "Public domain (CC0, NGA open access)"
+   }
+  },
+  {
+   "name": "Vincent van Gogh",
+   "lesson": "Loving people is an art",
+   "quote": "there’s nothing more genuinely artistic than to love people.",
+   "quote_source": "Letter 682, to Theo van Gogh, Arles, 18 September 1888 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
+   "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let682",
+   "image": {
+    "path": "art/pd/quotes/vangogh-self-portrait-pipe-straw-hat-1887.jpg",
+    "title": "Self-Portrait with Straw Hat and Pipe",
+    "artist": "Vincent van Gogh",
+    "date": "1887",
+    "source": "Van Gogh Museum, Amsterdam (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Selbstbildnis_mit_Strohhut_und_Pfeife2.jpeg",
+    "license": "Public domain (PD-old-100)"
+   }
+  }
+ ],
+ "question": "Which of his lessons did you need today?",
+ "caption": "Vincent van Gogh quotes from his letters: 7 lessons on patience, doubt, love and starting again.\n\nHundreds of his letters survive, most of them written to his brother Theo.\nLong before the world knew his name, this is what he wrote to the people he loved.\n\nWhich of his lessons did you need today?\n\nPicture credits (all self-portraits by Vincent van Gogh):\nCover: Self-Portrait (1889), Musée d'Orsay, Paris\nSelf-Portrait with Grey Felt Hat (1887), Rijksmuseum, Amsterdam, SK-A-3262\nSelf-Portrait (1887), The Art Institute of Chicago\nSelf-Portrait as a Painter (1887–88), Van Gogh Museum, Amsterdam\nSelf-Portrait with Bandaged Ear (1889), The Courtauld, London\nSelf-Portrait with a Straw Hat (1887), The Metropolitan Museum of Art\nSelf-Portrait (1889), National Gallery of Art, Washington\nSelf-Portrait with Straw Hat and Pipe (1887), Van Gogh Museum, Amsterdam\n\nQuote sources (English translations from the Van Gogh Museum and Huygens ING edition of the letters):\nLetter 194, to Theo van Gogh, The Hague, 29 December 1881, vangoghletters.org\nLetter 274, to Theo van Gogh, The Hague, 22 October 1882, vangoghletters.org\nLetter 400, to Theo van Gogh, Nieuw-Amsterdam, 28 October 1883, vangoghletters.org\nLetter 178, to Anthon van Rappard, Etten, 2 November 1881, vangoghletters.org\nLetter 22, to Theo van Gogh, London, 30 April 1874, vangoghletters.org\nLetter 96, to Theo van Gogh, Isleworth, 3 November 1876: from the sermon Vincent wrote out in the letter, in his own English, vangoghletters.org\nLetter 682, to Theo van Gogh, Arles, 18 September 1888, vangoghletters.org\n\n#VanGogh #VincentVanGogh #VanGoghLetters #ArtHistory #ArtsToHeartsProject",
+ "pin": "The one that stays with us is the sea: storms, tides and pearls, all in the same heart. Tell us yours in the comments.",
+ "checks": {
+  "quotes": "Every quote copied word for word from the English text on vangoghletters.org (full-text index of the Van Gogh Museum / Huygens ING edition), checked Dec 4 2026. Letter 96 line is Vincent's own English. Letter 400 keeps Vincent's capitals; trimmed after 'silenced too' (the sentence continues ', but precisely because of that.'). Letter 682 line starts mid-sentence ('...the more I feel that there's nothing more genuinely artistic than to love people.').",
+  "pictures": "8 different self-portraits, each used once; public domain (artist died 1890)."
+ }
+}
