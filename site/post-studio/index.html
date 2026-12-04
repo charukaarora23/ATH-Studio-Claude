@@ -846,12 +846,12 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
     if (b.fit && (b.img || b.vid)) { ctx.fillStyle = b.bg || '#FFFFFF'; ctx.fillRect(0, 0, W, H); const src = b.img || b.vid, sw = src.width || src.videoWidth, sh = src.height || src.videoHeight;
       const [bx, by, bw, bh] = b.box, z = 1 + .035 * p, sc = Math.min(bw / sw, bh / sh) * z, iw = sw * sc, ih = sh * sc; ctx.drawImage(src, bx + (bw - iw) / 2, by + (bh - ih) / 2, iw, ih);
       const e = ease(lt / .5); ctx.globalAlpha = alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 30, W, H); ctx.globalAlpha = alpha; drawSub(ctx, b, lt); }
-    else if (b.reveal && b.img) {   // one-word reels: start full frame, slowly zoom out to the WHOLE artwork over a soft blur of itself, then hold
-      const src = b.img, sw = src.width, sh = src.height, cov = Math.max(W / sw, H / sh), con = Math.min(1000 / sw, 1360 / sh), cy0 = H / 2, cy1 = 1060;
+    else if (b.reveal && b.img) {   // one-word reels: the WHOLE artwork, smaller, still, over a soft blur of itself; works fade slowly into each other
+      const src = b.img, sw = src.width, sh = src.height, cov = Math.max(W / sw, H / sh), con = Math.min(820 / sw, 1080 / sh), cy1 = 1060;
       ctx.save(); ctx.filter = 'blur(40px) brightness(.72)'; const s0 = cov * 1.15; ctx.drawImage(src, (W - sw * s0) / 2, (H - sh * s0) / 2, sw * s0, sh * s0); ctx.restore();
-      const k = ease(Math.min(1, lt / Math.max(.8, b.dur * .5))), sc = cov + (con - cov) * k, cy = cy0 + (cy1 - cy0) * k, iw = sw * sc, ih = sh * sc;
+      const sc = con * (1 + .012 * Math.min(1, lt / b.dur)), cy = cy1, iw = sw * sc, ih = sh * sc;   // the whole work, still (a barely-there drift), no zoom
       ctx.drawImage(src, (W - iw) / 2, cy - ih / 2, iw, ih);
-      ctx.globalAlpha = b.fixed ? 1 : alpha; ctx.drawImage(b.over, 0, 0, W, H); ctx.globalAlpha = alpha; }
+      ctx.drawImage(b.over, 0, 0, W, H); }   // the word is the same on every beat, so it stays put while the credit fades with its painting
     else if (b.vid || b.img) { ctx.fillStyle = '#14090c'; ctx.fillRect(0, 0, W, H);
       if (b.vid) cover(b.vid, b.vid.videoWidth || W, b.vid.videoHeight || H, 1.02 + .03 * p, b.fx, b.fy, 0);
       else { const z = i % 2 ? 1.12 - .08 * p : 1.04 + .08 * p; cover(b.img, b.img.width, b.img.height, z, b.fx, b.fy, (i % 2 ? -1 : 1) * 12 * p); }

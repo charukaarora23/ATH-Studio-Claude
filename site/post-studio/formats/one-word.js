@@ -37,18 +37,42 @@ function ow2Whole(w, slot, box, reveal){
   const u = bkPic(slot, w.path), n = w.w ? bkFitBox({w: w.w, h: w.h}, box.w, box.h) : fmFit(u, box.w, box.h), x = Math.round(box.x + (box.w - n.w) / 2), y = Math.round(box.y + (box.h - n.h) / 2);
   return {x, y, w: n.w, h: n.h, html: `<div class="a img" data-slot="${slot}"${reveal ? ' data-reveal="1"' : ''} data-nolabel style="left:${x}px;top:${y}px;width:${n.w}px;height:${n.h}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>`};
 }
-const OW2_N = 8;   // eight works, ~4 s each: time to look (owner: "a speed where people can look at the artwork")
+const OW2_N = 6;   // eight works, ~4 s each: time to look (owner: "a speed where people can look at the artwork")
 function ow2Reel(R){
   const fs = ow2Fs(R.word, 900, 170), works = R.works.slice(0, OW2_N), mood = R.mood || 'gallery';
-  const beats = works.map((w, j) => { const key = `rfm_${R.id}_${j}`, a = ow2Whole(w, key, {x: 40, y: 380, w: 1000, h: 1360}, true);
-    return {h: 1920, bg: FC.ink, photoKey: key, vo: '', bed: mood, fixedText: j > 0, xf: .9, dur: j === 0 ? 4.6 : 4.2, label: j === 0 ? 'Cover beat' : undefined,
-      html: `${ow2Blur(w, key)}${a.html}${j === 0 ? ivMono('white', 'left:484px;top:120px;width:112px;height:63px') : ''}${ow2Big(R.word, 210, fs)}${ow2CredW(w, 1790)}`}; });
+  const beats = works.map((w, j) => { const key = `rfm_${R.id}_${j}`, a = ow2Whole(w, key, {x: 130, y: 520, w: 820, h: 1080}, true);
+    return {h: 1920, bg: FC.ink, photoKey: key, vo: '', bed: mood, fixedText: j > 0, xf: 1.4, dur: j === 0 ? 3.4 : 3.2, label: j === 0 ? 'Cover beat' : undefined,
+      html: `${ow2Blur(w, key)}${a.html}${j === 0 ? ivMono('white', 'left:484px;top:120px;width:112px;height:63px') : ''}${ow2Big(R.word, 210, fs)}${ow2CredW(w, 1640)}`}; });
   const q = R.question || 'Which one would you **hang at home?**';
   const qt = `<p style="${T_MED};font-size:${q.length > 40 ? 100 : 112}px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:#FFFFFF">${stEm(q, FC.pink)}</p>`, qH = stH(qt, 960), qTop = Math.round((1920 - qH) / 2) - 40;
-  beats.push({h: 1920, bg: FC.burg, vo: '', bed: mood, xf: .9, dur: 3.4, label: 'End',
+  beats.push({h: 1920, bg: FC.burg, vo: '', bed: mood, xf: 1.2, dur: 2.4, label: 'End',
     html: `${ivMono('white', 'left:430px;width:220px;top:300px;height:124px')}<div class="a" style="left:60px;width:960px;top:${qTop}px">${qt}</div>
       <p class="a" style="left:60px;width:960px;top:${qTop + qH + 60}px;${T_MED};font-size:46px;color:${FC.pink}">Follow @artstoheartsproject</p>`});
   return beats;
+}
+
+/* ---------- newsletter slide (owner's reference: @tsz.arts last slide). A painting full bleed, a big white line, a laptop + phone
+   showing the newsletter with OUR real stories (titles + pictures from window.STORIES), the offer, a 'Link in bio' pill.
+   Goal: newsletter sign-ups (artstoheartsproject.com/ath-newsletter/). Shared by every format via fmNewsletter(). ---------- */
+function fmNewsletter(bgWork, slot){
+  const S = (window.STORIES || []).filter(x => (x.slides || [])[0] && x.slides[0].image).slice(0, 6);
+  const card = (x, k) => `<div style="display:flex;flex-direction:column;gap:6px"><div style="height:92px;border-radius:4px;background:url(${x.slides[0].image.path}) center/cover"></div>
+    <p style="${T_MED};font-size:13px;line-height:1.2;color:${FC.ink}">${esc(x.title)}</p><p style="${T_REG};font-size:10px;color:rgba(28,19,16,.5)">ARTS TO HEARTS PROJECT</p></div>`;
+  const lap = `<div style="position:absolute;inset:0;background:#FFFFFF;padding:18px 22px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><p class="cn" style="position:static;color:${FC.burg};font-size:11px">Arts to Hearts Project</p><p style="${T_MED};font-size:12px;color:${FC.ink}">The ATH Newsletter</p></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px">${S.map(card).join('')}</div></div>`;
+  const s0 = S[0] || {title: '', slides: [{}]}, ph = `<div style="position:absolute;inset:0;background:#FFFFFF;padding:44px 18px 18px;display:flex;flex-direction:column;gap:10px">
+      <p class="cn" style="position:static;color:${FC.burg};font-size:9px">The ATH Newsletter</p><p style="${T_MED};font-size:19px;line-height:1.15;color:${FC.ink}">${esc(s0.title)}</p>
+      ${s0.slides[0].image ? `<div style="height:170px;border-radius:4px;background:url(${s0.slides[0].image.path}) center/cover"></div>` : ''}
+      <p style="${BASK};font-size:11.5px;line-height:1.5;color:rgba(28,19,16,.78)">${esc(String(s0.slides[0].line || s0.slides[0].head || '').replace(/\*\*/g, ''))}</p>
+      <p style="${BASK};font-size:11.5px;line-height:1.5;color:rgba(28,19,16,.78)">${esc(String((s0.slides[1] || {}).line || '').replace(/\*\*/g, ''))}</p></div>`;
+  return {bg: FC.ink, html: `${ow2Bleed(bgWork, slot)}${ow2Shade(.28)}
+    <p class="a" style="left:90px;top:96px;width:860px;${T_MED};font-size:104px;line-height:.95;letter-spacing:-.045em;color:#FFFFFF;${OW2_SH}">There’s more art than your feed can show.</p>
+    <div class="a" style="left:96px;top:520px;width:720px;height:440px;border-radius:22px 22px 0 0;background:${FC.ink};padding:16px 16px 0"><div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:6px 6px 0 0">${lap}</div></div>
+    <div class="a" style="left:60px;top:960px;width:796px;height:22px;border-radius:0 0 14px 14px;background:#BDB6B2"></div>
+    <div class="a" style="left:700px;top:440px;width:280px;height:560px;border-radius:44px;background:${FC.ink};padding:12px"><div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:34px">${ph}</div></div>
+    <p class="a c" style="left:60px;right:60px;top:1060px;${T_MED};font-size:46px;line-height:1.12;letter-spacing:-.02em;color:#FFFFFF;${OW2_SH}">Artists, stories and art worth knowing.<br>Join our newsletter.</p>
+    <p class="a" style="left:390px;width:300px;top:1205px;height:76px;border:3px solid #FFFFFF;border-radius:999px;display:flex;align-items:center;justify-content:center;${T_MED};font-size:36px;color:#FFFFFF">Link in bio</p>`};
 }
 
 /* ---------- carousel: 1080x1350. Cover = the painting full bleed, the word above it; then each painting WHOLE (nothing over it) on a soft blur of itself ---------- */
@@ -61,13 +85,13 @@ function ow2Slides(R){
   const q = R.question || 'Which one would you **hang at home?**';
   const qt = `<p style="${T_MED};font-size:104px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:${FC.ink}">${stEm(q, FC.burg)}</p>`, qH = stH(qt, 940);
   out.push(stCaps(q, 'Tell us below.', 'white'));
-  out.push(BKT.keyEnd({head: R.endHead || 'One word, one painter, every week.', key: 'FOLLOW', offer: '@artstoheartsproject for more art like this.'}));
+  out.push(fmNewsletter(R.works[Math.min(R.works.length - 1, 8)] || R.works[0], `ow2_${R.id}_nl`));
   return out;
 }
 
 function ow2Register(R){
   fmtPost({id: R.id, format: 'one-word-reel', story: true, engine: !!R.draft, title: (R.draft ? 'DRAFT · ' : '') + R.word.toUpperCase(),
-    what: `${R.word.toUpperCase()} fixed on screen over ${R.works.length} paintings, each whole, a new one every half second, then the question. Carousel in the same look. Eight paintings: each starts full frame and slowly zooms out to the whole work, ~4 s each, soft fades, music that fits the painter, no voice.`,
+    what: `${R.word.toUpperCase()} fixed on screen over ${R.works.length} paintings, each whole, a new one every half second, then the question. Carousel in the same look. Six paintings, each whole and still on a soft blur of itself, fading slowly into the next (~3 s each), the reel as long as the music (~22 s), music that fits the painter, no voice.`,
     cap: R.caption || '', pin: R.pin || '', question: String(R.question || '').replace(/\*\*/g, ''),
     checks: [{claim: 'All pictures public domain, credited', status: 'confirmed'}], note: (R.problems || []).length ? 'Needs a hand: ' + R.problems.join(' ') : R.draft ? 'Made by the engine: public-domain works, credited on every frame and in the caption.' : 'Pictures: public domain, credited on every frame and in the caption.',
     slides: () => ow2Slides(R), reel: () => ow2Reel(R)});
@@ -75,7 +99,7 @@ function ow2Register(R){
 
 // ---- the three made here (Art Institute of Chicago + the Met, public domain) ----
 const ow2W = p => { const w = fmWork('art/pd/' + p + '.jpg'); return {path: w.img, title: w.title, artist: w.artist, date: w.date, museum: w.museum, w: w.w, h: w.h}; };
-const ow2Cap = (lead, works, tags) => `${lead}\n\nWhich one would you hang at home? Tell us below, and follow for more painters, one word at a time.\n\nAll public domain, with thanks to the museums that share them openly:\n${works.map(w => `${w.title}, ${w.artist}${w.date ? ', ' + w.date : ''}${w.museum ? ' (' + w.museum + ')' : ''}`).join('\n')}\n\n${tags}`;
+const ow2Cap = (lead, works, tags) => `${lead}\n\nWhich one would you hang at home? Tell us below. For more art like this, join our newsletter (link in bio).\n\nAll public domain, with thanks to the museums that share them openly:\n${works.map(w => `${w.title}, ${w.artist}${w.date ? ', ' + w.date : ''}${w.museum ? ' (' + w.museum + ')' : ''}`).join('\n')}\n\n${tags}`;
 const OWR2 = [
   {id: 'ow2-monet', word: 'Monet', mood: 'impressionist', question: 'Which one would you **hang at home?**', works: ['monet/monet-water-lily-pond-87088', 'monet/monet-poppy-field-giverny-4783', 'monet/monet-houses-of-parliament-london-16584', 'monet/monet-cliff-walk-at-pourville-14620',
     'monet/monet-stacks-of-wheat-end-of-day-autumn-14624', 'monet/monet-arrival-of-the-normandy-train-gare-saint-lazare-16571', 'monet/monet-bordighera-81537', 'monet/monet-branch-of-the-seine-near-giverny-mist-16564',
