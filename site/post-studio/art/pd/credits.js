@@ -2403,7 +2403,7 @@ window.PD = {
 "h": 1310,
 "license": "Public domain",
 "link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Wheat_Field_Behind_Saint-Paul_Hospital_with_a_Reaper_-_Google_Art_%26_Culture.jpg",
-"museum": "Kröller-Müller Museum, Otterlo, via Wikimedia Commons",
+"museum": "Wikimedia Commons (Google Arts & Culture)",
 "title": "Wheat Field Behind Saint-Paul Hospital with a Reaper",
 "w": 1600
 },
@@ -2932,17 +2932,6 @@ window.PD = {
 "title": "Obsèques de Claude Monet",
 "w": 1280
 },
-"art/pd/water-lilies/monet-in-his-studio-meurisse-1926-a.jpg": {
-"artist": "Agence Meurisse (press photo)",
-"commons_licence": "Public domain",
-"date": "1926",
-"h": 931,
-"license": "Public domain",
-"link": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b90251245.jpg",
-"museum": "Bibliothèque nationale de France, via Wikimedia Commons",
-"title": "Claude Monet, peintre, dans son atelier",
-"w": 1280
-},
 "art/pd/water-lilies/monet-in-his-studio-meurisse-1926-b.jpg": {
 "artist": "Agence Meurisse (press photo)",
 "commons_licence": "Public domain",
@@ -2950,6 +2939,17 @@ window.PD = {
 "h": 1600,
 "license": "Public domain",
 "link": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b9025130w.jpg",
+"museum": "Bibliothèque nationale de France, via Wikimedia Commons",
+"title": "Claude Monet, peintre, dans son atelier",
+"w": 1156
+},
+"art/pd/water-lilies/monet-in-his-studio-meurisse-1926-c.jpg": {
+"artist": "Agence Meurisse (press photo)",
+"commons_licence": "Public domain",
+"date": "1926",
+"h": 1600,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b9025125k.jpg",
 "museum": "Bibliothèque nationale de France, via Wikimedia Commons",
 "title": "Claude Monet, peintre, dans son atelier",
 "w": 1156
