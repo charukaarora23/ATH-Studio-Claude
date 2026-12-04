@@ -32,6 +32,7 @@ the storytelling ones are checked by reading the script aloud, in order, as if t
 14. Cover = the famous work + the keyword; ends with the easy question, then the end card.
 
 **Facts**
+15. NO paid tools without the owner's yes (Dec 4 2026): fact-checking uses free sources only; if a page can't be reached for free, ask her, never a paid reader.
 15a. NO unconfirmed claim ships (owner, Dec 3 2026: "claims not confirmed… very risky"). Every claim is confirmed by at least
     one source that is not Wikipedia (museum, letters edition, major newspaper, Britannica, scholarly page), or it is cut from
     the slides, the reel AND the caption. story-check.py fails on any `checks` row that is not confirmed/corrected/cut.

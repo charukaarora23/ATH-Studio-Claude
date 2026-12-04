@@ -2,6 +2,9 @@
 
 Arts to Hearts Project (ATH) publishes ~3 art books/magazines a month (100+ artists each), runs 2–3 open calls a month, and posts on Instagram @artstoheartsproject. **ATH Post Studio** is our in-house tool that turns calls, articles and books into on-brand Instagram carousels, stories and captions.
 
+## NO PAID ACTIONS WITHOUT ASKING (owner, Dec 4 2026: absolute rule)
+Never run anything that costs money without asking the owner first and getting a yes for that exact spend: no paid Composio/Strale tools, paid APIs, ElevenLabs generations beyond the cached voice, paid AI calls you trigger, ads, purchases, domains, or plan upgrades. This applies to every session and every subagent: put this rule in every agent brief. If a free route fails, stop and ask; never fall back to a paid one. (Dec 3 2026 fact-check agents spent about $1.40 of her Composio wallet without asking.)
+
 ## Where things are
 - App: `site/post-studio/` (static HTML/JS + Vercel serverless `api/`). Live: https://ath-post-studio.vercel.app
 - Work branch: `claude/wonderful-cori-nknrbi` (all recent work is here).
