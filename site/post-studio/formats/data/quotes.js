@@ -692,6 +692,179 @@ window.QUOTES = [
   "id": "qt-joy"
  },
  {
+  "style": "person",
+  "topic": "Leonardo on curiosity, practice, nature and making",
+  "person": "Leonardo da Vinci",
+  "cover": {
+   "head": "What Leonardo wrote to **himself.**",
+   "sub": "Seven notes from his notebooks, in his own words.",
+   "image": {
+    "path": "art/pd/quotes/leonardo-vitruvian-man.jpg",
+    "title": "Vitruvian Man",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1490",
+    "source": "Gallerie dell'Accademia, Venice (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Uomo_Vitruviano.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art",
+    "w": 1010,
+    "h": 1400,
+    "lum": 188
+   }
+  },
+  "slides": [
+   {
+    "name": "Leonardo da Vinci",
+    "lesson": "Walk with your eyes open",
+    "quote": "as you go through the fields, turn your attention to various objects, and, in turn look now at this thing and now at that",
+    "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 506, 'Painting'",
+    "quote_url": "https://www.gutenberg.org/ebooks/5000",
+    "image": {
+     "path": "art/pd/quotes/leonardo-star-of-bethlehem.jpg",
+     "title": "Star of Bethlehem and other plants",
+     "artist": "Leonardo da Vinci",
+     "date": "c. 1505–07",
+     "source": "Royal Collection, Windsor (via Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_vinci,_Star_of_Bethlehem_and_other_plants.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 801,
+     "h": 957,
+     "lum": 212
+    }
+   },
+   {
+    "name": "Leonardo da Vinci",
+    "lesson": "Notice the moment you're in",
+    "quote": "The water you touch in a river is the last of that which has passed, and the first of that which is coming.",
+    "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1174",
+    "quote_url": "https://www.gutenberg.org/ebooks/5000",
+    "image": {
+     "path": "art/pd/quotes/leonardo-studies-of-water.jpg",
+     "title": "Studies of water passing obstacles and falling",
+     "artist": "Leonardo da Vinci",
+     "date": "c. 1508–09",
+     "source": "Royal Collection, Windsor (via Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Studies_of_Water_passing_Obstacles_and_falling.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 960,
+     "h": 1385,
+     "lum": 197
+    }
+   },
+   {
+    "name": "Leonardo da Vinci",
+    "lesson": "Use it or lose it",
+    "quote": "Just as iron rusts unless it is used, and water putrifies or, in cold, turns to ice, so our intellect spoils unless it is kept in use.",
+    "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1177",
+    "quote_url": "https://www.gutenberg.org/ebooks/5000",
+    "image": {
+     "path": "art/pd/quotes/leonardo-vitruvian-man.jpg",
+     "title": "Vitruvian Man",
+     "artist": "Leonardo da Vinci",
+     "date": "c. 1490",
+     "source": "Gallerie dell'Accademia, Venice (via Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Uomo_Vitruviano.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1010,
+     "h": 1400,
+     "lum": 188
+    }
+   },
+   {
+    "name": "Leonardo da Vinci",
+    "lesson": "Learn what you love",
+    "quote": "Just as eating against one's will is injurious to health, so study without a liking for it spoils the memory, and it retains nothing it takes in.",
+    "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1176",
+    "quote_url": "https://www.gutenberg.org/ebooks/5000",
+    "image": {
+     "path": "art/pd/quotes/leonardo-lady-with-an-ermine.jpg",
+     "title": "Lady with an Ermine",
+     "artist": "Leonardo da Vinci",
+     "date": "c. 1489–91",
+     "source": "National Museum in Kraków, Czartoryski Museum (Google Art Project, via Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 960,
+     "h": 1291,
+     "lum": 64
+    }
+   },
+   {
+    "name": "Leonardo da Vinci",
+    "lesson": "Try it to know it",
+    "quote": "Wisdom is the daughter of experience.",
+    "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1150",
+    "quote_url": "https://www.gutenberg.org/ebooks/5000",
+    "image": {
+     "path": "art/pd/quotes/leonardo-self-portrait-red-chalk.jpg",
+     "title": "Portrait of a Man in Red Chalk (presumed self-portrait)",
+     "artist": "Leonardo da Vinci",
+     "date": "c. 1512",
+     "source": "Biblioteca Reale, Turin (via Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 898,
+     "h": 1400,
+     "lum": 191
+    }
+   },
+   {
+    "name": "Leonardo da Vinci",
+    "lesson": "Go further than your teacher",
+    "quote": "He is a poor disciple who does not excel his master.",
+    "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 498",
+    "quote_url": "https://www.gutenberg.org/ebooks/5000",
+    "image": {
+     "path": "art/pd/quotes/leonardo-annunciation.jpg",
+     "title": "Annunciation",
+     "artist": "Leonardo da Vinci",
+     "date": "c. 1472–76",
+     "source": "Uffizi Gallery, Florence (Google Art Project, via Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 1400,
+     "h": 635,
+     "lum": 74
+    }
+   },
+   {
+    "name": "Leonardo da Vinci",
+    "lesson": "Listen, then decide",
+    "quote": "Therefore be curious to hear with patience the opinions of others",
+    "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 532, 'That a painter ought to be curious to hear the opinions of every one on his work'",
+    "quote_url": "https://www.gutenberg.org/ebooks/5000",
+    "image": {
+     "path": "art/pd/quotes/leonardo-mona-lisa.jpg",
+     "title": "Mona Lisa",
+     "artist": "Leonardo da Vinci",
+     "date": "c. 1503–06",
+     "source": "Musée du Louvre, Paris (C2RMF, via Wikimedia Commons)",
+     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+     "license": "Public domain (PD-Art, PD-old-100)",
+     "kind": "art",
+     "w": 939,
+     "h": 1400,
+     "lum": 46
+    }
+   }
+  ],
+  "question": "Which note would you **keep for yourself?**",
+  "caption": "Leonardo da Vinci quotes from his notebooks: 7 notes on curiosity, practice, nature and making.\n\nHe filled thousands of pages with drawings, questions and reminders, many of them in mirror writing.\nSome of the best advice in them is the advice he wrote for himself.\n\nWhich note would you keep for yourself?\n\nPicture credits (all works by Leonardo da Vinci):\nCover: Vitruvian Man, c. 1490, Gallerie dell'Accademia, Venice\nStar of Bethlehem and other plants, c. 1505–07, Royal Collection, Windsor\nStudies of water passing obstacles and falling, c. 1508–09, Royal Collection, Windsor\nVitruvian Man, c. 1490, Gallerie dell'Accademia, Venice\nLady with an Ermine, c. 1489–91, National Museum in Kraków\nPortrait of a Man in Red Chalk (presumed self-portrait), c. 1512, Biblioteca Reale, Turin\nAnnunciation, c. 1472–76, Uffizi Gallery, Florence\nMona Lisa, c. 1503–06, Musée du Louvre, Paris\n\nQuote sources (The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter, 1888; Project Gutenberg no. 5000):\nNo. 506, No. 1174, No. 1177, No. 1176, No. 1150, No. 498, No. 532\n\n#LeonardoDaVinci #DaVinci #ArtQuotes #ArtHistory #ArtsToHeartsProject",
+  "pin": "Ours is the river: the water you touch is the last of what has passed and the first of what is coming. Which note stays with you?",
+  "mood": "gallery",
+  "checks": {
+   "quotes": "Every quote copied word for word from Project Gutenberg ebook 5000 (Richter translation, 1888; same text as volumes 4998/4999) and checked by script, Dec 4 2026. No. 506 line starts mid-sentence ('Hence as you go...') and is trimmed after 'now at that' (continues ', collecting a store of divers facts...'). No. 1174 trimmed after the first sentence (continues 'Thus it is with time present.'). No. 1177 keeps Richter's spelling 'putrifies'. No. 532 line trimmed after 'others' (continues ', consider and weigh well whether those who find fault have ground or not for blame...'). The 'day well spent ... happy death' line (no. 1173) is not used.",
+   "pictures": "7 different works by Leonardo, each used once on the slides (Vitruvian Man repeats on the cover); paintings and drawings shown whole. Public domain (PD-Art, artist died 1519)."
+  },
+  "id": "qt-leonardo"
+ },
+ {
   "style": "topic",
   "topic": "Patience",
   "person": "",
@@ -863,6 +1036,179 @@ window.QUOTES = [
    "pictures": "All photographs made before 1929 or paintings/drawings/engravings in public domain; licence per image in art/pd/quotes/*.json."
   },
   "id": "qt-patience"
+ },
+ {
+  "style": "person",
+  "topic": "Rodin on seeing, work and making",
+  "person": "Auguste Rodin",
+  "cover": {
+   "head": "Rodin's advice for anyone who **makes things.**",
+   "sub": "Seven lines from his talks with Paul Gsell, in his own words.",
+   "image": {
+    "path": "art/pd/quotes/rodin-steichen-1911.jpg",
+    "title": "M. Auguste Rodin",
+    "artist": "Edward Steichen",
+    "date": "1911",
+    "source": "Library of Congress (LCCN 89708630), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:M._Auguste_Rodin_LCCN89708630.jpg",
+    "license": "Public domain (published before 1929)",
+    "kind": "photo",
+    "w": 917,
+    "h": 1400,
+    "lum": 96
+   }
+  },
+  "slides": [
+   {
+    "name": "Auguste Rodin",
+    "lesson": "Learn to really see",
+    "quote": "The only thing is to see.",
+    "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter I, 'Realism in Art'",
+    "quote_url": "https://www.gutenberg.org/ebooks/59799",
+    "image": {
+     "path": "art/pd/quotes/rodin-steichen-1911.jpg",
+     "title": "M. Auguste Rodin",
+     "artist": "Edward Steichen",
+     "date": "1911",
+     "source": "Library of Congress (LCCN 89708630), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:M._Auguste_Rodin_LCCN89708630.jpg",
+     "license": "Public domain (published before 1929)",
+     "kind": "photo",
+     "w": 917,
+     "h": 1400,
+     "lum": 96
+    }
+   },
+   {
+    "name": "Auguste Rodin",
+    "lesson": "Beauty is already there",
+    "quote": "Beauty is everywhere. It is not she that is lacking to our eye, but our eyes which fail to perceive her.",
+    "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter VI, 'The Beauty of Women'",
+    "quote_url": "https://www.gutenberg.org/ebooks/59799",
+    "image": {
+     "path": "art/pd/quotes/rodin-nadar-1891.jpg",
+     "title": "Auguste Rodin",
+     "artist": "Nadar",
+     "date": "1891",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin_fotografato_da_Nadar_nel_1891.jpg",
+     "license": "Public domain (PD-old)",
+     "kind": "photo",
+     "w": 747,
+     "h": 1024,
+     "lum": 87
+    }
+   },
+   {
+    "name": "Auguste Rodin",
+    "lesson": "Don't wait for inspiration",
+    "quote": "no sudden inspiration can replace the long toil which is indispensable to give the eyes a true knowledge of form and of proportion",
+    "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter V, 'Drawing and Color'",
+    "quote_url": "https://www.gutenberg.org/ebooks/59799",
+    "image": {
+     "path": "art/pd/quotes/rodin-studio-vizzavona-1910.jpg",
+     "title": "Rodin in his studio",
+     "artist": "Vizzavona",
+     "date": "1910",
+     "source": "From Auguste Rodin, Les Cathédrales de France (1914), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rodin_dans_son_atelier-1910.jpg",
+     "license": "Public domain",
+     "kind": "photo",
+     "w": 1072,
+     "h": 1400,
+     "lum": 124
+    }
+   },
+   {
+    "name": "Auguste Rodin",
+    "lesson": "Enjoy the doing",
+    "quote": "the word artist, in its widest acceptation, means to me the man who takes pleasure in what he does.",
+    "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter XII, 'On the Usefulness of the Artist'",
+    "quote_url": "https://www.gutenberg.org/ebooks/59799",
+    "image": {
+     "path": "art/pd/quotes/rodin-kasebier-1905.jpg",
+     "title": "Auguste Rodin, three-quarter length portrait",
+     "artist": "Gertrude Käsebier",
+     "date": "1905",
+     "source": "Library of Congress (LCCN 2004674404), via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin,_three-quarter_length_portrait_LCCN2004674404.jpg",
+     "license": "Public domain (PD-old)",
+     "kind": "photo",
+     "w": 1072,
+     "h": 1400,
+     "lum": 113
+    }
+   },
+   {
+    "name": "Auguste Rodin",
+    "lesson": "Honest beats pretty",
+    "quote": "There is nothing ugly in art except that which is without character, that is to say, that which offers no outer or inner truth.",
+    "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter II, 'To the Artist All in Nature is Beautiful'",
+    "quote_url": "https://www.gutenberg.org/ebooks/59799",
+    "image": {
+     "path": "art/pd/quotes/rodin-nadar-1893.jpg",
+     "title": "Auguste Rodin",
+     "artist": "Nadar",
+     "date": "1893",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin_1893_Nadar.jpg",
+     "license": "Public domain (PD-old-100)",
+     "kind": "photo",
+     "w": 1280,
+     "h": 1272,
+     "lum": 85
+    }
+   },
+   {
+    "name": "Auguste Rodin",
+    "lesson": "Your heart shows in your work",
+    "quote": "Art, moreover, is taste. It is the reflection of the artist’s heart upon all the objects that he creates.",
+    "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, Preface (Rodin speaking to Gsell at Meudon)",
+    "quote_url": "https://www.gutenberg.org/ebooks/59799",
+    "image": {
+     "path": "art/pd/quotes/rodin-henri-manuel.jpg",
+     "title": "Auguste Rodin",
+     "artist": "Henri Manuel",
+     "date": "before 1917",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rodin_-_photo_Henri_Manuel.jpg",
+     "license": "Public domain",
+     "kind": "photo",
+     "w": 855,
+     "h": 1400,
+     "lum": 58
+    }
+   },
+   {
+    "name": "Auguste Rodin",
+    "lesson": "What you make, others feel",
+    "quote": "In nature he celebrates his own soul. And so he enriches the soul of humanity.",
+    "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter VIII, 'Thought in Art'",
+    "quote_url": "https://www.gutenberg.org/ebooks/59799",
+    "image": {
+     "path": "art/pd/quotes/rodin-steichen-le-penseur.jpg",
+     "title": "Rodin – Le Penseur",
+     "artist": "Edward Steichen",
+     "date": "1902",
+     "source": "Google Art Project, via Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Edward_Steichen_-_Rodin--Le_Penseur_-_Google_Art_Project.jpg",
+     "license": "Public domain (published before 1929)",
+     "kind": "photo",
+     "w": 1400,
+     "h": 1151,
+     "lum": 41
+    }
+   }
+  ],
+  "question": "Which line will you **take to work today?**",
+  "caption": "Auguste Rodin quotes on art, work and seeing: 7 lessons from the sculptor of The Thinker.\n\nIn his studio at Meudon, Rodin talked for months with the writer Paul Gsell, who wrote it all down.\nOver a century later, his advice still sounds like it was meant for anyone who makes things today.\n\nWhich line will you take to work today?\n\nPicture credits (all photographs of Auguste Rodin):\nCover: Edward Steichen, 1911, Library of Congress\nEdward Steichen, 1911, Library of Congress\nNadar, 1891\nVizzavona, Rodin in his studio, 1910\nGertrude Käsebier, 1905, Library of Congress\nNadar, 1893\nHenri Manuel, before 1917\nEdward Steichen, Rodin – Le Penseur, 1902\n\nQuote sources (Auguste Rodin, Art, conversations with Paul Gsell, translated by Romilly Fedden, 1912; Project Gutenberg no. 59799):\nChapter I, Realism in Art\nChapter VI, The Beauty of Women\nChapter V, Drawing and Color\nChapter XII, On the Usefulness of the Artist\nChapter II, To the Artist All in Nature is Beautiful\nPreface\nChapter VIII, Thought in Art\n\n#AugusteRodin #Rodin #ArtQuotes #ArtHistory #ArtsToHeartsProject",
+  "pin": "Ours is the first one: the only thing is to see. Which of his lines would you put above your desk?",
+  "mood": "gallery",
+  "checks": {
+   "quotes": "Every quote copied word for word from the Project Gutenberg text of Art (ebook 59799, English translation by Romilly Fedden, 1912) and checked by script, Dec 4 2026. Italic markers removed ('see', 'artist' are italic in the book). Chapter I line is the full sentence 'The only thing is to _see_.' Chapter V line starts mid-sentence ('In short, no sudden inspiration...') and is trimmed after 'proportion' (the sentence continues 'and to render the hand obedient to the commands of feeling.'). Chapter XII line starts mid-sentence ('...or, better yet, become artists themselves; for the word _artist_...'). Chapter VIII: 'he' is the artist (previous sentence: 'the artist, in representing the universe as he imagines it, formulates his own dreams.'). The Preface is Gsell's opening chapter; the line is Rodin speaking.",
+   "pictures": "7 different photographs of Rodin, each used once on the slides (the Steichen 1911 portrait repeats on the cover). All made 1891–1917, public domain per their Commons file pages. Downloaded as Commons thumbs (1280/1920) or originals where the file is smaller."
+  },
+  "id": "qt-rodin"
  },
  {
   "style": "person",

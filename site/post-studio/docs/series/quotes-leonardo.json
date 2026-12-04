@@ -1,0 +1,148 @@
+{
+ "style": "person",
+ "topic": "Leonardo on curiosity, practice, nature and making",
+ "person": "Leonardo da Vinci",
+ "cover": {
+  "head": "What Leonardo wrote to **himself.**",
+  "sub": "Seven notes from his notebooks, in his own words.",
+  "image": {
+   "path": "art/pd/quotes/leonardo-vitruvian-man.jpg",
+   "title": "Vitruvian Man",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1490",
+   "source": "Gallerie dell'Accademia, Venice (via Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:Uomo_Vitruviano.jpg",
+   "license": "Public domain (PD-Art, PD-old-100)",
+   "kind": "art"
+  }
+ },
+ "slides": [
+  {
+   "name": "Leonardo da Vinci",
+   "lesson": "Walk with your eyes open",
+   "quote": "as you go through the fields, turn your attention to various objects, and, in turn look now at this thing and now at that",
+   "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 506, 'Painting'",
+   "quote_url": "https://www.gutenberg.org/ebooks/5000",
+   "image": {
+    "path": "art/pd/quotes/leonardo-star-of-bethlehem.jpg",
+    "title": "Star of Bethlehem and other plants",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1505–07",
+    "source": "Royal Collection, Windsor (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_vinci,_Star_of_Bethlehem_and_other_plants.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Leonardo da Vinci",
+   "lesson": "Notice the moment you're in",
+   "quote": "The water you touch in a river is the last of that which has passed, and the first of that which is coming.",
+   "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1174",
+   "quote_url": "https://www.gutenberg.org/ebooks/5000",
+   "image": {
+    "path": "art/pd/quotes/leonardo-studies-of-water.jpg",
+    "title": "Studies of water passing obstacles and falling",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1508–09",
+    "source": "Royal Collection, Windsor (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Studies_of_Water_passing_Obstacles_and_falling.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Leonardo da Vinci",
+   "lesson": "Use it or lose it",
+   "quote": "Just as iron rusts unless it is used, and water putrifies or, in cold, turns to ice, so our intellect spoils unless it is kept in use.",
+   "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1177",
+   "quote_url": "https://www.gutenberg.org/ebooks/5000",
+   "image": {
+    "path": "art/pd/quotes/leonardo-vitruvian-man.jpg",
+    "title": "Vitruvian Man",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1490",
+    "source": "Gallerie dell'Accademia, Venice (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Uomo_Vitruviano.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Leonardo da Vinci",
+   "lesson": "Learn what you love",
+   "quote": "Just as eating against one's will is injurious to health, so study without a liking for it spoils the memory, and it retains nothing it takes in.",
+   "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1176",
+   "quote_url": "https://www.gutenberg.org/ebooks/5000",
+   "image": {
+    "path": "art/pd/quotes/leonardo-lady-with-an-ermine.jpg",
+    "title": "Lady with an Ermine",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1489–91",
+    "source": "National Museum in Kraków, Czartoryski Museum (Google Art Project, via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Leonardo da Vinci",
+   "lesson": "Try it to know it",
+   "quote": "Wisdom is the daughter of experience.",
+   "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1150",
+   "quote_url": "https://www.gutenberg.org/ebooks/5000",
+   "image": {
+    "path": "art/pd/quotes/leonardo-self-portrait-red-chalk.jpg",
+    "title": "Portrait of a Man in Red Chalk (presumed self-portrait)",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1512",
+    "source": "Biblioteca Reale, Turin (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Leonardo da Vinci",
+   "lesson": "Go further than your teacher",
+   "quote": "He is a poor disciple who does not excel his master.",
+   "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 498",
+   "quote_url": "https://www.gutenberg.org/ebooks/5000",
+   "image": {
+    "path": "art/pd/quotes/leonardo-annunciation.jpg",
+    "title": "Annunciation",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1472–76",
+    "source": "Uffizi Gallery, Florence (Google Art Project, via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  },
+  {
+   "name": "Leonardo da Vinci",
+   "lesson": "Listen, then decide",
+   "quote": "Therefore be curious to hear with patience the opinions of others",
+   "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 532, 'That a painter ought to be curious to hear the opinions of every one on his work'",
+   "quote_url": "https://www.gutenberg.org/ebooks/5000",
+   "image": {
+    "path": "art/pd/quotes/leonardo-mona-lisa.jpg",
+    "title": "Mona Lisa",
+    "artist": "Leonardo da Vinci",
+    "date": "c. 1503–06",
+    "source": "Musée du Louvre, Paris (C2RMF, via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+    "license": "Public domain (PD-Art, PD-old-100)",
+    "kind": "art"
+   }
+  }
+ ],
+ "question": "Which note would you **keep for yourself?**",
+ "caption": "Leonardo da Vinci quotes from his notebooks: 7 notes on curiosity, practice, nature and making.\n\nHe filled thousands of pages with drawings, questions and reminders, many of them in mirror writing.\nSome of the best advice in them is the advice he wrote for himself.\n\nWhich note would you keep for yourself?\n\nPicture credits (all works by Leonardo da Vinci):\nCover: Vitruvian Man, c. 1490, Gallerie dell'Accademia, Venice\nStar of Bethlehem and other plants, c. 1505–07, Royal Collection, Windsor\nStudies of water passing obstacles and falling, c. 1508–09, Royal Collection, Windsor\nVitruvian Man, c. 1490, Gallerie dell'Accademia, Venice\nLady with an Ermine, c. 1489–91, National Museum in Kraków\nPortrait of a Man in Red Chalk (presumed self-portrait), c. 1512, Biblioteca Reale, Turin\nAnnunciation, c. 1472–76, Uffizi Gallery, Florence\nMona Lisa, c. 1503–06, Musée du Louvre, Paris\n\nQuote sources (The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter, 1888; Project Gutenberg no. 5000):\nNo. 506, No. 1174, No. 1177, No. 1176, No. 1150, No. 498, No. 532\n\n#LeonardoDaVinci #DaVinci #ArtQuotes #ArtHistory #ArtsToHeartsProject",
+ "pin": "Ours is the river: the water you touch is the last of what has passed and the first of what is coming. Which note stays with you?",
+ "mood": "gallery",
+ "checks": {
+  "quotes": "Every quote copied word for word from Project Gutenberg ebook 5000 (Richter translation, 1888; same text as volumes 4998/4999) and checked by script, Dec 4 2026. No. 506 line starts mid-sentence ('Hence as you go...') and is trimmed after 'now at that' (continues ', collecting a store of divers facts...'). No. 1174 trimmed after the first sentence (continues 'Thus it is with time present.'). No. 1177 keeps Richter's spelling 'putrifies'. No. 532 line trimmed after 'others' (continues ', consider and weigh well whether those who find fault have ground or not for blame...'). The 'day well spent ... happy death' line (no. 1173) is not used.",
+  "pictures": "7 different works by Leonardo, each used once on the slides (Vitruvian Man repeats on the cover); paintings and drawings shown whole. Public domain (PD-Art, artist died 1519)."
+ }
+}

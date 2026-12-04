@@ -2790,6 +2790,157 @@ window.PD = {
 "title": "Marie Joséphine Charlotte du Val d'Ognes (1786–1868)",
 "w": 1120
 },
+"art/pd/quotes/alcott-warren-c1870.jpg": {
+"artist": "Warren's Portraits, Boston",
+"date": "c. 1870",
+"h": 2085,
+"license": "Public domain (PD-US-expired)",
+"link": "https://commons.wikimedia.org/wiki/File:Louisa_May_Alcott,_c._1870_-_Warren's_Portraits,_Boston.jpg",
+"museum": "Library of Congress",
+"photographer": "Warren's Portraits, Boston",
+"source": "Library of Congress (restoration by Adam Cuerden), via Wikimedia Commons",
+"title": "Louisa May Alcott",
+"w": 1280
+},
+"art/pd/quotes/austen-cassandra-c1810.jpg": {
+"artist": "Cassandra Austen",
+"date": "c. 1810",
+"h": 1651,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+"museum": "National Portrait Gallery, London",
+"source": "National Portrait Gallery, London (NPG 3630), via Wikimedia Commons",
+"title": "Jane Austen",
+"w": 1280
+},
+"art/pd/quotes/beethoven-stieler-1820.jpg": {
+"artist": "Joseph Karl Stieler",
+"date": "1820",
+"h": 1443,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Beethoven.jpg",
+"museum": "Beethoven-Haus Bonn",
+"source": "Beethoven-Haus Bonn, via Wikimedia Commons",
+"title": "Ludwig van Beethoven composing the Missa solemnis",
+"w": 1200
+},
+"art/pd/quotes/blake-phillips-1807.jpg": {
+"artist": "Thomas Phillips",
+"date": "1807",
+"h": 1536,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:William_Blake_by_Thomas_Phillips.jpg",
+"museum": "National Portrait Gallery, London",
+"source": "National Portrait Gallery, London (NPG 212), via Wikimedia Commons",
+"title": "William Blake",
+"w": 1196
+},
+"art/pd/quotes/bronte-charlotte-richmond-1850.jpg": {
+"artist": "George Richmond",
+"date": "1850",
+"h": 1239,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Charlotte_Brontë_by_George_Richmond,_1850.png",
+"museum": "National Portrait Gallery, London",
+"source": "National Portrait Gallery, London (NPG 1452), via Wikimedia Commons",
+"title": "Charlotte Brontë",
+"w": 960
+},
+"art/pd/quotes/browning-barraud-c1888.jpg": {
+"artist": "Herbert Rose Barraud",
+"date": "c. 1888",
+"h": 1332,
+"license": "Public domain (PD-old, photographer died 1896)",
+"link": "https://commons.wikimedia.org/wiki/File:Robert_Browning_by_Herbert_Rose_Barraud,_circa_1888.jpg",
+"museum": "Wikimedia Commons",
+"photographer": "Herbert Rose Barraud",
+"source": "Wikimedia Commons (print sold at Bonhams)",
+"title": "Robert Browning",
+"w": 960
+},
+"art/pd/quotes/carroll-rejlander-1863.jpg": {
+"artist": "Oscar Gustave Rejlander",
+"date": "1863",
+"h": 1461,
+"license": "Public domain (PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Lewis_Carroll_1863.jpg",
+"museum": "Wikimedia Commons",
+"photographer": "Oscar Gustave Rejlander",
+"source": "Wikimedia Commons",
+"title": "Lewis Carroll (Charles Lutwidge Dodgson)",
+"w": 960
+},
+"art/pd/quotes/corot-nadar.jpg": {
+"artist": "Nadar",
+"date": "c. 1855–1860",
+"h": 1614,
+"license": "Public domain (PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Camille_Corot_à_mi-corps,_assis,_de_profil_à_gauche_-_Nadar.jpg",
+"museum": "Bibliothèque nationale de France",
+"photographer": "Nadar",
+"source": "Bibliothèque nationale de France (Gallica), via Wikimedia Commons",
+"title": "Camille Corot",
+"w": 1280
+},
+"art/pd/quotes/dickinson-daguerreotype-c1847.jpg": {
+"artist": "Unknown photographer",
+"date": "c. 1846–1847",
+"h": 1177,
+"license": "Public domain (PD-old)",
+"link": "https://commons.wikimedia.org/wiki/File:Black-white_photograph_of_Emily_Dickinson2.png",
+"museum": "Amherst College",
+"photographer": "Unknown",
+"source": "Amherst College Archives & Special Collections, via Wikimedia Commons",
+"title": "Emily Dickinson (daguerreotype)",
+"w": 960
+},
+"art/pd/quotes/emerson-hawes-c1857.jpg": {
+"artist": "Josiah Johnson Hawes",
+"date": "c. 1857 (Commons record also gives 1880)",
+"h": 1301,
+"license": "Public domain (PD-old, photographer died 1901)",
+"link": "https://commons.wikimedia.org/wiki/File:Ralph_Waldo_Emerson_by_Josiah_Johnson_Hawes_1857.jpg",
+"museum": "George Eastman Museum",
+"photographer": "Josiah Johnson Hawes",
+"source": "George Eastman Museum, via Wikimedia Commons",
+"title": "Ralph Waldo Emerson",
+"w": 960
+},
+"art/pd/quotes/george-sand-nadar-1864.jpg": {
+"artist": "Nadar",
+"date": "1864",
+"h": 1621,
+"license": "Public domain (PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:George_Sand_by_Nadar,_1864.jpg",
+"museum": "Wikimedia Commons",
+"photographer": "Nadar",
+"source": "Galerie Contemporaine, via Wikimedia Commons",
+"title": "George Sand",
+"w": 1280
+},
+"art/pd/quotes/gibran-holland-day-1896.jpg": {
+"artist": "F. Holland Day",
+"date": "1896",
+"h": 1753,
+"license": "Public domain (photograph of 1896; CC0 on Wikimedia Commons, Met donation)",
+"link": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_with_Book_MET_DP114605.jpg",
+"museum": "The Metropolitan Museum of Art",
+"photographer": "F. Holland Day",
+"source": "The Metropolitan Museum of Art (Alfred Stieglitz Collection, 1933), via Wikimedia Commons",
+"title": "Kahlil Gibran with Book",
+"w": 1280
+},
+"art/pd/quotes/goethe-stieler-1828.jpg": {
+"artist": "Joseph Karl Stieler",
+"date": "1828",
+"h": 1579,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Goethe_(Stieler_1828).jpg",
+"museum": "Neue Pinakothek, Munich",
+"source": "Neue Pinakothek, Munich, via Wikimedia Commons",
+"title": "Johann Wolfgang von Goethe",
+"w": 1280
+},
 "art/pd/quotes/gogh-self-portrait-80607.jpg": {
 "artist": "Vincent van Gogh",
 "date": "1887",
@@ -2812,6 +2963,39 @@ window.PD = {
 "title": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
 "w": 1114
 },
+"art/pd/quotes/henry-james-sargent-1913.jpg": {
+"artist": "John Singer Sargent",
+"date": "1913",
+"h": 1601,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Henry_James_by_John_Singer_Sargent_cleaned.jpg",
+"museum": "National Portrait Gallery, London",
+"source": "National Portrait Gallery, London, via Wikimedia Commons",
+"title": "Henry James",
+"w": 1280
+},
+"art/pd/quotes/hokusai-self-portrait-83.jpg": {
+"artist": "Katsushika Hokusai",
+"date": "c. 1842",
+"h": 2051,
+"license": "Public domain (PD-old-100-expired)",
+"link": "https://commons.wikimedia.org/wiki/File:Hokusai_1760-1849,_Katsushika,_Japan_Selfportrait_at_the_age_of_eighty_three.jpg",
+"museum": "Wikimedia Commons",
+"source": "Wikimedia Commons",
+"title": "Self-portrait at the age of eighty-three",
+"w": 1280
+},
+"art/pd/quotes/keats-hilton-c1822.jpg": {
+"artist": "William Hilton",
+"date": "c. 1822",
+"h": 1550,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:John_Keats_by_William_Hilton_circa_1822.jpg",
+"museum": "National Portrait Gallery, London",
+"source": "National Portrait Gallery, London (NPG 194), via Wikimedia Commons",
+"title": "John Keats",
+"w": 1280
+},
 "art/pd/quotes/keller-c1904.jpg": {
 "artist": "Unknown photographer",
 "date": "c. 1904",
@@ -2824,6 +3008,62 @@ window.PD = {
 "title": "Helen Keller in profile",
 "w": 1124
 },
+"art/pd/quotes/kipling-bourne-shepherd-1892.jpg": {
+"artist": "Bourne & Shepherd",
+"date": "c. 1892",
+"h": 1310,
+"license": "Public domain (PD-old, photograph of c. 1892)",
+"link": "https://commons.wikimedia.org/wiki/File:Rudyard_Kipling_three_quarter_length_portrait_(cropped).jpg",
+"museum": "Beinecke Rare Book & Manuscript Library, Yale University",
+"photographer": "Bourne & Shepherd",
+"source": "Beinecke Rare Book & Manuscript Library, Yale University, via Wikimedia Commons",
+"title": "Rudyard Kipling",
+"w": 896
+},
+"art/pd/quotes/la-fontaine-rigaud.jpg": {
+"artist": "Hyacinthe Rigaud",
+"date": "1680s",
+"h": 1516,
+"license": "Public domain (PD-Art, PD-old-100; Paris Musées open access)",
+"link": "https://commons.wikimedia.org/wiki/File:Hyacinthe_Rigaud_-_Portrait_de_Jean_de_La_Fontaine_(1621-1695),_poète_-_P2441_-_Musée_Carnavalet.jpg",
+"museum": "Musée Carnavalet, Paris",
+"source": "Musée Carnavalet, Paris (P2441), via Wikimedia Commons",
+"title": "Portrait of Jean de La Fontaine",
+"w": 1280
+},
+"art/pd/quotes/leonardo-annunciation.jpg": {
+"artist": "Leonardo da Vinci",
+"date": "c. 1472–76",
+"h": 635,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",
+"museum": "Uffizi Gallery, Florence",
+"source": "Uffizi Gallery, Florence (Google Art Project, via Wikimedia Commons)",
+"title": "Annunciation",
+"w": 1400
+},
+"art/pd/quotes/leonardo-lady-with-an-ermine.jpg": {
+"artist": "Leonardo da Vinci",
+"date": "c. 1489–91",
+"h": 1291,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg",
+"museum": "National Museum in Kraków",
+"source": "National Museum in Kraków, Czartoryski Museum (Google Art Project, via Wikimedia Commons)",
+"title": "Lady with an Ermine",
+"w": 960
+},
+"art/pd/quotes/leonardo-mona-lisa.jpg": {
+"artist": "Leonardo da Vinci",
+"date": "c. 1503–06",
+"h": 1400,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+"museum": "Musée du Louvre, Paris",
+"source": "Musée du Louvre, Paris (C2RMF, via Wikimedia Commons)",
+"title": "Mona Lisa",
+"w": 939
+},
 "art/pd/quotes/leonardo-self-portrait-red-chalk.jpg": {
 "artist": "Leonardo da Vinci",
 "date": "c. 1512",
@@ -2834,6 +3074,85 @@ window.PD = {
 "source": "Biblioteca Reale, Turin (via Wikimedia Commons)",
 "title": "Portrait of a Man in Red Chalk (presumed self-portrait)",
 "w": 898
+},
+"art/pd/quotes/leonardo-star-of-bethlehem.jpg": {
+"artist": "Leonardo da Vinci",
+"date": "c. 1505–07",
+"h": 957,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Leonardo_da_vinci,_Star_of_Bethlehem_and_other_plants.jpg",
+"museum": "Royal Collection, Windsor",
+"source": "Royal Collection, Windsor (via Wikimedia Commons)",
+"title": "Star of Bethlehem and other plants",
+"w": 801
+},
+"art/pd/quotes/leonardo-studies-of-water.jpg": {
+"artist": "Leonardo da Vinci",
+"date": "c. 1508–09",
+"h": 1385,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Studies_of_Water_passing_Obstacles_and_falling.jpg",
+"museum": "Royal Collection, Windsor",
+"source": "Royal Collection, Windsor (via Wikimedia Commons)",
+"title": "Studies of water passing obstacles and falling",
+"w": 960
+},
+"art/pd/quotes/leonardo-vitruvian-man.jpg": {
+"artist": "Leonardo da Vinci",
+"date": "c. 1490",
+"h": 1400,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Uomo_Vitruviano.jpg",
+"museum": "Gallerie dell'Accademia, Venice",
+"source": "Gallerie dell'Accademia, Venice (via Wikimedia Commons)",
+"title": "Vitruvian Man",
+"w": 1010
+},
+"art/pd/quotes/longfellow-cameron-1868.jpg": {
+"artist": "Julia Margaret Cameron",
+"date": "1868",
+"h": 1768,
+"license": "Public domain (PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Henry_Wadsworth_Longfellow,_photographed_by_Julia_Margaret_Cameron_in_1868.jpg",
+"museum": "George Eastman Museum",
+"photographer": "Julia Margaret Cameron",
+"source": "George Eastman Museum, via Wikimedia Commons",
+"title": "Henry Wadsworth Longfellow",
+"w": 1280
+},
+"art/pd/quotes/mary-shelley-rothwell.jpg": {
+"artist": "Richard Rothwell",
+"date": "c. 1840",
+"h": 800,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Richard_Rothwell_(1800-1868)_-_Mary_Wollstonecraft_Shelley_-_NPG_1235_-_National_Portrait_Gallery.jpg",
+"museum": "National Portrait Gallery, London",
+"source": "National Portrait Gallery, London (NPG 1235), via Wikimedia Commons",
+"title": "Mary Wollstonecraft Shelley",
+"w": 655
+},
+"art/pd/quotes/milton-romney-engraving.jpg": {
+"artist": "John Romney (engraver)",
+"date": "before 1863",
+"h": 1392,
+"license": "Public domain (PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Portrait_of_John_Milton_(4672638).jpg",
+"museum": "National Library of Wales",
+"source": "National Library of Wales, Welsh Portrait Collection, via Wikimedia Commons",
+"title": "John Milton",
+"w": 960
+},
+"art/pd/quotes/poe-1849.jpg": {
+"artist": "Photographer unknown",
+"date": "June 1849",
+"h": 1800,
+"license": "Public domain (PD-old, photograph of 1849)",
+"link": "https://commons.wikimedia.org/wiki/File:Edgar_Allan_Poe,_circa_1849,_restored,_squared_off.jpg",
+"museum": "Wikimedia Commons",
+"photographer": "Photographer unknown",
+"source": "Daguerreotype (restored scan), via Wikimedia Commons",
+"title": "Edgar Allan Poe",
+"w": 1280
 },
 "art/pd/quotes/renoir-two-sisters-on-the-terrace-14655.jpg": {
 "artist": "Pierre-Auguste Renoir",
@@ -2846,6 +3165,53 @@ window.PD = {
 "title": "Two Sisters (On the Terrace)",
 "w": 1128
 },
+"art/pd/quotes/reynolds-self-portrait-c1748.jpg": {
+"artist": "Joshua Reynolds",
+"date": "c. 1747–1749",
+"h": 1074,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Self-portrait_c.1747-9_by_Joshua_Reynolds.jpg",
+"museum": "National Portrait Gallery, London",
+"source": "National Portrait Gallery, London (NPG 41), via Wikimedia Commons",
+"title": "Self-portrait (shading the eyes)",
+"w": 1280
+},
+"art/pd/quotes/rodin-henri-manuel.jpg": {
+"artist": "Henri Manuel",
+"date": "before 1917",
+"h": 1400,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Rodin_-_photo_Henri_Manuel.jpg",
+"museum": "Wikimedia Commons",
+"photographer": "Henri Manuel",
+"source": "Wikimedia Commons",
+"title": "Auguste Rodin",
+"w": 855
+},
+"art/pd/quotes/rodin-kasebier-1905.jpg": {
+"artist": "Gertrude Käsebier",
+"date": "1905",
+"h": 1400,
+"license": "Public domain (PD-old)",
+"link": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin,_three-quarter_length_portrait_LCCN2004674404.jpg",
+"museum": "Library of Congress",
+"photographer": "Gertrude Käsebier",
+"source": "Library of Congress (LCCN 2004674404), via Wikimedia Commons",
+"title": "Auguste Rodin, three-quarter length portrait",
+"w": 1072
+},
+"art/pd/quotes/rodin-nadar-1891.jpg": {
+"artist": "Nadar",
+"date": "1891",
+"h": 1024,
+"license": "Public domain (PD-old)",
+"link": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin_fotografato_da_Nadar_nel_1891.jpg",
+"museum": "Wikimedia Commons",
+"photographer": "Nadar",
+"source": "Wikimedia Commons",
+"title": "Auguste Rodin",
+"w": 747
+},
 "art/pd/quotes/rodin-nadar-1893.jpg": {
 "artist": "Nadar",
 "date": "1893",
@@ -2856,6 +3222,65 @@ window.PD = {
 "photographer": "Nadar",
 "source": "Wikimedia Commons",
 "title": "Auguste Rodin",
+"w": 1280
+},
+"art/pd/quotes/rodin-steichen-1911.jpg": {
+"artist": "Edward Steichen",
+"date": "1911",
+"h": 1400,
+"license": "Public domain (published before 1929)",
+"link": "https://commons.wikimedia.org/wiki/File:M._Auguste_Rodin_LCCN89708630.jpg",
+"museum": "Library of Congress",
+"photographer": "Edward Steichen",
+"source": "Library of Congress (LCCN 89708630), via Wikimedia Commons",
+"title": "M. Auguste Rodin",
+"w": 917
+},
+"art/pd/quotes/rodin-steichen-le-penseur.jpg": {
+"artist": "Edward Steichen",
+"date": "1902",
+"h": 1151,
+"license": "Public domain (published before 1929)",
+"link": "https://commons.wikimedia.org/wiki/File:Edward_Steichen_-_Rodin--Le_Penseur_-_Google_Art_Project.jpg",
+"museum": "Wikimedia Commons",
+"photographer": "Edward Steichen",
+"source": "Google Art Project, via Wikimedia Commons",
+"title": "Rodin – Le Penseur",
+"w": 1400
+},
+"art/pd/quotes/rodin-studio-vizzavona-1910.jpg": {
+"artist": "Vizzavona",
+"date": "1910",
+"h": 1400,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Rodin_dans_son_atelier-1910.jpg",
+"museum": "Wikimedia Commons",
+"photographer": "Vizzavona",
+"source": "From Auguste Rodin, Les Cathédrales de France (1914), via Wikimedia Commons",
+"title": "Rodin in his studio",
+"w": 1072
+},
+"art/pd/quotes/ruskin-hollyer-1880s.jpg": {
+"artist": "Frederick Hollyer",
+"date": "c. 1880s",
+"h": 1107,
+"license": "Public domain (photograph before 1929; CC0 from the National Gallery of Art)",
+"link": "https://commons.wikimedia.org/wiki/File:Frederick_Hollyer,_John_Ruskin,_c._1880s,_NGA_135499.jpg",
+"museum": "National Gallery of Art, Washington",
+"photographer": "Frederick Hollyer",
+"source": "National Gallery of Art, Washington (open access), via Wikimedia Commons",
+"title": "John Ruskin",
+"w": 1280
+},
+"art/pd/quotes/shakespeare-chandos.jpg": {
+"artist": "Attributed to John Taylor",
+"date": "c. 1600–1610",
+"h": 1631,
+"license": "Public domain (PD-Art, PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+"museum": "National Portrait Gallery, London",
+"source": "National Portrait Gallery, London (NPG 1), via Wikimedia Commons",
+"title": "William Shakespeare (the Chandos portrait)",
 "w": 1280
 },
 "art/pd/quotes/stevenson-barnett-1893.jpg": {
@@ -2880,6 +3305,18 @@ window.PD = {
 "photographer": "Unknown (published in Les Prix Nobel 1913, 1914)",
 "source": "Wikimedia Commons",
 "title": "Rabindranath Tagore in Kolkata",
+"w": 1000
+},
+"art/pd/quotes/tchaikovsky-reutlinger-1888.jpg": {
+"artist": "Émile Reutlinger",
+"date": "1888",
+"h": 1450,
+"license": "Public domain (PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_by_Reutlinger.jpg",
+"museum": "New York Public Library",
+"photographer": "Émile Reutlinger",
+"source": "New York Public Library Digital Collections, via Wikimedia Commons",
+"title": "Pyotr Ilyich Tchaikovsky",
 "w": 1000
 },
 "art/pd/quotes/twain-1907.jpg": {
@@ -2961,6 +3398,18 @@ window.PD = {
 "title": "Self-Portrait with Straw Hat and Pipe",
 "w": 985
 },
+"art/pd/quotes/whistler-carjat-1863.jpg": {
+"artist": "Étienne Carjat",
+"date": "c. 1863",
+"h": 2210,
+"license": "Public domain (PD-old-100)",
+"link": "https://commons.wikimedia.org/wiki/File:James_Abbott_McNeill_Whistler_by_Etienne_Carjat.jpg",
+"museum": "National Gallery of Art Library, Washington",
+"photographer": "Étienne Carjat",
+"source": "National Gallery of Art Library, Washington, via Wikimedia Commons",
+"title": "James McNeill Whistler",
+"w": 1280
+},
 "art/pd/quotes/whitman-cox-1887.jpg": {
 "artist": "George C. Cox",
 "date": "1887",
@@ -2972,6 +3421,18 @@ window.PD = {
 "source": "Library of Congress (ppmsca.07549), via Wikimedia Commons",
 "title": "Walt Whitman",
 "w": 1131
+},
+"art/pd/quotes/wilde-sarony-1882.jpg": {
+"artist": "Napoleon Sarony",
+"date": "1882",
+"h": 2185,
+"license": "Public domain (PD-old, published 1882)",
+"link": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_MET_DP312880.jpg",
+"museum": "The Metropolitan Museum of Art",
+"photographer": "Napoleon Sarony",
+"source": "The Metropolitan Museum of Art, via Wikimedia Commons",
+"title": "Oscar Wilde",
+"w": 1280
 },
 "art/pd/rodin/rodin-pygmalion-and-galatea-191292.jpg": {
 "artist": "Auguste Rodin",
