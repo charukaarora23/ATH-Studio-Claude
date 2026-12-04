@@ -496,6 +496,39 @@ window.PD = {
 "title": "The empty wall in the Salon Carré after the theft",
 "w": 1500
 },
+"art/pd/monalisa/excelsior-1913-12-14.jpg": {
+"artist": "Excelsior (dir. Pierre Lafitte)",
+"date": "14 December 1913",
+"h": 1600,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Excelsior_-_Vincenzo_Peruggia_-_Vol_de_La_Joconde_-_Mona_Lisa.jpg",
+"museum": "Gallica, BnF (via Wikimedia Commons)",
+"source_record": "https://gallica.bnf.fr/ark:/12148/bpt6k4602479m",
+"title": "“Ce fut sous une blouse que Mona Lisa fut enlevée”, Excelsior, front page (photo re-enactment of the theft)",
+"w": 1098
+},
+"art/pd/monalisa/excelsior-1913-cour-visconti.jpg": {
+"artist": "Excelsior (dir. Pierre Lafitte)",
+"date": "14 December 1913",
+"h": 280,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Excelsior_-_Vincenzo_Peruggia_-_Vol_de_La_Joconde_-_Mona_Lisa.jpg",
+"museum": "Gallica, BnF (via Wikimedia Commons)",
+"note": "Detail cropped by ATH from the public-domain front page.",
+"title": "The Cour Visconti of the Louvre (panel “La traversée de la Cour Visconti”, Excelsior front page)",
+"w": 622
+},
+"art/pd/monalisa/louvre-return-1914.jpg": {
+"artist": "Unknown photographer",
+"date": "1914",
+"h": 910,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Heren_met_snorren_en_bolhoeden_hebben_zich_geschaard_om_de_%27Mona_Lisa%27,_een_van_de_beroemdste,_SFA022800005.jpg",
+"museum": "Spaarnestad Photo / Nationaal Archief (via Wikimedia Commons)",
+"source_record": "Spaarnestad Photo SFA022800005",
+"title": "The Mona Lisa back at the Louvre, surrounded by men in bowler hats",
+"w": 1280
+},
 "art/pd/monalisa/mona-lisa.jpg": {
 "artist": "Leonardo da Vinci",
 "date": "c. 1503–19",
@@ -781,6 +814,21 @@ window.PD = {
 "title": "Woman at Her Toilette",
 "w": 1400
 },
+"art/pd/night-watch/lundens-copy-detail-left.jpg": {
+"artist": "Gerrit Lundens",
+"commons_credit": "1. Kristin Bahre u. a. (Hrsg.): Rembrandt. Genie auf der Suche. DuMont Literatur und Kunst, Köln 2006, ISBN 3-8321-7694-2 2./3. National Gallery, London - online catalogue.",
+"commons_date": "between 1642 and 1655date QS:P,+1650-00-00T00:00:00Z/7,P1319,+1642-00-00T00:00:00Z/9,P1326,+1655-00-00T00:00:00Z/9 ",
+"commons_description": "\nCopy of The Night Watch by Rembrandt. This copy is particularly important because it shows sections of the original painting that were cut away and lost in the 18th century.",
+"commons_licence": "Public domain",
+"date": "after 1642",
+"h": 502,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg",
+"museum": "The National Gallery, London (on loan to the Rijksmuseum), via Wikimedia Commons",
+"note": "Detail cropped by ATH from the public-domain file; label it \"Detail\".",
+"title": "The Company of Captain Banning Cocq (copy after Rembrandt's 'Night Watch') (detail: the left side cut from the original)",
+"w": 330
+},
 "art/pd/night-watch/lundens-copy.jpg": {
 "artist": "Gerrit Lundens",
 "commons_credit": "1. Kristin Bahre u. a. (Hrsg.): Rembrandt. Genie auf der Suche. DuMont Literatur und Kunst, Köln 2006, ISBN 3-8321-7694-2 2./3. National Gallery, London - online catalogue.",
@@ -843,6 +891,17 @@ window.PD = {
 "link": "https://commons.wikimedia.org/wiki/File:Rembrandt,_Self_Portrait_at_the_Age_of_34.jpg",
 "museum": "The National Gallery, London, via Wikimedia Commons",
 "title": "Self Portrait at the Age of 34",
+"w": 1280
+},
+"art/pd/night-watch/rembrandtzaal-1926.jpg": {
+"artist": "Anonymous photographer, Rijksmuseum",
+"date": "1926–1939",
+"h": 1007,
+"license": "CC0 (public domain)",
+"link": "https://commons.wikimedia.org/wiki/File:Opstelling_van_de_Nachtwacht_in_de_Rembrandtzaal_tussen_1926_en_1939,_RMA-SSA-F-00635-1.jpg",
+"museum": "Rijksmuseum, Amsterdam (RMA-SSA-F-00635-1), via Wikimedia Commons",
+"source_record": "https://www.rijksmuseum.nl/nl/collectie/RMA-SSA-F-00635-1",
+"title": "The Night Watch in the Rembrandt Room of the Rijksmuseum (between 1926 and 1939)",
 "w": 1280
 },
 "art/pd/night-watch/town-hall-dam.jpg": {

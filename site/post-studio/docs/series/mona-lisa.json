@@ -11,15 +11,15 @@
       {
         "kind": "photo",
         "image": {
-          "path": "art/pd/monalisa/empty-wall-1911.jpg",
-          "title": "The empty wall in the Salon Carré after the theft",
-          "artist": "Unknown photographer",
-          "date": "1911",
-          "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+          "path": "art/pd/monalisa/mona-lisa.jpg",
+          "title": "Mona Lisa",
+          "artist": "Leonardo da Vinci",
+          "date": "c. 1503–19",
+          "source": "Musée du Louvre (reproduction: C2RMF, via Wikimedia Commons)",
           "licence": "Public domain",
-          "page": ""
+          "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
         },
-        "text": "Paris, 1911",
+        "text": "Leonardo da Vinci, Mona Lisa",
         "hook": "The day the Mona Lisa **vanished**",
         "vo": "In 1911, someone walked out of the Louvre with the Mona Lisa."
       },
@@ -42,20 +42,6 @@
         "kind": "art",
         "bg": "white",
         "image": {
-          "path": "art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg",
-          "title": "Mona Lisa au Louvre",
-          "artist": "Louis Béroud",
-          "date": "1911",
-          "source": "Wikimedia Commons",
-          "licence": "Public domain",
-          "page": ""
-        },
-        "text": "",
-        "vo": "A painter came to copy her. He found four iron hooks, and a bare wall."
-      },
-      {
-        "kind": "photo",
-        "image": {
           "path": "art/pd/monalisa/empty-wall-1911.jpg",
           "title": "The empty wall in the Salon Carré after the theft",
           "artist": "Unknown photographer",
@@ -64,7 +50,21 @@
           "licence": "Public domain",
           "page": ""
         },
-        "text": "",
+        "text": "The bare wall and its four hooks",
+        "vo": "A painter came to copy her. He found four iron hooks, and a bare wall."
+      },
+      {
+        "kind": "art",
+        "image": {
+          "path": "art/pd/monalisa/excelsior-1913-cour-visconti.jpg",
+          "title": "The Cour Visconti of the Louvre (detail of the Excelsior front page)",
+          "artist": "Excelsior",
+          "date": "14 December 1913",
+          "source": "Gallica, BnF (via Wikimedia Commons)",
+          "licence": "Public domain",
+          "page": "https://commons.wikimedia.org/wiki/File:Excelsior_-_Vincenzo_Peruggia_-_Vol_de_La_Joconde_-_Mona_Lisa.jpg"
+        },
+        "text": "The Louvre's Cour Visconti",
         "vo": "The Louvre shut for a week. Sixty police searched the building."
       },
       {
@@ -96,17 +96,17 @@
         "vo": "Then they questioned his friend. Pablo Picasso."
       },
       {
-        "kind": "photo",
-        "text": "The empty wall at the Louvre",
+        "kind": "art",
+        "text": "The theft, retold in a Paris paper, 1913",
         "vo": "For two years, nobody knew where she was.",
         "image": {
-          "path": "art/pd/monalisa/empty-wall-1911.jpg",
-          "title": "The empty wall in the Salon Carré after the theft",
-          "artist": "Unknown photographer",
-          "date": "1911",
-          "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+          "path": "art/pd/monalisa/excelsior-1913-12-14.jpg",
+          "title": "“Ce fut sous une blouse que Mona Lisa fut enlevée”, Excelsior front page",
+          "artist": "Excelsior",
+          "date": "14 December 1913",
+          "source": "Gallica, BnF (via Wikimedia Commons)",
           "licence": "Public domain",
-          "page": ""
+          "page": "https://commons.wikimedia.org/wiki/File:Excelsior_-_Vincenzo_Peruggia_-_Vol_de_La_Joconde_-_Mona_Lisa.jpg"
         }
       },
       {
@@ -141,15 +141,15 @@
         "kind": "art",
         "bg": "pink",
         "image": {
-          "path": "art/pd/monalisa/mona-lisa.jpg",
-          "title": "Mona Lisa",
-          "artist": "Leonardo da Vinci",
-          "date": "c. 1503–19",
-          "source": "Musée du Louvre (reproduction: C2RMF, via Wikimedia Commons)",
+          "path": "art/pd/monalisa/louvre-return-1914.jpg",
+          "title": "The Mona Lisa back at the Louvre",
+          "artist": "Unknown photographer",
+          "date": "1914",
+          "source": "Spaarnestad Photo (via Wikimedia Commons)",
           "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
+          "page": "https://commons.wikimedia.org/wiki/File:Heren_met_snorren_en_bolhoeden_hebben_zich_geschaard_om_de_%27Mona_Lisa%27,_een_van_de_beroemdste,_SFA022800005.jpg"
         },
-        "text": "",
+        "text": "Back at the Louvre, 1914",
         "vo": "Before the theft, she was a masterpiece. After it, she became the most famous painting in the world."
       },
       {

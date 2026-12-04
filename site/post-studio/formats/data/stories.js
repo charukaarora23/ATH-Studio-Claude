@@ -184,20 +184,20 @@ window.STORIES = [
   "beats": [
    {
     "kind": "photo",
-    "text": "Paris, 1911",
+    "text": "Leonardo da Vinci, Mona Lisa",
     "hook": "The day the Mona Lisa **vanished**",
     "vo": "In 1911, someone walked out of the Louvre with the Mona Lisa.",
     "image": {
-     "path": "art/pd/monalisa/empty-wall-1911.jpg",
-     "title": "The empty wall in the Salon Carré after the theft",
-     "artist": "Unknown photographer",
-     "date": "1911",
-     "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+     "path": "art/pd/monalisa/mona-lisa.jpg",
+     "title": "Mona Lisa",
+     "artist": "Leonardo da Vinci",
+     "date": "c. 1503–19",
+     "source": "Musée du Louvre (reproduction: C2RMF, via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "",
-     "w": 1500,
-     "h": 2079
+     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+     "w": 1342,
+     "h": 2000
     }
    },
    {
@@ -221,25 +221,8 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "white",
-    "text": "",
+    "text": "The bare wall and its four hooks",
     "vo": "A painter came to copy her. He found four iron hooks, and a bare wall.",
-    "image": {
-     "path": "art/pd/monalisa/beroud-mona-lisa-au-louvre-1911.jpg",
-     "title": "Mona Lisa au Louvre",
-     "artist": "Louis Béroud",
-     "date": "1911",
-     "source": "Wikimedia Commons",
-     "museum": "",
-     "licence": "Public domain",
-     "page": "",
-     "w": 1500,
-     "h": 1192
-    }
-   },
-   {
-    "kind": "photo",
-    "text": "",
-    "vo": "The Louvre shut for a week. Sixty police searched the building.",
     "image": {
      "path": "art/pd/monalisa/empty-wall-1911.jpg",
      "title": "The empty wall in the Salon Carré after the theft",
@@ -251,6 +234,23 @@ window.STORIES = [
      "page": "",
      "w": 1500,
      "h": 2079
+    }
+   },
+   {
+    "kind": "art",
+    "text": "The Louvre's Cour Visconti",
+    "vo": "The Louvre shut for a week. Sixty police searched the building.",
+    "image": {
+     "path": "art/pd/monalisa/excelsior-1913-cour-visconti.jpg",
+     "title": "The Cour Visconti of the Louvre (detail of the Excelsior front page)",
+     "artist": "Excelsior",
+     "date": "14 December 1913",
+     "source": "Gallica, BnF (via Wikimedia Commons)",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://commons.wikimedia.org/wiki/File:Excelsior_-_Vincenzo_Peruggia_-_Vol_de_La_Joconde_-_Mona_Lisa.jpg",
+     "w": 622,
+     "h": 280
     }
    },
    {
@@ -288,20 +288,20 @@ window.STORIES = [
     }
    },
    {
-    "kind": "photo",
-    "text": "The empty wall at the Louvre",
+    "kind": "art",
+    "text": "The theft, retold in a Paris paper, 1913",
     "vo": "For two years, nobody knew where she was.",
     "image": {
-     "path": "art/pd/monalisa/empty-wall-1911.jpg",
-     "title": "The empty wall in the Salon Carré after the theft",
-     "artist": "Unknown photographer",
-     "date": "1911",
-     "source": "Published in The Century Magazine, Feb. 1914 (via Wikimedia Commons)",
+     "path": "art/pd/monalisa/excelsior-1913-12-14.jpg",
+     "title": "“Ce fut sous une blouse que Mona Lisa fut enlevée”, Excelsior front page",
+     "artist": "Excelsior",
+     "date": "14 December 1913",
+     "source": "Gallica, BnF (via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "",
-     "w": 1500,
-     "h": 2079
+     "page": "https://commons.wikimedia.org/wiki/File:Excelsior_-_Vincenzo_Peruggia_-_Vol_de_La_Joconde_-_Mona_Lisa.jpg",
+     "w": 1098,
+     "h": 1600
     }
    },
    {
@@ -341,19 +341,19 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "pink",
-    "text": "",
+    "text": "Back at the Louvre, 1914",
     "vo": "Before the theft, she was a masterpiece. After it, she became the most famous painting in the world.",
     "image": {
-     "path": "art/pd/monalisa/mona-lisa.jpg",
-     "title": "Mona Lisa",
-     "artist": "Leonardo da Vinci",
-     "date": "c. 1503–19",
-     "source": "Musée du Louvre (reproduction: C2RMF, via Wikimedia Commons)",
+     "path": "art/pd/monalisa/louvre-return-1914.jpg",
+     "title": "The Mona Lisa back at the Louvre",
+     "artist": "Unknown photographer",
+     "date": "1914",
+     "source": "Spaarnestad Photo (via Wikimedia Commons)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
-     "w": 1342,
-     "h": 2000
+     "page": "https://commons.wikimedia.org/wiki/File:Heren_met_snorren_en_bolhoeden_hebben_zich_geschaard_om_de_%27Mona_Lisa%27,_een_van_de_beroemdste,_SFA022800005.jpg",
+     "w": 1280,
+     "h": 910
     }
    },
    {
@@ -934,20 +934,20 @@ window.STORIES = [
    },
    {
     "kind": "art",
-    "bg": "burg",
-    "text": "The painting today, cut down",
+    "text": "Detail of the copy: the lost left side",
     "vo": "The missing pieces have never been found.",
+    "bg": "pink",
     "image": {
-     "path": "art/pd/night-watch/night-watch.jpg",
-     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
-     "artist": "Rembrandt van Rijn",
-     "date": "1642",
-     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "path": "art/pd/night-watch/lundens-copy-detail-left.jpg",
+     "title": "The Company of Captain Banning Cocq (copy after Rembrandt's 'Night Watch') (detail: the left side cut from the original)",
+     "artist": "Gerrit Lundens",
+     "date": "after 1642",
+     "source": "The National Gallery, London (on loan to the Rijksmuseum), via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
-     "w": 1920,
-     "h": 1562
+     "page": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg",
+     "w": 330,
+     "h": 502
     }
    },
    {
@@ -971,19 +971,19 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "pink",
-    "text": "",
+    "text": "Still dark, in the Rijksmuseum before the war",
     "vo": "In the 1940s, restorers removed part of the darkened varnish. The name stayed.",
     "image": {
-     "path": "art/pd/night-watch/night-watch.jpg",
-     "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
-     "artist": "Rembrandt van Rijn",
-     "date": "1642",
-     "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+     "path": "art/pd/night-watch/rembrandtzaal-1926.jpg",
+     "title": "The Night Watch in the Rembrandt Room of the Rijksmuseum",
+     "artist": "Anonymous photographer, Rijksmuseum",
+     "date": "1926–1939",
+     "source": "Rijksmuseum, Amsterdam (RMA-SSA-F-00635-1), via Wikimedia Commons",
      "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
-     "w": 1920,
-     "h": 1562
+     "licence": "Public domain (CC0)",
+     "page": "https://commons.wikimedia.org/wiki/File:Opstelling_van_de_Nachtwacht_in_de_Rembrandtzaal_tussen_1926_en_1939,_RMA-SSA-F-00635-1.jpg",
+     "w": 1280,
+     "h": 1007
     }
    },
    {
@@ -1355,54 +1355,54 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "pink",
-    "text": "Sold at auction in The Hague, 1881",
+    "text": "The Hague, drawn in 1712",
     "vo": "In 1881, she came up at auction, so dirty you could hardly see her. She sold for two guilders and thirty cents.",
     "image": {
-     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
-     "title": "Girl with a Pearl Earring",
-     "artist": "Johannes Vermeer",
-     "date": "c. 1665",
-     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "path": "art/pd/pearl-earring/the-hague-hofvijver-1712.jpg",
+     "title": "Buildings Along the Hofvijver in The Hague",
+     "artist": "Valentijn Klotz",
+     "date": "1712",
+     "source": "The Metropolitan Museum of Art",
      "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
-     "w": 1920,
-     "h": 2274
+     "licence": "Public domain (Met Open Access, CC0)",
+     "page": "https://www.metmuseum.org/art/collection/search/459352",
+     "w": 1600,
+     "h": 1263
     }
    },
    {
-    "kind": "photo",
-    "text": "Bought for two guilders",
+    "kind": "art",
+    "text": "Vermeer, Young Woman with a Water Pitcher",
     "vo": "The buyer and his friend, both art experts, had agreed not to bid against each other.",
     "image": {
-     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
-     "title": "Girl with a Pearl Earring",
+     "path": "art/pd/pearl-earring/vermeer-young-woman-with-a-water-pitcher-437881.jpg",
+     "title": "Young Woman with a Water Pitcher",
      "artist": "Johannes Vermeer",
-     "date": "c. 1665",
-     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "date": "ca. 1662",
+     "source": "The Metropolitan Museum of Art",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
-     "w": 1920,
-     "h": 2274
+     "page": "https://www.metmuseum.org/art/collection/search/437881",
+     "w": 1245,
+     "h": 1400
     }
    },
    {
     "kind": "art",
     "bg": "pink",
-    "text": "Left to the Mauritshuis, The Hague",
+    "text": "The Hague with the Mauritshuis, a print of 1660",
     "vo": "When the buyer died, a secret will left her to the Mauritshuis.",
     "image": {
-     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
-     "title": "Girl with a Pearl Earring",
-     "artist": "Johannes Vermeer",
-     "date": "c. 1665",
-     "source": "Mauritshuis, The Hague, via Wikimedia Commons",
+     "path": "art/pd/pearl-earring/the-hague-1660-mauritshuis-print.jpg",
+     "title": "Charles II entering The Hague in a carriage with the Mauritshuis on the right, from \"Verhael van de Reys van Carel II, Coning van Groot-Brittannië, in Hollandt van 25 Mey tot 2 Junij 1660\"",
+     "artist": "Pieter Philippe",
+     "date": "1660",
+     "source": "The Metropolitan Museum of Art",
      "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
-     "w": 1920,
-     "h": 2274
+     "licence": "Public domain (Met Open Access, CC0)",
+     "page": "https://www.metmuseum.org/art/collection/search/394181",
+     "w": 1600,
+     "h": 1265
     }
    },
    {
@@ -1426,7 +1426,7 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "white",
-    "text": "The pearl, close up",
+    "text": "Detail: the pearl",
     "vo": "Look at the pearl. There's no hook holding it to her ear.",
     "image": {
      "path": "art/pd/pearl-earring/girl-detail-pearl.jpg",
@@ -1444,19 +1444,19 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "pink",
-    "text": "The Girl in the Spotlight",
+    "text": "Detail: her eyes",
     "vo": "In 2018, scientists studied her for two weeks. They found eyelashes, and a green curtain. Not her name.",
     "image": {
-     "path": "art/pd/pearl-earring/girl-with-a-pearl-earring.jpg",
-     "title": "Girl with a Pearl Earring",
+     "path": "art/pd/pearl-earring/girl-detail-eye.jpg",
+     "title": "Girl with a Pearl Earring (detail: her eyes)",
      "artist": "Johannes Vermeer",
      "date": "c. 1665",
      "source": "Mauritshuis, The Hague, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
-     "w": 1920,
-     "h": 2274
+     "w": 432,
+     "h": 540
     }
    },
    {
@@ -1776,36 +1776,36 @@ window.STORIES = [
    },
    {
     "kind": "art",
-    "text": "Vincent van Gogh, 1889",
+    "text": "Self-portrait with bandaged ear, January 1889",
     "vo": "In May 1889, a few months after he cut off his ear, he checked himself into an asylum.",
     "image": {
-     "path": "art/pd/starry-night/self-portrait-sept-1889.jpg",
-     "title": "Self-Portrait",
+     "path": "art/pd/starry-night/self-portrait-bandaged-ear-1889.jpg",
+     "title": "Self-Portrait with Bandaged Ear",
      "artist": "Vincent van Gogh",
-     "date": "September 1889",
-     "source": "Musée d'Orsay, Paris, via Wikimedia Commons",
+     "date": "January 1889",
+     "source": "The Courtauld, London, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_with_Bandaged_Ear_1889_-_Google_Art_Project.jpg",
      "w": 1280,
-     "h": 1556
+     "h": 1555
     }
    },
    {
     "kind": "art",
-    "text": "A wheat field at Saint-Rémy",
+    "text": "The wheat field behind the asylum, painted September 1889",
     "vo": "His window had iron bars. Through them he could see a wheat field.",
     "image": {
-     "path": "art/pd/starry-night/gogh-wheat-field-with-cypresses-436535.jpg",
-     "title": "Wheat Field with Cypresses",
+     "path": "art/pd/starry-night/wheat-field-behind-saint-paul-reaper-1889.jpg",
+     "title": "Wheat Field Behind Saint-Paul Hospital with a Reaper",
      "artist": "Vincent van Gogh",
-     "date": "1889",
-     "source": "The Metropolitan Museum of Art",
+     "date": "September 1889",
+     "source": "Wikimedia Commons (Google Arts & Culture)",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://www.metmuseum.org/art/collection/search/436535",
-     "w": 1400,
-     "h": 1114
+     "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Wheat_Field_Behind_Saint-Paul_Hospital_with_a_Reaper_-_Google_Art_%26_Culture.jpg",
+     "w": 1600,
+     "h": 1310
     }
    },
    {
@@ -1828,19 +1828,19 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "pink",
-    "text": "The Starry Night, June 1889",
+    "text": "Corridor in the asylum, painted by Van Gogh, 1889",
     "vo": "The asylum gave him a second room to work in. In June, he told his brother about a new study of a starry sky.",
     "image": {
-     "path": "art/pd/starry-night/starry-night.jpg",
-     "title": "The Starry Night",
+     "path": "art/pd/starry-night/gogh-corridor-in-the-asylum-336327.jpg",
+     "title": "Corridor in the Asylum",
      "artist": "Vincent van Gogh",
-     "date": "June 1889",
-     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "date": "September 1889",
+     "source": "The Metropolitan Museum of Art",
      "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-     "w": 1920,
-     "h": 1520
+     "licence": "Public domain (Met Open Access, CC0)",
+     "page": "https://www.metmuseum.org/art/collection/search/336327",
+     "w": 1256,
+     "h": 1600
     }
    },
    {
@@ -1861,20 +1861,21 @@ window.STORIES = [
     }
    },
    {
-    "kind": "photo",
-    "text": "The Starry Night, 1889",
+    "kind": "art",
+    "text": "Van Gogh on his deathbed, etching by his doctor, Paul Gachet",
     "vo": "He died the next summer, at thirty-seven. After his death, his work became more and more famous.",
+    "bg": "white",
     "image": {
-     "path": "art/pd/starry-night/starry-night.jpg",
-     "title": "The Starry Night",
-     "artist": "Vincent van Gogh",
-     "date": "June 1889",
-     "source": "The Museum of Modern Art, New York, via Wikimedia Commons",
+     "path": "art/pd/starry-night/gachet-van-gogh-on-his-deathbed-893379.jpg",
+     "title": "Vincent Van Gogh on his Deathbed",
+     "artist": "Dr. Paul Ferdinand Gachet",
+     "date": "ca. 1890",
+     "source": "The Metropolitan Museum of Art",
      "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-     "w": 1920,
-     "h": 1520
+     "licence": "Public domain (Met Open Access, CC0)",
+     "page": "https://www.metmuseum.org/art/collection/search/893379",
+     "w": 1600,
+     "h": 1318
     }
    },
    {
@@ -2140,43 +2141,43 @@ window.STORIES = [
    },
    {
     "kind": "photo",
-    "text": "National Gallery, Oslo, 1994",
+    "text": "Detail: The Scream, 1893",
     "vo": "It was the day the Winter Olympics opened. They left a note: thanks for the poor security.",
     "image": {
-     "path": "art/pd/scream/scream-1893.jpg",
-     "title": "The Scream",
+     "path": "art/pd/scream/scream-1893-detail-face.jpg",
+     "title": "The Scream (detail: the face)",
      "artist": "Edvard Munch",
      "date": "1893",
      "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
-     "w": 1280,
-     "h": 1589
+     "w": 360,
+     "h": 450
     }
    },
    {
     "kind": "art",
     "bg": "white",
-    "text": "",
+    "text": "The Scream as a print, 1895",
     "vo": "They asked for a million dollars. The demand was refused.",
     "image": {
-     "path": "art/pd/scream/scream-1893.jpg",
+     "path": "art/pd/scream/munch-the-scream-17229.jpg",
      "title": "The Scream",
      "artist": "Edvard Munch",
-     "date": "1893",
-     "source": "Nasjonalmuseet, Oslo, via Wikimedia Commons",
+     "date": "1895",
+     "source": "The Art Institute of Chicago",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
-     "w": 1280,
-     "h": 1589
+     "page": "https://www.artic.edu/artworks/17229",
+     "w": 1026,
+     "h": 1400
     }
    },
    {
     "kind": "art",
     "bg": "pink",
-    "text": "Found in Åsgårdstrand, May 1994",
+    "text": "Munch, The Girls on the Bridge, 1901",
     "vo": "Nearly three months later, it turned up in Åsgårdstrand, where Munch spent his summers.",
     "image": {
      "path": "art/pd/scream/girls-on-the-bridge.jpg",
@@ -2192,27 +2193,10 @@ window.STORIES = [
     }
    },
    {
-    "kind": "photo",
-    "text": "Munch Museum, Oslo, 2004",
-    "vo": "Ten years later, it happened again. In daylight, masked gunmen walked into the Munch Museum.",
-    "image": {
-     "path": "art/pd/scream/scream-1910.jpg",
-     "title": "The Scream",
-     "artist": "Edvard Munch",
-     "date": "1910",
-     "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
-     "museum": "",
-     "licence": "Public domain",
-     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg",
-     "w": 1263,
-     "h": 1600
-    }
-   },
-   {
     "kind": "art",
+    "text": "The Scream, 1910, Munch Museum",
+    "vo": "Ten years later, it happened again. In daylight, masked gunmen walked into the Munch Museum.",
     "bg": "white",
-    "text": "The Scream, 1910",
-    "vo": "They took another Scream, and his Madonna.",
     "image": {
      "path": "art/pd/scream/scream-1910.jpg",
      "title": "The Scream",
@@ -2229,8 +2213,8 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "pink",
-    "text": "Madonna",
-    "vo": "For two years, they were missing. Some feared they'd been destroyed.",
+    "text": "Madonna, Munch Museum",
+    "vo": "They took another Scream, and his Madonna.",
     "image": {
      "path": "art/pd/scream/madonna.jpg",
      "title": "Madonna",
@@ -2246,26 +2230,44 @@ window.STORIES = [
    },
    {
     "kind": "art",
+    "bg": "pink",
+    "text": "Madonna as a print, 1895–96",
+    "vo": "For two years, they were missing. Some feared they'd been destroyed.",
+    "image": {
+     "path": "art/pd/scream/munch-madonna-111372.jpg",
+     "title": "Madonna",
+     "artist": "Edvard Munch",
+     "date": "1895/96",
+     "source": "The Art Institute of Chicago",
+     "museum": "",
+     "licence": "Public domain",
+     "page": "https://www.artic.edu/artworks/111372",
+     "w": 1025,
+     "h": 1400
+    }
+   },
+   {
+    "kind": "art",
     "bg": "white",
-    "text": "Found by police, August 2006",
+    "text": "Detail: lower left corner, The Scream, 1910",
     "vo": "Then police found them both. The Scream had a damp stain in one corner.",
     "image": {
-     "path": "art/pd/scream/scream-1910.jpg",
-     "title": "The Scream",
+     "path": "art/pd/scream/scream-1910-detail-corner.jpg",
+     "title": "The Scream (detail: lower left corner)",
      "artist": "Edvard Munch",
      "date": "1910",
      "source": "MUNCH, Oslo (MM.M.00514), via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_MM.M.00514_-_Munch_Museum.jpg",
-     "w": 1263,
-     "h": 1600
+     "w": 440,
+     "h": 550
     }
    },
    {
     "kind": "art",
     "bg": "pink",
-    "text": "",
+    "text": "The Scream, pastel, 1895",
     "vo": "Munch made four Screams. Both painted ones were stolen. Both came back.",
     "image": {
      "path": "art/pd/scream/scream-pastel-1895.jpg",
@@ -2633,7 +2635,7 @@ window.STORIES = [
    {
     "kind": "art",
     "bg": "white",
-    "text": "Giverny, 1900",
+    "text": "His pond at Giverny, painted 1900",
     "vo": "He made the pond himself, and painted it around two hundred and fifty times.",
     "image": {
      "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
@@ -2650,7 +2652,7 @@ window.STORIES = [
    },
    {
     "kind": "photo",
-    "text": "Claude Monet",
+    "text": "Claude Monet, photographed by Nadar, 1899",
     "vo": "His wife died in 1911, his son in 1914, and he learned he had cataracts. For a while, he hardly painted.",
     "image": {
      "path": "art/pd/water-lilies/monet-1899-nadar.jpg",
@@ -2684,38 +2686,37 @@ window.STORIES = [
     }
    },
    {
-    "kind": "art",
-    "bg": "white",
-    "text": "",
+    "kind": "photo",
+    "text": "Monet in his studio with the big panels, 1926",
     "vo": "The paintings grew huge, broad, almost abstract.",
     "image": {
-     "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
-     "title": "Water Lily Pond",
-     "artist": "Claude Monet",
-     "date": "1917–19",
-     "source": "The Art Institute of Chicago",
+     "path": "art/pd/water-lilies/monet-in-his-studio-meurisse-1926-c.jpg",
+     "title": "Claude Monet, peintre, dans son atelier",
+     "artist": "Agence Meurisse",
+     "date": "1926",
+     "source": "Bibliothèque nationale de France, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://www.artic.edu/artworks/97933",
-     "w": 1400,
-     "h": 903
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b9025125k.jpg",
+     "w": 1087,
+     "h": 1504
     }
    },
    {
     "kind": "photo",
-    "text": "His pond at Giverny",
+    "text": "Monet at one of his panels, 1926",
     "vo": "He was hard on them. Clemenceau said that, in a fit of anger, Monet often slashed a canvas he was unhappy with.",
     "image": {
-     "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
-     "title": "Water Lily Pond",
-     "artist": "Claude Monet",
-     "date": "1900",
-     "source": "The Art Institute of Chicago",
+     "path": "art/pd/water-lilies/monet-in-his-studio-meurisse-1926-b.jpg",
+     "title": "Claude Monet, peintre, dans son atelier",
+     "artist": "Agence Meurisse",
+     "date": "1926",
+     "source": "Bibliothèque nationale de France, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://www.artic.edu/artworks/87088",
-     "w": 1400,
-     "h": 1245
+     "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b9025130w.jpg",
+     "w": 1087,
+     "h": 1504
     }
    },
    {
@@ -2737,21 +2738,20 @@ window.STORIES = [
     }
    },
    {
-    "kind": "art",
-    "bg": "white",
-    "text": "Musée de l’Orangerie, 1927",
+    "kind": "photo",
+    "text": "Monet’s funeral, December 1926",
     "vo": "He died in 1926. The next year, his great Water Lilies were installed in Paris, at the Orangerie.",
     "image": {
-     "path": "art/pd/water-lilies/monet-water-lilies-16568.jpg",
-     "title": "Water Lilies",
-     "artist": "Claude Monet",
-     "date": "1906",
-     "source": "The Art Institute of Chicago",
+     "path": "art/pd/water-lilies/monet-funeral-meurisse-1926.jpg",
+     "title": "Obsèques de Claude Monet",
+     "artist": "Agence Meurisse",
+     "date": "December 1926",
+     "source": "Bibliothèque nationale de France, via Wikimedia Commons",
      "museum": "",
      "licence": "Public domain",
-     "page": "https://www.artic.edu/artworks/16568",
-     "w": 1400,
-     "h": 1344
+     "page": "https://commons.wikimedia.org/wiki/File:Obs%C3%A8ques_de_Claude_Monet_-_btv1b9026456g.jpg",
+     "w": 1280,
+     "h": 953
     }
    },
    {

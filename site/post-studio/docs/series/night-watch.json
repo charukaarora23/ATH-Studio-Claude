@@ -85,18 +85,18 @@
       },
       {
         "kind": "art",
-        "bg": "burg",
-        "text": "The painting today, cut down",
+        "text": "Detail of the copy: the lost left side",
         "vo": "The missing pieces have never been found.",
         "image": {
-          "path": "art/pd/night-watch/night-watch.jpg",
-          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
-          "artist": "Rembrandt van Rijn",
-          "date": "1642",
-          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
+          "path": "art/pd/night-watch/lundens-copy-detail-left.jpg",
+          "title": "The Company of Captain Banning Cocq (copy after Rembrandt's 'Night Watch') (detail: the left side cut from the original)",
+          "artist": "Gerrit Lundens",
+          "date": "after 1642",
+          "source": "The National Gallery, London (on loan to the Rijksmuseum), via Wikimedia Commons",
           "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
-        }
+          "page": "https://commons.wikimedia.org/wiki/File:Lundens_-_Nachtwache-Kopie.jpg"
+        },
+        "bg": "pink"
       },
       {
         "kind": "art",
@@ -117,15 +117,15 @@
         "kind": "art",
         "bg": "pink",
         "image": {
-          "path": "art/pd/night-watch/night-watch.jpg",
-          "title": "Militia Company of District II under the Command of Captain Frans Banninck Cocq (The Night Watch)",
-          "artist": "Rembrandt van Rijn",
-          "date": "1642",
-          "source": "Rijksmuseum, Amsterdam (on loan from the City of Amsterdam), via Wikimedia Commons",
-          "licence": "Public domain",
-          "page": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg"
+          "path": "art/pd/night-watch/rembrandtzaal-1926.jpg",
+          "title": "The Night Watch in the Rembrandt Room of the Rijksmuseum",
+          "artist": "Anonymous photographer, Rijksmuseum",
+          "date": "1926–1939",
+          "source": "Rijksmuseum, Amsterdam (RMA-SSA-F-00635-1), via Wikimedia Commons",
+          "licence": "Public domain (CC0)",
+          "page": "https://commons.wikimedia.org/wiki/File:Opstelling_van_de_Nachtwacht_in_de_Rembrandtzaal_tussen_1926_en_1939,_RMA-SSA-F-00635-1.jpg"
         },
-        "text": "",
+        "text": "Still dark, in the Rijksmuseum before the war",
         "vo": "In the 1940s, restorers removed part of the darkened varnish. The name stayed."
       },
       {
