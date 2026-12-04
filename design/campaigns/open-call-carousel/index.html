@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Call for Artists · Instagram carousel</title>
+<style>
+  :root { --ink: #000000; --paper: #FFFFFF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #d9d9d9;
+    color: var(--ink);
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    padding: 40px 16px;
+  }
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  .slide {
+    width: 1080px; height: 1350px;
+    background: var(--paper);
+    padding: 110px 96px;
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .slide.dark { background: var(--ink); color: var(--paper); }
+  .top { display: flex; justify-content: space-between; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; }
+  .brand { font-weight: 700; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hero { font-size: 128px; line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; margin-top: auto; }
+  .h1 { font-size: 92px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; }
+  .h2 { font-size: 64px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+  .body { font-size: 40px; line-height: 1.42; margin-top: 36px; max-width: 880px; }
+  .label { font-size: 26px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+  .rule { height: 4px; background: currentColor; width: 100%; margin: 40px 0; }
+  .steps { list-style: none; margin-top: 40px; }
+  .steps li { font-size: 44px; line-height: 1.3; padding: 22px 0; border-top: 3px solid currentColor; display: flex; gap: 28px; }
+  .steps li b { font-weight: 800; min-width: 70px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: auto; height: 62%; }
+  .col { padding: 48px 44px; border: 4px solid var(--ink); display: flex; flex-direction: column; justify-content: space-between; }
+  .col + .col { border-left: none; }
+  .col .h2 { font-size: 56px; }
+  .col p { font-size: 34px; line-height: 1.4; }
+  .plans { margin-top: 40px; border-top: 4px solid currentColor; }
+  .plan { display: flex; justify-content: space-between; align-items: baseline; padding: 32px 0; border-bottom: 3px solid currentColor; }
+  .plan .name { font-size: 52px; font-weight: 700; }
+  .plan .price { font-size: 64px; font-weight: 800; }
+  .plan .was { font-size: 34px; text-decoration: line-through; opacity: .55; margin-right: 20px; font-weight: 400; }
+  .plan .tag { font-size: 24px; letter-spacing: .08em; text-transform: uppercase; border: 3px solid currentColor; padding: 6px 16px; margin-left: 20px; vertical-align: middle; }
+  .banner { margin-top: 36px; font-size: 34px; font-weight: 700; border: 4px solid currentColor; padding: 22px 28px; display: inline-block; align-self: flex-start; }
+  .shot {
+    border: 4px dashed currentColor;
+    height: 560px; margin-top: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding: 30px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .chip { font-size: 32px; border: 3px solid currentColor; border-radius: 0; padding: 14px 24px; }
+  .stats { margin-top: auto; display: grid; grid-template-columns: 1fr; gap: 0; }
+  .stat { border-top: 4px solid currentColor; padding: 34px 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .stat .big { font-size: 150px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .stat .what { font-size: 36px; text-align: right; line-height: 1.3; max-width: 420px; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 30px; }
+  .foot .url { font-size: 44px; font-weight: 800; }
+  .card-mock {  
+    border: 4px solid currentColor; padding: 24px 32px; margin-top: 32px;
+    font-size: 30px; line-height: 1.4;
+  }
+  .card-mock .row { display: flex; justify-content: space-between; border-bottom: 2px solid currentColor; padding: 14px 0; }
+  .card-mock .row:last-child { border-bottom: none; }
+  .caption-note { font-size: 24px; opacity: .6; margin-top: 16px; }
+  @media (max-width: 1120px) { .deck { align-items: flex-start; } }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- 01 HOOK -->
+  <section class="slide dark" id="s1">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">01 / 10</span></div>
+    <div class="hero">Your next open call is one swipe away.</div>
+    <div class="body" style="margin-top:48px;">Swipe to see how it works →</div>
+  </section>
+
+  <!-- 02 WHAT IT IS -->
+  <section class="slide" id="s2">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">02 / 10</span></div>
+    <div class="label" style="margin-top:auto;">What it is</div>
+    <div class="h1" style="margin-top:28px;">Open calls for artists, in one place.</div>
+    <div class="body">Exhibitions, residencies, grants and competitions, listed and searchable, so you can find the right opportunity without checking ten different sites.</div>
+  </section>
+
+  <!-- 03 TWO SIDES -->
+  <section class="slide" id="s3">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">03 / 10</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="label">For artists</div>
+        <div>
+          <div class="h2">Find your opportunity.</div>
+          <p style="margin-top:28px;">Browse, filter, save and apply to open calls.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="label">For organisations</div>
+        <div>
+          <div class="h2">Reach artists.</div>
+          <p style="margin-top:28px;">List your open call and put it in front of our audience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 FOR ORGANISATIONS -->
+  <section class="slide" id="s4">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">04 / 10</span></div>
+    <div class="label" style="margin-top:90px;">For organisations</div>
+    <div class="h1" style="margin-top:24px;">List your open call in four steps.</div>
+    <ol class="steps">
+      <li><b>01</b><span>Create an organisation account</span></li>
+      <li><b>02</b><span>Choose a plan and pay</span></li>
+      <li><b>03</b><span>Go to your dashboard</span></li>
+      <li><b>04</b><span>Create your open calls</span></li>
+    </ol>
+    <div class="shot" style="margin-top:auto;">[Screenshot: pricing page / dashboard]</div>
+  </section>
+
+  <!-- 05 PLANS -->
+  <section class="slide" id="s5">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">05 / 10</span></div>
+    <div class="label" style="margin-top:90px;">Listing plans</div>
+    <div class="h1" style="margin-top:24px;">Get your call in front of thousands of artists.</div>
+    <div class="plans">
+      <div class="plan">
+        <span class="name">Free</span>
+        <span><span class="was">$49</span><span class="price">$0</span></span>
+      </div>
+      <div class="plan">
+        <span class="name">Pro <span class="tag">Suggested</span></span>
+        <span><span class="was">$499</span><span class="price">$99</span></span>
+      </div>
+      <div class="plan">
+        <span class="name">Ultimate</span>
+        <span><span class="was">$699</span><span class="price">$399</span></span>
+      </div>
+    </div>
+    <div class="banner">Flat 80% off on Pro and Ultimate plan</div>
+    <div class="foot" style="margin-top:auto;"><span>Apply a coupon at checkout, if you have one.</span></div>
+  </section>
+
+  <!-- 06 FOR ARTISTS: FILTERS -->
+  <section class="slide" id="s6">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">06 / 10</span></div>
+    <div class="label" style="margin-top:90px;">For artists</div>
+    <div class="h1" style="margin-top:24px;">Filter to find what fits you.</div>
+    <div class="filters">
+      <span class="chip">Deadline</span>
+      <span class="chip">Call type</span>
+      <span class="chip">Category</span>
+      <span class="chip">Industry</span>
+      <span class="chip">Eligibility</span>
+      <span class="chip">Entry fee</span>
+    </div>
+    <div class="shot" style="margin-top:auto;">[Screenshot: Explore page filters]</div>
+  </section>
+
+  <!-- 07 READING A CALL + SOCIAL -->
+  <section class="slide" id="s7">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">07 / 10</span></div>
+    <div class="label" style="margin-top:90px;">Every listing</div>
+    <div class="h2" style="margin-top:24px;">Every call shows what you need to know.</div>
+    <div class="card-mock">
+      <div class="row"><span>Type</span><span>International / National</span></div>
+      <div class="row"><span>Entry fee</span><span>$12 to $40, or Free Entry</span></div>
+      <div class="row"><span>Deadline</span><span>Dated, and easy to see</span></div>
+      <div class="row"><span>Location</span><span>City and country</span></div>
+    </div>
+    <div class="h2" style="margin-top:32px;">And complete social coverage.</div>
+    <p class="body" style="margin-top:20px;">Listings get coverage on our Instagram feed and stories, so your call reaches our audience.</p>
+    <div class="foot" style="margin-top:auto;"><span>Save calls to review later →</span></div>
+  </section>
+
+  <!-- 08 WHAT ARTISTS GET -->
+  <section class="slide" id="s8">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">08 / 10</span></div>
+    <div class="label" style="margin-top:90px;">Beyond the calls</div>
+    <div class="h1" style="margin-top:24px;">Tools to help your practice grow.</div>
+    <ul class="steps">
+      <li><b>→</b><span>Art books and portfolio templates</span></li>
+      <li><b>→</b><span>Professional tools and curated resources</span></li>
+      <li><b>→</b><span>Residencies, exhibitions, galleries and grants</span></li>
+      <li><b>→</b><span>A global network of professionals and collectors</span></li>
+    </ul>
+    <div class="foot" style="margin-top:auto;"><span>Sign up as an artist, free.</span></div>
+  </section>
+
+  <!-- 09 REACH -->
+  <section class="slide" id="s9">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">09 / 10</span></div>
+    <div class="label" style="margin-top:90px;">Our audience</div>
+    <div class="h1" style="margin-top:24px;">Your call, seen by our community.</div>
+    <div class="stats">
+      <div class="stat">
+        <span class="big">200K+</span>
+        <span class="what">followers on Instagram</span>
+      </div>
+      <div class="stat">
+        <span class="big">6.0M</span>
+        <span class="what">reach</span>
+      </div>
+    </div>
+    <div class="foot" style="margin-top:40px;"><span>@opencallforartists_</span></div>
+  </section>
+
+  <!-- 10 CTA + END CARD -->
+  <section class="slide dark" id="s10">
+    <div class="top"><span class="brand">Open Call for Artists</span><span class="num">10 / 10</span></div>
+    <div class="hero" style="font-size:118px;">Find your next call. Or list yours.</div>
+    <div class="body" style="margin-top:44px;">Create an artist account or an organisation account.</div>
+    <div class="foot" style="margin-top:auto;">
+      <div>
+        <div class="url">opencallforartists.com</div>
+        <div style="margin-top:14px;">@opencallforartists_</div>
+      </div>
+      <div style="text-align:right;">Link in bio</div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
