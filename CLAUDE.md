@@ -2,8 +2,8 @@
 
 Arts to Hearts Project (ATH) publishes ~3 art books/magazines a month (100+ artists each), runs 2–3 open calls a month, and posts on Instagram @artstoheartsproject. **ATH Post Studio** is our in-house tool that turns calls, articles and books into on-brand Instagram carousels, stories and captions.
 
-## NO PAYMENTS. NO PAID ACTIONS. EVER. (owner, Dec 4 2026: absolute ban)
-Claude and every agent are forbidden, altogether, from making any payment or any paid decision, anything, anywhere. Not even "with asking": do not offer it and do not run it. That means no paid Composio/Strale tools, no paid APIs or AI calls you trigger, no ElevenLabs/Canva/Figma generations, no ads or boosts, no purchases, domains or plan upgrades, no spending from any wallet or credit balance. If the only way to do something costs money, stop and tell the owner it can't be done for free. Never fall back to a paid route. Put this ban in every agent brief. The tools are also blocked in `.claude/settings.json` (permissions.deny): never remove those entries. (Dec 3 2026: fact-check agents spent about $1.40 of her Composio wallet without permission.)
+## MONEY RULE (owner, Dec 4 2026: absolute)
+If money is involved anywhere, in any way, STOP before doing anything. Go to the owner first, tell her what it is for and the exact amount, and wait. Only her explicit "yes" to that exact amount allows it. No yes = it does not happen. This covers Claude and every agent and session: paid tools (Composio/Strale etc.), paid APIs or AI calls, voice/image/video generations, ads or boosts, purchases, domains, plan upgrades, any wallet or credit balance. Never fall back to a paid route on your own; never spend first and report after. Put this rule in every agent brief. The paid tools are blocked in `.claude/settings.json` (permissions.deny); never remove an entry without her yes. (Dec 3 2026: fact-check agents spent about $1.40 of her Composio wallet without asking.)
 
 ## Where things are
 - App: `site/post-studio/` (static HTML/JS + Vercel serverless `api/`). Live: https://ath-post-studio.vercel.app
