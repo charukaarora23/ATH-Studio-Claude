@@ -1,9 +1,9 @@
 {
   "title": "Monet painted the Water Lilies with failing eyes",
-  "audience": "Art lovers who know the Water Lilies (the posters, the Orangerie's oval rooms) but not that many were painted while cataracts clouded Monet's sight, that he destroyed canvases after his operation, or that the murals opened to almost nobody.",
-  "story": "Monet spent his last decades painting one pond while cataracts clouded his eyes; when an operation let him see the real colours he destroyed and repainted canvases, and he died before the Water Lilies he gave to France went on show to almost no one.",
+  "audience": "Art lovers who know the Water Lilies (the posters, the Orangerie) but not that the biggest ones were painted after Monet learned he had cataracts, that he slashed canvases he was unhappy with, or that he died before the murals were installed.",
+  "story": "Monet painted his biggest Water Lilies after he learned he had cataracts; he was hard on the canvases, slashing some in anger, and he died the year before his Water Lilies murals were installed at the Orangerie.",
   "emotion": "Tenderness",
-  "peak": "Reel beat 6 / carousel slide 7: 'Now he could see the real colours. He started destroying canvases.' Tenderness lands on beat 8 / slide 9: he died before the rooms opened; few people came.",
+  "peak": "Reel beat 6 / carousel slide 7: Clemenceau said Monet, in a fit of anger, often slashed a canvas he was unhappy with. Tenderness lands on beat 8 / slide 9: he died the year before the murals were installed.",
   "why_share": "A beloved painting with a human turn (his eyes) and a quiet ending people want to tell someone who loves the Orangerie.",
   "action": "follow (save for a trip to Paris)",
   "reel": {
@@ -21,7 +21,7 @@
         },
         "text": "Giverny",
         "hook": "Monet’s **Water Lilies** and his eyes",
-        "vo": "Monet painted many of his Water Lilies while cataracts clouded his eyes."
+        "vo": "Monet painted his biggest Water Lilies after he learned he had cataracts."
       },
       {
         "kind": "art",
@@ -50,7 +50,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg"
         },
         "text": "Claude Monet",
-        "vo": "By 1913, his sight was clouding. He refused surgery."
+        "vo": "His wife died in 1911, his son in 1914, and he learned he had cataracts. For a while, he hardly painted."
       },
       {
         "kind": "art",
@@ -65,7 +65,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg"
         },
         "text": "Self-portrait, 1917",
-        "vo": "Years later, urged again, he said he'd rather see badly than give up a little of the things he loved."
+        "vo": "Then, in 1914, he found old attempts in a basement. Clemenceau saw them and was amazed. Monet planned big paintings."
       },
       {
         "kind": "art",
@@ -85,7 +85,7 @@
       {
         "kind": "photo",
         "text": "His pond at Giverny",
-        "vo": "In 1923, he finally had the operation. Now he could see the real colours. He destroyed some canvases, and repainted others bluer.",
+        "vo": "He was hard on them. Clemenceau said that, in a fit of anger, Monet often slashed a canvas he was unhappy with.",
         "image": {
           "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
           "title": "Water Lily Pond",
@@ -124,7 +124,7 @@
           "page": "https://www.artic.edu/artworks/16568"
         },
         "text": "Musée de l’Orangerie, 1927",
-        "vo": "He died in December 1926. Months later, his Water Lilies went on show in Paris. Few people came."
+        "vo": "He died in 1926. The next year, his great Water Lilies were installed in Paris, at the Orangerie."
       },
       {
         "kind": "text",
@@ -148,8 +148,8 @@
           "licence": "Public domain",
           "page": "https://www.artic.edu/artworks/97933"
         },
-        "head": "Monet painted the **Water Lilies** while his eyes were failing.",
-        "line": "When he could see again, he **destroyed canvases.**"
+        "head": "Monet painted his biggest **Water Lilies** after he learned he had cataracts.",
+        "line": "Some canvases he **slashed in anger.**"
       },
       {
         "type": "plate",
@@ -184,8 +184,8 @@
       {
         "type": "caps",
         "bg": "pink",
-        "head": "Then his sight began to **cloud.**",
-        "line": "Cataracts. In 1913 he saw a doctor in London, got new glasses, and refused surgery."
+        "head": "Then he learned he had **cataracts.**",
+        "line": "His wife died in 1911 and his son in 1914. For a while he hardly painted."
       },
       {
         "type": "plate",
@@ -199,8 +199,8 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet-Portrait_de_l'artiste-1917.jpg"
         },
-        "head": "Urged again, he **still said no.**",
-        "line": "He'd rather see badly than give up 'a little of these things that I love'."
+        "head": "In 1914, he began **again.**",
+        "line": "He wrote of 'big paintings', from old attempts found in a basement. Clemenceau saw them and was amazed."
       },
       {
         "type": "plate",
@@ -220,8 +220,8 @@
       {
         "type": "caps",
         "bg": "burg",
-        "head": "In 1923, he had **the operation.**",
-        "line": "Now able to 'see the real colours', he destroyed canvases from before, and repainted others with bluer water lilies."
+        "head": "He was **hard on them.**",
+        "line": "Clemenceau said that, in a fit of anger, Monet often slashed a canvas he was unhappy with."
       },
       {
         "type": "plate",
@@ -250,8 +250,8 @@
           "licence": "Public domain",
           "page": "https://www.artic.edu/artworks/16568"
         },
-        "head": "He died in December 1926.",
-        "line": "Months later, his Water Lilies murals opened in Paris, in two oval rooms at the Orangerie. **Few people came.**"
+        "head": "He died in 1926.",
+        "line": "The next year, his Water Lilies murals were installed in Paris, at the Orangerie."
       },
       {
         "type": "caps",
@@ -267,7 +267,7 @@
       }
     ]
   },
-  "caption": "Monet painted many of the Water Lilies while cataracts clouded his eyes. When he could see again, he destroyed canvases.\n\nIn 1893 Monet turned the marshy ground behind his house at Giverny into a pond with a Japanese-style bridge, and painted it around 250 times. By 1913 his sight was failing; a doctor in London gave him new glasses and Monet refused surgery. Urged again years later, he said he would rather see badly than give up 'a little of these things that I love'. His paintings grew broad and abstract, and he built a large studio for canvases of the pond. In 1923 he had the operation. Able to 'see the real colours', he began destroying canvases from before, and later repainted some with bluer water lilies. He died in December 1926 with the Water Lilies technically unfinished. In May 1927 eight murals opened in two oval rooms at the Orangerie in Paris. Few people came. Other canvases stayed in his studio until they were rediscovered in the 1950s.\n\nHave you seen the Water Lilies in Paris?\n\nImages (all public domain): Claude Monet, Water Lily Pond, 1917–19, Water Lily Pond, 1900, Water Lilies, 1906, and Irises, 1914–17, The Art Institute of Chicago · Self-Portrait, 1917, Musée d'Orsay · Claude Monet, photograph by Nadar, 1899. Via The Art Institute of Chicago and Wikimedia Commons.\n\n#WaterLilies #ClaudeMonet #Monet #Orangerie #ArtHistory",
+  "caption": "Monet painted his biggest Water Lilies after he learned he had cataracts. Some canvases he slashed in anger.\n\nIn 1893 Monet turned the marshy ground behind his house at Giverny into a pond with a Japanese-style bridge, and painted it around 250 times. His wife Alice died in 1911 and his son Jean in 1914, and he learned he had cataracts; for a while he hardly painted. Then, in 1914, he wrote of 'big paintings' from old attempts found in a basement: Clemenceau saw them and was amazed. His paintings grew broad and abstract, and he built a large studio for canvases of the pond. Clemenceau later said that, in a fit of anger, Monet often slashed a canvas he was unhappy with. He died in 1926. The next year his Water Lilies murals were installed at the Orangerie in Paris. Most of his studies for them stayed in his studio until they were rediscovered in the 1950s.\n\nHave you seen the Water Lilies in Paris?\n\nImages (all public domain): Claude Monet, Water Lily Pond, 1917–19, Water Lily Pond, 1900, Water Lilies, 1906, and Irises, 1914–17, The Art Institute of Chicago · Self-Portrait, 1917, Musée d'Orsay · Claude Monet, photograph by Nadar, 1899. Via The Art Institute of Chicago and Wikimedia Commons.\n\n#WaterLilies #ClaudeMonet #Monet #Orangerie #ArtHistory",
   "pin": "Have you seen the Water Lilies in Paris? Tell us which room or which painting stayed with you 👇 (Picture credits and sources are in the caption.)",
   "sources": [
     {
@@ -349,6 +349,21 @@
       "id": "S15",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4408507/",
       "quote": "Clemenceau ... pressed Monet toward surgery, and Monet initially refused out of fear after seeing other artists' operations go badly ... The operation on the right eye took place in early 1923, in two stages [Relayed by a web-search summary of the page on 2 Dec 2026; the page itself is blocked from this container, so re-read it before boosting.]"
+    },
+    {
+      "id": "S16",
+      "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+      "quote": "Undoubtedly Monet’s artistic stagnation was caused by the deaths of his second wife, Alice, in May 1911, and his son Jean in February 1914, as well as the discovery that he had cataracts. But by April 30 of that year, Monet showed signs of rejuvenation, describing to his friend Gustave Geffroy, “I am even planning to embark on some big paintings, for which I found some old attempts in a basement. Clemenceau saw them and was amazed."
+    },
+    {
+      "id": "S17",
+      "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+      "quote": "Around the time of the opening of the mural installation at the Orangerie, it was reported that “one of the canvases was seen to be torn or slashed. The injury was inflicted, M. Clemenceau explained, by Monet himself, who frequently, in a fit of anger, slashed a work with which he was dissatisfied.” See “Notes of the Week…,” New York Times, June 12, 1927, p. X10"
+    },
+    {
+      "id": "S18",
+      "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135623",
+      "quote": "Monet created these paintings as part of his process of working up to the three-, four-, and five-meter panels that he officially offered to the French nation in 1922 and that were installed in the Musée de l’Orangerie, Paris, in 1927 ... most of the preparatory studies, like Water Lily Pond, never left Monet’s studio until well after his death, when they were rediscovered in the 1950s. [Provenance:] By descent from the artist (died 1926) to his son, Michel Monet, Giverny."
     }
   ],
   "flags": [
@@ -362,16 +377,17 @@
     "'Urged again' = Wikipedia: 'Cataract surgery was once again recommended, this time by Clemenceau' (c. 1916–21), then the quote (S4).",
     "Reel screen text 'Right eye' (beat 6): Wikipedia says he rejected surgery 'for the right eye' in 1913 (S3); the PMC review (search summary, S15) says the 1923 operation was on the right eye.",
     "PICTURE NOT YET SAVED: art/pd/water-lilies/self-portrait-1917.jpg (Monet, Self-Portrait, 1917, Musée d'Orsay; Commons licence checked: Public domain). Wikimedia refused the file (HTTP 429). Run python3 tools/story-batch1-images.py later.",
-    "Hosts blocked here: musee-orangerie.fr, musee-orsay.fr (403), pmc.ncbi.nlm.nih.gov, pbs.org."
+    "Hosts blocked here: musee-orangerie.fr, musee-orsay.fr (403), pmc.ncbi.nlm.nih.gov, pbs.org.",
+    "Dec 3 2026: the operation / 'real colours' / 'Few people came' thread was CUT, not because it is false but because no non-Wikipedia page could be opened from this session. If the owner wants it back, re-confirm on the Orangerie's or a medical journal's own page first."
   ],
   "checks": {
     "reel": [
       {
-        "claim": "Many Water Lilies painted while cataracts clouded his eyes",
-        "source": "S1, S3",
-        "url": "bjgp.org/content/65/634/254 (search); en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "claim": "Biggest Water Lilies painted after he learned he had cataracts (was: 'many… while cataracts clouded his eyes')",
+        "source": "S16, S11 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17; Art Institute of Chicago, Water Lilies (1906) collection page",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624 ; https://www.artic.edu/artworks/16568",
+        "status": "corrected",
+        "note": "'Undoubtedly Monet’s artistic stagnation was caused by the deaths of his second wife, Alice, in May 1911, and his son Jean in February 1914, as well as the discovery that he had cataracts.' + '...the monumental and near-abstract series on the water lily theme he made in preparation for his murals at the Musée de l'Orangerie in Paris between 1914 and 1926.' Changed so it says only what the two AIC pages state together."
       },
       {
         "claim": "He made the pond himself",
@@ -388,18 +404,18 @@
         "note": "AIC: 'These paintings, numbering around 250'."
       },
       {
-        "claim": "By 1913 sight clouding; refused surgery",
-        "source": "S3",
-        "url": "bjgp.org (search); PMC4408507 (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); 1913 London, Liebreich, new glasses, declined surgery on right eye."
+        "claim": "Beat 3: 1913 London, refused surgery → cut; replaced by wife (1911), son (1914), cataracts, hardly painted",
+        "source": "S16 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+        "status": "corrected",
+        "note": "Old line NOT confirmed outside Wikipedia or search summaries (pmc.ncbi.nlm.nih.gov, musee-orangerie.fr, bjgp.org, archive.org book text all unreachable from this session). New line: 'Undoubtedly Monet’s artistic stagnation was caused by the deaths of his second wife, Alice, in May 1911, and his son Jean in February 1914, as well as the discovery that he had cataracts.' and 'a period of relative inactivity'."
       },
       {
-        "claim": "Urged again, would rather see badly than give up 'a little of these things that I love'",
-        "source": "S4",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": "Clemenceau urging confirmed (PMC, search); the quoted words found only on Wikipedia. CHECK BEFORE BOOSTING."
+        "claim": "Beat 4: quote 'a little of these things that I love' → cut; replaced by 1914 basement / Clemenceau amazed",
+        "source": "S16 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+        "status": "corrected",
+        "note": "Quote NOT confirmed outside Wikipedia or search summaries (pmc.ncbi.nlm.nih.gov, musee-orangerie.fr, bjgp.org, archive.org book text all unreachable from this session). New line: “I am even planning to embark on some big paintings, for which I found some old attempts in a basement. Clemenceau saw them and was amazed.” (Monet to Geffroy, April 30, 1914)"
       },
       {
         "claim": "Paintings grew huge, broad, almost abstract",
@@ -409,18 +425,18 @@
         "note": "AIC: 'monumental and near-abstract series'."
       },
       {
-        "claim": "1923 operation; 'see the real colours'; destroyed some canvases, repainted others bluer",
-        "source": "S5, S15",
-        "url": "en.wikipedia.org; theophthalmologist.com 2024; partsight.org.uk (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Operation 1923 (right eye, two stages) and destroying pre-operation canvases agree across sources; the 'real colours' quote and 'bluer' retouching found only on Wikipedia."
+        "claim": "Beat 6: 1923 operation, 'real colours', destroyed, repainted bluer → cut; replaced by Clemenceau: Monet often slashed canvases in anger",
+        "source": "S17 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17 (quoting New York Times, 12 June 1927)",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+        "status": "corrected",
+        "note": "Old line NOT confirmed outside Wikipedia or search summaries (pmc.ncbi.nlm.nih.gov, musee-orangerie.fr, bjgp.org, archive.org book text all unreachable from this session). New line: “The injury was inflicted, M. Clemenceau explained, by Monet himself, who frequently, in a fit of anger, slashed a work with which he was dissatisfied.” (New York Times, June 12, 1927, quoted)"
       },
       {
         "claim": "'Right eye' screen text",
         "source": "S3, S15",
         "url": "bjgp.org; PMC4408507 (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "status": "cut",
+        "note": "'Right eye' is no longer on screen anywhere in the reel (beat 6 text = 'His pond at Giverny'); not confirmed outside Wikipedia/search summaries."
       },
       {
         "claim": "Some stayed in his studio until the 1950s (Irises)",
@@ -430,27 +446,27 @@
         "note": "AIC: 'remained in the artist’s Giverny studio long after his death in 1926 and was only rediscovered in the 1950s'."
       },
       {
-        "claim": "Died December 1926; months later Water Lilies on show in Paris",
-        "source": "S2, S7, S14",
-        "url": "musee-orangerie.fr/en/node/33 (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Died 5 Dec 1926; opened May 1927 (16 or 17 May; script says only months later / May 1927)."
+        "claim": "Beat 8: died 1926; the next year murals installed at the Orangerie (was: 'December 1926… months later… on show')",
+        "source": "S18 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago, Cat. 47 Water Lily Pond, 1917/19",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135623",
+        "status": "corrected",
+        "note": "...panels that he officially offered to the French nation in 1922 and that were installed in the Musée de l’Orangerie, Paris, in 1927. | Provenance: 'By descent from the artist (died 1926)'. 'December' and 'months later' not confirmed outside Wikipedia → 'He died in 1926. The next year…'."
       },
       {
         "claim": "'Few people came'",
-        "source": "S8",
-        "url": "en.wikipedia.org; bonjourparis.com \"not always so beloved\" (search)",
-        "status": "unconfirmed",
-        "note": "Wikipedia: 'few attended'; Bonjour Paris: 'the public stayed away in droves'; Orangerie history page notes rediscovery only from 1952. No attendance figures found. Kept; CHECK BEFORE BOOSTING."
+        "source": "S8 (Wikipedia only)",
+        "url": "en.wikipedia.org",
+        "status": "cut",
+        "note": "'Few people came' NOT confirmed outside Wikipedia or search summaries (pmc.ncbi.nlm.nih.gov, musee-orangerie.fr, bjgp.org, archive.org book text all unreachable from this session). Cut from reel, slide 9 and caption. AIC only says the late paintings 'looked so different from what the public expected', which is not about attendance."
       }
     ],
     "carousel": [
       {
-        "claim": "Cover: painted while his eyes were failing; destroyed canvases when he could see again",
-        "source": "S1, S5",
-        "url": "see reel",
-        "status": "unconfirmed",
-        "note": ""
+        "claim": "Cover: 'painted his biggest Water Lilies after he learned he had cataracts' / 'Some canvases he slashed in anger'",
+        "source": "S16, S11, S17 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17; Art Institute of Chicago, Water Lilies (1906) collection page",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+        "status": "corrected",
+        "note": "'Undoubtedly Monet’s artistic stagnation was caused by the deaths of his second wife, Alice, in May 1911, and his son Jean in February 1914, as well as the discovery that he had cataracts.' '...the monumental and near-abstract series on the water lily theme he made in preparation for his murals at the Musée de l'Orangerie in Paris between 1914 and 1926.' “The injury was inflicted, M. Clemenceau explained, by Monet himself, who frequently, in a fit of anger, slashed a work with which he was dissatisfied.” (New York Times, June 12, 1927, quoted) Old line 'When he could see again, he destroyed canvases' cut (not confirmed outside Wikipedia)."
       },
       {
         "claim": "1893 turned marshy ground into a pond with a Japanese-style bridge",
@@ -467,18 +483,18 @@
         "note": "AIC: 'he considered these works “an obsession”' (about the 1903–08 group)."
       },
       {
-        "claim": "Cataracts; 1913 London doctor, new glasses, refused surgery",
-        "source": "S3",
-        "url": "bjgp.org (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "claim": "Slide 4: 'Then he learned he had cataracts' / wife died 1911, son 1914, hardly painted",
+        "source": "S16 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+        "status": "corrected",
+        "note": "'Undoubtedly Monet’s artistic stagnation was caused by the deaths of his second wife, Alice, in May 1911, and his son Jean in February 1914, as well as the discovery that he had cataracts.' Old 1913 London/glasses/refused surgery line cut (NOT confirmed outside Wikipedia or search summaries (pmc.ncbi.nlm.nih.gov, musee-orangerie.fr, bjgp.org, archive.org book text all unreachable from this session))."
       },
       {
-        "claim": "Urged again, still said no; 'a little of these things that I love'",
-        "source": "S4",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": "Quote only on Wikipedia."
+        "claim": "Slide 5: 'In 1914, he began again' / 'big paintings' from old attempts in a basement; Clemenceau amazed",
+        "source": "S16 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+        "status": "corrected",
+        "note": "“I am even planning to embark on some big paintings, for which I found some old attempts in a basement. Clemenceau saw them and was amazed.” (Monet to Geffroy, April 30, 1914) Old quote line cut (NOT confirmed outside Wikipedia or search summaries (pmc.ncbi.nlm.nih.gov, musee-orangerie.fr, bjgp.org, archive.org book text all unreachable from this session))."
       },
       {
         "claim": "Broad and abstract; built a large new studio for canvases of the pond",
@@ -488,11 +504,11 @@
         "note": "AIC: 'Building a large studio… he began a group of monumental paintings of water lilies'."
       },
       {
-        "claim": "1923 operation; 'see the real colours'; destroyed canvases; bluer water lilies",
-        "source": "S5",
-        "url": "en.wikipedia.org; search summaries",
-        "status": "unconfirmed",
-        "note": "See reel."
+        "claim": "Slide 7: 'He was hard on them' / Clemenceau: Monet often slashed, in anger, a canvas he was unhappy with",
+        "source": "S17 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624",
+        "status": "corrected",
+        "note": "“The injury was inflicted, M. Clemenceau explained, by Monet himself, who frequently, in a fit of anger, slashed a work with which he was dissatisfied.” (New York Times, June 12, 1927, quoted) Old 1923 operation / real colours / bluer line cut (NOT confirmed outside Wikipedia or search summaries (pmc.ncbi.nlm.nih.gov, musee-orangerie.fr, bjgp.org, archive.org book text all unreachable from this session))."
       },
       {
         "claim": "'Some never left his studio. This one stayed there until the 1950s.'",
@@ -502,27 +518,27 @@
         "note": "They did leave (rediscovered and sold in the 1950s; AIC bought Irises in 1956). 'never left' contradicted the next line → 'Some were left in his **studio.**' (emphasis kept)."
       },
       {
-        "claim": "Died Dec 1926; months later murals opened in two oval rooms at the Orangerie; few people came",
-        "source": "S2, S7, S8, S14",
-        "url": "musee-orangerie.fr (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Two oval rooms confirmed by the Orangerie (search). 'Few people came' see reel."
+        "claim": "Slide 9: died 1926; the next year murals installed in Paris at the Orangerie",
+        "source": "S18 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago, Cat. 47 Water Lily Pond, 1917/19",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135623",
+        "status": "corrected",
+        "note": "...panels that he officially offered to the French nation in 1922 and that were installed in the Musée de l’Orangerie, Paris, in 1927. | Provenance: 'By descent from the artist (died 1926)'. Cut: 'December', 'months later', 'two oval rooms', 'Few people came' (not confirmed outside Wikipedia/search summaries)."
       }
     ],
     "caption": [
       {
-        "claim": "'In May 1927 eight murals opened in two oval rooms'",
-        "source": "S2, S14",
-        "url": "musee-orangerie.fr/en/node/33 (search); visitparisregion.com (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Orangerie: '8 of the great Nymphéas compositions… created from various panels assembled side by side' (22 panels). 'Eight murals' = eight compositions: kept. Wikipedia Monet article's '27 panel paintings' counts canvases differently."
+        "claim": "'In May 1927 eight murals opened in two oval rooms' → 'The next year his Water Lilies murals were installed at the Orangerie in Paris'",
+        "source": "S18 — Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago, Cat. 47 Water Lily Pond, 1917/19",
+        "url": "https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135623",
+        "status": "corrected",
+        "note": "...panels that he officially offered to the French nation in 1922 and that were installed in the Musée de l’Orangerie, Paris, in 1927. | Provenance: 'By descent from the artist (died 1926)'. 'May', 'eight', 'two oval rooms' cut (Orangerie site unreachable; only search summaries)."
       },
       {
-        "claim": "1893 pond, ~250 paintings, 1913 London, quote, 1923 operation, destroyed and repainted, died Dec 1926 technically unfinished, few came, rediscovered 1950s",
-        "source": "S3–S13",
-        "url": "api.artic.edu/api/v1/artworks/87088, 16568, 4887; en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": "AIC lines confirmed; quotes and reception from Wikipedia/search only."
+        "claim": "Caption body: pond 1893, ~250 paintings, wife/son/cataracts, 1914 basement + Clemenceau amazed, broad and abstract + large studio, Clemenceau on slashing, died 1926, installed 1927, studies rediscovered 1950s",
+        "source": "S10, S11, S12, S16, S17, S18 — AIC collection pages 87088, 16568, 97933; Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago (scholarly catalogue, G. Groom ed.), Cat. 46 Irises, 1914/17; Art Institute of Chicago, Monet Paintings and Drawings at the Art Institute of Chicago, Cat. 47 Water Lily Pond, 1917/19",
+        "url": "https://www.artic.edu/artworks/87088 ; https://www.artic.edu/artworks/16568 ; https://www.artic.edu/artworks/97933 ; https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135624 ; https://publications.artic.edu/monet/reader/paintingsanddrawings/section/135623",
+        "status": "corrected",
+        "note": "Each sentence now rests on an AIC page read directly. 'most of the preparatory studies, like Water Lily Pond, never left Monet’s studio until well after his death, when they were rediscovered in the 1950s.' Cut: 1913 London, the 'things that I love' quote, 1923 operation, 'real colours', destroyed/repainted bluer, 'December', 'technically unfinished', 'Few people came' (Wikipedia/search summaries only)."
       }
     ]
   },
@@ -534,7 +550,8 @@
       "'Eight murals' in the caption kept: the Orangerie's own site (search summary) says 8 compositions in two oval rooms.",
       "Still unconfirmed outside Wikipedia: the quote 'a little of these things that I love', 'see the real colours', 'bluer water lilies', and 'Few people came' (one secondary source agrees: 'the public stayed away in droves').",
       "Reachable: AIC API (artworks 87088, 16568, 4887, 97933 read directly). Unreachable: musee-orangerie.fr, musee-orsay.fr, PMC/NCBI, pbs.org, bjgp.org.",
-      "Proof: British 'colours'; hook 'Monet’s' and 'Musée de l’Orangerie' use curly apostrophes while others are straight — harmless; en dashes only in dates; no em dashes."
+      "Proof: British 'colours'; hook 'Monet’s' and 'Musée de l’Orangerie' use curly apostrophes while others are straight — harmless; en dashes only in dates; no em dashes.",
+      "Dec 3 2026 strict pass (non-Wikipedia sources read directly only): CONFIRMED on the Art Institute of Chicago's scholarly catalogue (publications.artic.edu, Cat. 46 Irises and Cat. 47 Water Lily Pond) and collection pages: cataracts discovered after the deaths of Alice (1911) and Jean (1914) with a period of hardly painting; Monet's 30 Apr 1914 letter ('old attempts in a basement. Clemenceau saw them and was amazed'); Clemenceau (NYT 12 Jun 1927) that Monet often slashed works in anger; died 1926; murals installed at the Orangerie in 1927; studies rediscovered in the 1950s. CUT (only Wikipedia or search summaries; PMC, musee-orangerie.fr, bjgp.org, archive.org book text unreachable here): 1913 London doctor/refused surgery, the 'things that I love' quote, the 1923 operation, 'see the real colours', destroying canvases after the operation, bluer repainting, 'December'/'months later', 'eight murals'/'two oval rooms', 'Few people came'. Reel beats 1, 3, 4, 6, 8, slides 1, 4, 5, 7, 9 and the caption rewritten to match."
     ]
   }
 }

@@ -50,7 +50,7 @@
           "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
         },
         "text": "Bought for two guilders",
-        "vo": "The buyer's friend knew it was a Vermeer, and agreed not to bid against him."
+        "vo": "The buyer and his friend, both art experts, had agreed not to bid against each other."
       },
       {
         "kind": "art",
@@ -155,8 +155,8 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
         },
-        "head": "The buyer's friend knew it was **a Vermeer.**",
-        "line": "He agreed not to bid against him."
+        "head": "The buyer and his friend agreed **not to bid** against each other.",
+        "line": "Only after cleaning did the signature appear: IVMeer."
       },
       {
         "type": "heart",
@@ -176,7 +176,7 @@
           "page": "https://www.metmuseum.org/art/collection/search/437879"
         },
         "head": "She isn't **a portrait.**",
-        "line": "She's a 'tronie': a Dutch word for a head or a face, a character in costume. Vermeer painted another, now in New York."
+        "line": "She's a 'tronie': a study of a head, a character in costume."
       },
       {
         "type": "plate",
@@ -190,8 +190,8 @@
           "licence": "Public domain",
           "page": "https://www.metmuseum.org/art/collection/search/437881"
         },
-        "head": "The turban and the huge pearl were **costume.**",
-        "line": "Not what a Dutch girl would have worn at the time."
+        "head": "The turban was **costume.**",
+        "line": "Dutch girls of the time did not wear turbans."
       },
       {
         "type": "plate",
@@ -226,8 +226,8 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Jan_Vermeer_van_Delft_-_Young_Woman_with_a_Pearl_Necklace_-_Google_Art_Project.jpg"
         },
-        "head": "Pearls appear in **about half** of Vermeer's pictures.",
-        "line": "The maid in the 1999 novel and the film was made up."
+        "head": "Pearls, real and fake, were **in fashion** then.",
+        "line": "The maid in the novel and the film was made up."
       },
       {
         "type": "caps",
@@ -243,7 +243,7 @@
       }
     ]
   },
-  "caption": "Nobody knows who the Girl with a Pearl Earring was. In 1881, she sold for two guilders.\n\nAt an auction in The Hague in 1881 the painting was so dirty its subject was hard to make out. The art expert Victor de Stuers recognised it as a Vermeer and agreed not to bid against his friend Arnoldus des Tombe, who bought it for two guilders plus thirty cents. When Des Tombe died in 1902, a secret will left it to the Mauritshuis. She was never meant to be anyone: she is a tronie, a Dutch 17th-century 'head', painted in a turban and a pearl that no Dutch girl of the time would have worn, and the pearl has no hook to hang from. In 2018 a team studied her for two weeks and found eyelashes and a green curtain behind her, but not her name. The maid in Tracy Chevalier's 1999 novel and the 2003 film is fiction.\n\nHave you seen her in The Hague?\n\nImages (all public domain): Johannes Vermeer, Girl with a Pearl Earring, c. 1665, Mauritshuis, The Hague, with a detail · Study of a Young Woman, c. 1665–67, and Young Woman with a Water Pitcher, c. 1662, The Metropolitan Museum of Art · Woman with a Pearl Necklace, Gemäldegalerie, Berlin. Via Wikimedia Commons and The Met Open Access.\n\n#GirlWithAPearlEarring #Vermeer #Mauritshuis #ArtHistory #TheHague",
+  "caption": "Nobody knows who the Girl with a Pearl Earring was. In 1881, she sold for two guilders.\n\nAt an auction in The Hague in 1881 the painting was so dirty its subject was hard to make out. Two friends, the art experts Victor de Stuers and Arnoldus des Tombe, agreed not to bid against each other, and Des Tombe bought it for two guilders plus thirty cents. Vermeer's signature appeared only after cleaning. When Des Tombe died in 1902, a secret will left it to the Mauritshuis. She was never meant to be anyone: she is a tronie, a Dutch 17th-century 'head', painted in a turban, which Dutch girls of the time did not wear, and a pearl too large to be real, with no hook to hang from. In 2018 a team studied her for two weeks and found eyelashes and a green curtain behind her, but not her name. The maid in Tracy Chevalier's novel and the film is fiction.\n\nHave you seen her in The Hague?\n\nImages (all public domain): Johannes Vermeer, Girl with a Pearl Earring, c. 1665, Mauritshuis, The Hague, with a detail · Study of a Young Woman, c. 1665–67, and Young Woman with a Water Pitcher, c. 1662, The Metropolitan Museum of Art · Woman with a Pearl Necklace, Gemäldegalerie, Berlin. Via Wikimedia Commons and The Met Open Access.\n\n#GirlWithAPearlEarring #Vermeer #Mauritshuis #ArtHistory #TheHague",
   "pin": "Have you seen the Girl with a Pearl Earring in The Hague? Tell us who you imagined she was before you knew 👇 (Picture credits and sources are in the caption.)",
   "sources": [
     {
@@ -319,161 +319,161 @@
     "reel": [
       {
         "claim": "'Nobody knows who the Girl with a Pearl Earring was'",
-        "source": "S2, S11",
-        "url": "pbs.org/newshour \"hi-tech scans uncover new details … but not her identity\"; mauritshuis.nl girl-in-the-spotlight (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Mauritshuis 2020 results: who she was 'still remains a mystery'. Theories exist (Maria Vermeer, Magdalena van Ruijven) but none accepted. Wording kept."
+        "source": "Mauritshuis, art story 'The most famous girl in the world'; Mauritshuis, 'Closer to Vermeer and the Girl' (Girl in the Spotlight results)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/stories/the-girl-our-most-famous-painting; https://www.mauritshuis.nl/en/explore/restoration-and-research/girl-in-the-spotlight/",
+        "status": "confirmed",
+        "note": "\"We don't know who posed for Girl with a Pearl Earring.\" | \"These discoveries make the Girl more 'personal' than previously thought, but the question of who exactly the Girl was still remains a mystery.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "1881 auction, so dirty you could hardly see her; two guilders thirty cents",
-        "source": "S3, S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Mauritshuis blog: 'so dirty that its subject was hard to make out'; 'two guilders…plus a 30 cent commission'."
+        "source": "Mauritshuis, 'How much is The Girl worth?' (Girl with a blog, Abbie Vandivere)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "confirmed",
+        "note": "\"In 1881, the painting was sold at the Notaries' Auction House in The Hague. ... The painting was so dirty and in such poor condition that it was hard to see what it actually was. ... Des Tombe could buy it for the bargain basement price of two guilders…plus a 30 cent commission.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
-        "claim": "The buyer's friend knew it was a Vermeer, agreed not to bid",
-        "source": "S3, S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "claim": "The buyer and his friend, both art experts, agreed not to bid against each other",
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance); Mauritshuis, 'How much is The Girl worth?' (Girl with a blog, Abbie Vandivere)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/; https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "corrected",
+        "note": "Museum catalogue calls De Stuers recognising it as a Vermeer only 'tradition' and gives another version (identity clear only after cleaning). Line now says only that the two friends agreed not to bid. \"Whatever the case may be, De Stuers and Des Tombe agreed not to bid against each other, and Des Tombe therefore acquired the painting for the negligible sum of two guilders plus thirty cents mark-up.\" | \"During the viewing, it caught the attention of two art experts, who were also friends and neighbours: Victor de Stuers and Arnoldus Andries des Tombe.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "1902: when the buyer died, a secret will left her to the Mauritshuis",
-        "source": "S3, S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth; mauritshuis.nl history-of-the-collection (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Mauritshuis: Des Tombe died 16 Dec 1902; 'secret will bequeathing twelve paintings'. Bequest recorded 1903 — script only says he died in 1902. 'Secret will' open point SETTLED as supported."
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+        "status": "confirmed",
+        "note": "\"When he died, on 16 December 1902, Des Tombe turned out to have made a secret will bequeathing twelve paintings to the Mauritshuis, including Girl with a Pearl Earring.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "Not a portrait; a tronie",
-        "source": "S1, S8, S9, S11, S12",
-        "url": "mauritshuis.nl (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+        "status": "confirmed",
+        "note": "\"It is not a portrait, but a 'tronie' – a painting of an imaginary figure. Tronies depict a certain type or character, in this case a girl in exotic dress, wearing an oriental turban and an improbably large pearl in her ear.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "Study of a Young Woman (Met) as another Vermeer tronie",
         "source": "S8",
         "url": "collectionapi.metmuseum.org object 437879",
         "status": "confirmed",
-        "note": "Met API: Johannes Vermeer, ca. 1665–67, public domain."
+        "note": "Met Open Access API object 437879: Johannes Vermeer, ca. 1665–67, public domain. Used as an image only (label = title); no claim that it is a tronie."
       },
       {
         "claim": "No hook holding the pearl",
-        "source": "S4",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": "Wikipedia quoting Mauritshuis/Wadum; widely repeated."
+        "source": "Mauritshuis, 'Closer to Vermeer and the Girl' (Girl in the Spotlight results)",
+        "url": "https://www.mauritshuis.nl/en/explore/restoration-and-research/girl-in-the-spotlight/",
+        "status": "confirmed",
+        "note": "\"The pearl is an illusion – translucent and opaque touches of white paint – and the hook to hang the 'pearl' from her ear is missing.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "2018, two weeks; eyelashes; green curtain; not her name",
-        "source": "S4, S5",
-        "url": "mauritshuis.nl press releases; dutchnews.nl 2020-04 (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Study 26 Feb–11 Mar 2018 in public; results (eyelashes, faded green curtain) published April 2020. Script wording fine."
+        "source": "Mauritshuis, 'Girl with a blog' index; Mauritshuis, 'Closer to Vermeer and the Girl' (Girl in the Spotlight results)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/; https://www.mauritshuis.nl/en/explore/restoration-and-research/girl-in-the-spotlight/",
+        "status": "confirmed",
+        "note": "26 Feb–12 Mar 2018 = about two weeks. \"Between 26 February and 12 March 2018, an international team of scientists, conservators and researchers have undertaken a technical examination of our most beloved painting.\" | \"Vermeer painted the Girl in front of a green curtain. ... macro-X-ray fluorescence scanning and microscopic examination did reveal that Vermeer painted tiny hairs around both eyes. ... 'no, we didn't find out who this young lady was'\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       }
     ],
     "carousel": [
       {
         "claim": "Cover: nobody knows who she was; sold for two guilders in 1881",
-        "source": "S2, S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "Mauritshuis, art story 'The most famous girl in the world'; Mauritshuis, 'How much is The Girl worth?' (Girl with a blog, Abbie Vandivere)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/stories/the-girl-our-most-famous-painting; https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "confirmed",
+        "note": "\"We don't know who posed for Girl with a Pearl Earring.\" | \"In 1881, the painting was sold at the Notaries' Auction House in The Hague. ... The painting was so dirty and in such poor condition that it was hard to see what it actually was. ... Des Tombe could buy it for the bargain basement price of two guilders…plus a 30 cent commission.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "Auction in The Hague 1881; dirty; 2 guilders 30 cents",
-        "source": "S3, S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "Mauritshuis, 'How much is The Girl worth?' (Girl with a blog, Abbie Vandivere)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "confirmed",
+        "note": "\"In 1881, the painting was sold at the Notaries' Auction House in The Hague. ... The painting was so dirty and in such poor condition that it was hard to see what it actually was. ... Des Tombe could buy it for the bargain basement price of two guilders…plus a 30 cent commission.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
-        "claim": "Buyer's friend (De Stuers) knew; agreed not to bid",
-        "source": "S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "claim": "Buyer and friend agreed not to bid; signature IVMeer appeared after cleaning",
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance); Mauritshuis, 'How much is The Girl worth?' (Girl with a blog, Abbie Vandivere)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/; https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "corrected",
+        "note": "'Knew it was a Vermeer' is only 'tradition' per the museum catalogue. Head now: agreed not to bid; line now: signature appeared after cleaning. \"Whatever the case may be, De Stuers and Des Tombe agreed not to bid against each other, and Des Tombe therefore acquired the painting for the negligible sum of two guilders plus thirty cents mark-up.\" | \"After restoration, the signature 'IVMeer' was revealed, and it was recognised as a work by Johannes Vermeer.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "Des Tombe died 1902; secret will left her to the Mauritshuis",
-        "source": "S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
-      },
-      {
-        "claim": "Tronie; 'Vermeer painted another, now in New York'",
-        "source": "S8",
-        "url": "Met API 437879",
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
         "status": "confirmed",
-        "note": ""
+        "note": "\"When he died, on 16 December 1902, Des Tombe turned out to have made a secret will bequeathing twelve paintings to the Mauritshuis, including Girl with a Pearl Earring.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
-        "claim": "Turban and huge pearl = costume, not worn by Dutch girls then",
-        "source": "S11, S12",
-        "url": "mauritshuis.nl stories/the-girl-our-most-famous-painting (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); Curator Buvelot quote."
+        "claim": "Tronie: a study of a head, a character in costume",
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+        "status": "corrected",
+        "note": "'Vermeer painted another, now in New York' (Study of a Young Woman as a tronie) only on Wikipedia; Met page could not be read. Sentence cut; 'a Dutch word for a head or a face' changed to 'a study of a head'. \"It is not a portrait, but a 'tronie' – a painting of an imaginary figure. Tronies depict a certain type or character, in this case a girl in exotic dress, wearing an oriental turban and an improbably large pearl in her ear.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
+      },
+      {
+        "claim": "The turban was costume: Dutch girls of the time did not wear turbans",
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+        "status": "corrected",
+        "note": "Museum says Dutch girls did not wear turbans, but also that pearls were fashionable 1650–1680, so 'the huge pearl was costume / not worn' was cut. \"Seventeenth-century Dutch girls did not wear turbans.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "No hook on the pearl",
-        "source": "S4",
-        "url": "en.wikipedia.org",
-        "status": "unconfirmed",
-        "note": ""
+        "source": "Mauritshuis, 'Closer to Vermeer and the Girl' (Girl in the Spotlight results)",
+        "url": "https://www.mauritshuis.nl/en/explore/restoration-and-research/girl-in-the-spotlight/",
+        "status": "confirmed",
+        "note": "\"The pearl is an illusion – translucent and opaque touches of white paint – and the hook to hang the 'pearl' from her ear is missing.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "2018 study: two weeks, eyelashes, green curtain, not her name",
-        "source": "S4, S5",
-        "url": "mauritshuis.nl; pbs.org (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
-      },
-      {
-        "claim": "'Pearls appear in 21 of Vermeer's pictures'",
-        "source": "S6",
-        "url": "en.wikipedia.org; artsandculture.google.com story LAXh0Fkfg9m6Lg (search)",
-        "status": "corrected",
-        "note": "Only Wikipedia gives 21; Google Arts & Culture (museum feature) says 18 of the 36 known paintings. → 'Pearls appear in **about half** of Vermeer's pictures.' (true on either count; emphasis kept on the number phrase)."
-      },
-      {
-        "claim": "Maid in the 1999 novel and the film was made up",
-        "source": "S7",
-        "url": "en.wikipedia.org",
+        "source": "Mauritshuis, 'Girl with a blog' index; Mauritshuis, 'Closer to Vermeer and the Girl' (Girl in the Spotlight results)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/; https://www.mauritshuis.nl/en/explore/restoration-and-research/girl-in-the-spotlight/",
         "status": "confirmed",
-        "note": "Chevalier novel (1999) and film (2003) are fiction by definition."
+        "note": "\"Between 26 February and 12 March 2018, an international team of scientists, conservators and researchers have undertaken a technical examination of our most beloved painting.\" | \"Vermeer painted the Girl in front of a green curtain. ... macro-X-ray fluorescence scanning and microscopic examination did reveal that Vermeer painted tiny hairs around both eyes. ... 'no, we didn't find out who this young lady was'\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
+      },
+      {
+        "claim": "Pearls, real and fake, were in fashion then",
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+        "status": "corrected",
+        "note": "No non-Wikipedia page read gives a count of Vermeer's pearls (21 Wikipedia, 18 in a search summary). Head replaced by the museum's own line. \"Pearls – both real and imitation – were fashionable in the period from about 1650 to 1680.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
+      },
+      {
+        "claim": "The maid in the novel and the film was made up",
+        "source": "Mauritshuis, art story 'The most famous girl in the world'",
+        "url": "https://www.mauritshuis.nl/en/our-collection/stories/the-girl-our-most-famous-painting",
+        "status": "corrected",
+        "note": "Year 1999 only on Wikipedia; dropped. \"The best-known story about this girl is by Tracy Chevalier. She wrote Girl with a Pearl Earring and named the girl Griet. The book was turned into a film starring Scarlett Johansson.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       }
     ],
     "caption": [
       {
         "claim": "1881 auction, De Stuers, Des Tombe, 2 guilders + 30 cents, died 1902, secret will",
-        "source": "S3, S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "Mauritshuis, 'How much is The Girl worth?' (Girl with a blog, Abbie Vandivere); Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth; https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+        "status": "corrected",
+        "note": "'De Stuers recognised it as a Vermeer' replaced by 'agreed not to bid against each other' + 'signature appeared only after cleaning'. \"During the viewing, it caught the attention of two art experts, who were also friends and neighbours: Victor de Stuers and Arnoldus Andries des Tombe.\" | \"In 1881, the painting was sold at the Notaries' Auction House in The Hague. ... The painting was so dirty and in such poor condition that it was hard to see what it actually was. ... Des Tombe could buy it for the bargain basement price of two guilders…plus a 30 cent commission.\" | \"Whatever the case may be, De Stuers and Des Tombe agreed not to bid against each other, and Des Tombe therefore acquired the painting for the negligible sum of two guilders plus thirty cents mark-up.\" | \"After restoration, the signature 'IVMeer' was revealed, and it was recognised as a work by Johannes Vermeer.\" | \"When he died, on 16 December 1902, Des Tombe turned out to have made a secret will bequeathing twelve paintings to the Mauritshuis, including Girl with a Pearl Earring.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "Tronie, turban and pearl no Dutch girl would wear, no hook, 2018 two weeks, eyelashes, green curtain",
-        "source": "S1, S4, S5, S11, S12",
-        "url": "mauritshuis.nl (search)",
-        "status": "unconfirmed",
-        "note": "read via web-search summary only (host blocked here); "
+        "source": "Mauritshuis, collection page 'Johannes Vermeer, Girl with a Pearl Earring' (catalogue text + provenance); Mauritshuis, 'Closer to Vermeer and the Girl' (Girl in the Spotlight results); Mauritshuis, 'Girl with a blog' index",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/; https://www.mauritshuis.nl/en/explore/restoration-and-research/girl-in-the-spotlight/; https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/",
+        "status": "corrected",
+        "note": "'a pearl no Dutch girl would have worn' → 'a pearl too large to be real'. \"It is not a portrait, but a 'tronie' – a painting of an imaginary figure. Tronies depict a certain type or character, in this case a girl in exotic dress, wearing an oriental turban and an improbably large pearl in her ear.\" | \"Seventeenth-century Dutch girls did not wear turbans.\" | \"The pearl is too large to be real.\" | \"The pearl is an illusion – translucent and opaque touches of white paint – and the hook to hang the 'pearl' from her ear is missing.\" | \"Between 26 February and 12 March 2018, an international team of scientists, conservators and researchers have undertaken a technical examination of our most beloved painting.\" | \"Vermeer painted the Girl in front of a green curtain. ... macro-X-ray fluorescence scanning and microscopic examination did reveal that Vermeer painted tiny hairs around both eyes. ... 'no, we didn't find out who this young lady was'\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
         "claim": "'Victor de Stuers … art expert'",
-        "source": "S10",
-        "url": "mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
-        "status": "unconfirmed",
-        "note": "Civil servant and connoisseur; Mauritshuis says he recognised it at once. Fine."
+        "source": "Mauritshuis, 'How much is The Girl worth?' (Girl with a blog, Abbie Vandivere)",
+        "url": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth",
+        "status": "confirmed",
+        "note": "\"During the viewing, it caught the attention of two art experts, who were also friends and neighbours: Victor de Stuers and Arnoldus Andries des Tombe.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       },
       {
-        "claim": "Novel 1999, film 2003, fiction",
-        "source": "S7",
-        "url": "en.wikipedia.org",
-        "status": "confirmed",
-        "note": ""
+        "claim": "Tracy Chevalier's novel and the film are fiction",
+        "source": "Mauritshuis, art story 'The most famous girl in the world'",
+        "url": "https://www.mauritshuis.nl/en/our-collection/stories/the-girl-our-most-famous-painting",
+        "status": "corrected",
+        "note": "Years 1999/2003 only on Wikipedia; dropped from the caption. \"The best-known story about this girl is by Tracy Chevalier. She wrote Girl with a Pearl Earring and named the girl Griet. The book was turned into a film starring Scarlett Johansson.\" (page text read in full via a fetch outside the container, 3 Dec 2026)"
       }
     ]
   },
@@ -484,7 +484,8 @@
       "Changed: carousel slide 9 'Pearls appear in **21** of Vermeer's pictures.' → 'Pearls appear in **about half** of Vermeer's pictures.' (21 is Wikipedia only; a museum feature says 18 of 36).",
       "'Secret will' supported by the Mauritshuis (search summary); 'nobody knows' supported by the 2020 results coverage (PBS: 'but not her identity'). Both kept.",
       "mauritshuis.nl and pbs.org unreachable here; Met API reachable (Study of a Young Woman, Young Woman with a Water Pitcher confirmed as Vermeer, PD).",
-      "Proof: 'recognised' British; tronie in quotes on slide 5 only, fine; no em dashes; en dash only in dates."
+      "Proof: 'recognised' British; tronie in quotes on slide 5 only, fine; no em dashes; en dash only in dates.",
+      "3 Dec 2026 (non-Wikipedia rule): every claim re-checked against Mauritshuis pages read in full (collection page/catalogue + provenance, 'How much is The Girl worth?' blog, 'Girl with a blog' index, 'Closer to Vermeer and the Girl' results, 'The most famous girl in the world'). Confirmed: nobody knows who she was; 1881 Hague auction, dirty, 2 guilders + 30 cents; agreed not to bid; died 16 Dec 1902, secret will; tronie, not a portrait; no hook; 26 Feb–12 Mar 2018 study, eyelashes, green curtain, identity not found. Changed: 'the buyer's friend knew it was a Vermeer' (museum calls it only 'tradition') → the two friends agreed not to bid, signature appeared after cleaning; 'the turban and the huge pearl were costume' → 'the turban was costume' (museum: pearls were fashionable then); 'pearls appear in about half of Vermeer's pictures' → 'Pearls, real and fake, were in fashion then'; cut 'Vermeer painted another, now in New York', 'a Dutch word for a head or a face', and the years 1999/2003 (Wikipedia only). Met and Chevalier pages could not be fetched."
     ]
   }
 }
