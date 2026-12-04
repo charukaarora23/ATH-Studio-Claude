@@ -5,25 +5,25 @@ window.QUOTES = [
   "topic": "Joy",
   "person": "",
   "cover": {
-   "head": "What great minds said about joy",
-   "sub": "Seven artists and writers on the small things that made them happy",
+   "head": "Mark Twain had a **rule for joy.**",
+   "sub": "So did Rodin, Helen Keller and Walt Whitman. Here they are, in their own words.",
    "image": {
-    "path": "art/pd/quotes/renoir-two-sisters-on-the-terrace-14655.jpg",
-    "title": "Two Sisters (On the Terrace)",
-    "artist": "Pierre-Auguste Renoir",
-    "date": "1881",
-    "source": "The Art Institute of Chicago",
-    "page": "https://www.artic.edu/artworks/14655",
-    "license": "Public domain",
-    "kind": "art",
-    "w": 1128,
-    "h": 1400
+    "path": "art/pd/quotes/twain-1907.jpg",
+    "title": "Mark Twain",
+    "artist": "Photographer unknown",
+    "date": "1907",
+    "source": "Library of Congress (LCCN 2004672770), via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Mark_Twain_LCCN2004672770.jpg",
+    "license": "Public domain (PD-US-expired)",
+    "kind": "photo",
+    "w": 1066,
+    "h": 1328
    }
   },
   "slides": [
    {
     "name": "Auguste Rodin",
-    "lesson": "Make time to dream",
+    "lesson": "Daydreaming isn't wasted time",
     "quote": "As for me, I call useful all that gives us happiness. Well, there is nothing in the world that makes us happier than contemplation and dreams.",
     "quote_source": "Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter XII, 'On the Usefulness of the Artist'",
     "quote_url": "https://www.gutenberg.org/ebooks/59799",
@@ -42,7 +42,7 @@ window.QUOTES = [
    },
    {
     "name": "Leonardo da Vinci",
-    "lesson": "Spend the day well",
+    "lesson": "A good day ends in good sleep",
     "quote": "As a day well spent procures a happy sleep, so a life well employed procures a happy death.",
     "quote_source": "The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1173",
     "quote_url": "https://www.gutenberg.org/ebooks/5000",
@@ -61,7 +61,7 @@ window.QUOTES = [
    },
    {
     "name": "Walt Whitman",
-    "lesson": "Joy is here, now",
+    "lesson": "Stop waiting for happiness",
     "quote": "Happiness, knowledge, not in another place but this place, not for another hour but this hour",
     "quote_source": "Walt Whitman, 'A Song for Occupations', section 6, Leaves of Grass (1891–92 edition)",
     "quote_url": "https://www.gutenberg.org/ebooks/1322",
@@ -80,7 +80,7 @@ window.QUOTES = [
    },
    {
     "name": "Rabindranath Tagore",
-    "lesson": "Give it all gladly",
+    "lesson": "Give more than is needed",
     "quote": "“I give my whole water in joy,” sings the waterfall, “though little of it is enough for the thirsty.”",
     "quote_source": "Rabindranath Tagore, Stray Birds (1916), no. 69",
     "quote_url": "https://www.gutenberg.org/ebooks/6524",
@@ -99,7 +99,7 @@ window.QUOTES = [
    },
    {
     "name": "Robert Louis Stevenson",
-    "lesson": "Being happy helps others",
+    "lesson": "Being happy is a duty",
     "quote": "There is no duty we so much underrate as the duty of being happy.",
     "quote_source": "Robert Louis Stevenson, 'An Apology for Idlers' (1877), in Virginibus Puerisque (1881)",
     "quote_url": "https://www.gutenberg.org/ebooks/386",
@@ -118,7 +118,7 @@ window.QUOTES = [
    },
    {
     "name": "Helen Keller",
-    "lesson": "Small tasks, done greatly",
+    "lesson": "Do small things as if they matter",
     "quote": "I long to accomplish a great and noble task; but it is my chief duty and joy to accomplish humble tasks as though they were great and noble.",
     "quote_source": "Helen Keller, Optimism: An Essay (1903)",
     "quote_url": "https://www.gutenberg.org/ebooks/31622",
@@ -137,7 +137,7 @@ window.QUOTES = [
    },
    {
     "name": "Mark Twain",
-    "lesson": "Joy grows when shared",
+    "lesson": "Joy is better shared",
     "quote": "Grief can take care of itself; but to get the full value of a joy you must have somebody to divide it with.",
     "quote_source": "Mark Twain, Following the Equator (1897), epigraph to chapter XLVIII ('Pudd'nhead Wilson's New Calendar')",
     "quote_url": "https://www.gutenberg.org/ebooks/2895",
@@ -155,7 +155,7 @@ window.QUOTES = [
     }
    }
   ],
-  "question": "Which one did you need to hear today?",
+  "question": "Which rule for joy will **you keep?**",
   "caption": "Quotes about joy from artists, writers and thinkers: what great minds said about happiness.\n\nSeven people who made things that outlived them, on the small, ordinary joys that kept them going.\nRodin found it in dreaming, Twain in sharing it with someone.\n\nWhich one did you need to hear today?\n\nPicture credits:\nCover: Two Sisters (On the Terrace) by Pierre-Auguste Renoir, 1881, The Art Institute of Chicago\nAuguste Rodin: photographed by Nadar, 1893\nLeonardo da Vinci: Portrait of a Man in Red Chalk (presumed self-portrait), c. 1512, Biblioteca Reale, Turin\nWalt Whitman: photographed by George C. Cox, 1887, Library of Congress\nRabindranath Tagore: photographer unknown, 1909\nRobert Louis Stevenson: photographed by Henry Walter Barnett, 1893, State Library of New South Wales\nHelen Keller: photographer unknown, c. 1904, Library of Congress\nMark Twain: photographer unknown, 1907, Library of Congress\n\nQuote sources:\nAuguste Rodin: Auguste Rodin, Art (conversations with Paul Gsell), translated by Romilly Fedden, 1912, chapter XII, 'On the Usefulness of the Artist'\nLeonardo da Vinci: The Notebooks of Leonardo da Vinci, translated by Jean Paul Richter (1888), no. 1173\nWalt Whitman: Walt Whitman, 'A Song for Occupations', section 6, Leaves of Grass (1891–92 edition)\nRabindranath Tagore: Rabindranath Tagore, Stray Birds (1916), no. 69\nRobert Louis Stevenson: Robert Louis Stevenson, 'An Apology for Idlers' (1877), in Virginibus Puerisque (1881)\nHelen Keller: Helen Keller, Optimism: An Essay (1903)\nMark Twain: Mark Twain, Following the Equator (1897), epigraph to chapter XLVIII ('Pudd'nhead Wilson's New Calendar')\n\n#Joy #Happiness #QuotesAboutJoy #ArtAndLife #ArtsToHeartsProject",
   "pin": "Ours is Twain's: a good day is always better once you tell someone about it. Who do you share your good news with first?",
   "checks": {
@@ -169,16 +169,16 @@ window.QUOTES = [
   "topic": "Lessons from his letters",
   "person": "Vincent van Gogh",
   "cover": {
-   "head": "7 lessons from Van Gogh's letters",
-   "sub": "What he wrote to his brother, long before the world knew his name",
+   "head": "Van Gogh's advice for the days you **doubt yourself.**",
+   "sub": "Seven lines from the letters he wrote to his brother Theo.",
    "image": {
-    "path": "art/pd/quotes/vangogh-self-portrait-orsay-1889.jpg",
-    "title": "Self-Portrait",
+    "path": "art/pd/quotes/vangogh-self-portrait-bandaged-ear-1889.jpg",
+    "title": "Self-Portrait with Bandaged Ear",
     "artist": "Vincent van Gogh",
     "date": "1889",
-    "source": "Musée d'Orsay, Paris (via Wikimedia Commons)",
-    "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
-    "license": "Public domain (PD-Art, PD-old-100)",
+    "source": "The Courtauld, London (via Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_with_Bandaged_Ear_1889_-_Google_Art_Project.jpg",
+    "license": "Public domain (PD-old-70)",
     "kind": "art",
     "w": 1152,
     "h": 1400
@@ -187,7 +187,7 @@ window.QUOTES = [
   "slides": [
    {
     "name": "Vincent van Gogh",
-    "lesson": "Dare to begin",
+    "lesson": "You won't know until you try",
     "quote": "What would life be if we didn’t dare to take things in hand?",
     "quote_source": "Letter 194, to Theo van Gogh, The Hague, 29 December 1881 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
     "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let194",
@@ -206,7 +206,7 @@ window.QUOTES = [
    },
    {
     "name": "Vincent van Gogh",
-    "lesson": "Great things take small steps",
+    "lesson": "Big things are made of small days",
     "quote": "For the great doesn’t happen through impulse alone, and is a succession of little things that are brought together.",
     "quote_source": "Letter 274, to Theo van Gogh, The Hague, 22 October 1882 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
     "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let274",
@@ -225,7 +225,7 @@ window.QUOTES = [
    },
    {
     "name": "Vincent van Gogh",
-    "lesson": "Paint through the doubt",
+    "lesson": "When the voice says you can't, paint",
     "quote": "If something in you yourself says ‘you aren’t a painter’ — IT’S THEN THAT YOU SHOULD PAINT, old chap, and that voice will be silenced too",
     "quote_source": "Letter 400, to Theo van Gogh, Nieuw-Amsterdam, 28 October 1883 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
     "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let400",
@@ -244,7 +244,7 @@ window.QUOTES = [
    },
    {
     "name": "Vincent van Gogh",
-    "lesson": "If you fall, get up",
+    "lesson": "Fall. Get up. Again.",
     "quote": "But if we fall, we get up again!",
     "quote_source": "Letter 178, to Anthon van Rappard, Etten, 2 November 1881 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
     "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let178",
@@ -263,7 +263,7 @@ window.QUOTES = [
    },
    {
     "name": "Vincent van Gogh",
-    "lesson": "Beauty is everywhere",
+    "lesson": "Look closer. It's everywhere",
     "quote": "If one truly loves nature one finds beauty everywhere.",
     "quote_source": "Letter 22, to Theo van Gogh, London, 30 April 1874 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
     "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let022",
@@ -282,7 +282,7 @@ window.QUOTES = [
    },
    {
     "name": "Vincent van Gogh",
-    "lesson": "Every heart has pearls",
+    "lesson": "Your storms come with pearls",
     "quote": "The heart of man is very much like the sea, it has its storms, it has its tides and in its depths it has its pearls too.",
     "quote_source": "Letter 96, to Theo van Gogh, Isleworth, 3 November 1876: from the sermon Vincent wrote out in the letter, in his own English",
     "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let096",
@@ -301,7 +301,7 @@ window.QUOTES = [
    },
    {
     "name": "Vincent van Gogh",
-    "lesson": "Loving people is an art",
+    "lesson": "Love people. That's the art",
     "quote": "there’s nothing more genuinely artistic than to love people.",
     "quote_source": "Letter 682, to Theo van Gogh, Arles, 18 September 1888 (English translation: Van Gogh Museum & Huygens ING, vangoghletters.org)",
     "quote_url": "https://vangoghletters.org/detail/urn:mace:huc.knaw.nl:vangogh:let682",
@@ -319,7 +319,7 @@ window.QUOTES = [
     }
    }
   ],
-  "question": "Which of his lessons did you need today?",
+  "question": "Which line did **you need today?**",
   "caption": "Vincent van Gogh quotes from his letters: 7 lessons on patience, doubt, love and starting again.\n\nHundreds of his letters survive, most of them written to his brother Theo.\nLong before the world knew his name, this is what he wrote to the people he loved.\n\nWhich of his lessons did you need today?\n\nPicture credits (all self-portraits by Vincent van Gogh):\nCover: Self-Portrait (1889), Musée d'Orsay, Paris\nSelf-Portrait with Grey Felt Hat (1887), Rijksmuseum, Amsterdam, SK-A-3262\nSelf-Portrait (1887), The Art Institute of Chicago\nSelf-Portrait as a Painter (1887–88), Van Gogh Museum, Amsterdam\nSelf-Portrait with Bandaged Ear (1889), The Courtauld, London\nSelf-Portrait with a Straw Hat (1887), The Metropolitan Museum of Art\nSelf-Portrait (1889), National Gallery of Art, Washington\nSelf-Portrait with Straw Hat and Pipe (1887), Van Gogh Museum, Amsterdam\n\nQuote sources (English translations from the Van Gogh Museum and Huygens ING edition of the letters):\nLetter 194, to Theo van Gogh, The Hague, 29 December 1881, vangoghletters.org\nLetter 274, to Theo van Gogh, The Hague, 22 October 1882, vangoghletters.org\nLetter 400, to Theo van Gogh, Nieuw-Amsterdam, 28 October 1883, vangoghletters.org\nLetter 178, to Anthon van Rappard, Etten, 2 November 1881, vangoghletters.org\nLetter 22, to Theo van Gogh, London, 30 April 1874, vangoghletters.org\nLetter 96, to Theo van Gogh, Isleworth, 3 November 1876: from the sermon Vincent wrote out in the letter, in his own English, vangoghletters.org\nLetter 682, to Theo van Gogh, Arles, 18 September 1888, vangoghletters.org\n\n#VanGogh #VincentVanGogh #VanGoghLetters #ArtHistory #ArtsToHeartsProject",
   "pin": "The one that stays with us is the sea: storms, tides and pearls, all in the same heart. Tell us yours in the comments.",
   "checks": {

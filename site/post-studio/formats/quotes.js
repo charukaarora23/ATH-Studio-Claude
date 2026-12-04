@@ -13,9 +13,9 @@ function qtWhole(im, slot, box, reveal){
 }
 // the words block at the bottom: takeaway (Pink), quote (white), name (small caps); returns html + its height
 function qtWords(s, w, fsL, fsQ){
-  const L = s.lesson ? `<p style="${T_MED};font-weight:700;font-size:${fsL}px;line-height:.94;letter-spacing:-.035em;color:${FC.pink};${QT_SH}">${esc(s.lesson)}</p>` : '';
+  const L = s.lesson ? `<p style="${T_MED};font-weight:700;font-size:${fsL}px;line-height:.96;letter-spacing:-.02em;color:#FFFFFF;${QT_SH}">${esc(s.lesson)}</p>` : '';
   const Q = s.quote ? `<p style="${T_MED};font-size:${fsQ}px;line-height:1.16;letter-spacing:-.02em;color:#FFFFFF;margin-top:22px;text-indent:-.4em;${QT_SH}">${/^[“"]/.test(s.quote) ? esc(s.quote) : '“' + esc(s.quote) + '”'}</p>` : '';
-  const N = s.name ? `<p class="cn" style="position:static;color:#FFFFFF;margin-top:22px;${QT_SH}">${esc(s.name)}</p>` : '';
+  const N = s.name ? `<p class="cn" style="position:static;color:rgba(255,255,255,.85);margin-top:22px;${QT_SH}">${esc(s.name)}</p>` : '';
   const html = `<div>${L}${Q}${N}</div>`; return {html, h: stH(html, w)};
 }
 // the picture: a photograph fills the frame (people, not artworks); a painting fills it as far as it can while staying WHOLE, on its own blur
@@ -29,11 +29,11 @@ const qtOrn = (top, H) => `<div class="a" style="left:170px;right:72px;top:${top
 const qtLow = (H, a) => `<div class="a" style="left:0;right:0;top:${Math.round(H * .52)}px;bottom:0;background:rgba(20,9,12,${a})"></div>`;
 function qtSlides(Q){
   const S = [], cov = Q.cover || {}, ci = cov.image || (Q.slides[0] || {}).image;
-  { const t = `<p style="${T_MED};font-weight:700;font-size:${String(cov.head || '').length > 30 ? 118 : 136}px;line-height:.92;letter-spacing:-.05em;color:${FC.pink};${QT_SH}">${stEm(cov.head || '', '#FFFFFF')}</p>${cov.sub ? `<p style="${BASK};font-style:italic;font-size:42px;line-height:1.3;color:#FFFFFF;margin-top:26px;${QT_SH}">${esc(cov.sub)}</p>` : ''}`, h = stH(t, 936);
+  { const t = `<p style="${T_MED};font-weight:700;font-size:${String(cov.head || '').length > 30 ? 118 : 136}px;line-height:.96;letter-spacing:-.025em;color:#FFFFFF;${QT_SH}">${stEm(cov.head || '', '#FFFFFF')}</p>${cov.sub ? `<p style="${BASK};font-style:italic;font-size:42px;line-height:1.3;color:#FFFFFF;margin-top:26px;${QT_SH}">${esc(cov.sub)}</p>` : ''}`, h = stH(t, 936);
     S.push({bg: FC.ink, html: `${qtPic(ci, `qt_${Q.id}_c`, 1350)}<p class="a cn" style="left:72px;top:64px;color:#FFFFFF;${QT_SH}">Arts to Hearts Project</p>${ivMono('white', 'right:52px;top:40px;width:112px;height:63px')}<div class="a" style="left:72px;width:936px;top:${1350 - 110 - h}px">${t}</div>`}); }
   Q.slides.forEach((s, k) => { const fsQ = s.quote.length > 140 ? 46 : s.quote.length > 90 ? 54 : 62, W = qtWords(s, 936, s.lesson.length > 22 ? 112 : 128, fsQ), top = 1350 - 100 - W.h;
     S.push({bg: FC.ink, html: `${qtPic(s.image, `qt_${Q.id}_${k}`, 1350)}${qtOrn(78)}<div class="a" style="left:72px;width:936px;top:${top}px">${W.html}</div>`}); });
-  S.push(stCaps(Q.question || 'Which one do you **need today?**', 'Tell us below.', 'pink'));
+  S.push(stCaps(Q.question || 'Which one do you **need today?**', 'Tell us below.', 'burg'));
   const last = Q.slides[Q.slides.length - 1].image; S.push(fmNewsletter(last, `qt_${Q.id}_nl`));
   return S;
 }
@@ -41,13 +41,13 @@ function qtReel(Q){
   const B = [], mood = Q.mood || 'gallery', cov = Q.cover || {}, ci = cov.image || Q.slides[0].image;
   B.push({h: 1920, bg: FC.ink, photoKey: `rfm_${Q.id}_c`, vo: '', bed: mood, xf: 1.6, dur: 3.6, label: 'Cover beat',
     html: `${qtPic(ci, `rfm_${Q.id}_c`, 1500, true)}${ivMono('white', 'left:484px;top:150px;width:112px;height:63px')}
-      <p class="a" style="left:72px;width:936px;top:1440px;${T_MED};font-weight:700;font-size:112px;line-height:.92;letter-spacing:-.05em;color:${FC.pink};${QT_SH}">${stEm(cov.head || '', '#FFFFFF')}</p>`});
+      <p class="a" style="left:72px;width:936px;top:1440px;${T_MED};font-weight:700;font-size:112px;line-height:.96;letter-spacing:-.025em;color:#FFFFFF;${QT_SH}">${stEm(cov.head || '', '#FFFFFF')}</p>`});
   Q.slides.forEach((s, k) => { const W = qtWords(s, 936, s.lesson.length > 22 ? 112 : 128, s.quote.length > 110 ? 54 : 64);
     B.push({h: 1920, bg: FC.ink, photoKey: `rfm_${Q.id}_${k}`, vo: '', bed: mood, xf: 1.6, dur: Math.min(7, 4.2 + s.quote.length / 60),
       html: `${qtPic(s.image, `rfm_${Q.id}_${k}`, Math.max(900, 1920 - 230 - W.h - 60), true)}${qtOrn(250)}<div class="a" style="left:72px;width:936px;top:${1920 - 230 - W.h}px">${W.html}</div>`}); });
   B.push({h: 1920, bg: FC.burg, vo: '', bed: mood, xf: 1.2, dur: 3, label: 'End',
-    html: `${ivMono('white', 'left:430px;width:220px;top:300px;height:124px')}<p class="a" style="left:60px;width:960px;top:760px;${T_MED};font-size:104px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:#FFFFFF">${stEm(Q.question || 'Which one do you **need today?**', FC.pink)}</p>
-      <p class="a" style="left:60px;width:960px;top:1120px;${T_MED};font-size:46px;color:${FC.pink}">Follow @artstoheartsproject</p>`});
+    html: `${ivMono('white', 'left:430px;width:220px;top:300px;height:124px')}<p class="a" style="left:60px;width:960px;top:760px;${T_MED};font-size:104px;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;color:#FFFFFF">${stEm(Q.question || 'Which one do you **need today?**', FC.rose)}</p>
+      <p class="a" style="left:60px;width:960px;top:1120px;${T_MED};font-size:46px;color:#FFFFFF">Follow @artstoheartsproject</p>`});
   return B;
 }
 (window.QUOTES || []).forEach(Q => fmtPost({id: Q.id, format: 'quotes', story: true, title: String((Q.cover || {}).head || Q.topic || Q.person).replace(/\*\*/g, ''),
