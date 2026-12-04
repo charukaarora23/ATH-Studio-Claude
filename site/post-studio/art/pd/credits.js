@@ -2298,6 +2298,28 @@ window.PD = {
 "title": "The Scream (pastel)",
 "w": 1280
 },
+"art/pd/starry-night/gachet-van-gogh-on-his-deathbed-893379.jpg": {
+"artist": "Dr. Paul Ferdinand Gachet",
+"date": "ca. 1890",
+"h": 1318,
+"license": "Public domain (Met Open Access, CC0)",
+"link": "https://www.metmuseum.org/art/collection/search/893379",
+"medium": "Etching and drypoint",
+"museum": "The Metropolitan Museum of Art",
+"title": "Vincent Van Gogh on his Deathbed",
+"w": 1600
+},
+"art/pd/starry-night/gogh-corridor-in-the-asylum-336327.jpg": {
+"artist": "Vincent van Gogh",
+"date": "September 1889",
+"h": 1600,
+"license": "Public domain (Met Open Access, CC0)",
+"link": "https://www.metmuseum.org/art/collection/search/336327",
+"medium": "Brush and oils over black chalk on pink laid paper",
+"museum": "The Metropolitan Museum of Art",
+"title": "Corridor in the Asylum",
+"w": 1256
+},
 "art/pd/starry-night/gogh-cypresses-437980.jpg": {
 "artist": "Vincent van Gogh",
 "date": "1889",
@@ -2319,6 +2341,17 @@ window.PD = {
 "museum": "The Metropolitan Museum of Art",
 "title": "Wheat Field with Cypresses",
 "w": 1400
+},
+"art/pd/starry-night/self-portrait-bandaged-ear-1889.jpg": {
+"artist": "Vincent van Gogh",
+"commons_licence": "Public domain",
+"date": "January 1889",
+"h": 1555,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_with_Bandaged_Ear_1889_-_Google_Art_Project.jpg",
+"museum": "The Courtauld, London, via Wikimedia Commons",
+"title": "Self-Portrait with Bandaged Ear",
+"w": 1280
 },
 "art/pd/starry-night/self-portrait-sept-1889.jpg": {
 "artist": "Vincent van Gogh",
@@ -2362,6 +2395,17 @@ window.PD = {
 "museum": "The Museum of Modern Art, New York, via Wikimedia Commons",
 "title": "The Starry Night",
 "w": 1920
+},
+"art/pd/starry-night/wheat-field-behind-saint-paul-reaper-1889.jpg": {
+"artist": "Vincent van Gogh",
+"commons_licence": "Public domain",
+"date": "September 1889",
+"h": 1310,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Wheat_Field_Behind_Saint-Paul_Hospital_with_a_Reaper_-_Google_Art_%26_Culture.jpg",
+"museum": "Kröller-Müller Museum, Otterlo, via Wikimedia Commons",
+"title": "Wheat Field Behind Saint-Paul Hospital with a Reaper",
+"w": 1600
 },
 "art/pd/tha-studios/bening-self-portrait-459254.jpg": {
 "artist": "Simon Bening",
@@ -2876,6 +2920,39 @@ window.PD = {
 "museum": "via Wikimedia Commons",
 "title": "Claude Monet",
 "w": 1280
+},
+"art/pd/water-lilies/monet-funeral-meurisse-1926.jpg": {
+"artist": "Agence Meurisse (press photo)",
+"commons_licence": "Public domain",
+"date": "December 1926",
+"h": 953,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Obs%C3%A8ques_de_Claude_Monet_-_btv1b9026456g.jpg",
+"museum": "Bibliothèque nationale de France, via Wikimedia Commons",
+"title": "Obsèques de Claude Monet",
+"w": 1280
+},
+"art/pd/water-lilies/monet-in-his-studio-meurisse-1926-a.jpg": {
+"artist": "Agence Meurisse (press photo)",
+"commons_licence": "Public domain",
+"date": "1926",
+"h": 931,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b90251245.jpg",
+"museum": "Bibliothèque nationale de France, via Wikimedia Commons",
+"title": "Claude Monet, peintre, dans son atelier",
+"w": 1280
+},
+"art/pd/water-lilies/monet-in-his-studio-meurisse-1926-b.jpg": {
+"artist": "Agence Meurisse (press photo)",
+"commons_licence": "Public domain",
+"date": "1926",
+"h": 1600,
+"license": "Public domain",
+"link": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b9025130w.jpg",
+"museum": "Bibliothèque nationale de France, via Wikimedia Commons",
+"title": "Claude Monet, peintre, dans son atelier",
+"w": 1156
 },
 "art/pd/water-lilies/monet-irises-4887.jpg": {
 "artist": "Claude Monet",

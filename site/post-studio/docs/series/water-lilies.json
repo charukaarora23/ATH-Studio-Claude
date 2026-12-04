@@ -35,7 +35,7 @@
           "licence": "Public domain",
           "page": "https://www.artic.edu/artworks/87088"
         },
-        "text": "Giverny, 1900",
+        "text": "His pond at Giverny, painted 1900",
         "vo": "He made the pond himself, and painted it around two hundred and fifty times."
       },
       {
@@ -49,7 +49,7 @@
           "licence": "Public domain",
           "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg"
         },
-        "text": "Claude Monet",
+        "text": "Claude Monet, photographed by Nadar, 1899",
         "vo": "His wife died in 1911, his son in 1914, and he learned he had cataracts. For a while, he hardly painted."
       },
       {
@@ -68,32 +68,31 @@
         "vo": "Then, in 1914, he found old attempts in a basement. Clemenceau saw them and was amazed. Monet planned big paintings."
       },
       {
-        "kind": "art",
-        "bg": "white",
+        "kind": "photo",
         "image": {
-          "path": "art/pd/water-lilies/monet-water-lily-pond-97933.jpg",
-          "title": "Water Lily Pond",
-          "artist": "Claude Monet",
-          "date": "1917–19",
-          "source": "The Art Institute of Chicago",
+          "path": "art/pd/water-lilies/monet-in-his-studio-meurisse-1926-a.jpg",
+          "title": "Claude Monet, peintre, dans son atelier",
+          "artist": "Agence Meurisse",
+          "date": "1926",
+          "source": "Bibliothèque nationale de France, via Wikimedia Commons",
           "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/97933"
+          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b90251245.jpg"
         },
-        "text": "",
+        "text": "Monet in his studio with the big panels, 1926",
         "vo": "The paintings grew huge, broad, almost abstract."
       },
       {
         "kind": "photo",
-        "text": "His pond at Giverny",
+        "text": "Monet at one of his panels, 1926",
         "vo": "He was hard on them. Clemenceau said that, in a fit of anger, Monet often slashed a canvas he was unhappy with.",
         "image": {
-          "path": "art/pd/water-lilies/monet-water-lily-pond-87088.jpg",
-          "title": "Water Lily Pond",
-          "artist": "Claude Monet",
-          "date": "1900",
-          "source": "The Art Institute of Chicago",
+          "path": "art/pd/water-lilies/monet-in-his-studio-meurisse-1926-b.jpg",
+          "title": "Claude Monet, peintre, dans son atelier",
+          "artist": "Agence Meurisse",
+          "date": "1926",
+          "source": "Bibliothèque nationale de France, via Wikimedia Commons",
           "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/87088"
+          "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_peintre,_dans_son_atelier_-_btv1b9025130w.jpg"
         }
       },
       {
@@ -112,18 +111,17 @@
         "vo": "Some stayed in his studio until the 1950s."
       },
       {
-        "kind": "art",
-        "bg": "white",
+        "kind": "photo",
         "image": {
-          "path": "art/pd/water-lilies/monet-water-lilies-16568.jpg",
-          "title": "Water Lilies",
-          "artist": "Claude Monet",
-          "date": "1906",
-          "source": "The Art Institute of Chicago",
+          "path": "art/pd/water-lilies/monet-funeral-meurisse-1926.jpg",
+          "title": "Obsèques de Claude Monet",
+          "artist": "Agence Meurisse",
+          "date": "December 1926",
+          "source": "Bibliothèque nationale de France, via Wikimedia Commons",
           "licence": "Public domain",
-          "page": "https://www.artic.edu/artworks/16568"
+          "page": "https://commons.wikimedia.org/wiki/File:Obs%C3%A8ques_de_Claude_Monet_-_btv1b9026456g.jpg"
         },
-        "text": "Musée de l’Orangerie, 1927",
+        "text": "Monet’s funeral, December 1926",
         "vo": "He died in 1926. The next year, his great Water Lilies were installed in Paris, at the Orangerie."
       },
       {
