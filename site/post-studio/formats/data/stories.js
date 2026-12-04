@@ -2,7 +2,7 @@
 window.STORIES = [
  {
   "id": "story-cassatt-mothers",
-  "format": "story",
+  "format": "one-artist-reel",
   "title": "Mary Cassatt's mothers and children",
   "audience": "People who love art and know Cassatt's tender mother-and-child pictures (The Child's Bath, the colour prints) but not the plain story behind them: an unmarried American in Paris, shown with the Impressionists, who made this one subject hers.",
   "emotion": "Tenderness",
@@ -558,7 +558,7 @@ window.STORIES = [
  },
  {
   "id": "story-hokusai-fuji",
-  "format": "story",
+  "format": "one-artist-reel",
   "title": "Hokusai’s Fuji, again and again",
   "audience": "Art lovers who know The Great Wave but not that it is one of forty-six views of Mount Fuji Hokusai began at seventy, or why the mountain mattered to him.",
   "emotion": "Wonder",
@@ -1756,7 +1756,7 @@ window.STORIES = [
  },
  {
   "id": "story-monet-stacks",
-  "format": "story",
+  "format": "one-artist-reel",
   "title": "Monet’s Haystacks, through his eyes",
   "audience": "Art lovers who know Monet’s Haystacks from posters and museum walls but not how the series was made (the stacks by his farmhouse, the canvases he kept asking for, the one-room show that changed his life).",
   "emotion": "Calm wonder",

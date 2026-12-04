@@ -583,5 +583,6 @@
    "Reachable: AIC API, en.wikipedia.org, commons.wikimedia.org (slow, rate-limited). Not tried: museum sites of Orsay, Getty, Scotland, Minneapolis, Zürich, Hill-Stead.",
    "British spelling checked (grey, favourite). No counts about ATH, no fees."
   ]
- }
+ },
+ "format": "one-artist-reel"
 }

@@ -599,5 +599,6 @@
    "Every claim in reel, slides and caption was matched to a sentence on a page opened in this session (Wikipedia Mary Cassatt, AIC API for 111442 and 13531, AIC API metadata for every picture, Commons file page for the photo).",
    "British spelling: colour(s). Curly apostrophes not used; straight apostrophes throughout. En dashes only in date ranges."
   ]
- }
+ },
+ "format": "one-artist-reel"
 }
