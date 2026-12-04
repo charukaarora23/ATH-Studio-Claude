@@ -11,6 +11,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { put } from '@vercel/blob';
 import { readJSON, writeJSON } from './_store.js';
 import { STORY } from './_story.js';
+import { FORMATS, formatOf } from './_formats.js';
 
 const PATH = 'stories/store.json', MAIN_IG = '17841428460770429';
 const UA = {'User-Agent': 'ATHPostStudio/1.0 (art education; artstoheartsproject.com)'};
@@ -44,20 +45,20 @@ const SCHEMA = {type: 'object', additionalProperties: false, required: ['title',
 
 // Cheap pipeline (owner, Dec 4 2026: "use the minimum tokens"): Haiku researches with a few web searches,
 // Sonnet writes once from those notes with the recipe cached, Haiku checks every line against the notes.
-const SYS_WRITE = () => [{type: 'text', text: `You write story posts and reels for Arts to Hearts Project (@artstoheartsproject).\n\n${RECIPE}\n\n${STORY}`, cache_control: {type: 'ephemeral'}}];
-async function research(client, topic, notes){
+const SYS_WRITE = fmt => [{type: 'text', text: `You write story posts and reels for Arts to Hearts Project (@artstoheartsproject).\n\n${RECIPE}\n\n${STORY}${FORMATS[fmt] && FORMATS[fmt].recipe ? `\n\n${FORMATS[fmt].recipe}\n\nWhere this FORMAT differs from the story recipe above (subject, slide order), the FORMAT wins. The playbook rules always apply: nothing invented, every fact from the notes, public-domain pictures that show exactly what the line says, a different picture on every reel beat, labels that say what we see (never a bare date), no black, the easy friendly question, the end card.` : ''}`, cache_control: {type: 'ephemeral'}}];
+async function research(client, topic, notes, fmt){
   const r = await client.messages.create({model: 'claude-haiku-5-5', max_tokens: 5000,
     tools: [{type: 'web_search_20250305', name: 'web_search', max_uses: 4}],
     system: 'You are an art-history researcher. Use web search (museum sites, Britannica, major newspapers, Wikipedia). Report only what the pages say. Be brief.',
-    messages: [{role: 'user', content: `Story for an Instagram post: "${topic}".${notes ? ' Editor notes: ' + notes : ''}\nReturn short notes in story order: each fact with the exact supporting sentence and its URL. Include dates, names, places, the untold turn, and which public-domain pictures (exact artwork titles, period photos of the people and places, newspaper pages) show each moment. Flag anything sources disagree on.`}]});
+    messages: [{role: 'user', content: `Story for an Instagram post: "${topic}".${notes ? ' Editor notes: ' + notes : ''}\nReturn short notes in story order: each fact with the exact supporting sentence and its URL. Include dates, names, places, the untold turn, and which public-domain pictures (exact artwork titles, period photos of the people and places, newspaper pages) show each moment. Flag anything sources disagree on.${FORMATS[fmt] && FORMATS[fmt].research ? ' ' + FORMATS[fmt].research : ''}`}]});
   return r.content.filter(b => b.type === 'text').map(b => b.text).join('\n').slice(0, 16000);
 }
-async function draftStory(topic, notes){
+async function draftStory(topic, notes, fmt){
   const client = new Anthropic();
-  const notesText = await research(client, topic, notes);
+  const notesText = await research(client, topic, notes, fmt);
   if (!notesText.trim()) throw new Error('The research came back empty. Try a more specific topic.');
   const r = await client.messages.create({model: 'claude-sonnet-5-5', max_tokens: 9000, output_config: {effort: 'low', format: {type: 'json_schema', schema: SCHEMA}},
-    system: SYS_WRITE(),
+    system: SYS_WRITE(fmt),
     messages: [{role: 'user', content: `Topic: ${topic}\n${notes ? 'Editor notes: ' + notes + '\n' : ''}\nRESEARCH NOTES (the ONLY facts you may use; every fact you use goes in "facts" with its url and the exact supporting sentence). Every reel beat except the last needs its OWN picture: give each beat a different image_query, never the same picture twice.\n${notesText}`}]});
   const t = r.content.find(b => b.type === 'text'); if (!t) throw new Error('No script came back.');
   return {d: JSON.parse(t.text), notesText};
@@ -76,9 +77,9 @@ async function verify(d, notesText){
 // topic suggestions: Haiku, no web search, a few hundred tokens
 const SUGGEST = {type: 'object', additionalProperties: false, required: ['topics'], properties: {topics: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['topic', 'hook', 'why'],
   properties: {topic: {type: 'string'}, hook: {type: 'string'}, why: {type: 'string'}}}}}};
-async function suggest(n, notes, avoid){
+async function suggest(n, notes, avoid, fmt){
   const r = await new Anthropic().messages.create({model: 'claude-haiku-5-5', max_tokens: 2500, output_config: {format: {type: 'json_schema', schema: SUGGEST}},
-    system: 'You pick story topics for Arts to Hearts Project\'s Instagram: real events told as stories for the general public who love art (not artists). Each = a famous artwork, artist or place people already know + a true, little-known turn (a theft, a rescue, a rejection, a hidden detail, a strange journey), with public-domain pictures available (artists who died before 1955, period photos). What worked before: Mona Lisa theft, Klimt\'s The Kiss. Nothing invented.',
+    system: FORMATS[fmt] && FORMATS[fmt].suggest ? `You pick topics for Arts to Hearts Project's Instagram (general public who love art; real facts only, nothing invented; public-domain pictures must exist). ${FORMATS[fmt].suggest}` : 'You pick story topics for Arts to Hearts Project\'s Instagram: real events told as stories for the general public who love art (not artists). Each = a famous artwork, artist or place people already know + a true, little-known turn (a theft, a rescue, a rejection, a hidden detail, a strange journey), with public-domain pictures available (artists who died before 1955, period photos). What worked before: Mona Lisa theft, Klimt\'s The Kiss. Nothing invented.',
     messages: [{role: 'user', content: `Give ${n} fresh topics.${notes ? ' Owner\'s brief: ' + notes : ''}\nAlready done or queued (do not repeat): ${avoid.join('; ') || 'none'}.\nFor each: topic (a precise search phrase), hook (one plain sentence with the famous name), why (one line: why people would share it).`}]});
   const t = r.content.find(b => b.type === 'text'); return t ? JSON.parse(t.text).topics : [];
 }
@@ -169,9 +170,10 @@ export default async function handler(req, res){
       if (url && !code(url)) return res.status(400).json({error: 'Paste the Instagram post link (instagram.com/p/… or /reel/…).'});
       if (url) st.links[id] = {url, at: Date.now()}; else delete st.links[id]; await writeJSON(PATH, st); return res.status(200).json({links: st.links}); }
     if (b.suggest) { if (!paidOn('story')) return res.status(400).json({error: OFF_MSG});
-      const avoid = [...Object.values(st.drafts).map(x => x.title || x.topic), ...(st.suggestions || []).map(x => x.topic), 'Mona Lisa theft', 'Night Watch', 'The Scream thefts', 'Starry Night', 'Girl with a Pearl Earring', 'Monet Water Lilies'];
-      const got = await suggest(Math.min(20, +b.suggest.n || 10), String(b.suggest.notes || '').slice(0, 800), avoid);
-      st.suggestions = [...got.map(x => ({...x, at: Date.now()})), ...(st.suggestions || [])].slice(0, 60); await writeJSON(PATH, st); return res.status(200).json({suggestions: st.suggestions}); }
+      const fmt = formatOf(b.suggest.fmt), mine = x => formatOf(x.format || x.fmt) === fmt;
+      const avoid = [...Object.values(st.drafts).filter(mine).map(x => x.title || x.topic), ...(st.suggestions || []).filter(mine).map(x => x.topic), ...(fmt === 'story' ? ['Mona Lisa theft', 'Night Watch', 'The Scream thefts', 'Starry Night', 'Girl with a Pearl Earring', 'Monet Water Lilies'] : [])];
+      const got = await suggest(Math.min(20, +b.suggest.n || 10), String(b.suggest.notes || '').slice(0, 800), avoid, fmt);
+      st.suggestions = [...got.map(x => ({...x, fmt, at: Date.now()})), ...(st.suggestions || [])].slice(0, 200); await writeJSON(PATH, st); return res.status(200).json({suggestions: st.suggestions}); }
     if (b.dropSuggestion) { st.suggestions = (st.suggestions || []).filter(x => x.topic !== b.dropSuggestion); await writeJSON(PATH, st); return res.status(200).json({suggestions: st.suggestions}); }
     if (b.remove) { delete st.drafts[String(b.remove)]; await writeJSON(PATH, st); return res.status(200).json({ok: true}); }
     if (b.save) { const s = b.save; if (!s.id || !st.drafts[s.id]) return res.status(404).json({error: 'not found'}); st.drafts[s.id] = {...st.drafts[s.id], ...s, at: Date.now()}; await writeJSON(PATH, st); return res.status(200).json({story: st.drafts[s.id]}); }
@@ -179,8 +181,8 @@ export default async function handler(req, res){
     if (b.draft) {
       if (!paidOn('story')) return res.status(400).json({error: OFF_MSG});
       if (!process.env.ANTHROPIC_API_KEY) return res.status(400).json({error: 'ANTHROPIC_API_KEY is not set in Vercel.'});
-      const topic = String(b.draft.topic || '').trim().slice(0, 300), notes = String(b.draft.notes || '').trim().slice(0, 1500); if (!topic) return res.status(400).json({error: 'Give the story a topic.'});
-      const {d, notesText} = await draftStory(topic, notes), id = 'story-new-' + slug(d.title || topic) + '-' + Date.now().toString(36).slice(-4), used = new Set();
+      const fmt = formatOf(b.draft.fmt), topic = String(b.draft.topic || '').trim().slice(0, 300), notes = String(b.draft.notes || '').trim().slice(0, 1500); if (!topic) return res.status(400).json({error: 'Give the story a topic.'});
+      const {d, notesText} = await draftStory(topic, notes, fmt), id = (fmt === 'story' ? 'story-new-' : fmt + '-') + slug(d.title || topic) + '-' + Date.now().toString(36).slice(-4), used = new Set();
       let ver = {checks: [], fixes: []}; try { ver = await verify(d, notesText); } catch {}
       const fix = t => { let x = String(t || ''); for (const f of ver.fixes || []) if (f.old && x.includes(f.old)) x = x.replace(f.old, f.new); return x; };
       d.slides.forEach(s => { s.head = fix(s.head); s.line = fix(s.line); }); d.beats.forEach(b => { b.vo = fix(b.vo); }); d.caption = fix(d.caption);
@@ -194,7 +196,7 @@ export default async function handler(req, res){
         beats.push({kind: image ? x.kind : 'text', vo: x.vo, text: x.text, hook: x.hook || undefined, bg: x.bg || (image ? undefined : 'pink'), image}); }
       { const inReel = new Set(beats.map(b => b.image && b.image.path).filter(Boolean)), pool = slides.map(x => x.image).filter(im => im && !inReel.has(im.path));   // a carousel picture not yet in the reel, never a repeat
         beats.forEach((b, k) => { if (!b.image && k < beats.length - 1 && pool.length) { b.image = pool.shift(); b.kind = 'art'; delete b.bg; } }); }
-      const story = {id, draft: true, topic, title: d.title, audience: d.audience, emotion: d.emotion, story: d.story, keyword: '',
+      const story = {id, draft: true, format: fmt, topic, title: d.title, audience: d.audience, emotion: d.emotion, story: d.story, keyword: '',
         caption: d.caption.replace('Picture credits: added by the studio.', 'Picture credits: ' + [...new Set([...slides, ...beats].map(x => x.image).filter(Boolean).map(i => `${i.title}, ${i.artist}${i.date ? ', ' + i.date : ''} (Wikimedia Commons, ${i.licence})`))].join('; ') + '.'),
         pin: d.pin, slides, beats, sources: d.facts, checks: (ver.checks || []).map(c => ({claim: c.claim, source: c.url, url: c.url, status: c.status, note: c.note})), at: Date.now()};
       story.problems = rules(story); story.flags = story.problems.length ? ['Needs a hand: ' + story.problems.join(' ')] : [];

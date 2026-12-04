@@ -48,6 +48,9 @@ the doc before every piece of work.
   - Not yet run live by the owner: test it once on a real topic and look at the result before scaling.
 - Growth area (Plan, Review, Pages, Formats, ManyChat tabs), Review cron, Playbook Center + checker, money switches (`api/_paid.js`: all Claude/ElevenLabs features on).
 
+## Format engines (built Dec 4 2026)
+- Every library format (one-artist / one-word reel, themed artists, one subject many hands, in their own words, identity, manifesto, quiet recommendation, collectors running sentence) has its own engine box in its Formats section: suggest → tick → make all. Recipes in `api/_formats.js` (FORMATS[id].suggest / research / recipe), same pipeline + rules as the Story engine (`api/stories.js`, `b.suggest.fmt`, `b.draft.fmt`), drafts carry `format` and render with `formats/story.js`.
+
 ## Not built yet (her order is open; suggested order)
 1. **Engines for every other pillar**, same pattern as the Story engine. Each needs its own recipe in the playbook and its own checks:
    - **One-artist reel** (the Monet reference).
