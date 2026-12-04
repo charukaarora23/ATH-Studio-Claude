@@ -58,7 +58,10 @@ function qtReel(Q){
       <p class="a" style="left:60px;width:960px;top:1120px;${T_MED};font-size:46px;color:#FFFFFF">Follow @artstoheartsproject</p>`});
   return B;
 }
-(window.QUOTES || []).forEach(Q => fmtPost({id: Q.id, format: 'quotes', story: true, title: String((Q.cover || {}).head || Q.topic || Q.person).replace(/\*\*/g, ''),
+(window.QUOTES || []).forEach(Q => fmtPost({id: Q.id, format: Q.style === 'person' ? 'quotes-artist' : 'quotes-theme', story: true, title: String((Q.cover || {}).head || Q.topic || Q.person).replace(/\*\*/g, ''),
   what: Q.style === 'person' ? `One person, lessons people relate to: ${Q.person}.` : `One topic, many voices: ${Q.topic}.`,
   cap: Q.caption || '', pin: Q.pin || '', checks: Q.slides.map(s => ({claim: `${s.name}: “${s.quote}”`, url: s.quote_url, source: s.quote_source, status: 'confirmed'})),
   note: 'Every quote word for word from the source named in the caption. Portraits public domain, shown whole.', slides: () => qtSlides(Q), reel: () => qtReel(Q)}));
+
+// 'Lessons in their own words' (@erichendrikx) IS quotes by artist: its earlier drafts live in that tab now (one tab per idea)
+FMT_POSTS.forEach(p => { if (p.format === 'own-words') p.format = 'quotes-artist'; });

@@ -95,7 +95,7 @@ const fmMicro = (w, dark, style = '') => { w = fmWork(w); return `<p class="a" s
 
 // ---------- the left drawer ----------
 let FMTLIB = null;
-const FMT_ORDER = ['story', 'one-word-reel', 'quotes', 'one-artist-reel', 'themed-artists', 'buyer-profile', 'own-words', 'identity', 'one-subject', 'manifesto', 'quiet-rec'];
+const FMT_ORDER = ['story', 'one-word-reel', 'quotes-theme', 'quotes-artist', 'one-artist-reel', 'themed-artists', 'buyer-profile', 'identity', 'one-subject', 'manifesto', 'quiet-rec'];
 async function formatsRender(){
   const el = document.getElementById('formats'); if (!el) return;
   if (!FMTLIB) { try { const r = await fetch('/api/growth?part=formats', {cache: 'no-store'}); FMTLIB = (await r.json()).formats || []; } catch { FMTLIB = []; } }
@@ -104,14 +104,14 @@ async function formatsRender(){
   const isV2 = p => !!(p.checks || p.proof || p.story);
   const ids = [...new Set([...FMT_ORDER, ...FMTLIB.map(f => f.id), ...FMT_POSTS.map(p => p.format)])];
   // one tab per format (owner, Dec 4 2026: "make every category a tab in itself"); only the chosen tab's posts + engine show
-  const SHORT = {story: 'Stories', 'one-word-reel': 'One-word reel', quotes: 'Quotes', 'one-artist-reel': 'One-artist reel', 'themed-artists': 'Themed artists', 'buyer-profile': 'Collectors', 'own-words': 'Own words', identity: 'Identity', 'one-subject': 'One subject', manifesto: 'Manifesto', 'quiet-rec': 'Recommendations', voice: 'ATH voice'};
-  const LONG = {story: 'Stories: a real event told as a story, carousel + voiced reel', 'one-artist-reel': 'One-artist reel: one artist, one subject, the voice tells it', quotes: 'Quotes: one topic, many voices · one person, lessons people relate to'};
+  const SHORT = {story: 'Stories', 'one-word-reel': 'One-word reel', 'quotes-theme': 'Quotes by theme', 'quotes-artist': 'Quotes by artist', 'one-artist-reel': 'One-artist reel', 'themed-artists': 'Themed artists', 'buyer-profile': 'Collectors', 'own-words': 'Own words', identity: 'Identity', 'one-subject': 'One subject', manifesto: 'Manifesto', 'quiet-rec': 'Recommendations', voice: 'ATH voice'};
+  const LONG = {story: 'Stories: a real event told as a story, carousel + voiced reel', 'one-artist-reel': 'One-artist reel: one artist, one subject, the voice tells it', 'quotes-theme': 'Quotes by theme: one theme in the centre, a different person on every slide', 'quotes-artist': 'Quotes by artist: one artist in the centre, their own words on life and making'};
   const tabs = [...ids.filter(id => FMT_POSTS.some(p => p.format === id) || FMT_ORDER.includes(id)), 'voice'];
   let cur = FMTVIEW ? (FMT_POSTS.find(p => p.id === FMTVIEW.id) || {}).format : null;
   if (!cur) { try { cur = localStorage.getItem('athFmtTab'); } catch {} }
   if (!tabs.includes(cur)) cur = 'one-word-reel';
   const nOf = id => FMT_POSTS.filter(p => p.format === id && isV2(p)).length;
-  const sec = id => { const f = byId[id] || {name: LONG[id] || SHORT[id] || id}, all = FMT_POSTS.filter(p => p.format === id), posts = all.filter(p => isV2(p) && !p.engine), old = all.filter(p => !isV2(p)), eng = FMT_ORDER.includes(id) && id !== 'story' && id !== 'quotes'; return `<section class="bk-detail" style="margin-bottom:12px"><h2 style="font-size:17px;margin:0 0 4px">${bkEsc(LONG[id] || f.name)}</h2>
+  const sec = id => { const f = byId[id] || {name: LONG[id] || SHORT[id] || id}, all = FMT_POSTS.filter(p => p.format === id), posts = all.filter(p => isV2(p) && !p.engine), old = all.filter(p => !isV2(p)), eng = FMT_ORDER.includes(id) && id !== 'story' && !/^quotes/.test(id); return `<section class="bk-detail" style="margin-bottom:12px"><h2 style="font-size:17px;margin:0 0 4px">${bkEsc(LONG[id] || f.name)}</h2>
       ${(f.refs || []).length ? `<p class="meta">From ${bkEsc(f.refs.map(r => r.handle).join(', '))}${f.refs[0].numbers ? ' · ' + bkEsc(f.refs[0].numbers) : ''}</p>` : ''}
       ${posts.length ? `<div class="bk-plan">${posts.map((p, i) => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">${(p.reel || p.frames) && !p.slides ? 'Reel' : p.reel ? 'Post + reel' : 'Post ' + (i + 1)}</span><div><b>${bkEsc(p.title)}</b><p class="meta">${bkEsc(p.what || '')}</p><p class="meta" style="color:${/NOT/.test(fmCheckLine(p)) ? '#9b1c1c' : '#1f6b3a'}">${bkEsc(fmCheckLine(p))}</p>${p.video ? `<p class="meta"><a href="${p.video}" download>Download the reel (MP4)</a></p>` : ''}</div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div>`
         : (eng || id === 'story' ? '' : '<p class="meta">Nothing made in this format yet.</p>')}${eng ? `<div data-fme="${id}" style="margin-top:8px;border-top:1px solid #eee;padding-top:8px"></div>` : ''}${old.length ? `<details class="meta" style="margin-top:8px"><summary>First drafts you rejected (v1): ${old.length}</summary><div class="bk-plan">${old.map(p => `<div class="bk-row${FMTVIEW && FMTVIEW.id === p.id ? ' on' : ''}"><span class="bk-when">v1</span><div><b>${bkEsc(p.title)}</b></div><button type="button" class="btn ghost" data-fmopen="${p.id}">Open</button></div>`).join('')}</div></details>` : ''}</section>`; };
