@@ -783,7 +783,7 @@ async function prepareReel(id, opt, progress, forRecord){
   let ac = null, dest = null; if ((forRecord && opt.sound) || mus || useVoice || wantsBed) { ac = new (window.AudioContext || window.webkitAudioContext)(); if (forRecord) dest = ac.createMediaStreamDestination(); }
   const beats = [];
   for (let i = 0; i < items.length; i++) { progress && progress(`Preparing ${i + 1}/${items.length}…`); const s = items[i].s;
-    const t = document.createElement('template'); t.innerHTML = s.html; const subEl = t.content.querySelector('[data-sub]'); const subY = subEl ? (parseInt(subEl.style.top) || 1300) + 60 : 1360, subInk = !!(subEl && subEl.dataset.sub === 'ink'); if (subEl) subEl.remove(); t.content.querySelectorAll('[data-rbg]').forEach(e => e.remove()); const ph = t.content.querySelector('[data-slot^="r"]'); const reveal = !!(ph && ph.dataset.reveal); let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
+    const t = document.createElement('template'); t.innerHTML = s.html; const subEl = t.content.querySelector('[data-sub]'); const subY = subEl ? (parseInt(subEl.style.top) || 1300) + 60 : 1360, subInk = !!(subEl && subEl.dataset.sub === 'ink'); if (subEl) subEl.remove(); t.content.querySelectorAll('[data-rbg]').forEach(e => e.remove()); const ph = t.content.querySelector('[data-slot^="r"]'); const reveal = !!(ph && ph.dataset.reveal), rbox = reveal ? ['left', 'top', 'width', 'height'].map(k => parseFloat(ph.style[k]) || 0) : null; let img = null, vid = null, fx = 50, fy = 50, start = 0, speed = 1;
     let fit = false, box = null;
     if (ph) { const bp = parsePos(ph.style.backgroundPosition); fx = bp.x; fy = bp.y; const vm = (state.vids || {})[s.photoKey];
       if (ph.dataset.fit === 'contain') { fit = true; box = (ph.dataset.box || '0,0,1080,1920').split(',').map(Number); }
@@ -792,7 +792,7 @@ async function prepareReel(id, opt, progress, forRecord){
         if (ac && dest && opt.sound) ac.createMediaElementSource(vid).connect(dest); }
       else { const u = (ph.getAttribute('style').match(/url\(([^)]*)\)/) || [])[1]; img = await loadImg((u || '').replace(/^["']|["']$/g, '')); }
       ph.remove(); }
-    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, fixed: !!s.fixedText, reveal, xf: s.xf, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subY, subInk, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
+    const over = await slideCanvas({...s, html: t.innerHTML}, !!(img || vid)); beats.push({dur: s.dur || 2.6, fixed: !!s.fixedText, reveal, rbox, xf: s.xf, img, vid, start, speed, fx, fy, over, fit, box, bg: s.bg, subY, subInk, subs: subEl && vos[i] ? reelSubs(vos[i]) : null}); }
   // no voice (one-word reels): Pace stretches or tightens every beat and every fade (owner: 'slow it down')
   if (!useVoice && pace !== 1) beats.forEach(b => { b.dur = +(b.dur / pace).toFixed(2); if (b.xf) b.xf = +(b.xf / pace).toFixed(2); });
   let voiceNote = '', narr = null;
@@ -844,16 +844,17 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
   const W = 1080, H = 1920, ctx = cv.getContext('2d'), beats = prep.beats, total = prep.total, XF = .35; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
   const cover = (src, sw, sh, z, fxp, fyp, dx) => { const sc = Math.max(W / sw, H / sh) * z; const iw = sw * sc, ih = sh * sc; ctx.drawImage(src, (W - iw) * (fxp / 100) + dx, (H - ih) * (fyp / 100), iw, ih); };
-  const draw = (b, lt, i, alpha) => { ctx.globalAlpha = alpha; const p = Math.min(1, lt / b.dur);
+  const draw = (b, lt, i, alpha, oa) => { ctx.globalAlpha = alpha; const p = Math.min(1, lt / b.dur);
     if (b.fit && (b.img || b.vid)) { ctx.fillStyle = b.bg || '#FFFFFF'; ctx.fillRect(0, 0, W, H); const src = b.img || b.vid, sw = src.width || src.videoWidth, sh = src.height || src.videoHeight;
       const [bx, by, bw, bh] = b.box, z = 1 + .035 * p, sc = Math.min(bw / sw, bh / sh) * z, iw = sw * sc, ih = sh * sc; ctx.drawImage(src, bx + (bw - iw) / 2, by + (bh - ih) / 2, iw, ih);
       const e = ease(lt / .5); ctx.globalAlpha = alpha * e; ctx.drawImage(b.over, 0, (1 - e) * 30, W, H); ctx.globalAlpha = alpha; drawSub(ctx, b, lt); }
     else if (b.reveal && b.img) {   // one-word reels: the WHOLE artwork, smaller, still, over a soft blur of itself; works fade slowly into each other
       const src = b.img, sw = src.width, sh = src.height, cov = Math.max(W / sw, H / sh), con = Math.min(820 / sw, 1080 / sh), cy1 = 1060;
       ctx.save(); ctx.filter = 'blur(40px) brightness(.72)'; const s0 = cov * 1.15; ctx.drawImage(src, (W - sw * s0) / 2, (H - sh * s0) / 2, sw * s0, sh * s0); ctx.restore();
-      const sc = con * (1 + .012 * Math.min(1, lt / b.dur)), cy = cy1, iw = sw * sc, ih = sh * sc;   // the whole work, still (a barely-there drift), no zoom
-      ctx.drawImage(src, (W - iw) / 2, cy - ih / 2, iw, ih);
-      ctx.drawImage(b.over, 0, 0, W, H); }   // the word is the same on every beat, so it stays put while the credit fades with its painting
+      const d = 1 + .012 * Math.min(1, lt / b.dur);   // the whole work, still (a barely-there drift), no zoom; drawn exactly where the slide places it
+      if (b.rbox && b.rbox[2]) { const [bx, by, bw, bh] = b.rbox, f = Math.min(bw / sw, bh / sh) * d, iw = sw * f, ih = sh * f; ctx.drawImage(src, bx + (bw - iw) / 2, by + (bh - ih) / 2, iw, ih); }
+      else { const sc = con * d, iw = sw * sc, ih = sh * sc; ctx.drawImage(src, (W - iw) / 2, cy1 - ih / 2, iw, ih); }
+      ctx.globalAlpha = oa ?? alpha; ctx.drawImage(b.over, 0, 0, W, H); ctx.globalAlpha = alpha; }   // words: a fixed word stays put; changing words fade out, then the new ones in (never two texts on top of each other)
     else if (b.vid || b.img) { ctx.fillStyle = '#14090c'; ctx.fillRect(0, 0, W, H);
       if (b.vid) cover(b.vid, b.vid.videoWidth || W, b.vid.videoHeight || H, 1.02 + .03 * p, b.fx, b.fy, 0);
       else { const z = i % 2 ? 1.12 - .08 * p : 1.04 + .08 * p; cover(b.img, b.img.width, b.img.height, z, b.fx, b.fy, (i % 2 ? -1 : 1) * 12 * p); }
@@ -885,8 +886,10 @@ function playReel(prep, cv, opt, onProgress, stopFlag){
     const tick = () => { const t = (performance.now() - t0) / 1000; if (t >= total || (stopFlag && stopFlag.stop)) return finish();
       const i = starts.findIndex((s, k) => t >= s && (k === beats.length - 1 || t < starts[k + 1]));
       if (i !== cur) { if (cur >= 0 && beats[cur].vid) beats[cur].vid.pause(); cur = i; if (beats[i].vid) { beats[i].vid.currentTime = beats[i].start; beats[i].vid.playbackRate = beats[i].speed || 1; beats[i].vid.play().catch(() => {}); } }
-      draw(beats[i], t - starts[i], i, 1);
-      const end = starts[i] + beats[i].dur, xf = (beats[i + 1] && beats[i + 1].xf) || XF; if (i + 1 < beats.length && t > end - xf) draw(beats[i + 1], 0, i + 1, (t - (end - xf)) / xf);
+      const end = starts[i] + beats[i].dur, xf = (beats[i + 1] && beats[i + 1].xf) || XF, nx = i + 1 < beats.length && t > end - xf ? (t - (end - xf)) / xf : -1;
+      const stage = nx >= 0 && beats[i + 1].reveal && beats[i].reveal && !beats[i + 1].fixed;   // text hand-over: old words out in the first half, new words in the second
+      draw(beats[i], t - starts[i], i, 1, stage ? Math.max(0, 1 - nx * 2) : undefined);
+      if (nx >= 0) draw(beats[i + 1], 0, i + 1, nx, stage ? Math.max(0, nx * 2 - 1) : undefined);
       if (opt.bar) { ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(48, 150, W - 96, 6); ctx.fillStyle = '#ffffff'; ctx.fillRect(48, 150, (W - 96) * (t / total), 6); }
       onProgress && onProgress(t / total, t); requestAnimationFrame(tick); }; tick(); });
 }
