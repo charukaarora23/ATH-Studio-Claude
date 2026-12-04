@@ -5,358 +5,240 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Women in Arts Network · Instagram carousel</title>
 <style>
-  /* Palette: black and white as the base, shocking pink for accents only. */
-  :root { --k: #000; --w: #fff; --pink: #FF2D95; }
+  /* Black and white only. Yellow is reserved for pop-ups elsewhere. */
+  :root { --ink: #000000; --paper: #FFFFFF; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #d9d9d9; color: var(--k); font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; padding: 40px 16px; }
+  body {
+    background: #e7e7e7; color: var(--ink);
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 300; padding: 40px 16px;
+  }
   .deck { display: flex; flex-direction: column; align-items: center; gap: 40px; }
 
-  /* Grid: 1080 wide, 96px side margins, so every block is 888px wide.
-     Frame shadows (18px) sit inside the right margin. */
-  .slide { width: 1080px; height: 1350px; flex-shrink: 0; position: relative; overflow: hidden; padding: 88px 96px 84px; display: flex; flex-direction: column; }
-  .slide.k { background: var(--k); color: var(--w); }
-  .slide.w { background: var(--w); color: var(--k); }
-  .slide.cta { background: var(--pink); color: var(--k); }
-  .slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 239px, rgba(127,127,127,.10) 239px 240px); }
-  .slide > * { position: relative; z-index: 2; }
+  .slide {
+    width: 1080px; height: 1350px; flex-shrink: 0;
+    background: var(--paper); padding: 96px 104px;
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+  }
+  .slide.dark { background: var(--ink); color: var(--paper); }
 
-  /* Header row: same position on every slide */
-  .head { display: flex; justify-content: space-between; align-items: center; height: 40px; font-size: 22px; letter-spacing: .2em; text-transform: uppercase; font-weight: 300; border-bottom: 2px solid currentColor; padding-bottom: 0; }
-  .head .num { font-weight: 200; letter-spacing: .04em; font-size: 26px; }
+  .top, .foot-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 22px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .foot-bar { margin-top: auto; padding-top: 40px; }
+  .ticks { display: flex; gap: 8px; }
+  .ticks i { width: 22px; height: 2px; background: currentColor; opacity: .25; display: block; }
+  .ticks i.on { opacity: 1; width: 44px; }
 
-  /* Intro: headline starts at the same y on every slide */
-  .intro { height: 384px; padding-top: 56px; display: flex; flex-direction: column; justify-content: flex-start; }
-  .kicker { font-size: 24px; letter-spacing: .22em; text-transform: uppercase; font-weight: 300; color: var(--pink); margin-bottom: 26px; }
-  .h1 { font-size: 150px; line-height: .9; font-weight: 200; letter-spacing: -0.05em; }
-  .h2 { font-size: 100px; line-height: .98; font-weight: 200; letter-spacing: -0.04em; }
-  .body { font-size: 34px; line-height: 1.42; font-weight: 300; max-width: 800px; }
-  .pink, em { color: var(--pink); font-style: italic; font-weight: 200; }
-  .outline { color: transparent; -webkit-text-stroke: 2px #fff; }
-  .hl { background: linear-gradient(transparent 62%, var(--pink) 62%, var(--pink) 92%, transparent 92%); padding: 0 6px; }
-  .hl em { color: var(--k); }
+  .eyebrow { font-size: 24px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; }
+  .display { font-size: 136px; line-height: .98; font-weight: 200; letter-spacing: -0.035em; }
+  .title   { font-size: 92px; line-height: 1.02; font-weight: 200; letter-spacing: -0.03em; }
+  .title em, .display em { font-style: italic; font-weight: 200; }
+  .lede { font-size: 40px; line-height: 1.45; font-weight: 300; max-width: 860px; }
+  .tbc { border: 2px solid currentColor; border-radius: 999px; padding: 4px 14px; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; font-weight: 400; vertical-align: middle; margin-left: 10px; }
 
-  /* Body: content flows from the same top line under the intro */
-  .main { display: flex; flex-direction: column; gap: 44px; flex: 1; }
+  /* Browser-style frame: 2px border, 12px corners, hard offset shadow */
+  .frame {
+    border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
+    background: var(--paper); box-shadow: 22px 22px 0 var(--ink);
+  }
+  .slide.dark .frame { border-color: var(--paper); box-shadow: 22px 22px 0 var(--paper); }
+  .bar {
+    height: 52px; border-bottom: 2px solid currentColor; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    font-size: 20px; letter-spacing: .04em;
+  }
+  .bar i { width: 14px; height: 14px; border: 2px solid currentColor; border-radius: 50%; display: block; }
+  .bar span { margin-left: 18px; opacity: .8; }
+  .frame img { display: block; width: 100%; height: auto; }
 
-  /* Browser frame: 2px border, 12px corners, hard offset pink shadow */
-  .frame { position: relative; width: 100%; border: 2px solid currentColor; border-radius: 12px; overflow: visible; box-shadow: 18px 18px 0 var(--pink); background: var(--w); color: var(--k); }
-  .frame .win { border-radius: 10px; overflow: hidden; }
-  .frame .bar { height: 50px; border-bottom: 2px solid currentColor; display: flex; align-items: center; gap: 10px; padding: 0 18px; font-size: 20px; letter-spacing: .02em; }
-  .frame .bar i { width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; display: block; }
-  .frame .bar span { margin-left: 16px; opacity: .7; }
-  .frame img { display: block; width: 100%; height: 440px; object-fit: cover; }
-  .frame img.top { object-position: 50% 0%; }
-  .frame img.mid { object-position: 50% 30%; }
-  .frame img.hero { object-position: 50% 45%; }
+  .rows { margin-top: 56px; }
+  .row { display: grid; grid-template-columns: 110px 1fr auto; align-items: baseline; gap: 20px; padding: 30px 0; border-top: 2px solid currentColor; }
+  .row:last-child { border-bottom: 2px solid currentColor; }
+  .row .n { font-size: 26px; font-weight: 400; letter-spacing: .1em; }
+  .row .t { font-size: 46px; font-weight: 300; letter-spacing: -0.01em; }
+  .row .s { font-size: 26px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
 
-  .pill { display: inline-block; border: 2px solid currentColor; border-radius: 999px; padding: 12px 26px; font-size: 24px; letter-spacing: .04em; font-weight: 300; }
-  .pill.pk { background: var(--pink); border-color: var(--pink); color: var(--k); }
-  .tags { display: flex; flex-wrap: wrap; gap: 14px; }
-  .sticker { position: absolute; top: -22px; right: -18px; background: var(--pink); color: var(--k); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; padding: 12px 22px; border-radius: 6px; transform: rotate(3deg); z-index: 5; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; margin-top: auto; margin-bottom: auto; height: 720px; }
+  .split > div { padding: 56px 52px; display: flex; flex-direction: column; border: 2px solid var(--ink); }
+  .split > div + div { border-left: none; }
+  .split .inv { background: var(--ink); color: var(--paper); }
+  .split h3 { font-size: 66px; line-height: 1.04; font-weight: 200; letter-spacing: -0.025em; margin-top: auto; }
+  .split p { font-size: 32px; line-height: 1.45; margin-top: 28px; }
+  .split .eyebrow { margin-bottom: auto; }
 
-  /* Footer: anchored to the bottom edge, same on every slide */
-  .foot { margin-top: auto; }
-  .foot .track { height: 4px; background: currentColor; opacity: .18; }
-  .foot .fill { height: 4px; background: var(--pink); margin-top: -4px; }
-  .foot .row { display: flex; justify-content: space-between; margin-top: 22px; font-size: 20px; letter-spacing: .18em; text-transform: uppercase; font-weight: 300; }
+  .offer { margin-top: 36px; padding: 22px 28px; border: 2px solid currentColor; border-radius: 12px; font-size: 32px; font-weight: 300; line-height: 1.35; }
+  .offer b { font-weight: 400; }
 
-  /* Slide 1: hook */
-  .hero-bg { position: absolute; inset: 0; z-index: 0 !important; }
-  .hero-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; opacity: .16; }
-  .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,.35) 40%, rgba(0,0,0,.75) 75%, #000 100%); }
-  .hook .body { margin-top: 36px; }
+  .stat { border-top: 2px solid currentColor; padding: 40px 0 16px; }
+  .stat .big { font-size: 200px; font-weight: 100; letter-spacing: -0.06em; line-height: .9; }
+  .stat .cap { font-size: 30px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; margin-top: 14px; }
 
-  /* Slide 2: problem rows */
-  .prob .p { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; padding: 24px 0; border-top: 3px solid var(--k); }
-  .prob .p:last-child { border-bottom: 3px solid var(--k); }
-  .prob .n { font-size: 120px; line-height: .85; font-weight: 100; letter-spacing: -0.06em; color: var(--pink); }
-  .prob .t { font-size: 56px; line-height: 1.06; font-weight: 200; letter-spacing: -0.03em; }
-  .prob .t small { display: block; font-size: 26px; letter-spacing: .02em; margin-top: 12px; opacity: .6; font-weight: 300; }
-
-  /* Slide 3: pair of statements */
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 3px solid var(--w); }
-  .pair > div { padding: 28px 28px 0 0; }
-  .pair > div + div { padding-left: 28px; padding-right: 0; border-left: 2px solid var(--w); }
-  .pair .lbl { font-size: 22px; letter-spacing: .2em; text-transform: uppercase; color: var(--pink); }
-  .pair .v { font-size: 46px; line-height: 1.08; font-weight: 200; letter-spacing: -0.02em; margin-top: 12px; }
-
-  /* Slide 4: countries, two equal columns */
-  .ctry { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .ctry div { font-size: 56px; font-weight: 200; letter-spacing: -0.03em; line-height: 1.04; padding: 16px 0; border-top: 2px solid var(--k); }
-  .ctry div:nth-last-child(-n+2) { border-bottom: 2px solid var(--k); }
-
-  /* Slide 5: audiences as two equal blocks */
-  .aud { display: grid; grid-template-rows: 1fr 1fr; gap: 0; flex: 1; margin-bottom: 0; }
-  .aud .blk { position: relative; padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; }
-  .aud .blk.a { background: var(--k); color: var(--w); }
-  .aud .blk.b { border: 3px solid var(--k); }
-  .aud .lbl { font-size: 24px; letter-spacing: .2em; text-transform: uppercase; color: var(--pink); }
-  .aud .t { font-size: 68px; line-height: 1; font-weight: 200; letter-spacing: -0.04em; margin-top: 16px; max-width: 640px; }
-  .aud .s { font-size: 28px; line-height: 1.42; margin-top: 16px; max-width: 640px; }
-  .aud .big { position: absolute; right: 48px; top: 36px; font-size: 150px; line-height: 1; font-weight: 100; letter-spacing: -0.06em; color: var(--pink); }
-
-  /* Slide 6: steps */
-  .steps { border-top: 2px solid currentColor; }
-  .step { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 2px solid currentColor; }
-  .step .n { font-size: 76px; font-weight: 100; letter-spacing: -0.05em; line-height: 1; color: var(--pink); }
-  .step .t { font-size: 52px; font-weight: 200; letter-spacing: -0.03em; line-height: 1.05; }
-  .step .d { font-size: 26px; margin-top: 8px; opacity: .7; font-weight: 300; }
-
-  /* Slide 7: card legend, 2x2, equal cells */
-  .legend { display: grid; grid-template-columns: 1fr 1fr; }
-  .legend > div { padding: 22px 24px 22px 0; border-top: 2px solid currentColor; }
-  .legend > div:nth-child(even) { padding-left: 24px; padding-right: 0; border-left: 2px solid currentColor; }
-  .legend .n { font-size: 24px; font-weight: 300; color: var(--pink); letter-spacing: .08em; }
-  .legend .t { font-size: 38px; line-height: 1.12; font-weight: 200; letter-spacing: -0.02em; margin-top: 8px; }
-  .legend .s { font-size: 24px; line-height: 1.35; margin-top: 8px; opacity: .75; }
-
-  /* Slide 8: pills */
-  .tags { gap: 14px; }
-
-  /* Slide 9: three equal link tiles */
-  .tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 2px solid var(--w); border-radius: 12px; overflow: hidden; }
-  .tiles > div { padding: 24px 22px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; }
-  .tiles > div + div { border-left: 2px solid var(--w); }
-  .tiles .n { font-size: 22px; letter-spacing: .14em; color: var(--pink); }
-  .tiles .t { font-size: 34px; line-height: 1.04; font-weight: 200; letter-spacing: -0.02em; }
-
-  /* Slide 10: CTA */
-  .cta .h1 em { color: var(--k); }
-  .cta-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 36px 44px; background: var(--k); color: var(--w); border-radius: 12px; font-size: 60px; font-weight: 200; letter-spacing: -0.03em; }
-  .cta-btn span:last-child { font-size: 68px; font-weight: 200; color: var(--pink); }
-  .cta-alt { display: flex; justify-content: space-between; align-items: center; padding: 30px 44px; border: 2px solid var(--k); border-radius: 12px; font-size: 38px; font-weight: 300; }
+  .link-box { border: 2px solid currentColor; border-radius: 12px; padding: 30px 34px; margin-top: 28px; }
+  .link-box .k { font-size: 22px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; }
+  .link-box .v { font-size: 46px; font-weight: 300; margin-top: 10px; letter-spacing: -0.01em; }
 </style>
 </head>
 <body>
 <main class="deck">
 
   <!-- 01 HOOK -->
-  <section class="slide k" id="s1">
-    <div class="hero-bg"><img src="img/ss-hero-landing.png" alt=""></div>
-    <div class="head"><span>Women in Arts Network</span><span class="num">01 / 10</span></div>
-    <div class="intro" style="height:560px">
-      <div class="kicker">For women artists</div>
-      <div class="h1" style="font-size:124px">Your work is<br><span class="outline">finished.</span></div>
-      <div class="h1" style="font-size:124px; margin-top:14px">Who has<br><span class="hl"><em>seen</em></span> it?</div>
-    </div>
-    <div class="main hook">
-      <div class="body">Most artists are not short of talent. They are short of people who have actually seen the work.</div>
-    </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:10%"></div>
-      <div class="row"><span>Swipe</span><span>Keep going →</span></div>
+  <section class="slide dark" id="s1">
+    <div class="top"><span>Women in Arts Network</span><span>01 / 10</span></div>
+    <div class="display" style="margin-top:150px;">Your work deserves <em>more than a folder.</em></div>
+    <div class="lede" style="margin-top:64px;">Create your digital portfolio, share it with one link, and join a global community of women in the arts.</div>
+    <div class="foot-bar">
+      <span class="eyebrow">Swipe</span>
+      <div class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <!-- 02 PROBLEM -->
-  <section class="slide w" id="s2">
-    <div class="head"><span>Sound familiar?</span><span class="num">02 / 10</span></div>
-    <div class="intro">
-      <div class="h2">You didn't become an artist to <em>chase</em> the algorithm.</div>
+  <!-- 02 WHAT IT IS -->
+  <section class="slide" id="s2">
+    <div class="top"><span>Women in Arts Network</span><span>02 / 10</span></div>
+    <div class="eyebrow" style="margin-top:72px;">What it is</div>
+    <div class="title" style="margin-top:28px;">A digital portfolio, <em>shared with one link.</em></div>
+    <div class="lede" style="margin-top:32px;">Original work by painters, illustrators, photographers, sculptors and mixed media artists.</div>
+    <div class="rows">
+      <div class="row"><span class="n">A</span><span class="t">Portfolios</span><span class="s">Discover</span></div>
+      <div class="row"><span class="n">B</span><span class="t">Submit Your Art</span><span class="s">Share</span></div>
+      <div class="row"><span class="n">C</span><span class="t">Read Now</span><span class="s">Stories</span></div>
+      <div class="row"><span class="n">D</span><span class="t">Exhibitions</span><span class="s">Show</span></div>
     </div>
-    <div class="main">
-      <div class="prob">
-        <div class="p"><span class="n">01</span><span class="t">Posting into the feed, then watching it vanish.<small>Hours of work, gone by tomorrow.</small></span></div>
-        <div class="p"><span class="n">02</span><span class="t">Sending your work out as a folder of JPEGs.<small>Every opportunity asks for something different.</small></span></div>
-        <div class="p"><span class="n">03</span><span class="t">Explaining your practice to strangers in one line.<small>Years of work, squeezed into a caption.</small></span></div>
-      </div>
-    </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:20%"></div>
-      <div class="row"><span>There is a better place to show it</span><span>Swipe</span></div>
-    </div>
-  </section>
-
-  <!-- 03 WHAT IT IS -->
-  <section class="slide k" id="s3">
-    <div class="head"><span>The platform</span><span class="num">03 / 10</span></div>
-    <div class="intro">
-      <div class="h2">One portfolio.<br><em>One link.</em></div>
-    </div>
-    <div class="main">
-      <div class="body" style="font-size:32px;">Create your digital portfolio, share it anywhere with one link, and join a global community of women in the arts.</div>
-      <div class="frame" style="margin-top:8px;">
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com</span></div>
-          <img class="hero" src="img/ss-hero-landing.png" alt="Women in Arts Network homepage: Empowering women artists to share their art and be seen worldwide">
-        </div>
-        <div class="sticker">Women artists only</div>
-      </div>
-    </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:30%"></div>
-      <div class="row"><span>Painters · Sculptors · Mixed media</span><span>Swipe</span></div>
+    <div class="foot-bar">
+      <span class="eyebrow">Women artists only</span>
+      <div class="ticks"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <!-- 04 COMMUNITY -->
-  <section class="slide w" id="s4">
-    <div class="head"><span>A global community</span><span class="num">04 / 10</span></div>
-    <div class="intro">
-      <div class="h2">You are <em>not</em> the only one <span class="hl">in the studio.</span></div>
-    </div>
-    <div class="main">
-      <div class="ctry">
-        <div>United States</div><div>United Kingdom</div>
-        <div>Canada</div><div>Germany</div>
-        <div>Ukraine</div><div>China</div>
-        <div>Australia</div><div>Nicaragua</div>
+  <!-- 03 TWO AUDIENCES -->
+  <section class="slide" id="s3">
+    <div class="top"><span>Women in Arts Network</span><span>03 / 10</span></div>
+    <div class="eyebrow" style="margin-top:120px;">Two audiences, side by side</div>
+    <div class="split">
+      <div class="inv">
+        <span class="eyebrow">For artists</span>
+        <h3>Create your portfolio.</h3>
+        <p>Build a digital portfolio and join a global community of women in the arts.</p>
       </div>
-      <div class="body" style="font-size:28px;">Artists shown on the explore page, from around the world. Not a membership figure.</div>
+      <div>
+        <span class="eyebrow">For visitors</span>
+        <h3>Discover the work.</h3>
+        <p>Browse portfolios from around the world. Every portfolio leads straight to the artist.</p>
+      </div>
     </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:40%"></div>
-      <div class="row"><span>Painters · Illustrators · Photographers · Sculptors</span><span>Swipe</span></div>
+    <div class="foot-bar">
+      <span class="eyebrow">Swipe for the sign-up</span>
+      <div class="ticks"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <!-- 05 TWO AUDIENCES -->
-  <section class="slide k" id="s5">
-    <div class="head"><span>Two sides</span><span class="num">05 / 10</span></div>
-    <div class="intro">
-      <div class="h2">Artists <em>make.</em><br>Visitors <em>find.</em></div>
+  <!-- 04 SIGN-UP (screenshot) -->
+  <section class="slide" id="s4">
+    <div class="top"><span>For artists</span><span>04 / 10</span></div>
+    <div class="title" style="margin-top:80px;">Sign in or <em>register.</em></div>
+    <div class="frame" style="margin-top:64px; width:872px;">
+      <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/my-account-2/</span></div>
+      <img src="img/ss-account.png" alt="My account page with Sign in and Register tabs, username and password fields, and Sign in with Google">
     </div>
-    <div class="main" style="gap:0;">
-      <div class="aud">
-        <div class="blk a">
-          <span class="big">A</span>
-          <span class="lbl">For artists</span>
-          <span class="t">A page that is yours.</span>
-          <span class="s">Your work, your words, one link to share with anyone.</span>
-        </div>
-        <div class="blk b">
-          <span class="big">B</span>
-          <span class="lbl">For visitors</span>
-          <span class="t">Find the artist behind the work.</span>
-          <span class="s">Browse portfolios from around the world. Every portfolio leads straight to the artist.</span>
-        </div>
-      </div>
-    </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:50%"></div>
-      <div class="row"><span>Start with an account</span><span>Swipe</span></div>
+    <div class="foot-bar">
+      <span class="eyebrow">Sign in, or register with Google</span>
+      <div class="ticks"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <!-- 06 SIGN UP -->
-  <section class="slide w" id="s6">
-    <div class="head"><span>Get started</span><span class="num">06 / 10</span></div>
-    <div class="intro">
-      <div class="h2">Three steps to <em>your own page.</em></div>
+  <!-- 05 OFFERS (no pricing in source material) -->
+  <section class="slide" id="s5">
+    <div class="top"><span>For artists</span><span>05 / 10</span></div>
+    <div class="title" style="margin-top:80px;">Start with <em>a profile.</em></div>
+    <div class="frame" style="margin-top:64px; width:872px;">
+      <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com</span></div>
+      <img src="img/ss-hero-landing.png" alt="Landing page with the headline Empowering women artists to share their art and be seen worldwide, and a Create your profile button">
     </div>
-    <div class="main">
-      <div class="steps">
-        <div class="step"><span class="n">01</span><div><span class="t">Register or sign in</span><div class="d">Username and password, or sign in with Google.</div></div></div>
-        <div class="step"><span class="n">02</span><div><span class="t">Create your portfolio</span><div class="d">Your digital portfolio, ready to share.</div></div></div>
-        <div class="step"><span class="n">03</span><div><span class="t">Share one link</span><div class="d">Send it anywhere, and be seen worldwide.</div></div></div>
-      </div>
-      <div class="frame" style="margin-top:12px;">
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/my-account-2/</span></div>
-          <img class="mid" style="height:330px" src="img/ss-account.png" alt="Sign in and Register page with username, password and Sign in with Google">
-        </div>
-      </div>
-    </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:60%"></div>
-      <div class="row"><span>Plans and pricing: to confirm</span><span>Swipe</span></div>
+    <div class="offer"><b>Plans and pricing:</b> not shown in the source material. <span class="tbc">TBC</span></div>
+    <div class="foot-bar">
+      <span class="eyebrow">Create your profile</span>
+      <div class="ticks"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <!-- 07 CARD ANATOMY -->
-  <section class="slide k" id="s7">
-    <div class="head"><span>Your card</span><span class="num">07 / 10</span></div>
-    <div class="intro">
-      <div class="h2">Every artist gets <em>a card.</em></div>
+  <!-- 06 DISCOVERY (screenshot) -->
+  <section class="slide" id="s6">
+    <div class="top"><span>For visitors</span><span>06 / 10</span></div>
+    <div class="title" style="margin-top:80px;">Browse by <em>medium and country.</em></div>
+    <div class="frame" style="margin-top:64px; width:872px;">
+      <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/explore</span></div>
+      <img src="img/ss-explore-filters.png" alt="Explore page: search by artist, medium or country, country filter, sort by newest, and medium tags">
     </div>
-    <div class="main">
-      <div class="frame">
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/explore</span></div>
-          <img class="top" style="height:370px" src="img/ss-explore-cards.png" alt="Artist cards with medium label, name, country and the artist's own line">
-        </div>
-      </div>
-      <div class="legend">
-        <div><div class="n">01</div><div class="t">Medium</div><div class="s">Acrylic, Portraits, Collage, Fiber Art</div></div>
-        <div><div class="n">02</div><div class="t">Name and country</div><div class="s">Who made it, and where</div></div>
-        <div><div class="n">03</div><div class="t">Their own line</div><div class="s">Written by the artist, in their words</div></div>
-        <div><div class="n">04</div><div class="t">One click away</div><div class="s">Each card links to the full portfolio</div></div>
-      </div>
-    </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:70%"></div>
-      <div class="row"><span>Newest first</span><span>Swipe</span></div>
+    <div class="foot-bar">
+      <span class="eyebrow">Search · Country · Newest first</span>
+      <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <!-- 08 DISCOVERY -->
-  <section class="slide w" id="s8">
-    <div class="head"><span>Discover</span><span class="num">08 / 10</span></div>
-    <div class="intro">
-      <div class="h2">Search by <em>artist, medium</em> or <span class="hl">country.</span></div>
+  <!-- 07 PORTFOLIO CARDS (screenshot) -->
+  <section class="slide" id="s7">
+    <div class="top"><span>For visitors</span><span>07 / 10</span></div>
+    <div class="title" style="margin-top:80px;">Every artist <em>has a card.</em></div>
+    <div class="frame" style="margin-top:56px; width:872px;">
+      <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/explore</span></div>
+      <img src="img/ss-explore-cards.png" alt="Artist cards showing medium label, name, country and a line from the artist">
     </div>
-    <div class="main">
-      <div class="frame">
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/explore</span></div>
-          <img class="top" src="img/ss-explore-filters.png" alt="Explore page with search, country filter, newest first sort and medium tags">
-        </div>
-      </div>
-      <div class="tags">
-        <span class="pill pk">Newest first</span>
-        <span class="pill">All countries</span>
-        <span class="pill">Mixed Media</span>
-        <span class="pill">Oil Painter</span>
-        <span class="pill">Figurative</span>
-        <span class="pill">Digital Art</span>
-      </div>
-    </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:80%"></div>
-      <div class="row"><span>Browse artists</span><span>Swipe</span></div>
+    <div class="lede" style="margin-top:64px; font-size:34px;">Name, country and a line from the artist on each card. Portfolio detail page not yet captured. <span class="tbc">TBC</span></div>
+    <div class="foot-bar">
+      <span class="eyebrow">Each portfolio leads to the artist</span>
+      <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <!-- 09 BEYOND THE CORE -->
-  <section class="slide k" id="s9">
-    <div class="head"><span>Beyond the portfolio</span><span class="num">09 / 10</span></div>
-    <div class="intro">
-      <div class="h2">The stories <em>behind</em> the work.</div>
+  <!-- 08 BEYOND THE CORE (screenshot) -->
+  <section class="slide" id="s8">
+    <div class="top"><span>Beyond the portfolio</span><span>08 / 10</span></div>
+    <div class="title" style="margin-top:80px;">Stories <em>behind the work.</em></div>
+    <div class="frame" style="margin-top:56px; width:872px;">
+      <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com · Read Now</span></div>
+      <img src="img/ss-interviews.png" alt="Artist interviews section: conversations with women artists about their journey, process and inspiration">
     </div>
-    <div class="main">
-      <div class="body" style="font-size:30px;">Read Now: conversations with women artists about their journey, process and inspiration.</div>
-      <div class="frame">
-        <div class="win">
-          <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com · Read Now</span></div>
-          <img class="top" src="img/ss-interviews.png" alt="Stories behind the work: artist interviews">
-        </div>
-      </div>
-      <div class="tiles">
-        <div><span class="n">01</span><span class="t">Read Now</span></div>
-        <div><span class="n">02</span><span class="t">Exhibitions</span></div>
-        <div><span class="n">03</span><span class="t">Submit Your Art</span></div>
-      </div>
+    <div class="lede" style="margin-top:64px; font-size:34px;">Artist interviews on the Read Now section. Exhibitions is listed in the main menu.</div>
+    <div class="foot-bar">
+      <span class="eyebrow">Read Now · Exhibitions</span>
+      <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
     </div>
-    <div class="foot">
-      <div class="track"></div><div class="fill" style="width:90%"></div>
-      <div class="row"><span>More than a gallery of images</span><span>Swipe</span></div>
+  </section>
+
+  <!-- 09 REACH (numbers not supplied) -->
+  <section class="slide dark" id="s9">
+    <div class="top"><span>Our audience</span><span>09 / 10</span></div>
+    <div class="title" style="margin-top:80px;">Your work, <em>in our community.</em></div>
+    <div class="stat" style="margin-top:56px;">
+      <div class="big">[TBC]</div>
+      <div class="cap">followers on Instagram <span class="tbc">TBC</span></div>
+    </div>
+    <div class="stat" style="margin-top:40px;">
+      <div class="big">[TBC]</div>
+      <div class="cap">reach <span class="tbc">TBC</span></div>
+    </div>
+    <div class="foot-bar">
+      <span class="eyebrow">Figures to be supplied</span>
+      <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
     </div>
   </section>
 
   <!-- 10 CTA -->
-  <section class="slide cta" id="s10">
-    <div class="head"><span>Women in Arts Network</span><span class="num">10 / 10</span></div>
-    <div class="intro">
-      <div class="h1">Be <em>seen.</em></div>
+  <section class="slide" id="s10">
+    <div class="top"><span>Women in Arts Network</span><span>10 / 10</span></div>
+    <div class="display" style="margin-top:110px; font-size:120px;">Create your profile. <em>Be seen.</em></div>
+    <div class="link-box" style="margin-top:96px;">
+      <div class="k">Artists</div>
+      <div class="v">Create your portfolio</div>
     </div>
-    <div class="main">
-      <div class="body">Create your digital portfolio, share it with one link, and join women artists around the world.</div>
-      <div class="cta-btn"><span>Create your profile</span><span>→</span></div>
-      <div class="cta-alt"><span>Already have an account?</span><span>Sign in</span></div>
+    <div class="link-box" style="margin-top:24px;">
+      <div class="k">Visitors</div>
+      <div class="v">Explore portfolios</div>
     </div>
-    <div class="foot">
-      <div class="track" style="background:var(--k)"></div><div class="fill" style="width:100%; background:var(--k)"></div>
-      <div class="row"><span>womeninartsnetwork.com</span><span>Link in bio</span></div>
+    <div class="foot-bar" style="padding-top:56px;">
+      <span style="font-size:40px; font-weight:300; letter-spacing:-0.01em; text-transform:none;">womeninartsnetwork.com</span>
+      <span class="eyebrow">Link in bio</span>
     </div>
   </section>
 
