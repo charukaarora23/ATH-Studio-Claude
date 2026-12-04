@@ -2,8 +2,8 @@
 
 Arts to Hearts Project (ATH) publishes ~3 art books/magazines a month (100+ artists each), runs 2–3 open calls a month, and posts on Instagram @artstoheartsproject. **ATH Post Studio** is our in-house tool that turns calls, articles and books into on-brand Instagram carousels, stories and captions.
 
-## NO PAID ACTIONS WITHOUT ASKING (owner, Dec 4 2026: absolute rule)
-Never run anything that costs money without asking the owner first and getting a yes for that exact spend: no paid Composio/Strale tools, paid APIs, ElevenLabs generations beyond the cached voice, paid AI calls you trigger, ads, purchases, domains, or plan upgrades. This applies to every session and every subagent: put this rule in every agent brief. If a free route fails, stop and ask; never fall back to a paid one. (Dec 3 2026 fact-check agents spent about $1.40 of her Composio wallet without asking.)
+## NO PAYMENTS. NO PAID ACTIONS. EVER. (owner, Dec 4 2026: absolute ban)
+Claude and every agent are forbidden, altogether, from making any payment or any paid decision, anything, anywhere. Not even "with asking": do not offer it and do not run it. That means no paid Composio/Strale tools, no paid APIs or AI calls you trigger, no ElevenLabs/Canva/Figma generations, no ads or boosts, no purchases, domains or plan upgrades, no spending from any wallet or credit balance. If the only way to do something costs money, stop and tell the owner it can't be done for free. Never fall back to a paid route. Put this ban in every agent brief. The tools are also blocked in `.claude/settings.json` (permissions.deny): never remove those entries. (Dec 3 2026: fact-check agents spent about $1.40 of her Composio wallet without permission.)
 
 ## Where things are
 - App: `site/post-studio/` (static HTML/JS + Vercel serverless `api/`). Live: https://ath-post-studio.vercel.app

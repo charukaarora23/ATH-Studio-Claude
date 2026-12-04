@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__composio__COMPOSIO_MULTI_EXECUTE_TOOL",
+      "mcp__composio__COMPOSIO_REMOTE_BASH_TOOL",
+      "mcp__composio__COMPOSIO_REMOTE_WORKBENCH",
+      "mcp__composio__COMPOSIO_PROXY_EXECUTE",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_generate_image",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_generate_video",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_generate_speech",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_generate_in_flow",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_edit_image",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_transcribe_audio",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_design_voice",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_run_flow_nodes",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_run_app",
+      "mcp__plugin_elevenlabs_elevenlabs__creative_execute_sandbox",
+      "mcp__plugin_elevenlabs_elevenlabs__agents_outbound_call",
+      "mcp__plugin_elevenlabs_elevenlabs__agents_submit_batch_call",
+      "mcp__Meta_Ads__ads_boost_ig_post",
+      "mcp__Meta_Ads__ads_create_campaign",
+      "mcp__Meta_Ads__ads_create_ad_set",
+      "mcp__Meta_Ads__ads_create_ad",
+      "mcp__Meta_Ads__ads_activate_entity",
+      "mcp__Meta_Ads__ads_duplicate_entity",
+      "mcp__Vercel__buy_domain",
+      "mcp__Vercel__create_or_transfer_domain",
+      "mcp__Vercel__upsert_ai_gateway_budget",
+      "mcp__Vercel__generate_ai_gateway_text",
+      "mcp__Vercel__generate_ai_gateway_image",
+      "mcp__Canva__generate-image",
+      "mcp__Canva__create-video",
+      "mcp__Figma__generate_image",
+      "mcp__Shopify__create_store"
+    ]
+  }
+}
