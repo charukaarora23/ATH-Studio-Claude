@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Women in Arts Network · Instagram carousel</title>
 <style>
-  /* Black and white only. Yellow is reserved for pop-ups elsewhere. */
-  :root { --ink: #000000; --paper: #FFFFFF; }
+  /* Black and white as the base. Shocking pink is used as an accent only. */
+  :root { --ink: #000000; --paper: #FFFFFF; --pink: #FF2D95; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: #e7e7e7; color: var(--ink);
@@ -21,29 +21,33 @@
     display: flex; flex-direction: column; position: relative; overflow: hidden;
   }
   .slide.dark { background: var(--ink); color: var(--paper); }
+  .slide.dark .pk-bar { background: var(--pink); }
 
   .top, .foot-bar {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 22px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase;
   }
+  .top { padding-bottom: 22px; border-bottom: 2px solid currentColor; }
+  .top .num { color: var(--pink); font-weight: 300; letter-spacing: .06em; }
   .foot-bar { margin-top: auto; padding-top: 40px; }
   .ticks { display: flex; gap: 8px; }
   .ticks i { width: 22px; height: 2px; background: currentColor; opacity: .25; display: block; }
-  .ticks i.on { opacity: 1; width: 44px; }
+  .ticks i.on { opacity: 1; width: 44px; background: var(--pink); }
 
   .eyebrow { font-size: 24px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; }
+  .eyebrow.pk { color: var(--pink); }
   .display { font-size: 136px; line-height: .98; font-weight: 200; letter-spacing: -0.035em; }
   .title   { font-size: 92px; line-height: 1.02; font-weight: 200; letter-spacing: -0.03em; }
-  .title em, .display em { font-style: italic; font-weight: 200; }
+  .title em, .display em, .split h3 em { font-style: italic; font-weight: 200; color: var(--pink); }
   .lede { font-size: 40px; line-height: 1.45; font-weight: 300; max-width: 860px; }
-  .tbc { border: 2px solid currentColor; border-radius: 999px; padding: 4px 14px; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; font-weight: 400; vertical-align: middle; margin-left: 10px; }
+  .tbc { border: 2px solid var(--pink); color: var(--pink); border-radius: 999px; padding: 4px 14px; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; font-weight: 400; vertical-align: middle; margin-left: 10px; }
 
-  /* Browser-style frame: 2px border, 12px corners, hard offset shadow */
+  /* Browser-style frame: 2px border, 12px corners, hard offset shadow (pink accent) */
   .frame {
     border: 2px solid var(--ink); border-radius: 12px; overflow: hidden;
-    background: var(--paper); box-shadow: 22px 22px 0 var(--ink);
+    background: var(--paper); box-shadow: 22px 22px 0 var(--pink);
   }
-  .slide.dark .frame { border-color: var(--paper); box-shadow: 22px 22px 0 var(--paper); }
+  .slide.dark .frame { border-color: var(--paper); }
   .bar {
     height: 52px; border-bottom: 2px solid currentColor; display: flex; align-items: center; gap: 12px; padding: 0 20px;
     font-size: 20px; letter-spacing: .04em;
@@ -55,7 +59,7 @@
   .rows { margin-top: 56px; }
   .row { display: grid; grid-template-columns: 110px 1fr auto; align-items: baseline; gap: 20px; padding: 30px 0; border-top: 2px solid currentColor; }
   .row:last-child { border-bottom: 2px solid currentColor; }
-  .row .n { font-size: 26px; font-weight: 400; letter-spacing: .1em; }
+  .row .n { font-size: 26px; font-weight: 400; letter-spacing: .1em; color: var(--pink); }
   .row .t { font-size: 46px; font-weight: 300; letter-spacing: -0.01em; }
   .row .s { font-size: 26px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
 
@@ -66,17 +70,28 @@
   .split h3 { font-size: 66px; line-height: 1.04; font-weight: 200; letter-spacing: -0.025em; margin-top: auto; }
   .split p { font-size: 32px; line-height: 1.45; margin-top: 28px; }
   .split .eyebrow { margin-bottom: auto; }
+  .split .inv .eyebrow { color: var(--pink); }
+  .split .inv h3 em { color: var(--pink); }
 
-  .offer { margin-top: 36px; padding: 22px 28px; border: 2px solid currentColor; border-radius: 12px; font-size: 32px; font-weight: 300; line-height: 1.35; }
-  .offer b { font-weight: 400; }
+  .offer { margin-top: 36px; padding: 22px 28px; border: 2px solid var(--pink); border-radius: 12px; font-size: 32px; font-weight: 300; line-height: 1.35; }
+  .offer b { font-weight: 400; color: var(--pink); }
 
-  .stat { border-top: 2px solid currentColor; padding: 40px 0 16px; }
+  .stat { border-top: 2px solid var(--pink); padding: 40px 0 16px; }
   .stat .big { font-size: 200px; font-weight: 100; letter-spacing: -0.06em; line-height: .9; }
   .stat .cap { font-size: 30px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; margin-top: 14px; }
 
   .link-box { border: 2px solid currentColor; border-radius: 12px; padding: 30px 34px; margin-top: 28px; }
   .link-box .k { font-size: 22px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; }
   .link-box .v { font-size: 46px; font-weight: 300; margin-top: 10px; letter-spacing: -0.01em; }
+  .link-box.pk { background: var(--pink); border-color: var(--pink); color: var(--ink); }
+  .link-box.pk .k { color: var(--ink); }
+  .link-box.pk .v::after { content: " →"; font-weight: 200; }
+
+  .foot-link { font-size: 40px; font-weight: 300; letter-spacing: -0.01em; text-transform: none; }
+
+  /* Hook: artwork-led statement */
+  .hook-kicker { font-size: 26px; letter-spacing: .16em; text-transform: uppercase; color: var(--pink); margin-top: 96px; }
+  .hook-lede { margin-top: 48px; font-size: 38px; line-height: 1.4; font-weight: 300; max-width: 820px; }
 </style>
 </head>
 <body>
@@ -84,19 +99,20 @@
 
   <!-- 01 HOOK -->
   <section class="slide dark" id="s1">
-    <div class="top"><span>Women in Arts Network</span><span>01 / 10</span></div>
-    <div class="display" style="margin-top:150px;">Your work deserves <em>more than a folder.</em></div>
-    <div class="lede" style="margin-top:64px;">Create your digital portfolio, share it with one link, and join a global community of women in the arts.</div>
+    <div class="top"><span>Women in Arts Network</span><span class="num">01 / 10</span></div>
+    <div class="hook-kicker">For women artists</div>
+    <div class="display" style="margin-top:36px; font-size:112px;">Somewhere out there, someone would love your work. <em>They haven't seen it yet.</em></div>
+    <div class="lede hook-lede">Create your digital portfolio, share it with one link, and join a global community of women in the arts.</div>
     <div class="foot-bar">
-      <span class="eyebrow">Swipe</span>
+      <span class="eyebrow pk">Swipe</span>
       <div class="ticks"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
   <!-- 02 WHAT IT IS -->
   <section class="slide" id="s2">
-    <div class="top"><span>Women in Arts Network</span><span>02 / 10</span></div>
-    <div class="eyebrow" style="margin-top:72px;">What it is</div>
+    <div class="top"><span>Women in Arts Network</span><span class="num">02 / 10</span></div>
+    <div class="eyebrow pk" style="margin-top:56px;">What it is</div>
     <div class="title" style="margin-top:28px;">A digital portfolio, <em>shared with one link.</em></div>
     <div class="lede" style="margin-top:32px;">Original work by painters, illustrators, photographers, sculptors and mixed media artists.</div>
     <div class="rows">
@@ -113,17 +129,17 @@
 
   <!-- 03 TWO AUDIENCES -->
   <section class="slide" id="s3">
-    <div class="top"><span>Women in Arts Network</span><span>03 / 10</span></div>
-    <div class="eyebrow" style="margin-top:120px;">Two audiences, side by side</div>
+    <div class="top"><span>Women in Arts Network</span><span class="num">03 / 10</span></div>
+    <div class="eyebrow pk" style="margin-top:120px;">Two audiences, side by side</div>
     <div class="split">
       <div class="inv">
         <span class="eyebrow">For artists</span>
-        <h3>Create your portfolio.</h3>
+        <h3>Create your <em>portfolio.</em></h3>
         <p>Build a digital portfolio and join a global community of women in the arts.</p>
       </div>
       <div>
-        <span class="eyebrow">For visitors</span>
-        <h3>Discover the work.</h3>
+        <span class="eyebrow pk">For visitors</span>
+        <h3>Discover the <em>work.</em></h3>
         <p>Browse portfolios from around the world. Every portfolio leads straight to the artist.</p>
       </div>
     </div>
@@ -135,7 +151,7 @@
 
   <!-- 04 SIGN-UP (screenshot) -->
   <section class="slide" id="s4">
-    <div class="top"><span>For artists</span><span>04 / 10</span></div>
+    <div class="top"><span>For artists</span><span class="num">04 / 10</span></div>
     <div class="title" style="margin-top:80px;">Sign in or <em>register.</em></div>
     <div class="frame" style="margin-top:64px; width:872px;">
       <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/my-account-2/</span></div>
@@ -149,7 +165,7 @@
 
   <!-- 05 OFFERS (no pricing in source material) -->
   <section class="slide" id="s5">
-    <div class="top"><span>For artists</span><span>05 / 10</span></div>
+    <div class="top"><span>For artists</span><span class="num">05 / 10</span></div>
     <div class="title" style="margin-top:80px;">Start with <em>a profile.</em></div>
     <div class="frame" style="margin-top:64px; width:872px;">
       <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com</span></div>
@@ -164,7 +180,7 @@
 
   <!-- 06 DISCOVERY (screenshot) -->
   <section class="slide" id="s6">
-    <div class="top"><span>For visitors</span><span>06 / 10</span></div>
+    <div class="top"><span>For visitors</span><span class="num">06 / 10</span></div>
     <div class="title" style="margin-top:80px;">Browse by <em>medium and country.</em></div>
     <div class="frame" style="margin-top:64px; width:872px;">
       <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/explore</span></div>
@@ -178,7 +194,7 @@
 
   <!-- 07 PORTFOLIO CARDS (screenshot) -->
   <section class="slide" id="s7">
-    <div class="top"><span>For visitors</span><span>07 / 10</span></div>
+    <div class="top"><span>For visitors</span><span class="num">07 / 10</span></div>
     <div class="title" style="margin-top:80px;">Every artist <em>has a card.</em></div>
     <div class="frame" style="margin-top:56px; width:872px;">
       <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com/explore</span></div>
@@ -193,7 +209,7 @@
 
   <!-- 08 BEYOND THE CORE (screenshot) -->
   <section class="slide" id="s8">
-    <div class="top"><span>Beyond the portfolio</span><span>08 / 10</span></div>
+    <div class="top"><span>Beyond the portfolio</span><span class="num">08 / 10</span></div>
     <div class="title" style="margin-top:80px;">Stories <em>behind the work.</em></div>
     <div class="frame" style="margin-top:56px; width:872px;">
       <div class="bar"><i></i><i></i><i></i><span>womeninartsnetwork.com · Read Now</span></div>
@@ -208,7 +224,7 @@
 
   <!-- 09 REACH (numbers not supplied) -->
   <section class="slide dark" id="s9">
-    <div class="top"><span>Our audience</span><span>09 / 10</span></div>
+    <div class="top"><span>Our audience</span><span class="num">09 / 10</span></div>
     <div class="title" style="margin-top:80px;">Your work, <em>in our community.</em></div>
     <div class="stat" style="margin-top:56px;">
       <div class="big">[TBC]</div>
@@ -219,16 +235,16 @@
       <div class="cap">reach <span class="tbc">TBC</span></div>
     </div>
     <div class="foot-bar">
-      <span class="eyebrow">Figures to be supplied</span>
+      <span class="eyebrow pk">Figures to be supplied</span>
       <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
     </div>
   </section>
 
   <!-- 10 CTA -->
   <section class="slide" id="s10">
-    <div class="top"><span>Women in Arts Network</span><span>10 / 10</span></div>
+    <div class="top"><span>Women in Arts Network</span><span class="num">10 / 10</span></div>
     <div class="display" style="margin-top:110px; font-size:120px;">Create your profile. <em>Be seen.</em></div>
-    <div class="link-box" style="margin-top:96px;">
+    <div class="link-box pk" style="margin-top:96px;">
       <div class="k">Artists</div>
       <div class="v">Create your portfolio</div>
     </div>
@@ -237,8 +253,8 @@
       <div class="v">Explore portfolios</div>
     </div>
     <div class="foot-bar" style="padding-top:56px;">
-      <span style="font-size:40px; font-weight:300; letter-spacing:-0.01em; text-transform:none;">womeninartsnetwork.com</span>
-      <span class="eyebrow">Link in bio</span>
+      <span class="foot-link">womeninartsnetwork.com</span>
+      <span class="eyebrow pk">Link in bio</span>
     </div>
   </section>
 
