@@ -104,9 +104,9 @@ async function formatsRender(){
   const isV2 = p => !!(p.checks || p.proof || p.story);
   const ids = [...new Set([...FMT_ORDER, ...FMTLIB.map(f => f.id), ...FMT_POSTS.map(p => p.format)])];
   // one tab per format (owner, Dec 4 2026: "make every category a tab in itself"); only the chosen tab's posts + engine show
-  const SHORT = {story: 'Stories', 'one-word-reel': 'One-word reel', 'quotes-theme': 'Quotes by theme', 'quotes-artist': 'Quotes by artist', 'one-artist-reel': 'One-artist reel', 'themed-artists': 'Themed artists', 'buyer-profile': 'Collectors', 'own-words': 'Own words', identity: 'Identity', 'one-subject': 'One subject', manifesto: 'Manifesto', 'quiet-rec': 'Recommendations', voice: 'ATH voice'};
-  const LONG = {story: 'Stories: a real event told as a story, carousel + voiced reel', 'one-artist-reel': 'One-artist reel: one artist, one subject, the voice tells it', 'quotes-theme': 'Quotes by theme: one theme in the centre, a different person on every slide', 'quotes-artist': 'Quotes by artist: one artist in the centre, their own words on life and making'};
-  const tabs = [...ids.filter(id => FMT_POSTS.some(p => p.format === id) || FMT_ORDER.includes(id)), 'voice'];
+  const SHORT = {story: 'Stories', 'one-word-reel': 'One-word reel', 'quotes-theme': 'Quotes by theme', 'quotes-artist': 'Quotes by artist', 'one-artist-reel': 'One-artist reel', 'themed-artists': 'Themed artists', 'buyer-profile': 'Collectors', 'own-words': 'Own words', identity: 'Identity', 'one-subject': 'One subject', manifesto: 'Manifesto', 'quiet-rec': 'Recommendations', archive: 'Archive', voice: 'ATH voice'};
+  const LONG = {archive: 'Archive: paused series and earlier versions, kept for reference', story: 'Stories: a real event told as a story, carousel + voiced reel', 'one-artist-reel': 'One-artist reel: one artist, one subject, the voice tells it', 'quotes-theme': 'Quotes by theme: one theme in the centre, a different person on every slide', 'quotes-artist': 'Quotes by artist: one artist in the centre, their own words on life and making'};
+  const tabs = [...ids.filter(id => id !== 'archive' && (FMT_POSTS.some(p => p.format === id) || FMT_ORDER.includes(id))), ...(FMT_POSTS.some(p => p.format === 'archive') ? ['archive'] : []), 'voice'];
   let cur = FMTVIEW ? (FMT_POSTS.find(p => p.id === FMTVIEW.id) || {}).format : null;
   if (!cur) { try { cur = localStorage.getItem('athFmtTab'); } catch {} }
   if (!tabs.includes(cur)) cur = 'one-word-reel';
