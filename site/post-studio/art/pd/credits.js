@@ -3708,6 +3708,73 @@ window.PD = {
 "title": "Wheat Field Behind Saint-Paul Hospital with a Reaper",
 "w": 1600
 },
+"art/pd/studios/bouguereau-la-rochelle-1898.jpg": {
+"artist": "Unidentified photographer",
+"date": "1898",
+"license": "Public domain (PD-old)",
+"link": "https://commons.wikimedia.org/wiki/File:Bouguereau_au_travail_1898.jpg",
+"museum": "From the William Bouguereau exhibition catalogue (Paris, 1984), via Wikimedia Commons",
+"title": "William Bouguereau at work on Les Deux Sœurs in his studio at La Rochelle"
+},
+"art/pd/studios/cezanne-lauves-bernard-1904.jpg": {
+"artist": "Émile Bernard",
+"date": "1904",
+"license": "Public domain (1904; Commons: CC0)",
+"link": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne_dans_son_atelier_des_Lauves,_la_toile_L%27Apoth%C3%A9ose_de_Delacroix_dispos%C3%A9e_sur_un_chevalet_%C3%A0_ses_c%C3%B4t%C3%A9s.jpg",
+"museum": "Musée d'Orsay collection, via Wikimedia Commons",
+"title": "Paul Cézanne dans son atelier des Lauves"
+},
+"art/pd/studios/fantin-latour-dornac.jpg": {
+"artist": "Dornac (Paul Cardon)",
+"date": "between 1875 and 1904",
+"license": "Public domain (CC0, Paris Musées open access)",
+"link": "https://commons.wikimedia.org/wiki/File:Portrait_d%27Ignace_Henri_Jean_Th%C3%A9odore_Fantin-Latour,_dit_Henri_Fantin-Latour_(1836-1904),_peintre_et_lithographe,_dans_s,_PH8823.jpg",
+"museum": "Paris Musées, via Wikimedia Commons",
+"note": "album mount trimmed; photograph whole",
+"title": "Portrait d'Henri Fantin-Latour, peintre et lithographe, dans son atelier"
+},
+"art/pd/studios/mucha-studio-1899.jpg": {
+"artist": "Alphonse Mucha",
+"date": "1899",
+"license": "Public domain (PD-old-70-expired)",
+"link": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_in_studio_1899.jpg",
+"museum": "Wikimedia Commons (photographed at the Mucha exhibition, Musée du Luxembourg, 2018)",
+"note": "Commons file is a photo of the print on an exhibition wall; wall margin cropped off",
+"title": "Alphonse Mucha in his studio on the rue du Val-de-Grâce, Paris (self-portrait photograph)"
+},
+"art/pd/studios/renoir-atelier-1914.jpg": {
+"artist": "Unidentified photographer",
+"date": "1914",
+"license": "Public domain (PD-France, PD-US-expired)",
+"link": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir-atelier-1914.jpg",
+"museum": "From Michel Drucker, Renoir (1944), via Wikimedia Commons",
+"title": "Auguste Renoir dans son atelier"
+},
+"art/pd/studios/rousseau-dornac-1907.jpg": {
+"artist": "Dornac (Paul Cardon)",
+"date": "1907",
+"license": "Public domain (PD-old-70-1923)",
+"link": "https://commons.wikimedia.org/wiki/File:Douanier_Rousseau_Dornac_2.jpg",
+"museum": "Wikimedia Commons",
+"note": "spare: small file (600 px)",
+"title": "Henri Rousseau in his studio, rue Perrel, Paris"
+},
+"art/pd/studios/sargent-studio-paris-1885.jpg": {
+"artist": "Unidentified photographer",
+"date": "1885",
+"license": "Public domain (PD-art; Smithsonian, no known restrictions)",
+"link": "https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_1885.jpg",
+"museum": "Archives of American Art, Smithsonian Institution, via Wikimedia Commons",
+"title": "John Singer Sargent in his studio in Paris"
+},
+"art/pd/studios/whistler-dornac-1893.jpg": {
+"artist": "Dornac (Paul Cardon)",
+"date": "c. 1893",
+"license": "Public domain (CC0, Yale Center for British Art open access)",
+"link": "https://commons.wikimedia.org/wiki/File:Dornac_-_Whistler_in_his_studio_on_the_rue_Notre-Dame-des-Champs,_Paris_-_B2014.22.18_-_Yale_Center_for_British_Art.jpg",
+"museum": "Yale Center for British Art, via Wikimedia Commons",
+"title": "Whistler in his studio on the rue Notre-Dame-des-Champs, Paris"
+},
 "art/pd/tha-studios/bening-self-portrait-459254.jpg": {
 "artist": "Simon Bening",
 "date": "1558",

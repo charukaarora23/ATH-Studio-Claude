@@ -24,7 +24,7 @@ function th3Slides(T){
     S.push({bg: FC.ink, html: `${pic}${th3Top(T)}${ivMono('white', 'right:52px;top:110px;width:112px;height:63px')}<p class="a" style="left:72px;top:110px;${T_MED};font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;${TH3_SH}">${esc(T.title || T.theme)}</p><div class="a" style="left:96px;width:900px;top:${1350 - 110 - h}px">${q}</div>${th3Cred(c.image, 1290)}`}); }
   T.slides.forEach((s, k) => {
     const name = `<p style="${T_MED};font-weight:700;font-size:${s.name.length > 18 ? 76 : 88}px;line-height:.96;letter-spacing:-.025em;color:#FFFFFF;${TH3_SH}">${esc(s.name)}</p>${s.line ? `<p style="${BASK};font-style:italic;font-size:36px;line-height:1.3;color:#FFFFFF;margin-top:14px;${TH3_SH}">${esc(s.line)}</p>` : ''}`, h = stH(name, 900);
-    const f = th3Frame(s.image, `th3_${T.id}_${k}`, {x: 150, y: 170, w: 780, h: 1350 - 120 - h - 70 - 170});
+    const f = th3Frame(s.image, `th3_${T.id}_${k}`, {x: 100, y: 160, w: 880, h: 1350 - 120 - h - 60 - 160});
     S.push({bg: FC.ink, html: `${th3Bg(s.image, `th3_${T.id}_${k}`)}${f.html}${th3Top(T)}<div class="a" style="left:72px;width:900px;top:${1350 - 110 - h}px">${name}</div>${th3Cred(s.image, 1290)}`});
   });
   S.push(stCaps(T.question || 'Which studio would you **work in?**', 'Tell us below.', 'burg'));
