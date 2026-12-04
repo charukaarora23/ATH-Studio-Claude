@@ -1,0 +1,536 @@
+{
+  "format": "one-word-reel",
+  "title": "Hokusai’s Fuji, again and again",
+  "audience": "Art lovers who know The Great Wave but not that it is one of forty-six views of Mount Fuji Hokusai began at seventy, or why the mountain mattered to him.",
+  "story": "In 1830, at seventy, Hokusai began a series of prints about Mount Fuji, a sacred mountain linked to the secret of immortality; it was such a success it grew to forty-six views, yet he later wrote that nothing he drew before seventy counted, and he was still painting Fuji in the year he died, aged 88.",
+  "emotion": "Wonder",
+  "peak": "Reel beats 9-10 / carousel slide 9: after the success, he wrote that nothing he drew before seventy was worth taking into account, and hoped that by 110 every line would be alive. It lands on beat 11 / slide 10: in his last year he painted Fuji again.",
+  "why_share": "Everyone knows The Great Wave; few know it is one view of a mountain an old man drew again and again. A slow, beautiful set people save and send to someone who loves Japan.",
+  "action": "save (a slow look) + comment the favourite view",
+  "reel": {
+    "beats": [
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-under-the-wave-off-kanagawa-kanagawa-oki-nami-ura-al-24645.jpg",
+          "title": "Under the Wave off Kanagawa (The Great Wave)",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24645"
+        },
+        "text": "The Great Wave, c. 1830–33",
+        "hook": "HOKUSAI’S FUJI, **again and again**",
+        "vo": "In 1830, at seventy, Hokusai began a series about one mountain: Fuji."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-goten-hill-at-shinagawa-on-the-tokaido-tokaido-shina-24756.jpg",
+          "title": "Goten Hill at Shinagawa on the Tokaido",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24756"
+        },
+        "text": "Goten Hill at Shinagawa, c. 1830–33",
+        "vo": "A sacred mountain, it drew pilgrims from all over Japan."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-hodogaya-on-the-tokaido-tokaido-hodogaya-from-the-se-86996.jpg",
+          "title": "Hodogaya on the Tokaido",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/86996"
+        },
+        "text": "Hodogaya on the Tokaido, c. 1830–33",
+        "vo": "Old stories made it the source of the secret of immortality."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-ejiri-in-suruga-province-sunshu-ejiri-from-the-serie-24800.jpg",
+          "title": "Ejiri in Suruga Province",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24800"
+        },
+        "text": "Ejiri in Suruga Province, c. 1830–33",
+        "vo": "He showed it far and near, in all weathers."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-shower-below-the-summit-sanka-hakuu-from-the-series--87008.jpg",
+          "title": "Shower Below the Summit",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/87008"
+        },
+        "text": "Shower Below the Summit, c. 1830–33",
+        "vo": "Lightning at its foot. Clear sky at the summit."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-a-mild-breeze-on-a-fine-day-gaifu-kaisei-from-the-se-87005.jpg",
+          "title": "A Mild Breeze on a Fine Day (Fine Wind, Clear Morning, or Red Fuji)",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/87005"
+        },
+        "text": "Fine Wind, Clear Morning (Red Fuji), c. 1830–33",
+        "vo": "On a clear early-autumn morning, the rising sun can turn it red."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-tama-river-in-musashi-province-bushu-tamagawa-from-t-24790.jpg",
+          "title": "Tama River in Musashi Province",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24790"
+        },
+        "text": "Tama River in Musashi Province, c. 1830–33",
+        "vo": "Much of the blue is Berlin blue, newly affordable, from Europe."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-kajikazawa-in-kai-province-koshu-kajikazawa-from-the-18969.jpg",
+          "title": "Kajikazawa in Kai Province",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/18969"
+        },
+        "text": "Kajikazawa in Kai Province, c. 1830–33",
+        "vo": "The prints were a hit, so ten more were added."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-snowy-morning-from-koishikawa-koishikawa-yuki-no-ash-13265.jpg",
+          "title": "Snowy Morning from Koishikawa",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13265"
+        },
+        "text": "Snowy Morning from Koishikawa, c. 1830–33",
+        "vo": "Later he wrote that nothing he drew before seventy counted."
+      },
+      {
+        "kind": "art",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-beneath-mannen-bridge-in-fukagawa-fukagawa-mannenbas-24746.jpg",
+          "title": "Beneath Mannen Bridge in Fukagawa",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24746"
+        },
+        "text": "Beneath Mannen Bridge in Fukagawa, c. 1830–33",
+        "vo": "By a hundred and ten, he hoped, every line would be alive."
+      },
+      {
+        "kind": "art",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-fujimigahara-in-owari-province-bishu-fujimigahara-fr-24573.jpg",
+          "title": "Fujimigahara in Owari Province",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24573"
+        },
+        "text": "Fujimigahara in Owari Province, c. 1830–33",
+        "vo": "In early 1849 he painted a dragon of smoke escaping Fuji. He died that May, aged eighty-eight."
+      },
+      {
+        "kind": "text",
+        "bg": "pink",
+        "text": "Which view of Fuji is **your favourite?**",
+        "vo": "Which view of Fuji is your favourite? Tell us below."
+      }
+    ]
+  },
+  "carousel": {
+    "slides": [
+      {
+        "type": "cover",
+        "label": "Thirty-six Views of Mount Fuji, c. 1830–33",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-under-the-wave-off-kanagawa-kanagawa-oki-nami-ura-al-24645.jpg",
+          "title": "Under the Wave off Kanagawa (The Great Wave)",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24645"
+        },
+        "head": "At seventy, **Hokusai** began a series about one mountain: Mount Fuji.",
+        "line": "It grew to forty-six prints, The Great Wave among them."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-goten-hill-at-shinagawa-on-the-tokaido-tokaido-shina-24756.jpg",
+          "title": "Goten Hill at Shinagawa on the Tokaido",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24756"
+        },
+        "head": "Fuji was a **sacred mountain.**",
+        "line": "It had long been worshipped. In Hokusai’s day, pilgrims came to it from all over Japan."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-hodogaya-on-the-tokaido-tokaido-hodogaya-from-the-se-86996.jpg",
+          "title": "Hodogaya on the Tokaido",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/86996"
+        },
+        "head": "Old stories put the **secret of immortality** there.",
+        "line": "One historian says that belief was at the heart of Hokusai’s obsession with the mountain."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-shower-below-the-summit-sanka-hakuu-from-the-series--87008.jpg",
+          "title": "Shower Below the Summit",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/87008"
+        },
+        "head": "Lightning at its foot, a **clear sky** at the top.",
+        "line": "Shower Below the Summit is one of the most famous prints in the series."
+      },
+      {
+        "type": "heart",
+        "head": "Hokusai was seventy and already famous across Japan when he began.",
+        "line": "In print after print, Fuji is there: far away or up close, in different seasons and all kinds of weather."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-a-mild-breeze-on-a-fine-day-gaifu-kaisei-from-the-se-87005.jpg",
+          "title": "A Mild Breeze on a Fine Day (Fine Wind, Clear Morning, or Red Fuji)",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/87005"
+        },
+        "head": "In early autumn, the rising sun can turn Fuji **red.**",
+        "line": "Fine Wind, Clear Morning, also called Red Fuji. In Japan it is loved even more than The Great Wave."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-tama-river-in-musashi-province-bushu-tamagawa-from-t-24790.jpg",
+          "title": "Tama River in Musashi Province",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24790"
+        },
+        "head": "The blue was **new.**",
+        "line": "Berlin blue, a pigment from Europe, had only just become affordable. He used it for much of the sky and water."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-kajikazawa-in-kai-province-koshu-kajikazawa-from-the-18969.jpg",
+          "title": "Kajikazawa in Kai Province",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/18969"
+        },
+        "head": "Thirty-six views became **forty-six.**",
+        "line": "The prints were an instant success, so ten more were added."
+      },
+      {
+        "type": "plate",
+        "bg": "white",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-snowy-morning-from-koishikawa-koishikawa-yuki-no-ash-13265.jpg",
+          "title": "Snowy Morning from Koishikawa",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/13265"
+        },
+        "head": "He said nothing he drew before seventy **counted.**",
+        "line": "He wrote it a few years later, in a book of a hundred more views of Fuji. By a hundred and ten, he hoped, every line would be alive."
+      },
+      {
+        "type": "plate",
+        "bg": "pink",
+        "image": {
+          "path": "art/pd/hokusai-fuji/hokusai-fujimigahara-in-owari-province-bishu-fujimigahara-fr-24573.jpg",
+          "title": "Fujimigahara in Owari Province",
+          "artist": "Katsushika Hokusai",
+          "date": "c. 1830–33",
+          "source": "The Art Institute of Chicago",
+          "licence": "Public domain",
+          "page": "https://www.artic.edu/artworks/24573"
+        },
+        "head": "Fuji stayed with him **to the end.**",
+        "line": "In early 1849 he painted a dragon of smoke escaping from the mountain. He died that May, aged 88."
+      },
+      {
+        "type": "caps",
+        "bg": "pink",
+        "head": "Which view of Fuji is **your favourite?**",
+        "line": "Tell us below, and save this for a slow look later."
+      },
+      {
+        "type": "end",
+        "head": "More art stories every week.",
+        "line": "@artstoheartsproject for more stories like this one."
+      }
+    ]
+  },
+  "caption": "Hokusai’s Thirty-six Views of Mount Fuji: The Great Wave, Red Fuji and the mountain he kept coming back to.\n\nIn 1830 Hokusai was seventy years old and already famous across Japan. He began a set of prints about one mountain, Fuji, long worshipped as sacred and, in old stories, the source of the secret of immortality.\nFuji is in every print: far away or up close, in different seasons and all kinds of weather, often in a new Berlin blue from Europe. The prints were an instant success, and the thirty-six views became forty-six.\nA few years later he wrote that nothing he drew before seventy was worth taking into account. In early 1849 he painted a dragon of smoke escaping from Fuji. He died that May, aged 88.\n\nWhich view of Fuji is your favourite?\n\nPicture credits: Katsushika Hokusai, Under the Wave off Kanagawa (The Great Wave), Goten Hill at Shinagawa on the Tokaido, Hodogaya on the Tokaido, Ejiri in Suruga Province, Shower Below the Summit, A Mild Breeze on a Fine Day (Fine Wind, Clear Morning), Tama River in Musashi Province, Kajikazawa in Kai Province, Snowy Morning from Koishikawa, Beneath Mannen Bridge in Fukagawa and Fujimigahara in Owari Province, all from Thirty-six Views of Mount Fuji, c. 1830–33, The Art Institute of Chicago, public domain.\n\n#Hokusai #MountFuji #TheGreatWave #JapaneseArt #Ukiyoe",
+  "pin": "Which view of Fuji would you hang at home: The Great Wave, Red Fuji, or the snowy morning? Tell us below 👇 (Picture credits and sources are in the caption.)",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.artic.edu/artworks/24645 (api.artic.edu/api/v1/artworks/24645)",
+      "quote": "Katsushika Hokusai’s much celebrated series, Thirty-Six Views of Mount Fuji (Fugaku sanjûrokkei), was begun in 1830, when the artist was 70 years old. ... Perhaps most striking about the series is Hokusai’s copious use of the newly affordable Berlin blue pigment, featured in many of the compositions in the color for the sky and water. Mount Fuji is the protagonist in each scene, viewed from afar or up close, during various weather conditions and seasons, and from all directions."
+    },
+    {
+      "id": "S2",
+      "url": "https://www.artic.edu/artworks/87008 (api.artic.edu/api/v1/artworks/87008)",
+      "quote": "This brilliant series actually consists of forty-six views of the well-known mountain: the extra ten scenes were added by Hokusai to the initial thirty-six views. ... Well before Hokusai's time, Mount Fuji had been worshipped as a sacred mountain, and in his day it was a destination for pilgrims from all over Japan. ... Here, the mountain is shown with clear skies at its summit and a thunderstorm near its base."
+    },
+    {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji",
+      "quote": "The series was produced from c. 1830 to 1832, when Hokusai was in his seventies and at the height of his career ... Among the prints are three of Hokusai's most famous: The Great Wave off Kanagawa, Fine Wind, Clear Morning, and Thunderstorm Beneath the Summit. ... The immediate success of the publication led to another ten prints being added to the series."
+    },
+    {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji",
+      "quote": "As the historian Henry Smith explains, \"Thus from an early time, Mt. Fuji was seen as the source of the secret of immortality, a tradition that was at the heart of Hokusai's own obsession with the mountain.\""
+    },
+    {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji",
+      "quote": "Prussian blue pigment had not long before been introduced to Japan from Europe and Hokusai used it extensively, ensuring its popularity. ... Nishimura had planned to expand the series to more than a hundred prints, but publication stopped at forty-six."
+    },
+    {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/wiki/Fine_Wind,_Clear_Morning",
+      "quote": "In early autumn when, as the title describes, the wind is southerly and the sky is clear, the rising sun can turn Mount Fuji red. ... The Red Fuji is more highly esteemed and appreciated in Japan than the Great Wave, which is more well-known abroad."
+    },
+    {
+      "id": "S7",
+      "url": "https://en.wikipedia.org/wiki/Hokusai",
+      "quote": "In 1820, Hokusai changed his name yet again, this time to Iitsu, a change which marked the start of a period in which he secured fame as an artist throughout Japan."
+    },
+    {
+      "id": "S8",
+      "url": "https://en.wikipedia.org/wiki/Hokusai",
+      "quote": "The next period, beginning in 1834 ... It was at this time that he produced One Hundred Views of Mount Fuji ... In the colophon to this work, Hokusai writes: From the age of six, I had a passion for copying the form of things and since the age of fifty I have published many drawings, yet of all I drew by my seventieth year there is nothing worth taking into account. ... When I am one hundred and ten, each dot, each line will possess a life of its own."
+    },
+    {
+      "id": "S9",
+      "url": "https://en.wikipedia.org/wiki/Hokusai",
+      "quote": "Hokusai continued working almost until the end, painting The Dragon of Smoke Escaping from Mt Fuji and Tiger in the Snow in early 1849. ... He died on 10 May 1849 ... Starting as a young child, he continued working and improving his style until his death, aged 88."
+    },
+    {
+      "id": "S10",
+      "url": "https://api.artic.edu/api/v1/artworks/<id> for 24645, 24756, 86996, 24800, 87008, 87005, 24790, 18969, 13265, 24746, 24573",
+      "quote": "Each record: artist Katsushika Hokusai, from the series Thirty-six Views of Mount Fuji (Fugaku sanjurokkei), date_display 'c. 1830/33' (Great Wave '1830/33'), Color woodblock print; oban, is_public_domain true."
+    }
+  ],
+  "flags": [
+    "Dates: AIC dates the prints 'c. 1830/33' (labels say c. 1830–33); Wikipedia says c. 1830 to 1832. Labels follow the museum that holds the pictures.",
+    "AIC titles 'Fine Wind, Clear Morning' as 'A Mild Breeze on a Fine Day' and 'Thunderstorm Beneath the Summit' as 'Shower Below the Summit'. The reel label uses the popular name Fine Wind, Clear Morning (Red Fuji).",
+    "Confirmed only on Wikipedia: the immortality belief (Henry Smith quote), Red Fuji loved more in Japan than the Great Wave, the One Hundred Views colophon wording (an English translation), the 1849 dragon of smoke painting and death aged 88. Check against a museum page before boosting.",
+    "Beats 9-11 talk about the One Hundred Views book and an 1849 painting while the screen shows prints from the Thirty-six Views (no public-domain picture of those was reachable: AIC's One Hundred Views record is a phone photo of a page with a goddess, not Fuji). Labels name what we see.",
+    "Cut: 'the most recognisable work of Japanese art in the world' (Wikipedia hedges it as 'often considered'); 'to climb it' after pilgrims (AIC says only 'a destination for pilgrims'); influence on Monet and Van Gogh (true per Wikipedia but off this story)."
+  ],
+  "checks": {
+    "reel": [
+      {
+        "claim": "In 1830 Hokusai was 70 and began the Fuji series",
+        "source": "S1, S3",
+        "url": "https://www.artic.edu/artworks/24645 (api.artic.edu/api/v1/artworks/24645) ; https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji",
+        "status": "confirmed",
+        "note": "AIC: 'was begun in 1830, when the artist was 70 years old.' Wikipedia: 'c. 1830 to 1832, when Hokusai was in his seventies'."
+      },
+      {
+        "claim": "Fuji long worshipped as sacred; drew pilgrims from all over Japan in his day",
+        "source": "S2",
+        "url": "https://www.artic.edu/artworks/87008 (api.artic.edu/api/v1/artworks/87008)",
+        "status": "confirmed",
+        "note": "AIC 87008 word for word."
+      },
+      {
+        "claim": "Old stories made Fuji the source of the secret of immortality",
+        "source": "S4",
+        "url": "https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji",
+        "status": "confirmed",
+        "note": "Henry Smith quoted on Wikipedia."
+      },
+      {
+        "claim": "He showed Fuji far and near, in all weathers",
+        "source": "S1",
+        "url": "https://www.artic.edu/artworks/24645 (api.artic.edu/api/v1/artworks/24645)",
+        "status": "confirmed",
+        "note": "AIC: 'Mount Fuji is the protagonist in each scene, viewed from afar or up close, during various weather conditions and seasons'."
+      },
+      {
+        "claim": "Shower Below the Summit: lightning at its foot, clear sky at the summit",
+        "source": "S2",
+        "url": "https://www.artic.edu/artworks/87008 (api.artic.edu/api/v1/artworks/87008)",
+        "status": "confirmed",
+        "note": "AIC: 'clear skies at its summit and a thunderstorm near its base ... jagged lines of lightning at the bottom'."
+      },
+      {
+        "claim": "In early autumn, south wind and clear sky, the rising sun can turn Fuji red",
+        "source": "S6",
+        "url": "https://en.wikipedia.org/wiki/Fine_Wind,_Clear_Morning",
+        "status": "confirmed",
+        "note": "Wikipedia, Fine Wind, Clear Morning."
+      },
+      {
+        "claim": "Much sky and water in Berlin blue, a European pigment only just affordable",
+        "source": "S1, S5",
+        "url": "https://www.artic.edu/artworks/24645 (api.artic.edu/api/v1/artworks/24645) ; https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji",
+        "status": "confirmed",
+        "note": "AIC: 'newly affordable Berlin blue pigment ... for the sky and water'; Wikipedia: Prussian blue 'had not long before been introduced to Japan from Europe'."
+      },
+      {
+        "claim": "Instant success; ten more added; 36 became 46",
+        "source": "S2, S3, S5",
+        "url": "https://www.artic.edu/artworks/87008 (api.artic.edu/api/v1/artworks/87008) ; https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji",
+        "status": "confirmed",
+        "note": "AIC and Wikipedia agree."
+      },
+      {
+        "claim": "Later he wrote that nothing he drew before seventy counted (paraphrase of 'nothing worth taking into account')",
+        "source": "S8",
+        "url": "https://en.wikipedia.org/wiki/Hokusai",
+        "status": "confirmed",
+        "note": "Colophon of One Hundred Views of Mount Fuji (from 1834): 'of all I drew by my seventieth year there is nothing worth taking into account'."
+      },
+      {
+        "claim": "He hoped by 110 every line would be alive (paraphrase of 'each dot, each line will possess a life of its own')",
+        "source": "S8",
+        "url": "https://en.wikipedia.org/wiki/Hokusai",
+        "status": "confirmed",
+        "note": "Same colophon: 'When I am one hundred and ten, each dot, each line will possess a life of its own.'"
+      },
+      {
+        "claim": "Early 1849 he painted a dragon of smoke escaping from Fuji; died that May aged 88",
+        "source": "S9",
+        "url": "https://en.wikipedia.org/wiki/Hokusai",
+        "status": "confirmed",
+        "note": "Wikipedia: painting The Dragon of Smoke Escaping from Mt Fuji in early 1849; died 10 May 1849; 'until his death, aged 88'."
+      }
+    ],
+    "carousel": [
+      {
+        "claim": "Series grew to forty-six prints, The Great Wave among them",
+        "source": "S1, S2, S3",
+        "url": "https://www.artic.edu/artworks/24645 (api.artic.edu/api/v1/artworks/24645) ; https://www.artic.edu/artworks/87008 (api.artic.edu/api/v1/artworks/87008)",
+        "status": "confirmed",
+        "note": "Confirmed."
+      },
+      {
+        "claim": "Shower Below the Summit is one of the most famous prints in the series",
+        "source": "S3",
+        "url": "https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji",
+        "status": "confirmed",
+        "note": "Wikipedia names Thunderstorm Beneath the Summit (= AIC's Shower Below the Summit, Sanka hakuu) among Hokusai's three most famous."
+      },
+      {
+        "claim": "Already famous across Japan when he began",
+        "source": "S7",
+        "url": "https://en.wikipedia.org/wiki/Hokusai",
+        "status": "confirmed",
+        "note": "Fame throughout Japan from the 1820 period onward."
+      },
+      {
+        "claim": "Red Fuji is loved even more in Japan than The Great Wave",
+        "source": "S6",
+        "url": "https://en.wikipedia.org/wiki/Fine_Wind,_Clear_Morning",
+        "status": "confirmed",
+        "note": "'more highly esteemed and appreciated in Japan than the Great Wave'."
+      },
+      {
+        "claim": "Fuji stayed with him to the end (dragon of smoke, early 1849)",
+        "source": "S9",
+        "url": "https://en.wikipedia.org/wiki/Hokusai",
+        "status": "confirmed",
+        "note": "'continued working almost until the end, painting The Dragon of Smoke Escaping from Mt Fuji ... in early 1849'."
+      },
+      {
+        "claim": "All pictures are prints by Hokusai from Thirty-six Views of Mount Fuji, public domain at AIC",
+        "source": "S10",
+        "url": "api.artic.edu",
+        "status": "confirmed",
+        "note": "is_public_domain true on every record; dates c. 1830/33."
+      }
+    ]
+  },
+  "proof": {
+    "at": "2026-12-04",
+    "by": "editor agent (sources read directly; independent fact-check still to run)",
+    "notes": [
+      "Every claim taken from AIC API records 24645 and 87008 and Wikipedia pages Thirty-six Views of Mount Fuji, Hokusai, Fine Wind, Clear Morning, all opened and read on Dec 4 2026.",
+      "British spelling (favourite, colours avoided); curly apostrophes in Hokusai’s; en dashes only in dates; no em dashes.",
+      "All 11 reel pictures are different prints; carousel uses 9 of them, no repeats."
+    ]
+  }
+}
