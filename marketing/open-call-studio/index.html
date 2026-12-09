@@ -410,6 +410,7 @@ VIEWS.exhibition=()=>{
   const docs=S.docs.map(d=>`<div class="row between small"><span>${esc(d.name)} <span class="muted">(${Math.round(d.size/1024)} KB)</span></span><span><button data-act="docGet" data-id="${d.id}">Download</button> <button data-act="docDel" data-id="${d.id}" class="danger">Remove</button></span></div>`).join('');
   const[y,m]=(CAL.ym||iso(new Date()).slice(0,7)).split('-');
   return `
+  <div class="card" style="margin-bottom:16px"><h2>The Hidden Wonders of Nature · carousel series</h2><p class="muted small">12 carousels from the open call PDF, 10 Dec to 5 Jan. Keyword covers over full-bleed public-domain artwork (artvee), white inside slides, and a “NATURE” comment trigger on the last slide.</p><button class="pri" data-act="exhSeries">Build the 12 carousels and calendar</button></div>
   <div class="grid g2">
     <div class="card"><h2>Campaign brief</h2>
       <p class="muted small">Enter the open call details here. Every post, caption and carousel draws from these fields. Nothing is invented: a missing field shows as [placeholder].</p>
@@ -824,6 +825,37 @@ function makeSlide(kind,c={}){
     R(s,{kind:'rect',x:80,y:760,w:920,h:6,color:COL.white});
     T(s,{text:c.body||'',font:'Inter',size:42,x:80,y:810,w:920,h:160,lh:1.35,color:COL.white});
     T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:40,weight:700,x:80,y:1010,w:920,h:110,lh:2.75,align:'center',color:COL.black,bg:COL.white});
+  } else if(kind==='exhCover'){
+    s.bg=COL.black;
+    I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
+    R(s,{kind:'rect',x:0,y:0,w:W,h:H,color:COL.black,opacity:0.22,radius:0});
+    R(s,{kind:'rect',x:0,y:560,w:W,h:790,color:COL.black,opacity:0.6,radius:0});
+    T(s,{text:'THE HIDDEN WONDERS OF NATURE',font:'Inter',size:26,weight:600,x:80,y:80,w:920,h:40,color:COL.white,shadow:true});
+    const kw=(c.keyword||'Virtual exhibition').toUpperCase();
+    const sz=fitSize(kw,'Archivo Black',400,false,900,520,1.0,128,56);
+    const h=measureLines(kw,'Archivo Black',sz,400,false,900)*sz*1.0+10;
+    R(s,{kind:'rect',x:80,y:1220-h-44,w:120,h:8,color:COL.white});
+    T(s,{text:kw,font:'Archivo Black',size:sz,x:80,y:1220-h,w:920,h,lh:1.0,color:COL.white,shadow:true});
+  } else if(kind==='exhInside'){
+    s.bg=COL.white;
+    T(s,{text:(c.kicker||'').toUpperCase(),font:'Inter',size:26,weight:600,x:80,y:80,w:920,h:40,color:COL.black});
+    R(s,{kind:'rect',x:80,y:136,w:90,h:8,color:COL.black});
+    const tt=c.title||'[Title]';
+    T(s,{text:tt,font:'Archivo Black',size:fitSize(tt,'Archivo Black',400,false,920,300,1.05,96,44),x:80,y:180,w:920,h:300,lh:1.05,color:COL.black});
+    const by=c.body||'';
+    T(s,{text:by,font:'Inter',size:fitSize(by,'Inter',400,false,920,640,1.45,44,28),x:80,y:520,w:920,h:640,lh:1.45,color:COL.black});
+    T(s,{text:'opencallforartists.com',font:'Inter',size:26,weight:600,x:80,y:1230,w:920,h:40,color:COL.black});
+  } else if(kind==='exhArt'){
+    s.bg=COL.white;
+    I(s,{x:80,y:120,w:920,h:1010,imgId:c.img||'',fit:'contain'});
+    T(s,{text:c.caption||'',font:'Inter',size:28,x:80,y:1150,w:920,h:110,lh:1.35,color:COL.black});
+  } else if(kind==='exhCta'){
+    s.bg=COL.white;
+    const ct=c.title||'Submit your work';
+    T(s,{text:ct,font:'Archivo Black',size:fitSize(ct,'Archivo Black',400,false,920,380,1.05,100,44),x:80,y:170,w:920,h:380,lh:1.05,color:COL.black});
+    T(s,{text:c.body||'',font:'Inter',size:40,x:80,y:580,w:920,h:200,lh:1.4,color:COL.black});
+    T(s,{text:'COMMENT “NATURE” FOR THE LINK',font:'Inter',size:38,weight:700,x:80,y:820,w:920,h:110,lh:2.9,align:'center',color:COL.white,bg:COL.black});
+    T(s,{text:c.link||'submit.opencallforartists.com/virtual-exhibition-the-hidden-wonders-of-nature',font:'Inter',size:28,x:80,y:1000,w:920,h:90,lh:1.4,color:COL.black});
   } else if(kind==='blank'){
     // nothing
   }
@@ -1466,6 +1498,7 @@ function c1Slides(){
 /* Copies the two approved screenshots from the assets folder into storage, once. */
 async function loadSampleAssets(){
   const list=[['asset-pricing','assets/pricing.png'],['asset-explore','assets/explore.webp']];
+  for(let i=1;i<=13;i++)list.push([`art-${String(i).padStart(2,'0')}`,`assets/artvee/art-${String(i).padStart(2,'0')}.jpg`]);
   for(const [id,url] of list){
     if(IMG[id])continue;
     try{
@@ -1491,6 +1524,40 @@ function seedC1(){
   }
   S.seededC1=true;save();
 }
+
+/* ============ VIRTUAL EXHIBITION SERIES: The Hidden Wonders of Nature ============ */
+const EXH_SERIES=[
+ {d:'2026-12-10',kw:'Submit for virtual exhibition',kick:'Now accepting submissions',t:'The Hidden Wonders of Nature',b:'Submit up to 3 artworks to our international virtual exhibition.\nAny medium, any style, inspired by the natural world.\n\nSubmission closes 5 January 2027.'},
+ {d:'2026-12-11',kw:'Virtual exhibition',kick:'The theme',t:'What nature means to you',b:'Nature means something different to everyone. For some, it is the quiet of a garden or the sight of birds passing overhead.\n\nFor others, it is a familiar landscape, the changing seasons, the sound of rain, or a small detail noticed on an ordinary day.'},
+ {d:'2026-12-14',kw:'Apply for virtual exhibition',kick:'Pick a way in',t:'Notice. Feel. Remember. Imagine.',b:'Notice: a small detail on an ordinary day.\n\nFeel: the quiet of a garden, the sound of rain.\n\nRemember: a childhood place you return to.\n\nImagine: a world that exists only in your mind.'},
+ {d:'2026-12-16',kw:'International virtual exhibition',kick:'Sub-themes',t:'Where your eye might start',b:'Plants and gardens\nAnimals and wildlife\nChanging skies\nWater and rain\nPatterns and colour\nPeople and place'},
+ {d:'2026-12-18',kw:'Simple open call for virtual exhibition',kick:'Any medium. Any style.',t:'Five ways artists have shown nature over 300 years.',b:'Yours can be any of these, or something new.\n\nPainting, drawing, photography, sculpture, ceramics, printmaking, illustration, digital art, collage, textiles, mixed media, video, installation and experimental practices.'},
+ {d:'2026-12-21',kw:'Apply open call for exhibition',kick:'Why submit',t:'What you receive',b:'A place in the 3D virtual exhibition, open to visitors any time.\n\nAn international exhibition credit.\n\nA listing in the exhibition catalogue.\n\nPromotion to our 200,000+ community. Selected artists may be featured on our website and social media.\n\nA link to share with collectors, curators and galleries.'},
+ {d:'2026-12-23',kw:'Submit for virtual exhibition',kick:'How it works',t:'Submit. Then the jury reviews your work.',b:'1. Upload up to 3 artworks as JPG or PNG, under 5 MB each.\n\n2. The jury looks at quality, originality, technique and connection to the theme.'},
+ {d:'2026-12-28',kw:'Apply for virtual exhibition',kick:'Fee and deadline',t:'$12 for up to 3 artworks.',b:'Entry fee: $12, for up to 3 artworks, all reviewed by our jury.\n\nSubmission deadline: 5 January 2027.\n\nTakes about 5 minutes. Apply early to leave time for uploads.\n\nFees support review, curation, exhibition development and promotion. Fees are non-refundable, and selection is not guaranteed.'},
+ {d:'2026-12-30',kw:'Virtual exhibition',kick:'Who can apply',t:'Open worldwide.',b:'Artists aged 18+, all mediums.\n\nVisit the exhibition online, any time, in our 3D virtual gallery.'},
+ {d:'2027-01-02',kw:'Virtual exhibition',kick:'Optional add-on',t:'Artist interview. $19.',b:'A personal feature about your journey and process, published on our website and shared on social media.\n\nOptional. Keep the $19 option selected at checkout. Non-refundable. Subject to selection.'},
+ {d:'2027-01-04',kw:'Apply open call for exhibition',kick:'Questions',t:'Questions artists ask us.',b:'Does my artwork have to show a plant or an animal?\nWho can participate?\nWhat types of work can I submit?\nCan I submit work I have already made or exhibited?\nWhat files do I need to upload?\nIs there a fee?\nHow will my work be exhibited?\n\nAnswers are on the submission page.'},
+ {d:'2027-01-05',kw:'International virtual exhibition',kick:'Last day',t:'Submissions close today.',b:'Submit up to 3 artworks for $12.\nTakes about 5 minutes.\n\nSubmission closes 5 January 2027.'}
+];
+ACT.exhSeries=()=>{
+  let added=0,kept=0;
+  EXH_SERIES.forEach((c,i)=>{
+    const name=`HWN ${String(i+1).padStart(2,'0')} · ${c.t}`;
+    if(S.projects.some(p=>p.name===name)){kept++;return;}
+    const img=`art-${String((i%13)+1).padStart(2,'0')}`;
+    const slides=[makeSlide('exhCover',{img,keyword:c.kw}),makeSlide('exhInside',{kicker:c.kick,title:c.t,body:c.b}),
+      makeSlide('exhArt',{img:`art-${String(((i+5)%13)+1).padStart(2,'0')}`,caption:'Artwork shown in the open call. Original colour.'}),
+      makeSlide('exhCta',{title:'Submit your work',body:'Up to 3 artworks, $12. Closes 5 January 2027.',link:'submit.opencallforartists.com/virtual-exhibition-the-hidden-wonders-of-nature'})];
+    const post=newPost({key:'hwn-'+(i+1),category:'exhibition',date:c.d,title:name,status:'Idea',audience:'Artists',cta:'Comment “NATURE” for the link',notes:c.kick});
+    const p=createProject({name,category:'exhibition',slides});
+    p.postId=post.id;post.projectId=p.id;
+    p.caption={opener:c.t,body:c.b,cta:'Comment “NATURE” below and we’ll send you the link.',hashtags:hashtagsFor('exhibition')+' #NatureArt',alts:[]};
+    added++;
+  });
+  save();render();
+  toast(`Added ${added} carousel(s) and their calendar posts (10 Dec to 5 Jan).${kept?' Kept '+kept+' already added.':''}`);
+};
 
 /* ============ BOOT ============ */
 (async function boot(){
