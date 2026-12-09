@@ -202,7 +202,7 @@ function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v
 /* Carousels saved before the black-and-white switch get their colours mapped to the new palette. */
 function migrateColours(s){
   const f=c=>OLD_COLOURS[String(c||'').toUpperCase()]||c;
-  s.projects.forEach(p=>p.slides.forEach(sl=>{sl.bg=String(sl.bg).toUpperCase()==='#850020'?'#000000':f(sl.bg);sl.els.forEach(e=>{if(e.color)e.color=f(e.color);if(e.bg)e.bg=f(e.bg);});}));
+  s.projects.forEach(p=>p.slides.forEach(sl=>{sl.bg=String(sl.bg).toUpperCase()==='#850020'?'#000000':f(sl.bg);sl.els.forEach(e=>{delete e.mono;if(e.color)e.color=f(e.color);if(e.bg)e.bg=f(e.bg);});}));
   return s;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('#saveState').textContent='Saved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}catch(e){toast('Browser storage is full. Download a backup from the sidebar.','err');}}
@@ -526,6 +526,8 @@ function buildInterviewProject(iv){
   const name=iv.artist||'Artist';const link=iv.link;
   const first=(ex.background[0]||{}).t||'';
   /* Fixed 8-slide template: cover, two full-bleed artworks, about, artist quote, two Q&A, CTA. Images are black and white. */
+  const bioSrc=[...ex.background,...ex.practice].map(x=>x.t).filter(Boolean);
+  const bioText=bioSrc.join(' ').split(/(?<=[.!?])\s+/).slice(0,2).join(' ').slice(0,260)||'[Add a two-line bio]';
   const qa=(ex.qa||[]).filter(x=>x.q&&x.a);
   const aboutBody=[...ex.background,...ex.practice,...ex.process].map(x=>x.t).filter(Boolean).join(' ')||ex.insights.map(x=>x.t).join(' ')||'[Add a short introduction to the artist]';
   const quote=(ex.quotes[0]||{}).t||'';
@@ -535,7 +537,7 @@ function buildInterviewProject(iv){
     makeSlide('icover',{title:ex.title||name,img:iv.photoId||''}),
     makeSlide('fullbleed',{img:art[0]||''}),
     makeSlide('fullbleed',{img:art[1]||''}),
-    makeSlide('about',{name,body:aboutBody}),
+    makeSlide('about',{name,bio:bioText,img:iv.photoId||''}),
     makeSlide('artquote',{img:art[2]||'',quote:quote?'“'+quote.replace(/^[“"]|[”"]$/g,'')+'”':'[Add a quote from the artist]'}),
     qSlide(0),qSlide(1),
     ...art.slice(5).map(id=>makeSlide('fullbleed',{img:id})),
@@ -547,6 +549,21 @@ function buildInterviewProject(iv){
   p.caption={opener:'',body:first,cta:'Comment “INTERVIEW” below and we’ll send you the link.',hashtags:hashtagsFor('interview')+(iv.handle?' @'+iv.handle:''),alts:[]};
   save();return p;
 };
+/* Keeps a slide answer short: cuts at a sentence end when possible. */
+function limitAnswer(text,max){
+  if(text.length<=max)return {text,truncated:false};
+  const part=text.slice(0,max);
+  const idx=Math.max(part.lastIndexOf('. '),part.lastIndexOf('? '),part.lastIndexOf('! '));
+  return {text:idx>60?part.slice(0,idx+1):part.replace(/\s+\S*$/,'')+'…',truncated:true};
+}
+/* Rebuilds saved interview carousels from their interview, unless hand-edited. */
+function refreshInterviewTemplates(){
+  S.projects.forEach(p=>{
+    if(!p.interviewId||p.edited)return;
+    const iv=S.interviews.find(i=>i.id===p.interviewId);
+    if(iv&&iv.extract&&iv.text){iv.projectId=p.id;buildInterviewProject(iv);}
+  });
+}
 /* Rule-based extraction: sentences are split from the pasted text and kept verbatim */
 function analyseInterview(text){
   const allClean=(text||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').trim();
@@ -671,9 +688,12 @@ function makeSlide(kind,c={}){
     T(s,{text:WEB_URL_FULL,font:'Inter',size:28,x:0,y:1230,w:W,h:44,align:'center',color:COL.white});
   } else if(kind==='about'){
     s.bg=COL.white;
-    T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:0,y:70,w:W,h:44,align:'center',color:COL.black});
-    const body=`${c.name||'[Artist name]'} ${c.body||''}`;
-    T(s,{text:body,font:'Inter',size:fitT(body,'Inter',400,false,900,920,1.5,44,26),x:90,y:200,w:900,h:920,lh:1.5,color:COL.black});
+    T(s,{text:'ABOUT THE ARTIST',font:'Inter',size:26,weight:600,x:0,y:70,w:W,h:40,align:'center',color:COL.black});
+    I(s,{x:90,y:150,w:420,h:520,imgId:c.img||'',fit:'cover'});
+    const nm=c.name||'[Artist name]';
+    T(s,{text:nm,font:'Instrument Serif',size:fitT(nm,'Instrument Serif',400,false,440,260,1.05,72,40),x:550,y:170,w:440,h:260,lh:1.05,color:COL.black});
+    const bio=c.bio||'[Add a two-line bio]';
+    T(s,{text:bio,font:'Inter',size:fitT(bio,'Inter',400,false,900,300,1.45,40,28),x:90,y:730,w:900,h:300,lh:1.45,color:COL.black});
     T(s,{text:WEB_URL_FULL,font:'Inter',size:28,x:0,y:1230,w:W,h:44,align:'center',color:COL.black});
   } else if(kind==='artquote'){
     s.bg=COL.white;
@@ -683,11 +703,11 @@ function makeSlide(kind,c={}){
   } else if(kind==='qa'){
     s.bg=COL.white;
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:24,weight:600,x:0,y:70,w:W,h:40,align:'center',color:COL.black});
-    T(s,{text:(c.q||'[Question]').toUpperCase(),font:'Inter',size:30,weight:600,x:90,y:170,w:900,h:110,lh:1.3,color:COL.black});
-    const a=c.a||'[Answer]';
-    T(s,{text:a,font:'Instrument Serif',size:fitT(a,'Instrument Serif',400,false,900,440,1.25,44,26),x:90,y:300,w:900,h:440,lh:1.25,color:COL.black});
-    I(s,{x:200,y:770,w:680,h:400,imgId:c.img||'',fit:'contain'});
-    if(a.length>280)T(s,{text:'Continued in the interview →',font:'Inter',size:30,weight:600,x:90,y:1200,w:900,h:50,color:COL.black});
+    T(s,{text:(c.q||'[Question]').toUpperCase(),font:'Inter',size:28,weight:600,x:90,y:170,w:900,h:100,lh:1.3,color:COL.black});
+    const short=limitAnswer(c.a||'[Answer]',220);
+    T(s,{text:short.text,font:'Instrument Serif',size:fitT(short.text,'Instrument Serif',400,false,900,380,1.25,40,26),x:90,y:290,w:900,h:380,lh:1.25,color:COL.black});
+    I(s,{x:200,y:700,w:680,h:440,imgId:c.img||'',fit:'contain'});
+    if(short.truncated)T(s,{text:'Continued in the interview →',font:'Inter',size:28,weight:600,x:90,y:1190,w:900,h:50,color:COL.black});
   } else if(kind==='ctaBW'){
     s.bg=COL.white;
     const head='READ FULL INTERVIEW';
@@ -730,7 +750,7 @@ VIEWS.editor=(arg)=>{
         <span class="small muted">|</span>
         <button data-act="edPreview">Preview all slides</button>
         <button class="pri" data-act="edDownload" data-f="png">Download PNG</button><button data-act="edDownload" data-f="jpg">Download JPEG</button>
-        <button data-act="edSaveLayout">Save as layout</button><a href="#captions/${p.id}"><button>Caption →</button></a>
+        ${p.interviewId?'<button data-act="rebuildIV">Rebuild template</button>':''}<button data-act="edSaveLayout">Save as layout</button><a href="#captions/${p.id}"><button>Caption →</button></a>
       </div>
       <div class="stage-wrap"><div id="stage"></div></div>
       <div class="hint" style="margin-top:8px">Drag to move · drag the corner to resize · double-click text to edit · Delete removes · arrow keys nudge (Shift for 10px) · Ctrl+D duplicates · Ctrl+Z undo. Slides are 1080 × 1350 px (Instagram 4:5).</div>
@@ -773,6 +793,7 @@ ACT.edPreview=()=>{const p=P();const body=`<div class="row between"><h2 style="m
 ACT.edDownload=async b=>{const p=P();const jpg=b.dataset.f==='jpg';toast('Preparing '+p.slides.length+' slide(s)…');
   for(let i=0;i<p.slides.length;i++){const c=await renderSlideCanvas(p.slides[i],1);const blob=await new Promise(r=>c.toBlob(r,jpg?'image/jpeg':'image/png',0.95));download(blob,`${slug(p.name)}-${String(i+1).padStart(2,'0')}.${jpg?'jpg':'png'}`);await sleep(350);}
   toast('Downloaded. If your browser blocked the files, allow multiple downloads for this page.');};
+ACT.rebuildIV=()=>{const p=P();const iv=S.interviews.find(i=>i.id===p.interviewId);if(!iv||!iv.extract)return toast('Analyse the interview first.','err');if(!confirm('Rebuild this carousel from the interview? Manual edits will be replaced.'))return;buildInterviewProject(iv);p.edited=false;save();paintEditor();toast('Template rebuilt.');};
 ACT.edSaveLayout=()=>{const p=P();const name=prompt('Name for this layout (for example “Artist interview”):',p.name);if(!name)return;S.layouts.push({id:uid(),name,slides:JSON.parse(JSON.stringify(p.slides))});save();toast('Layout saved. Find it on the Website promotion page.');};
 ACT.edAddRef=async()=>{const f=await pickFiles('image/*',true);if(!f.length)return;const p=P();for(const x of f)p.refs.push({id:uid(),imgId:await storeImage(x,1200)});save();paintInsp();};
 ACT.edDelRef=b=>{const p=P();p.refs=p.refs.filter(r=>r.id!==b.dataset.id);save();paintInsp();};
@@ -1183,9 +1204,27 @@ function editorProp(t,commit){
   const n=document.querySelector(`#slideCanvas [data-id="${el.id}"]`);if(n)n.replaceWith(elDOM(el,ed.zoom,true));
 }
 
+/* Images copied or dragged into the interview page are added to its artworks. */
+async function addImageFiles(iv,files){for(const f of files){iv.artIds.push(await storeImage(f));}save();setTimeout(render,50);}
+document.addEventListener('paste',e=>{
+  const r=route();if(r.r!=='interviews'||!r.arg)return;const iv=currentIV(r.arg);if(!iv)return;
+  const items=[...(e.clipboardData?.items||[])];
+  const files=items.filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);
+  if(files.length)addImageFiles(iv,files);
+  const html=e.clipboardData?.getData('text/html')||'';
+  const links=(html.match(/<img[^>]+src="https?:\/\/[^"]+"/gi)||[]).length;
+  if(links)toast(`The copied text has ${links} image link(s). The studio can't download images from other sites, so copy each image (right-click, Copy image) or drag the files in.`,'err');
+});
+document.addEventListener('dragover',e=>{if(route().r==='interviews')e.preventDefault();});
+document.addEventListener('drop',e=>{
+  const r=route();if(r.r!=='interviews'||!r.arg)return;const iv=currentIV(r.arg);if(!iv)return;
+  const files=[...(e.dataTransfer?.files||[])].filter(f=>f.type.startsWith('image/'));
+  if(files.length){e.preventDefault();addImageFiles(iv,files);toast(`Added ${files.length} artwork image(s).`);}
+});
 /* ============ BOOT ============ */
 (async function boot(){
   S=loadState();
+  refreshInterviewTemplates();
   try{await openDB();await idbPreload();}catch(e){toast('Image storage is unavailable in this browser. Images will not persist.','err');}
   if(!location.hash)location.hash='#home';
   render();
