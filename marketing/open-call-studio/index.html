@@ -451,8 +451,9 @@ VIEWS.interviews=(arg)=>{
       <div class="kv"><div><label>Artist name</label><input data-model="iv:${iv.id}:artist" value="${esc(iv.artist)}"></div>
       <div><label>Instagram handle (without @)</label><input data-model="iv:${iv.id}:handle" value="${esc(iv.handle)}"></div></div>
       <label>Cover headline (the line under the artist name)</label><input data-model="iv:${iv.id}:headline" value="${esc(iv.headline||'')}">
-      <label>Original interview link on the website</label><input data-model="iv:${iv.id}:link" value="${esc(iv.link)}">
-      <label>Paste the complete interview</label>
+      <label>Interview link on the website (filled in when you paste a link above)</label><input data-model="iv:${iv.id}:link" value="${esc(iv.link)}">
+      <div class="note small" style="margin-bottom:10px"><b>How to build the template:</b><br>1. Paste the interview link below, or open it in another tab.<br>2. Select the whole article text on the website and copy it (Ctrl+C / Cmd+C).<br>3. Paste it into the box below. The template builds itself within a second.<br><span class="muted">The studio cannot open web pages itself, so the text has to be pasted.</span></div>
+      <label>Paste the complete interview (or paste the link first)</label>
       <textarea data-model="iv:${iv.id}:text" rows="16" style="min-height:300px" placeholder="Paste the full interview text here.">${esc(iv.text)}</textarea>
       <div class="row" style="margin-top:10px"><button class="pri" data-act="ivAnalyse" data-id="${iv.id}">Analyse interview</button><span class="hint">${(iv.text||'').split(/\s+/).filter(Boolean).length} words</span></div>
       <div id="ivStatus" class="note" style="margin-top:10px">${iv.projectId?'Template ready. Open the carousel to check and edit it.':'Paste the full interview and the template builds automatically.'}</div>
@@ -479,6 +480,14 @@ function scheduleInterviewAuto(id){
   clearTimeout(autoT);
   autoT=setTimeout(()=>{
     const iv=currentIV(id);if(!iv)return;
+    /* A pasted link is saved as the interview link. The page cannot open web pages, so the text must be pasted next. */
+    const onlyUrl=(iv.text||'').trim();
+    if(/^https?:\/\/\S+$/i.test(onlyUrl)){
+      iv.link=onlyUrl;iv.text='';save();
+      render();
+      setIvStatus('Link saved as the interview link. Now open the interview, select the article text, copy it and paste it into the box below. The template builds itself.');
+      return;
+    }
     const words=(iv.text||'').split(/\s+/).filter(Boolean).length;
     if(words<40){setIvStatus('Paste the full interview (at least a few paragraphs) and the template builds automatically.');return;}
     iv.extract=analyseInterview(iv.text);
