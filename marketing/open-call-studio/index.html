@@ -413,7 +413,7 @@ VIEWS.exhibition=()=>{
   const docs=S.docs.map(d=>`<div class="row between small"><span>${esc(d.name)} <span class="muted">(${Math.round(d.size/1024)} KB)</span></span><span><button data-act="docGet" data-id="${d.id}">Download</button> <button data-act="docDel" data-id="${d.id}" class="danger">Remove</button></span></div>`).join('');
   const[y,m]=(CAL.ym||iso(new Date()).slice(0,7)).split('-');
   return `
-  <div class="card" style="margin-bottom:16px"><h2>The Hidden Wonders of Nature · carousel series</h2><p class="muted small">12 carousels from the open call PDF, 10 Dec to 5 Jan. Keyword covers over full-bleed public-domain artwork (artvee), white inside slides, and a “NATURE” comment trigger on the last slide.</p>${exhListHTML()}<button class="pri" data-act="exhSeries">Build or update the 12 carousels and calendar</button> <button class="danger" data-act="exhReplace">Replace all 12 with the current design</button></div>
+  <div class="card" style="margin-bottom:16px"><h2>The Hidden Wonders of Nature · carousel series</h2><p class="muted small">12 carousels from the open call PDF, 10 Dec to 5 Jan. Keyword covers over full-bleed public-domain artwork (artvee), white inside slides, and a “NATURE” comment trigger on the last slide.</p>${exhListHTML()}<button class="pri" data-act="exhSeries">Build or update the 12 carousels and calendar</button> <button class="danger" data-act="exhReplace">Replace with the latest design and remove older carousels</button></div>
   <div class="grid g2">
     <div class="card"><h2>Campaign brief</h2>
       <p class="muted small">Enter the open call details here. Every post, caption and carousel draws from these fields. Nothing is invented: a missing field shows as [placeholder].</p>
@@ -1576,8 +1576,14 @@ function buildExhSeries(force){
   save();return {added,kept,updated};
 }
 ACT.exhReplace=()=>{
-  if(!confirm('Replace all 12 Hidden Wonders of Nature carousels with the current design? Any hand edits in them will be lost.'))return;
-  const r=buildExhSeries(true);render();toast(`Replaced ${r.updated} carousel(s) with the current design. Added ${r.added} missing.`);
+  const old=S.projects.filter(p=>p.category==='exhibition'&&!p.name.startsWith('HWN '));
+  if(!confirm(`Replace the 12 Hidden Wonders of Nature carousels with the latest design, and remove ${old.length} older exhibition carousel(s)? This cannot be undone.`))return;
+  const ids=new Set(old.map(p=>p.id));
+  S.projects=S.projects.filter(p=>!ids.has(p.id));
+  S.posts.forEach(x=>{if(ids.has(x.projectId))x.projectId='';});
+  S.interviews.forEach(x=>{if(ids.has(x.projectId))x.projectId='';});
+  const r=buildExhSeries(true);render();
+  toast(`Replaced ${r.updated} carousel(s), added ${r.added}, removed ${old.length} older carousel(s).`);
 };
 ACT.exhSeries=()=>{const r=buildExhSeries();render();toast(`Added ${r.added}, updated ${r.updated} carousel(s) (10 Dec to 5 Jan).${r.kept?' Kept '+r.kept+' edited by hand.':''}`);};
 
