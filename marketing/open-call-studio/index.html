@@ -413,7 +413,7 @@ VIEWS.exhibition=()=>{
   const docs=S.docs.map(d=>`<div class="row between small"><span>${esc(d.name)} <span class="muted">(${Math.round(d.size/1024)} KB)</span></span><span><button data-act="docGet" data-id="${d.id}">Download</button> <button data-act="docDel" data-id="${d.id}" class="danger">Remove</button></span></div>`).join('');
   const[y,m]=(CAL.ym||iso(new Date()).slice(0,7)).split('-');
   return `
-  <div class="card" style="margin-bottom:16px"><h2>The Hidden Wonders of Nature · carousel series</h2><p class="muted small">12 carousels from the open call PDF, 10 Dec to 5 Jan. Keyword covers over full-bleed public-domain artwork (artvee), white inside slides, and a “NATURE” comment trigger on the last slide.</p><button class="pri" data-act="exhSeries">Build the 12 carousels and calendar</button></div>
+  <div class="card" style="margin-bottom:16px"><h2>The Hidden Wonders of Nature · carousel series</h2><p class="muted small">12 carousels from the open call PDF, 10 Dec to 5 Jan. Keyword covers over full-bleed public-domain artwork (artvee), white inside slides, and a “NATURE” comment trigger on the last slide.</p>${exhListHTML()}<button class="pri" data-act="exhSeries">Build or update the 12 carousels and calendar</button></div>
   <div class="grid g2">
     <div class="card"><h2>Campaign brief</h2>
       <p class="muted small">Enter the open call details here. Every post, caption and carousel draws from these fields. Nothing is invented: a missing field shows as [placeholder].</p>
@@ -1514,6 +1514,14 @@ async function loadSampleAssets(){
   }
 }
 
+/* Lists the 12 Hidden Wonders of Nature carousels in the virtual exhibition tab, with date and status. */
+function exhListHTML(){
+  return EXH_SERIES.map((c,i)=>{
+    const name=`HWN ${String(i+1).padStart(2,'0')} · ${c.t}`;
+    const p=S.projects.find(x=>x.name===name);
+    return `<div class="item"><div><b>${esc(name)}</b> <span class="small muted">${fmtDay(c.d)}</span> ${p?'<span class="tag ok">in library</span>':'<span class="tag warn">not yet added</span>'}</div>${p?`<a href="#editor/${p.id}"><button>Open</button></a>`:''}</div>`;
+  }).join('');
+}
 /* Lists the eight organisation carousels with their library status. */
 function orgListHTML(){
   return ORG_CAMPAIGN.map(c=>{const p=S.projects.find(x=>x.name===c.n);return `<div class="item"><div>${esc(c.n)} ${p?'<span class="tag ok">in library</span>':'<span class="tag warn">not yet added</span>'}</div>${p?`<a href="#editor/${p.id}"><button>Open</button></a>`:''}</div>`;}).join('');
