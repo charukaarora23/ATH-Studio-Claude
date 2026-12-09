@@ -413,7 +413,7 @@ VIEWS.exhibition=()=>{
   const docs=S.docs.map(d=>`<div class="row between small"><span>${esc(d.name)} <span class="muted">(${Math.round(d.size/1024)} KB)</span></span><span><button data-act="docGet" data-id="${d.id}">Download</button> <button data-act="docDel" data-id="${d.id}" class="danger">Remove</button></span></div>`).join('');
   const[y,m]=(CAL.ym||iso(new Date()).slice(0,7)).split('-');
   return `
-  <div class="card" style="margin-bottom:16px"><h2>The Hidden Wonders of Nature · carousel series</h2><p class="muted small">12 carousels from the open call PDF, 10 Dec to 5 Jan. Keyword covers over full-bleed public-domain artwork (artvee), white inside slides, and a “NATURE” comment trigger on the last slide.</p>${exhListHTML()}<button class="pri" data-act="exhSeries">Build or update the 12 carousels and calendar</button></div>
+  <div class="card" style="margin-bottom:16px"><h2>The Hidden Wonders of Nature · carousel series</h2><p class="muted small">12 carousels from the open call PDF, 10 Dec to 5 Jan. Keyword covers over full-bleed public-domain artwork (artvee), white inside slides, and a “NATURE” comment trigger on the last slide.</p>${exhListHTML()}<button class="pri" data-act="exhSeries">Build or update the 12 carousels and calendar</button> <button class="danger" data-act="exhReplace">Replace all 12 with the current design</button></div>
   <div class="grid g2">
     <div class="card"><h2>Campaign brief</h2>
       <p class="muted small">Enter the open call details here. Every post, caption and carousel draws from these fields. Nothing is invented: a missing field shows as [placeholder].</p>
@@ -1554,7 +1554,7 @@ const EXH_SERIES=[
  {d:'2027-01-05',kw:'International virtual exhibition',kick:'Last day',t:'Submissions close today.',b:'Submit up to 3 artworks for $12.\nTakes about 5 minutes.\n\nSubmission closes 5 January 2027.'}
 ];
 const uaId=k=>'ua-'+(19+(k%20));
-function buildExhSeries(){
+function buildExhSeries(force){
   let added=0,kept=0,updated=0;
   EXH_SERIES.forEach((c,i)=>{
     const name=`HWN ${String(i+1).padStart(2,'0')} · ${c.t}`;
@@ -1564,8 +1564,8 @@ function buildExhSeries(){
       makeSlide('exhArt',{img:uaId(i+5),caption:'Artwork shown in the open call. Original colour.'}),
       makeSlide('exhCta',{title:'Submit your work',body:'Up to 3 artworks, $12. Closes 5 January 2027.',link:'submit.opencallforartists.com/virtual-exhibition-the-hidden-wonders-of-nature'})];
     if(existing){
-      if(existing.edited){kept++;return;}
-      existing.slides=slides;existing.updated=Date.now();updated++;return;
+      if(existing.edited&&!force){kept++;return;}
+      existing.slides=slides;existing.edited=false;existing.updated=Date.now();updated++;return;
     }
     const post=newPost({key:'hwn-'+(i+1),category:'exhibition',date:c.d,title:name,status:'Idea',audience:'Artists',cta:'Comment “NATURE” for the link',notes:c.kick});
     const p=createProject({name,category:'exhibition',slides});
@@ -1575,6 +1575,10 @@ function buildExhSeries(){
   });
   save();return {added,kept,updated};
 }
+ACT.exhReplace=()=>{
+  if(!confirm('Replace all 12 Hidden Wonders of Nature carousels with the current design? Any hand edits in them will be lost.'))return;
+  const r=buildExhSeries(true);render();toast(`Replaced ${r.updated} carousel(s) with the current design. Added ${r.added} missing.`);
+};
 ACT.exhSeries=()=>{const r=buildExhSeries();render();toast(`Added ${r.added}, updated ${r.updated} carousel(s) (10 Dec to 5 Jan).${r.kept?' Kept '+r.kept+' edited by hand.':''}`);};
 
 /* ============ BOOT ============ */
