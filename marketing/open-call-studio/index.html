@@ -655,7 +655,7 @@ VIEWS.website=()=>{
   const section=(kind,title,desc)=>`<div class="card"><h2>${title}</h2><p class="muted small">${desc}</p>${WEB_HOOKS[kind].map((h,i)=>`<div class="item"><div>${esc(h)}</div><button class="pri" data-act="webCreate" data-kind="${kind}" data-i="${i}">Create carousel</button></div>`).join('')}</div>`;
   const tut=TUTORIALS.map((t,i)=>`<div class="item"><div><b>${esc(t.title)}</b><div class="small muted">${t.steps.length} steps</div></div><button data-act="webTut" data-i="${i}">Make tutorial</button></div>`).join('');
   const saved=S.layouts.map(l=>`<div class="item"><div><b>${esc(l.name)}</b> <span class="small muted">${l.slides.length} slides</span></div><button class="pri" data-act="layoutUse" data-id="${l.id}">Use</button></div>`).join('')||'<div class="empty">No saved templates.</div>';
-  return `<div class="card" style="margin-bottom:16px"><h2>Organisation campaign (8 carousels)</h2><p class="muted small">Carousel 1 uses the approved template v1 with your screenshots. The other seven use the designed templates. Screenshot placeholders and design briefs are included.</p><button class="pri" data-act="orgCampaign">Add or redesign all 8 in the library</button> <span class="small muted">Carousels already in the library are not duplicated.</span></div><div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
+  return `<div class="card" style="margin-bottom:16px"><h2>Organisation campaign (8 carousels)</h2><p class="muted small">Carousel 1 uses the approved template v1 with your screenshots. The other seven use the designed templates. Screenshot placeholders and design briefs are included.</p>${orgListHTML()}<button class="pri" data-act="orgCampaign">Add or redesign all 8 in the library</button> <span class="small muted">Carousels already in the library are not duplicated.</span></div><div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
   <div class="grid g3">${section('artists','For artists','Hooks that make an artist stop and look for their next call.')}${section('organisations','For organisations','Hooks that make an organisation want to list its open call.')}${section('listing','Listing series','Weekly lists. Each item is one real listing.')}</div>
   <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Tutorials</h2>${tut}</div><div class="card"><h2>Confirmed templates</h2>${saved}</div></div>`;
 };
@@ -1476,6 +1476,22 @@ async function loadSampleAssets(){
   }
 }
 
+/* Lists the eight organisation carousels with their library status. */
+function orgListHTML(){
+  return ORG_CAMPAIGN.map(c=>{const p=S.projects.find(x=>x.name===c.n);return `<div class="item"><div>${esc(c.n)} ${p?'<span class="tag ok">in library</span>':'<span class="tag warn">not yet added</span>'}</div>${p?`<a href="#editor/${p.id}"><button>Open</button></a>`:''}</div>`;}).join('');
+}
+/* Carousel 1 (approved template v1) is added to the library once, on first start. */
+function seedC1(){
+  if(S.seededC1)return;
+  const c=ORG_CAMPAIGN[0];
+  if(!S.projects.some(p=>p.name===c.n)){
+    const p=createProject({name:c.n,category:'platform',slides:orgSlides(c)});
+    p.brief=c.s.map((x,i)=>`Slide ${i+1}: ${x[0]==='hook'?'cover':x[0]==='cta'?'CTA':'screenshot'}${x[3]&&ORG_SHOTS[x[3]]?' · '+x[3]+' · '+ORG_SHOTS[x[3]]:''}`).join('\n')+'\n\nApproved template v1. Black and white design. Keep screenshots in original colour.';
+    p.caption={opener:c.s[0][1],body:c.cap,cta:'List your open call at '+WEB_URL,hashtags:hashtagsFor('platform'),alts:[]};
+  }
+  S.seededC1=true;save();
+}
+
 /* ============ BOOT ============ */
 (async function boot(){
   S=loadState();
@@ -1483,6 +1499,7 @@ async function loadSampleAssets(){
   refreshInterviewTemplates();
   try{await openDB();await idbPreload();}catch(e){toast('Image storage is unavailable in this browser. Images will not persist.','err');}
   await loadSampleAssets();
+  seedC1();
   if(!location.hash)location.hash='#home';
   render();
   $('#saveState').textContent='Ready';
