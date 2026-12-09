@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Women in Arts Network · Marketing and Creative Studio</title>
+<meta name="claude:search" content="A marketing and creative studio for Women in Arts Network. Plan a monthly Instagram calendar, manage virtual exhibition and magazine campaigns, build interview and artist-of-the-week carousels, edit slides in a layered design editor, write captions, and export PNG or JPEG.">
 <style>
 :root{--k:#000;--w:#fff;--p:#FF2D95;--g1:#f4f4f4;--g2:#e2e2e2;--g3:#8a8a8a;--g4:#4a4a4a}
 *{box-sizing:border-box}
@@ -319,7 +320,26 @@ function monthLabel(ym){const[y,m]=ym.split('-').map(Number);return new Date(y,m
 function shiftMonth(ym,n){const[y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
 function slug(s){return String(s||'untitled').normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,60)||'untitled';}
 function toast(msg,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),4200);}
-function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);}
+/* In-page confirmation. Browser confirm() dialogs are refused in the chat viewer. */
+function askConfirm(msg,yes){
+  const bar=document.createElement('div');bar.className='toast confirm';
+  bar.innerHTML='<div></div><div class="row" style="margin-top:8px"><button class="pink sm cy">Yes</button> <button class="sm cn">No</button></div>';
+  bar.firstChild.textContent=msg;
+  bar.querySelector('.cy').onclick=()=>{bar.remove();yes();};
+  bar.querySelector('.cn').onclick=()=>bar.remove();
+  $('#toasts').append(bar);
+}
+/* In the chat viewer, files go through the downloads capability. In a normal browser, window.claude is absent and the link method is used. */
+async function download(blob,name){
+  let dl=null;
+  try{dl=await window.claude?.use?.('downloads');}catch(e){dl=null;}
+  if(dl){
+    try{await dl.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())});}
+    catch(e){toast('The file was not saved: '+(e&&e.message||'declined'),true);}
+    return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);
+}
 function textDownload(text,name){download(new Blob([text],{type:'text/plain;charset=utf-8'}),name);}
 function setPath(obj,path,val){const k=path.split('.');let o=obj;for(let i=0;i<k.length-1;i++){if(o[k[i]]===undefined||o[k[i]]===null)o[k[i]]={};o=o[k[i]];}o[k[k.length-1]]=val;}
 function getPath(obj,path){return path.split('.').reduce((o,k)=>o==null?undefined:o[k],obj);}
@@ -1533,7 +1553,7 @@ const ACT={
     }
     save();closeModal();render();toast('Post saved.');
   },
-  delPost(d){if(!confirm('Delete this post from the calendar? Its carousel stays in the library.'))return;S.posts=S.posts.filter(p=>p.id!==d.id);save();closeModal();render();},
+  delPost(d){askConfirm('Delete this post from the calendar? Its carousel stays in the library.',()=>{S.posts=S.posts.filter(p=>p.id!==d.id);save();closeModal();render();})},
   dupPost(d){const p=postOf(d.id);if(!p)return;const c=Object.assign({},p,{id:uid(),title:p.title+' (copy)',projectId:'',status:'Idea',createdAt:Date.now()});S.posts.push(c);save();closeModal();render();toast('Post duplicated.');},
   makeFromPost(d){const post=postOf(d.id);if(!post)return;const pr=projectForPost(post);if(!pr)return;post.projectId=pr.id;save();closeModal();gotoProject(pr);},
   planOpen(){planOpen();},
@@ -1549,7 +1569,7 @@ const ACT={
 
   /* campaigns */
   newCampaign(d){const c=newCampaign(d.kind,{name:''});location.hash='#exhibition/'+c.id;},
-  delCampaign(d){if(!confirm('Delete this campaign and its source files? Posts stay but lose the campaign link.'))return;S.campaigns=S.campaigns.filter(c=>c.id!==d.id);S.posts.forEach(p=>{if(p.campaignId===d.id)p.campaignId='';});S.docs=S.docs.filter(x=>{if(x.campaignId===d.id){idbDel(x.id);delete IMG[x.id];return false;}return true;});save();location.hash='#exhibitions';},
+  delCampaign(d){askConfirm('Delete this campaign and its source files? Posts stay but lose the campaign link.',()=>{S.campaigns=S.campaigns.filter(c=>c.id!==d.id);S.posts.forEach(p=>{if(p.campaignId===d.id)p.campaignId='';});S.docs=S.docs.filter(x=>{if(x.campaignId===d.id){idbDel(x.id);delete IMG[x.id];return false;}return true;});save();location.hash='#exhibitions';})},
   uploadDocs(d){pickFiles('application/pdf,image/*',true).then(async fs=>{for(const f of fs||[]){try{const id=await storeFile(f);S.docs.push({id,name:f.name,type:f.type,campaignId:d.id});}catch(e){toast(e.message,true);}}save();render();});},
   dlDoc(d){downloadFile(d.id,d.name||'file');},
   delDoc(d){S.docs=S.docs.filter(x=>x.id!==d.id);idbDel(d.id);delete IMG[d.id];save();render();},
@@ -1558,7 +1578,7 @@ const ACT={
 
   /* interviews */
   newInterview(){const iv={id:uid(),artistName:'',handle:'',websiteUrl:'',text:'',portraitId:'',artIds:[],analysis:null,picks:[],projectId:'',captionQuote:''};S.interviews.push(iv);save();location.hash='#interview/'+iv.id;},
-  deleteInterview(d){if(!confirm('Delete this interview record? Its carousel stays in the library.'))return;S.interviews=S.interviews.filter(x=>x.id!==d.id);save();location.hash='#interviews';},
+  deleteInterview(d){askConfirm('Delete this interview record? Its carousel stays in the library.',()=>{S.interviews=S.interviews.filter(x=>x.id!==d.id);save();location.hash='#interviews';})},
   analyseInterview(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;if(!hasVal(iv.text)){toast('Paste the interview text first.',true);return;}iv.analysis=analyseInterview(iv.text);iv.picks=iv.analysis.items.slice(0,4).map(i=>i.id);save();render();toast(`Found ${iv.analysis.items.length} question and answer pairs.`);},
   togglePick(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.picks=iv.picks||[];const i=iv.picks.indexOf(d.item);if(i>=0)iv.picks.splice(i,1);else{if(iv.picks.length>=4){toast('Four answers fit on the carousel. Untick one first.',true);render();return;}iv.picks.push(d.item);}save();render();},
   useQuote(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.captionQuote=d.q;save();toast('Quote set for the caption.');},
@@ -1569,7 +1589,7 @@ const ACT={
 
   /* spotlights */
   newSpotlight(){const sp={id:uid(),name:'',location:'',bio:'',handle:'',portfolioUrl:'',statement:'',portraitId:'',artworks:[],projectId:''};S.spotlights.push(sp);save();location.hash='#spotlight/'+sp.id;},
-  deleteSpot(d){if(!confirm('Delete this spotlight record?'))return;S.spotlights=S.spotlights.filter(x=>x.id!==d.id);save();location.hash='#artist';},
+  deleteSpot(d){askConfirm('Delete this spotlight record?',()=>{S.spotlights=S.spotlights.filter(x=>x.id!==d.id);save();location.hash='#artist';})},
   spotPortrait(d){const sp=S.spotlights.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;sp.portraitId=id;save();render();});},
   spotArtAdd(d){const sp=S.spotlights.find(x=>x.id===d.id);uploadImages().then(ids=>{ids.forEach(id=>sp.artworks.push({id:uid(),imgId:id,title:'',desc:'',include:true}));save();render();});},
   spotToggle(d){const sp=S.spotlights.find(x=>x.id===d.id);const a=sp.artworks[Number(d.i)];a.include=!a.include;save();render();},
@@ -1616,11 +1636,11 @@ const ACT={
   jpgAll(d){const p=projectOf(d.id);if(p)zipSlides(p,'jpeg');},
   projJson(d){const p=projectOf(d.id);if(!p)return;const used=new Set();p.slides.forEach(sl=>sl.els.forEach(el=>{if(el.imgId)used.add(el.imgId);}));const images={};used.forEach(id=>{if(IMG[id])images[id]=IMG[id];});download(new Blob([JSON.stringify({kind:'wian-carousel',version:1,project:p,images},null,1)],{type:'application/json'}),slug(p.name)+'.json');},
   dupProject(d){const p=projectOf(d.id);if(!p)return;const c=JSON.parse(JSON.stringify(p));c.id=uid();c.name=p.name+' (copy)';c.created=Date.now();c.updated=Date.now();c.postId='';c.slides.forEach(sl=>{sl.id=uid();sl.els.forEach(e=>e.id=uid());});c.status='Idea';S.projects.push(c);save();render();toast('Duplicated.');},
-  delProject(d){if(!confirm('Delete this carousel? This cannot be undone, except from a backup.'))return;S.projects=S.projects.filter(p=>p.id!==d.id);S.posts.forEach(p=>{if(p.projectId===d.id)p.projectId='';});save();render();},
+  delProject(d){askConfirm('Delete this carousel? This cannot be undone, except from a backup.',()=>{S.projects=S.projects.filter(p=>p.id!==d.id);S.posts.forEach(p=>{if(p.projectId===d.id)p.projectId='';});save();render();})},
   newBlank(){const p=newProject({name:'Untitled carousel',category:'draft',style:'black'});gotoProject(p);},
 
   /* captions */
-  genCaption(d){const p=projectOf(d.id);if(!p)return;if(p.caption.body||p.caption.opener){if(!confirm('Replace the caption you have written with a new generated one?'))return;}const cap=generateCaption(p);p.caption={opener:cap.opener,body:cap.body,cta:cap.cta,hashtags:cap.hashtags,alts:cap.alts};p.verify=[...(p.verify||[]).filter(v=>v.done),...cap.verify.map(t=>({t,done:false}))];save();render();toast('Caption generated. Check the details before posting.');},
+  genCaption(d){const p=projectOf(d.id);if(!p)return;const go=()=>{const cap=generateCaption(p);p.caption={opener:cap.opener,body:cap.body,cta:cap.cta,hashtags:cap.hashtags,alts:cap.alts};p.verify=[...(p.verify||[]).filter(v=>v.done),...cap.verify.map(t=>({t,done:false}))];save();render();toast('Caption generated. Check the details before posting.');};if(p.caption.body||p.caption.opener)askConfirm('Replace the caption you have written with a new generated one?',go);else go();},
   copyCap(d){const p=projectOf(d.id);if(!p)return;const c=p.caption;const text=d.part==='all'?[c.opener,c.body,c.cta,c.hashtags].filter(hasVal).join('\n\n'):c[d.part]||'';copyText(text);},
   useAlt(d){const p=projectOf(d.id);if(!p)return;p.caption.opener=p.caption.alts[Number(d.i)];save();render();},
   dlCap(d){const p=projectOf(d.id);if(!p)return;const c=p.caption;textDownload([c.opener,c.body,c.cta,c.hashtags].filter(hasVal).join('\n\n'),slug(p.name)+'-caption.txt');},
@@ -1643,7 +1663,7 @@ const ACT={
   /* brand */
   brandSave(){const b=S.brand;['black','white','pink'].forEach(k=>{const v=$('#bh-'+k).value.trim();if(/^#[0-9a-f]{6}$/i.test(v))b[k]=v;});b.font=$('#brandFont').value;save();render();toast('Brand saved. New carousels use these colours.');},
   brandSaveSwatch(){const v=S.brand.pink;S.brand.saved=[...new Set([...(S.brand.saved||[]),v])];save();render();},
-  brandReset(){if(!confirm('Reset brand colours and font to the defaults?'))return;S.brand=JSON.parse(JSON.stringify(DEFAULT_BRAND));save();render();}
+  brandReset(){askConfirm('Reset brand colours and font to the defaults?',()=>{S.brand=JSON.parse(JSON.stringify(DEFAULT_BRAND));save();render();})}
 };
 function copyText(t){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Copied.'),()=>fallbackCopy(t));
