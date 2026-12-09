@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#F9EEE5;--ink:#1C1310;--burg:#850020;--red:#FF0000;--peony:#FAD2E1;--line:#e3d3c6;--muted:#7a6a62;--card:#fffaf5}
+:root{--cream:#FFFFFF;--ink:#000000;--burg:#000000;--red:#FF0000;--peony:#EDEDED;--line:#DCDCDC;--muted:#666666;--card:#FFFFFF}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
 button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
 button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 12px}
 button:hover{border-color:var(--burg)}
 button.pri{background:var(--burg);color:var(--cream);border-color:var(--burg)}
@@ -50,9 +51,9 @@ main{padding:24px 28px 60px}
 .row.between{justify-content:space-between}
 .wrap-x{flex-wrap:wrap}
 .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--peony);color:var(--burg)}
-.tag.warn{background:#FFF3B2;color:#6b5200}
-.tag.ok{background:#D0D996;color:#2c3a00}
-.cat-exhibition{background:#FAD2E1}.cat-interview{background:#B7D9FF}.cat-platform{background:#FFF3B2}.cat-tutorial{background:#D0D996}.cat-draft{background:#eee}
+.tag.warn{background:#FFE0E0;color:#FF0000}
+.tag.ok{background:#000;color:#FFF}
+.cat-exhibition{background:#FFE0E0;color:#000}.cat-interview{background:#EDEDED;color:#000}.cat-platform{background:#000;color:#FFF}.cat-tutorial{background:#D9D9D9;color:#000}.cat-draft{background:#F4F4F4}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;color:var(--muted);font-weight:600}
@@ -93,7 +94,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 .ed-head{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px}
 .ed-head label{margin-top:0}
 .ed-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.stage-wrap{background:#e9dcd1;border-radius:12px;padding:22px;overflow:auto;display:flex;justify-content:center;min-height:300px}
+.stage-wrap{background:#E4E4E4;border-radius:12px;padding:22px;overflow:auto;display:flex;justify-content:center;min-height:300px}
 .slide{position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(28,19,16,.15);flex:0 0 auto}
 .el{position:absolute;box-sizing:border-box}
 .el.sel{outline:2px solid var(--burg);outline-offset:0}
@@ -116,7 +117,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 .layer button{padding:2px 6px;font-size:12px;border-radius:8px}
 .refs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .refs img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.preview-row{display:flex;gap:16px;overflow:auto;padding:10px;background:#e9dcd1;border-radius:12px}
+.preview-row{display:flex;gap:16px;overflow:auto;padding:10px;background:#E4E4E4;border-radius:12px}
 .cap-alt{display:block;width:100%;text-align:left;margin-bottom:6px;background:#fff}
 .hint{font-size:12px;color:var(--muted)}
 .note{background:var(--peony);border-radius:12px;padding:10px 12px;font-size:13px}
@@ -159,7 +160,10 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 const KEY='ocfa-marketing-studio-v1', W=1080, H=1350;
 const CATS={exhibition:'Virtual exhibition',interview:'Artist interview',platform:'Website promotion',tutorial:'Website tutorial',draft:'Draft'};
 const STATUSES=['Idea','In Progress','Design Ready','Scheduled','Published'];
-const COL={cream:'#F9EEE5',ink:'#1C1310',burgundy:'#850020',red:'#FF0000',sky:'#B7D9FF',peony:'#FAD2E1',hotrose:'#FFA1C2',lemon:'#FFF3B2',pistachio:'#D0D996',blood:'#DD4E28',petrol:'#025054',white:'#FFFFFF'};
+/* Brand: black and red on the dashboard; black and white for slide templates. Old names are aliases so existing code keeps working. */
+const COL={black:'#000000',white:'#FFFFFF',red:'#FF0000',grey:'#6B6B6B',light:'#EDEDED',cream:'#FFFFFF',ink:'#000000',burgundy:'#FF0000',peony:'#EDEDED',lemon:'#EDEDED',sky:'#EDEDED',pistachio:'#EDEDED',blood:'#FF0000',petrol:'#000000',hotrose:'#EDEDED'};
+const PALETTE=['#000000','#FFFFFF','#FF0000','#6B6B6B','#EDEDED'];
+const OLD_COLOURS={'#F9EEE5':'#FFFFFF','#1C1310':'#000000','#850020':'#FF0000','#FAD2E1':'#EDEDED','#FFA1C2':'#EDEDED','#FFF3B2':'#EDEDED','#D0D996':'#EDEDED','#B7D9FF':'#EDEDED','#DD4E28':'#FF0000','#025054':'#000000'};
 const FONTS={'Archivo Black':"'Archivo Black', 'Helvetica Neue', Arial, sans-serif",'Instrument Serif':"'Instrument Serif', Georgia, serif",'Inter':"Inter, system-ui, sans-serif"};
 const CAMPAIGN_FIELDS=[['name','Exhibition name','text'],['start','Start date','date'],['end','End date (last day to apply)','date'],['description','Open call description','area'],['theme','Theme details','area'],['eligibility','Eligibility','area'],['fees','Fees and prizes','area'],['deadlines','Important dates and deadlines','area'],['applyUrl','Application link','text'],['benefits','Exhibition benefits','area'],['faq','FAQ (question and answer pairs)','area'],['links','Website links and reference documents','area'],['notes','Other notes','area']];
 const NEEDED={start:'start date',end:'end date',description:'description',theme:'theme',eligibility:'eligibility',fees:'fees',deadlines:'deadlines',applyUrl:'application link',benefits:'benefits',faq:'FAQ'};
@@ -193,7 +197,13 @@ const BRAND_TAGS=['#OpenCallForArtists','#OpenCalls','#CallForArtists','#ArtOppo
 /* ============ STATE + STORAGE ============ */
 let S=freshState(); const IMG={}; let IDB=null;
 function freshState(){return {v:1,campaign:{name:'The Hidden Art of Nature',start:'',end:'',description:'',theme:'',eligibility:'',fees:'',deadlines:'',applyUrl:'',benefits:'',faq:'',links:'',notes:''},docs:[],posts:[],projects:[],interviews:[],layouts:[]};}
-function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(freshState(),s);}catch(e){}return freshState();}
+function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return migrateColours(Object.assign(freshState(),s));}catch(e){}return freshState();}
+/* Carousels saved before the black-and-white switch get their colours mapped to the new palette. */
+function migrateColours(s){
+  const f=c=>OLD_COLOURS[String(c||'').toUpperCase()]||c;
+  s.projects.forEach(p=>p.slides.forEach(sl=>{sl.bg=String(sl.bg).toUpperCase()==='#850020'?'#000000':f(sl.bg);sl.els.forEach(e=>{if(e.color)e.color=f(e.color);if(e.bg)e.bg=f(e.bg);});}));
+  return s;
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('#saveState').textContent='Saved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}catch(e){toast('Browser storage is full. Download a backup from the sidebar.','err');}}
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('ocfa-marketing-studio',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>{IDB=r.result;res();};r.onerror=()=>rej(r.error);});}
 function idbPut(id,data){return new Promise((res,rej)=>{const t=IDB.transaction('files','readwrite');t.objectStore('files').put(data,id);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
@@ -443,6 +453,7 @@ VIEWS.interviews=(arg)=>{
       <label>Paste the complete interview</label>
       <textarea data-model="iv:${iv.id}:text" rows="16" style="min-height:300px" placeholder="Paste the full interview text here.">${esc(iv.text)}</textarea>
       <div class="row" style="margin-top:10px"><button class="pri" data-act="ivAnalyse" data-id="${iv.id}">Analyse interview</button><span class="hint">${(iv.text||'').split(/\s+/).filter(Boolean).length} words</span></div>
+      <div id="ivStatus" class="note" style="margin-top:10px">${iv.projectId?'Template ready. Open the carousel to check and edit it.':'Paste the full interview and the template builds automatically.'}</div>
     </div>
     <div>
       <div class="card" style="margin-bottom:16px"><h2>2 · Images</h2>
@@ -460,6 +471,22 @@ VIEWS.interviews=(arg)=>{
   </div>
   <div class="card" style="margin-top:16px"><h4>All interviews</h4>${list}</div>`;
 };
+/* Paste or type a full interview: after a short pause the template is analysed and built with no button press. */
+let autoT=null;
+function scheduleInterviewAuto(id){
+  clearTimeout(autoT);
+  autoT=setTimeout(()=>{
+    const iv=currentIV(id);if(!iv)return;
+    const words=(iv.text||'').split(/\s+/).filter(Boolean).length;
+    if(words<40){setIvStatus('Paste the full interview (at least a few paragraphs) and the template builds automatically.');return;}
+    iv.extract=analyseInterview(iv.text);
+    const existing=iv.projectId&&S.projects.find(x=>x.id===iv.projectId);
+    if(existing&&existing.edited){save();setIvStatus('Interview updated. The carousel has manual edits, so it was not overwritten. Use Build carousel to rebuild it.');return;}
+    const p=buildInterviewProject(iv);p.edited=false;save();
+    setIvStatus(`Template ready: ${p.slides.length} slides built from this interview. Open the carousel to check and edit it.`);
+  },700);
+}
+function setIvStatus(msg){const el=document.getElementById('ivStatus');if(el)el.textContent=msg;}
 ACT.ivNew=()=>{const iv={id:uid(),artist:'',handle:'',link:'',text:'',photoId:'',artIds:[],extract:null,projectId:'',postId:'',created:Date.now()};S.interviews.push(iv);save();location.hash='#interviews/'+iv.id;};
 ACT.ivDel=b=>{if(!confirm('Delete this interview? Its carousel is kept.'))return;S.interviews=S.interviews.filter(i=>i.id!==b.dataset.id);save();render();};
 ACT.ivPhoto=async b=>{const f=await pickFiles('image/*');if(!f[0])return;const iv=currentIV(b.dataset.id);iv.photoId=await storeImage(f[0]);save();render();};
@@ -469,7 +496,12 @@ ACT.ivAnalyse=b=>{const iv=currentIV(b.dataset.id);iv.extract=analyseInterview(i
 ACT.exDel=b=>{const iv=currentIV(b.dataset.id);iv.extract[b.dataset.g].splice(Number(b.dataset.i),1);save();render();};
 ACT.exAdd=b=>{const iv=currentIV(b.dataset.id);if(!iv.extract)iv.extract={background:[],practice:[],process:[],insights:[],quotes:[],stats:{total:0,used:0}};iv.extract[b.dataset.g].push({t:'',src:null});save();render();};
 ACT.ivBuild=b=>{
-  const iv=currentIV(b.dataset.id);const ex=iv.extract;if(!ex){toast('Analyse the interview first.','err');return;}
+  const iv=currentIV(b.dataset.id);if(!iv.extract){toast('Analyse the interview first.','err');return;}
+  iv.extract=iv.extract;const p=buildInterviewProject(iv);p.edited=false;save();toast(`Built ${p.slides.length} slides. Opening the editor.`);location.hash='#editor/'+p.id;
+};
+/* Builds (or rebuilds) the interview carousel from the extracted content. Returns the project. */
+function buildInterviewProject(iv){
+  const ex=iv.extract;
   const name=iv.artist||'Artist';const link=iv.link;
   const first=(ex.background[0]||{}).t||'';
   const slides=[makeSlide('cover',{label:'ARTIST INTERVIEW',title:name,sub:iv.handle?'@'+iv.handle:'',img:iv.photoId})];
@@ -482,7 +514,7 @@ ACT.ivBuild=b=>{
   if(p){p.slides=slides;p.updated=Date.now();}else{p=createProject({name:'Interview · '+name,category:'interview',slides,interviewId:iv.id});iv.projectId=p.id;}
   const post=S.posts.find(x=>x.id===iv.postId);if(post){post.projectId=p.id;post.title='Artist interview: '+name;post.artist=name;if(post.status==='Idea')post.status='In Progress';}
   p.caption={opener:'',body:first,cta:'Read the full interview on our website'+(link?': '+link:' (link in bio).'),hashtags:hashtagsFor('interview')+(iv.handle?' @'+iv.handle:''),alts:[]};
-  save();toast(`Built ${slides.length} slides. Opening the editor.`);location.hash='#editor/'+p.id;
+  save();return p;
 };
 /* Rule-based extraction: sentences are split from the pasted text and kept verbatim */
 function analyseInterview(text){
@@ -566,9 +598,9 @@ function makeSlide(kind,c={}){
     I(s,{x:80,y:110,w:920,h:920,imgId:c.img||'',fit:'contain'});
     T(s,{text:c.caption||'',font:'Inter',size:34,x:80,y:1080,w:920,h:120,color:COL.ink});
   } else if(kind==='cta'){
-    s.bg=c.bg||COL.burgundy;
+    s.bg=c.bg||COL.black;
     T(s,{text:c.title||'Call to action',font:'Archivo Black',size:fitT(c.title||'Call to action','Archivo Black',400,false,920,400,1.05,96,44),x:80,y:200,w:920,h:420,lh:1.05,color:COL.cream});
-    T(s,{text:c.body||'',font:'Instrument Serif',italic:true,size:52,x:80,y:650,w:920,h:200,lh:1.2,color:COL.peony});
+    T(s,{text:c.body||'',font:'Instrument Serif',italic:true,size:52,x:80,y:650,w:920,h:200,lh:1.2,color:COL.light});
     T(s,{text:c.link||WEB_URL,font:'Inter',size:40,weight:700,x:80,y:1100,w:920,h:70,color:COL.cream});
   } else if(kind==='step'){
     s.bg=c.bg||COL.cream;
@@ -621,7 +653,7 @@ VIEWS.editor=(arg)=>{
 };
 ACT.newBlank=()=>{const p=createProject({name:'Blank carousel',category:'draft',slides:[makeSlide('blank')]});location.hash='#editor/'+p.id;};
 function snap(){return JSON.stringify(P().slides);}
-function pushHist(before){if(!before)return;ed.undo.push(before);if(ed.undo.length>80)ed.undo.shift();ed.redo=[];}
+function pushHist(before){if(!before)return;if(P())P().edited=true;ed.undo.push(before);if(ed.undo.length>80)ed.undo.shift();ed.redo=[];}
 function clampSi(){const p=P();ed.si=Math.max(0,Math.min(ed.si,p.slides.length-1));}
 ACT.edUndo=()=>{if(!ed.undo.length)return;ed.redo.push(snap());P().slides=JSON.parse(ed.undo.pop());ed.sel=null;clampSi();save();paintEditor();};
 ACT.edRedo=()=>{if(!ed.redo.length)return;ed.undo.push(snap());P().slides=JSON.parse(ed.redo.pop());ed.sel=null;clampSi();save();paintEditor();};
@@ -747,7 +779,7 @@ function paintInsp(){
   const p=P();if(!p)return;const s=p.slides[ed.si];const el=selEl();
   const addRow=`<div class="card"><h4>Add to this slide</h4><div class="row wrap-x" style="gap:6px">
     <button data-act="edAdd" data-k="text">Text</button><button data-act="edAdd" data-k="image">Image</button><button data-act="edAdd" data-k="rect">Box</button><button data-act="edAdd" data-k="ellipse">Circle</button><button data-act="edAdd" data-k="line">Line</button><button data-act="edAdd" data-k="arrow">Arrow</button></div></div>`;
-  const palette=(scope,prop,cur)=>`<div class="sw-row">${Object.values(COL).map(c=>`<button class="sw ${cur===c?'':''}" style="background:${c};${cur===c?'outline:2px solid var(--burg);outline-offset:1px':''}" data-act="swatch" data-scope="${scope}" data-prop="${prop}" data-val="${c}" title="${c}"></button>`).join('')}<input type="color" value="${cur&&cur.startsWith('#')?cur:'#850020'}" style="width:34px;height:26px;padding:0;border:0;background:none" data-prop="${prop}" data-scope="${scope}"></div>`;
+  const palette=(scope,prop,cur)=>`<div class="sw-row">${PALETTE.map(c=>`<button class="sw ${cur===c?'':''}" style="background:${c};${cur===c?'outline:2px solid var(--burg);outline-offset:1px':''}" data-act="swatch" data-scope="${scope}" data-prop="${prop}" data-val="${c}" title="${c}"></button>`).join('')}<input type="color" value="${cur&&cur.startsWith('#')?cur:'#850020'}" style="width:34px;height:26px;padding:0;border:0;background:none" data-prop="${prop}" data-scope="${scope}"></div>`;
   let body='';
   if(!el){
     body=`<div class="card"><h4>Slide</h4><label>Background</label>${palette('slide','bg',s.bg)}<div class="hint" style="margin-top:8px">Select an element on the slide to edit its text, image or shape. Click empty space to return here.</div></div>`;
@@ -1026,7 +1058,7 @@ function setByModel(model,val){
 function coerce(t){return t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?(t.value===''?0:Number(t.value)):t.value;}
 document.addEventListener('input',e=>{
   const t=e.target;
-  if(t.dataset.model){const obj=setByModel(t.dataset.model,coerce(t));if(!t.dataset.rerender)save();if(t.dataset.model.startsWith('campaign')&&!t.dataset.rerender){/* keep typing */}}
+  if(t.dataset.model){if(/^iv:[^:]+:(text|artist|handle|link)$/.test(t.dataset.model))scheduleInterviewAuto(t.dataset.model.split(':')[1]);setByModel(t.dataset.model,coerce(t));if(!t.dataset.rerender)save();}
   else if(t.dataset.capfield){/* plain fields, saved on Save */}
   else if(t.dataset.prop){editorProp(t);}
   else if(t.dataset.act==='libQ'||t.id==='libQ'){LIB.q=t.value.toLowerCase();render();const i=$('#libQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}
