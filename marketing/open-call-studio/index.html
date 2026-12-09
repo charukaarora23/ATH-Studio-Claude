@@ -1540,7 +1540,7 @@ const EXH_SERIES=[
  {d:'2027-01-04',kw:'Apply open call for exhibition',kick:'Questions',t:'Questions artists ask us.',b:'Does my artwork have to show a plant or an animal?\nWho can participate?\nWhat types of work can I submit?\nCan I submit work I have already made or exhibited?\nWhat files do I need to upload?\nIs there a fee?\nHow will my work be exhibited?\n\nAnswers are on the submission page.'},
  {d:'2027-01-05',kw:'International virtual exhibition',kick:'Last day',t:'Submissions close today.',b:'Submit up to 3 artworks for $12.\nTakes about 5 minutes.\n\nSubmission closes 5 January 2027.'}
 ];
-ACT.exhSeries=()=>{
+function buildExhSeries(){
   let added=0,kept=0;
   EXH_SERIES.forEach((c,i)=>{
     const name=`HWN ${String(i+1).padStart(2,'0')} · ${c.t}`;
@@ -1555,9 +1555,9 @@ ACT.exhSeries=()=>{
     p.caption={opener:c.t,body:c.b,cta:'Comment “NATURE” below and we’ll send you the link.',hashtags:hashtagsFor('exhibition')+' #NatureArt',alts:[]};
     added++;
   });
-  save();render();
-  toast(`Added ${added} carousel(s) and their calendar posts (10 Dec to 5 Jan).${kept?' Kept '+kept+' already added.':''}`);
-};
+  save();return {added,kept};
+}
+ACT.exhSeries=()=>{const r=buildExhSeries();render();toast(`Added ${r.added} carousel(s) and their calendar posts (10 Dec to 5 Jan).${r.kept?' Kept '+r.kept+' already added.':''}`);};
 
 /* ============ BOOT ============ */
 (async function boot(){
@@ -1567,6 +1567,7 @@ ACT.exhSeries=()=>{
   try{await openDB();await idbPreload();}catch(e){toast('Image storage is unavailable in this browser. Images will not persist.','err');}
   await loadSampleAssets();
   seedC1();
+  if(!S.seededHWN){buildExhSeries();S.seededHWN=true;save();}
   if(!location.hash)location.hash='#home';
   render();
   $('#saveState').textContent='Ready';
