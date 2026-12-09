@@ -192,6 +192,11 @@ const TUTORIALS=[
  {title:'How to list your open call',steps:['Open the listing page for organisations','Fill in your open call details','Add your deadline and fee','Preview, then publish your listing']}
 ];
 const WEB_URL='opencallforartists.com';
+const WEB_HOOKS={
+  artists:['Stop searching ten websites for one open call.','Every open call you need, in one place.','Your next exhibition could be one scroll away.'],
+  organisations:['We are looking for organisations to list their open calls.','Get visibility with artists who are applying right now.','Your open call deserves more than your own mailing list.'],
+  listing:['7 virtual exhibitions to see this week','7 open calls closing this month','7 fully funded artist residencies to apply for']
+};
 const WEB_URL_FULL='www.opencallforartists.com';
 const BRAND_TAGS=['#OpenCallForArtists','#OpenCalls','#CallForArtists','#ArtOpportunities','#ArtistOpportunities'];
 
@@ -556,6 +561,22 @@ function limitAnswer(text,max){
   const idx=Math.max(part.lastIndexOf('. '),part.lastIndexOf('? '),part.lastIndexOf('! '));
   return {text:idx>60?part.slice(0,idx+1):part.replace(/\s+\S*$/,'')+'…',truncated:true};
 }
+/* The confirmed artist interview template is the only saved template. Runs once. */
+function confirmedInterviewSlides(){return [
+  makeSlide('icover',{title:'[Interview title]'}),
+  makeSlide('fullbleed',{}),
+  makeSlide('fullbleed',{}),
+  makeSlide('about',{name:'[Artist name]',bio:'[Two-line bio]'}),
+  makeSlide('artquote',{quote:'[Quote from the artist]'}),
+  makeSlide('qa',{q:'[Question]',a:'[Answer from the interview]'}),
+  makeSlide('qa',{q:'[Question]',a:'[Answer from the interview]'}),
+  makeSlide('ctaBW',{link:'[interview link]'})
+];}
+function resetTemplates(){
+  if(S.templateReset==='v2')return;
+  S.layouts=[{id:'confirmed-artist-interview',name:'Artist interview (confirmed)',slides:confirmedInterviewSlides()}];
+  S.templateReset='v2';save();
+}
 /* Rebuilds saved interview carousels from their interview, unless hand-edited. */
 function refreshInterviewTemplates(){
   S.projects.forEach(p=>{
@@ -604,23 +625,40 @@ function analyseInterview(text){
 }
 
 /* ============ 4 · WEBSITE PROMOTION ============ */
-VIEWS.website=()=>{
-  const ideaRow=(aud,t,i)=>`<div class="item"><div>${esc(t)}</div><button data-act="webIdea" data-aud="${aud}" data-i="${i}">Make carousel</button></div>`;
-  const tut=TUTORIALS.map((t,i)=>`<div class="item"><div><b>${esc(t.title)}</b><div class="small muted">${t.steps.length} steps: ${t.steps.map(esc).join(' → ')}</div><div class="hint">Draft steps. Check them against the live site before publishing.</div></div><button data-act="webTut" data-i="${i}">Make tutorial</button></div>`).join('');
-  const layouts=S.layouts.map(l=>`<div class="item"><div><b>${esc(l.name)}</b> <span class="small muted">${l.slides.length} slides</span></div><div class="row"><button data-act="layoutUse" data-id="${l.id}">Use</button><button class="danger" data-act="layoutDel" data-id="${l.id}">✕</button></div></div>`).join('');
-  return `
-  <div class="grid g2">
-    <div class="card"><h2>For artists</h2><p class="muted small">Ideas from the content plan. Each one opens as a carousel with a cover, body and call to action.</p>${WEB_IDEAS.artists.map((t,i)=>ideaRow('artists',t,i)).join('')}</div>
-    <div class="card"><h2>For organisations</h2><p class="muted small">Ideas for organisations that want to list an opportunity.</p>${WEB_IDEAS.organisations.map((t,i)=>ideaRow('organisations',t,i)).join('')}</div>
-  </div>
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h2>Website tutorials</h2><p class="muted small">Each step gets an empty screenshot box. Click it in the editor to upload a screenshot. Add arrows, circles and text on top.</p>${tut}</div>
-    <div class="card"><h2>Reusable layouts</h2><p class="muted small">Save any carousel as a layout from the editor (Save as layout). Use it here to start new carousels from the same structure.</p>${layouts||'<div class="empty">No saved layouts yet.</div>'}</div>
-  </div>`;
+function buildWebSlides(kind,hook){
+  if(kind==='artists')return [
+    makeSlide('hookCover',{label:'FOR ARTISTS',hook}),
+    makeSlide('point',{title:'Opportunities are scattered everywhere.',body:'Calls appear on many websites, newsletters and social feeds. It is easy to miss the one that fits your practice.'}),
+    makeSlide('point',{title:'Open Call For Artists brings them together.',body:'Explore opportunities from different organisations in one place.'}),
+    makeSlide('shot',{title:'Browse the opportunities',caption:'[Caption: what this screenshot shows]'}),
+    makeSlide('shot',{title:'Open a call to read the details',caption:'[Caption: deadline, eligibility, how to apply]'}),
+    makeSlide('ctaWeb',{title:'Find your next opportunity',body:'Explore open calls at',link:WEB_URL_FULL})];
+  if(kind==='organisations')return [
+    makeSlide('hookCover',{label:'FOR ORGANISATIONS',hook}),
+    makeSlide('point',{title:'Artists are looking for their next call.',body:'Artists use our platform to find open calls, exhibitions and awards from organisations like yours.'}),
+    makeSlide('point',{title:'List once. Get seen by the community.',body:'Your open call is published alongside opportunities from other organisations.'}),
+    makeSlide('shot',{title:'Add your open call',caption:'[Caption: the listing form, with the fields you fill in]'}),
+    makeSlide('shot',{title:'Your listing reaches artists',caption:'[Caption: how the listing appears to artists]'}),
+    makeSlide('ctaWeb',{title:'List your open call',body:'Add your opportunity at',link:WEB_URL_FULL})];
+  return [
+    makeSlide('hookCover',{label:'THIS WEEK ON OPEN CALL FOR ARTISTS',hook}),
+    ...Array.from({length:7},(_,i)=>makeSlide('listItem',{n:String(i+1).padStart(2,'0'),title:'[Listing title]',meta:'[Organisation] · [Deadline]'})),
+    makeSlide('ctaWeb',{title:'See every listing',body:'Find all of them on our website',link:WEB_URL_FULL})];
+}
+ACT.webCreate=b=>{
+  const kind=b.dataset.kind;const hook=WEB_HOOKS[kind][Number(b.dataset.i)];
+  const cta={artists:'Explore open calls at '+WEB_URL,organisations:'List your open call at '+WEB_URL,listing:'Find every listing at '+WEB_URL}[kind];
+  const p=createProject({name:hook,category:'platform',slides:buildWebSlides(kind,hook)});
+  p.caption={opener:hook,body:'',cta,hashtags:hashtagsFor('platform'),alts:[]};save();location.hash='#editor/'+p.id;
 };
-ACT.webIdea=b=>{const aud=b.dataset.aud;const t=WEB_IDEAS[aud][Number(b.dataset.i)];const cta=aud==='artists'?'Explore opportunities at '+WEB_URL:'List your open call at '+WEB_URL;
-  const p=createProject({name:t,category:'platform',slides:[makeSlide('cover',{label:aud==='artists'?'FOR ARTISTS':'FOR ORGANISATIONS',title:t}),makeSlide('body',{label:'',title:t,body:'[Explain the point in 2–3 short lines. Check every claim against the live site.]'}),makeSlide('body',{label:'',title:'[Point two]',body:'[Add the detail]'}),makeSlide('cta',{title:'Find your next opportunity',body:cta,link:WEB_URL})]});
-  p.caption={opener:'',body:'',cta,hashtags:hashtagsFor('platform'),alts:[]};save();location.hash='#editor/'+p.id;};
+VIEWS.website=()=>{
+  const section=(kind,title,desc)=>`<div class="card"><h2>${title}</h2><p class="muted small">${desc}</p>${WEB_HOOKS[kind].map((h,i)=>`<div class="item"><div>${esc(h)}</div><button class="pri" data-act="webCreate" data-kind="${kind}" data-i="${i}">Create carousel</button></div>`).join('')}</div>`;
+  const tut=TUTORIALS.map((t,i)=>`<div class="item"><div><b>${esc(t.title)}</b><div class="small muted">${t.steps.length} steps</div></div><button data-act="webTut" data-i="${i}">Make tutorial</button></div>`).join('');
+  const saved=S.layouts.map(l=>`<div class="item"><div><b>${esc(l.name)}</b> <span class="small muted">${l.slides.length} slides</span></div><button class="pri" data-act="layoutUse" data-id="${l.id}">Use</button></div>`).join('')||'<div class="empty">No saved templates.</div>';
+  return `<div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
+  <div class="grid g3">${section('artists','For artists','Hooks that make an artist stop and look for their next call.')}${section('organisations','For organisations','Hooks that make an organisation want to list its open call.')}${section('listing','Listing series','Weekly lists. Each item is one real listing.')}</div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Tutorials</h2>${tut}</div><div class="card"><h2>Confirmed templates</h2>${saved}</div></div>`;
+};
 ACT.webTut=b=>{const t=TUTORIALS[Number(b.dataset.i)];
   const slides=[makeSlide('cover',{label:'WEBSITE TUTORIAL',title:t.title}),...t.steps.map((s,i)=>makeSlide('step',{n:String(i+1).padStart(2,'0'),title:s,body:'[Say what the visitor sees here]',shot:true})),makeSlide('cta',{title:'Try it yourself',body:'Visit the website and follow the steps.',link:WEB_URL})];
   const p=createProject({name:t.title,category:'tutorial',slides});p.caption={opener:'',body:'',cta:'Try it at '+WEB_URL,hashtags:hashtagsFor('tutorial'),alts:[]};save();location.hash='#editor/'+p.id;};
@@ -715,6 +753,39 @@ function makeSlide(kind,c={}){
     T(s,{text:'To learn more about it\nVisit our website',font:'Inter',size:44,x:60,y:580,w:960,h:200,lh:1.3,align:'center',color:COL.black});
     T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:40,weight:700,x:60,y:800,w:960,h:70,align:'center',color:COL.black});
     T(s,{text:'COMMENT “INTERVIEW” BELOW',font:'Inter',size:38,weight:700,x:190,y:960,w:700,h:110,lh:2.8,align:'center',color:COL.white,bg:COL.black});
+  } else if(kind==='hookCover'){
+    s.bg=COL.white;
+    T(s,{text:c.label||'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:80,y:80,w:920,h:44,color:COL.black});
+    const hk=c.hook||'[Hook]';
+    T(s,{text:hk,font:'Archivo Black',size:fitT(hk,'Archivo Black',400,false,920,560,1.05,104,48),x:80,y:160,w:920,h:560,lh:1.05,color:COL.black});
+    I(s,{x:80,y:780,w:920,h:380,imgId:c.img||'',fit:'cover'});
+    T(s,{text:WEB_URL_FULL,font:'Inter',size:28,weight:600,x:80,y:1220,w:920,h:44,color:COL.black});
+  } else if(kind==='point'){
+    s.bg=COL.white;
+    const tt=c.title||'[Point]';
+    T(s,{text:tt,font:'Archivo Black',size:fitT(tt,'Archivo Black',400,false,920,300,1.05,88,40),x:80,y:160,w:920,h:300,lh:1.05,color:COL.black});
+    const bd=c.body||'[Supporting line]';
+    T(s,{text:bd,font:'Inter',size:fitT(bd,'Inter',400,false,920,520,1.4,52,30),x:80,y:520,w:920,h:520,lh:1.4,color:COL.black});
+    T(s,{text:WEB_URL_FULL,font:'Inter',size:28,weight:600,x:80,y:1220,w:920,h:44,color:COL.black});
+  } else if(kind==='shot'){
+    s.bg=COL.white;
+    const tt=c.title||'[Title]';
+    T(s,{text:tt,font:'Archivo Black',size:fitT(tt,'Archivo Black',400,false,920,160,1.05,64,36),x:80,y:110,w:920,h:170,lh:1.05,color:COL.black});
+    I(s,{x:80,y:320,w:920,h:700,imgId:c.img||'',fit:'contain'});
+    T(s,{text:c.caption||'[Caption]',font:'Inter',size:30,x:80,y:1060,w:920,h:120,lh:1.35,color:COL.black});
+  } else if(kind==='listItem'){
+    s.bg=COL.white;
+    T(s,{text:c.n||'01',font:'Archivo Black',size:150,x:80,y:50,w:500,h:170,lh:1,color:COL.black});
+    const tt=c.title||'[Listing title]';
+    T(s,{text:tt,font:'Instrument Serif',size:fitT(tt,'Instrument Serif',400,false,920,240,1.1,84,40),x:80,y:230,w:920,h:240,lh:1.1,color:COL.black});
+    T(s,{text:c.meta||'',font:'Inter',size:30,weight:600,x:80,y:480,w:920,h:60,color:COL.black});
+    I(s,{x:80,y:590,w:920,h:600,imgId:c.img||'',fit:'contain'});
+  } else if(kind==='ctaWeb'){
+    s.bg=COL.black;
+    const ct=c.title||'[Call to action]';
+    T(s,{text:ct,font:'Archivo Black',size:fitT(ct,'Archivo Black',400,false,920,380,1.05,96,44),x:80,y:300,w:920,h:380,lh:1.05,color:COL.white});
+    T(s,{text:c.body||'',font:'Inter',size:40,x:80,y:720,w:920,h:160,lh:1.35,color:COL.white});
+    T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:44,weight:700,x:80,y:920,w:920,h:70,color:COL.white});
   } else if(kind==='blank'){
     // nothing
   }
@@ -1224,6 +1295,7 @@ document.addEventListener('drop',e=>{
 /* ============ BOOT ============ */
 (async function boot(){
   S=loadState();
+  resetTemplates();
   refreshInterviewTemplates();
   try{await openDB();await idbPreload();}catch(e){toast('Image storage is unavailable in this browser. Images will not persist.','err');}
   if(!location.hash)location.hash='#home';
