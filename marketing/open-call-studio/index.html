@@ -530,7 +530,7 @@ function buildInterviewProject(iv){
   const aboutBody=[...ex.background,...ex.practice,...ex.process].map(x=>x.t).filter(Boolean).join(' ')||ex.insights.map(x=>x.t).join(' ')||'[Add a short introduction to the artist]';
   const quote=(ex.quotes[0]||{}).t||'';
   const art=iv.artIds||[];
-  const qSlide=i=>makeSlide('qa',qa[i]?{q:qa[i].q,a:qa[i].a}:{q:'[Question]',a:'[Answer from the interview]'});
+  const qSlide=i=>makeSlide('qa',Object.assign(qa[i]?{q:qa[i].q,a:qa[i].a}:{q:'[Question]',a:'[Answer from the interview]'},{img:art[3+i]||''}));
   const slides=[
     makeSlide('icover',{title:ex.title||name,img:iv.photoId||''}),
     makeSlide('fullbleed',{img:art[0]||''}),
@@ -543,7 +543,7 @@ function buildInterviewProject(iv){
   let p=iv.projectId&&S.projects.find(x=>x.id===iv.projectId);
   if(p){p.slides=slides;p.updated=Date.now();}else{p=createProject({name:'Interview · '+name,category:'interview',slides,interviewId:iv.id});iv.projectId=p.id;}
   const post=S.posts.find(x=>x.id===iv.postId);if(post){post.projectId=p.id;post.title='Artist interview: '+name;post.artist=name;if(post.status==='Idea')post.status='In Progress';}
-  p.caption={opener:'',body:first,cta:'Read the full interview on our website'+(link?': '+link:' (link in bio).'),hashtags:hashtagsFor('interview')+(iv.handle?' @'+iv.handle:''),alts:[]};
+  p.caption={opener:'',body:first,cta:'Comment “INTERVIEW” below and we’ll send you the link.',hashtags:hashtagsFor('interview')+(iv.handle?' @'+iv.handle:''),alts:[]};
   save();return p;
 };
 /* Rule-based extraction: sentences are split from the pasted text and kept verbatim */
@@ -653,13 +653,15 @@ function makeSlide(kind,c={}){
     T(s,{text:c.body||'',font:'Inter',size:34,x:80,y:520,w:920,h:110,color:COL.ink});
     if(c.shot)I(s,{x:80,y:660,w:920,h:600,fit:'contain'});
   } else if(kind==='icover'){
-    s.bg=COL.white;
+    s.bg=COL.black;
     I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
+    R(s,{kind:'rect',x:0,y:0,w:W,h:H,color:COL.black,opacity:0.42,radius:0});
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:0,y:70,w:W,h:44,align:'center',color:COL.white});
     const txt=c.title||c.artist||'[Interview title]';
-    const sz=fitT(txt,'Inter',600,false,880,560,1.2,72,40);
-    const h=measureLines(txt,'Inter',sz,600,false,880)*sz*1.2+30;
-    T(s,{text:txt,font:'Inter',size:sz,weight:600,x:60,y:1220-h,w:960,h,lh:1.2,color:COL.black,bg:COL.white});
+    const sz=fitT(txt,'Inter',600,false,920,460,1.18,76,40);
+    const h=measureLines(txt,'Inter',sz,600,false,920)*sz*1.18+10;
+    T(s,{text:'ARTIST INTERVIEW',font:'Inter',size:30,weight:600,x:60,y:1220-h-70,w:960,h:44,color:COL.white});
+    T(s,{text:txt,font:'Inter',size:sz,weight:600,x:60,y:1220-h,w:960,h,lh:1.18,color:COL.white});
   } else if(kind==='fullbleed'){
     s.bg=COL.black;
     I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
@@ -679,16 +681,18 @@ function makeSlide(kind,c={}){
   } else if(kind==='qa'){
     s.bg=COL.white;
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:24,weight:600,x:0,y:70,w:W,h:40,align:'center',color:COL.black});
-    T(s,{text:(c.q||'[Question]').toUpperCase(),font:'Inter',size:30,weight:600,x:90,y:200,w:900,h:120,lh:1.3,color:COL.black});
+    T(s,{text:(c.q||'[Question]').toUpperCase(),font:'Inter',size:30,weight:600,x:90,y:170,w:900,h:110,lh:1.3,color:COL.black});
     const a=c.a||'[Answer]';
-    T(s,{text:a,font:'Instrument Serif',size:fitT(a,'Instrument Serif',400,false,900,820,1.25,44,26),x:90,y:340,w:900,h:820,lh:1.2,color:COL.black});
-    if(a.length>280)T(s,{text:'Continued in the interview →',font:'Inter',size:30,weight:600,x:90,y:1210,w:900,h:50,color:COL.black});
+    T(s,{text:a,font:'Instrument Serif',size:fitT(a,'Instrument Serif',400,false,900,440,1.25,44,26),x:90,y:300,w:900,h:440,lh:1.25,color:COL.black});
+    I(s,{x:200,y:770,w:680,h:400,imgId:c.img||'',fit:'contain'});
+    if(a.length>280)T(s,{text:'Continued in the interview →',font:'Inter',size:30,weight:600,x:90,y:1200,w:900,h:50,color:COL.black});
   } else if(kind==='ctaBW'){
     s.bg=COL.white;
     const head='READ FULL INTERVIEW';
-    T(s,{text:head,font:'Archivo Black',size:fitT(head,'Archivo Black',400,false,960,140,1.05,84,40),x:60,y:520,w:960,h:140,lh:1.05,align:'center',color:COL.black});
-    T(s,{text:'To learn more about it\nVisit our website',font:'Inter',size:44,x:60,y:700,w:960,h:200,lh:1.3,align:'center',color:COL.black});
-    T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:44,weight:700,x:60,y:920,w:960,h:70,align:'center',color:COL.black});
+    T(s,{text:head,font:'Archivo Black',size:fitT(head,'Archivo Black',400,false,960,140,1.05,84,40),x:60,y:400,w:960,h:140,lh:1.05,align:'center',color:COL.black});
+    T(s,{text:'To learn more about it\nVisit our website',font:'Inter',size:44,x:60,y:580,w:960,h:200,lh:1.3,align:'center',color:COL.black});
+    T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:40,weight:700,x:60,y:800,w:960,h:70,align:'center',color:COL.black});
+    T(s,{text:'COMMENT “INTERVIEW” BELOW',font:'Inter',size:38,weight:700,x:190,y:960,w:700,h:110,lh:2.8,align:'center',color:COL.white,bg:COL.black});
   } else if(kind==='blank'){
     // nothing
   }
