@@ -655,7 +655,7 @@ VIEWS.website=()=>{
   const section=(kind,title,desc)=>`<div class="card"><h2>${title}</h2><p class="muted small">${desc}</p>${WEB_HOOKS[kind].map((h,i)=>`<div class="item"><div>${esc(h)}</div><button class="pri" data-act="webCreate" data-kind="${kind}" data-i="${i}">Create carousel</button></div>`).join('')}</div>`;
   const tut=TUTORIALS.map((t,i)=>`<div class="item"><div><b>${esc(t.title)}</b><div class="small muted">${t.steps.length} steps</div></div><button data-act="webTut" data-i="${i}">Make tutorial</button></div>`).join('');
   const saved=S.layouts.map(l=>`<div class="item"><div><b>${esc(l.name)}</b> <span class="small muted">${l.slides.length} slides</span></div><button class="pri" data-act="layoutUse" data-id="${l.id}">Use</button></div>`).join('')||'<div class="empty">No saved templates.</div>';
-  return `<div class="card" style="margin-bottom:16px"><h2>Organisation campaign (8 carousels)</h2><p class="muted small">Slide copy, screenshot placeholders, design briefs and captions from ORGANISATION_CAROUSELS.md.</p><button class="pri" data-act="orgCampaign">Add all 8 to the library</button> <span class="small muted">Carousels already in the library are not duplicated.</span></div><div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
+  return `<div class="card" style="margin-bottom:16px"><h2>Organisation campaign (8 carousels)</h2><p class="muted small">Slide copy, screenshot placeholders, design briefs and captions from ORGANISATION_CAROUSELS.md.</p><button class="pri" data-act="orgCampaign">Add or redesign all 8 in the library</button> <span class="small muted">Carousels already in the library are not duplicated.</span></div><div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
   <div class="grid g3">${section('artists','For artists','Hooks that make an artist stop and look for their next call.')}${section('organisations','For organisations','Hooks that make an organisation want to list its open call.')}${section('listing','Listing series','Weekly lists. Each item is one real listing.')}</div>
   <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Tutorials</h2>${tut}</div><div class="card"><h2>Confirmed templates</h2>${saved}</div></div>`;
 };
@@ -670,7 +670,7 @@ let measureCtx=null;
 function measureLines(text,font,size,weight,italic,w){
   if(!measureCtx)measureCtx=document.createElement('canvas').getContext('2d');
   measureCtx.font=`${italic?'italic ':''}${weight} ${size}px ${FONTS[font]}`;
-  let n=0;String(text).split('\n').forEach(par=>{const words=par.split(' ');let line='';let c=0;words.forEach(wd=>{const t=line?line+' '+wd:wd;if(measureCtx.measureText(t).width>w&&line){c++;line=wd;}else line=t;});n+=c+1;});return n;
+  let n=0;if(String(text).split(/\s+/).some(wd=>measureCtx.measureText(wd).width>w))return 1e9;String(text).split('\n').forEach(par=>{const words=par.split(' ');let line='';let c=0;words.forEach(wd=>{const t=line?line+' '+wd:wd;if(measureCtx.measureText(t).width>w&&line){c++;line=wd;}else line=t;});n+=c+1;});return n;
 }
 function fitSize(text,font,weight,italic,w,h,lh,max,min){for(let s=max;s>=min;s-=2){if(measureLines(text,font,s,weight,italic,w)*s*lh<=h)return s;}return min;}
 function T(s,o){s.els.push(Object.assign({id:uid(),type:'text',x:80,y:100,w:920,h:200,text:'',font:'Inter',size:40,weight:400,italic:false,color:COL.ink,align:'left',lh:1.25,bg:'',rot:0,opacity:1},o));return s.els[s.els.length-1];}
@@ -786,12 +786,50 @@ function makeSlide(kind,c={}){
     T(s,{text:ct,font:'Archivo Black',size:fitT(ct,'Archivo Black',400,false,920,380,1.05,96,44),x:80,y:300,w:920,h:380,lh:1.05,color:COL.white});
     T(s,{text:c.body||'',font:'Inter',size:40,x:80,y:720,w:920,h:160,lh:1.35,color:COL.white});
     T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:44,weight:700,x:80,y:920,w:920,h:70,color:COL.white});
+  } else if(kind==='hookPoster'){
+    s.bg=COL.black;
+    T(s,{text:c.label||'OPEN CALL FOR ARTISTS',font:'Inter',size:26,weight:600,x:80,y:70,w:920,h:40,color:COL.white});
+    R(s,{kind:'rect',x:80,y:120,w:140,h:8,color:COL.white});
+    const hk=c.hook||'[Hook]';
+    T(s,{text:hk,font:'Archivo Black',size:fitT(hk,'Archivo Black',400,false,920,380,1.02,110,48),x:80,y:160,w:920,h:380,lh:1.02,color:COL.white});
+    R(s,{kind:'rect',x:60,y:560,w:960,h:660,color:COL.white});
+    I(s,{x:80,y:580,w:920,h:620,imgId:c.img||'',fit:'cover'});
+    R(s,{kind:'ellipse',x:860,y:1110,w:150,h:150,color:COL.white});
+    T(s,{text:'→',font:'Archivo Black',size:72,x:860,y:1110,w:150,h:150,lh:2.1,align:'center',color:COL.black});
+  } else if(kind==='browserShot'){
+    s.bg=COL.white;
+    if(c.n)T(s,{text:c.n,font:'Archivo Black',size:200,x:80,y:40,w:400,h:230,lh:1,color:COL.black});
+    const tt=c.title||'[Title]';
+    T(s,{text:tt,font:'Archivo Black',size:fitT(tt,'Archivo Black',400,false,920,200,1.05,70,38),x:80,y:c.n?270:110,w:920,h:200,lh:1.05,color:COL.black});
+    R(s,{kind:'rect',x:76,y:500,w:928,h:620,color:COL.black});
+    R(s,{kind:'ellipse',x:104,y:521,w:18,h:18,color:COL.white});
+    R(s,{kind:'ellipse',x:134,y:521,w:18,h:18,color:COL.white});
+    R(s,{kind:'ellipse',x:164,y:521,w:18,h:18,color:COL.white});
+    R(s,{kind:'rect',x:80,y:560,w:920,h:552,color:COL.light});
+    I(s,{x:80,y:560,w:920,h:552,imgId:c.img||'',fit:'contain'});
+    T(s,{text:c.caption||'[Caption]',font:'Inter',size:30,weight:600,x:80,y:1140,w:920,h:110,lh:1.35,color:COL.black});
+  } else if(kind==='splitFact'){
+    s.bg=COL.black;
+    I(s,{x:540,y:0,w:540,h:H,imgId:c.img||'',fit:'cover'});
+    T(s,{text:c.label||'',font:'Inter',size:26,weight:600,x:70,y:90,w:420,h:40,color:COL.white});
+    const tt=c.title||'[Title]';
+    T(s,{text:tt,font:'Archivo Black',size:fitT(tt,'Archivo Black',400,false,420,800,1.05,84,36),x:70,y:180,w:420,h:800,lh:1.05,color:COL.white});
+    R(s,{kind:'rect',x:70,y:1030,w:120,h:8,color:COL.white});
+    T(s,{text:c.caption||'',font:'Inter',size:28,x:70,y:1070,w:420,h:200,lh:1.35,color:COL.white});
+  } else if(kind==='ctaBlock'){
+    s.bg=COL.black;
+    T(s,{text:'NEXT STEP',font:'Inter',size:26,weight:600,x:80,y:90,w:920,h:40,color:COL.white});
+    const ct=c.title||'[Call to action]';
+    T(s,{text:ct,font:'Archivo Black',size:fitT(ct,'Archivo Black',400,false,920,520,1.05,110,48),x:80,y:160,w:920,h:520,lh:1.05,color:COL.white});
+    R(s,{kind:'rect',x:80,y:760,w:920,h:6,color:COL.white});
+    T(s,{text:c.body||'',font:'Inter',size:42,x:80,y:810,w:920,h:160,lh:1.35,color:COL.white});
+    T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:40,weight:700,x:80,y:1010,w:920,h:110,lh:2.75,align:'center',color:COL.black,bg:COL.white});
   } else if(kind==='blank'){
     // nothing
   }
   return s;
 }
-const TEMPLATE_LIST=[['cover','Cover'],['body','Text body'],['quote','Quote'],['artwork','Artwork'],['step','Tutorial step'],['cta','Call to action'],['blank','Blank']];
+const TEMPLATE_LIST=[['hookPoster','Hook poster (black)'],['browserShot','Screenshot in browser frame'],['splitFact','Split: text and artwork'],['ctaBlock','Call-to-action block'],['cover','Cover'],['body','Text body'],['quote','Quote'],['artwork','Artwork'],['step','Tutorial step'],['cta','Call to action'],['blank','Blank']];
 function createProject(o){const p={id:uid(),name:o.name||'Untitled carousel',category:o.category||'draft',status:'Idea',scheduled:'',created:Date.now(),updated:Date.now(),slides:o.slides||[makeSlide('blank')],caption:{opener:'',body:'',cta:'',hashtags:'',alts:[]},brief:'',refs:[],interviewId:o.interviewId||'',postId:o.postId||''};S.projects.push(p);save();return p;}
 
 /* ============ 5 · EDITOR ============ */
@@ -1297,31 +1335,31 @@ document.addEventListener('drop',e=>{
 const ORG_SHOTS={S01:'Homepage hero: "Explore Tailored Opportunities" search bar',S02:'Homepage "Closing Soon" row',S03:'Homepage "Newly Added" row',S04:'Homepage "Trending / Most Viewed" row',S05:'Homepage "Featured Organizations"',S06:'Homepage "Recently Joined Artists"',S07:'Pricing page: free and premium options',S08:'Sign-up screen, organisation option',S09:'Organisation dashboard with "Add Open Call"',S10:'"Add Open Call" form, top section',S11:'"Add Open Call" form, deadlines and Apply Now link',S12:'Published listing page (test call)',S13:'Articles / Artist Interviews section'};
 const ORG_CAMPAIGN=[
  {n:'C1 · How to list your open call',cap:'Your open call deserves a place where artists are already looking. Here is how to list it with us in five steps: sign up as an organisation, choose a listing option, add your call in the dashboard, and we review it before it goes live. Start at opencallforartists.com (link in bio).',s:[
-  ['hook','Your open call, live on our website. Five steps.','Here is how an organisation lists an opportunity.','S01'],
+  ['hook','Five steps. Then your open call is live on our website.','Here is how an organisation lists an opportunity.','S01'],
   ['shot','Create your organisation account.','Click Sign Up on the homepage and choose the organisation option. Confirm your email to activate it.','S08'],
   ['shot','Pick a listing option.','Free listings give basic visibility. Premium listings give enhanced visibility and reach.','S07'],
   ['shot','Add your call in the dashboard.','Click Add Open Call and fill in the scope, deadlines and requirements. Add an Apply Now link so artists go straight to your application.','S10'],
   ['cta','We review it, then it goes live.','Every call is checked for clarity and quality before it is published. You can edit it from your dashboard at any time.','S12']]},
  {n:'C2 · Benefits of listing',cap:'A listing with us puts your call on the homepage, where artists browse closing and newly added calls. Free listings give basic visibility, and premium listings reach further. You can edit your call any time. List your open call at opencallforartists.com (link in bio).',s:[
-  ['hook','What a listing here actually gets you.','Visibility, in front of artists who are already searching.','S04'],
+  ['hook','Artists are already browsing. Is your call on the page?','Visibility, in front of artists who are already searching.','S04'],
   ['shot','Shown in the places artists look.','Calls appear in Closing Soon, Newly Added and Trending, which are the sections artists browse.','S02'],
   ['shot','Free is basic. Premium reaches further.','Free listings give basic visibility. Premium listings give enhanced visibility and reach.','S07'],
   ['shot','Artists save calls to come back to.','A heart icon saves a call to the artist’s profile, so your listing stays in their list.','S12'],
   ['cta','Edit your call whenever it changes.','Update dates and details from your dashboard. Add or change your Apply Now link at any time.','S09']]},
  {n:'C3 · Why list with us',cap:'Galleries, curators and residencies use our platform to reach artists looking for opportunities. Exhibitions, residencies, grants and competitions, each one reviewed before it goes live. List your next call at opencallforartists.com (link in bio).',s:[
-  ['hook','Why galleries and curators list with us.','Your call, in front of artists looking for one.','S05'],
+  ['hook','Galleries and curators: where do your artists find your call?','Your call, in front of artists looking for one.','S05'],
   ['shot','Exhibitions, residencies, grants and competitions.','Everything that matters to artists, in one place.','S05'],
   ['shot','Painters, sculptors, photographers and digital creators.','Artists from emerging to professional levels browse our calls.','S06'],
   ['shot','Every call is reviewed before it goes live.','We check clarity and quality, so artists can trust what they read.','S10'],
   ['cta','Share your next call here.','List your open call at opencallforartists.com']]},
  {n:'C4 · Give your call visibility',cap:'Deadlines are what artists look for first. Our Closing Soon, Newly Added and Trending sections put your call in front of artists who are browsing right now. List your call at opencallforartists.com (link in bio).',s:[
-  ['hook','A call nobody sees doesn’t get applications.','Here is how your call gets seen.','S02'],
+  ['hook','An open call artists never see can’t get applications.','Here is how your call gets seen.','S02'],
   ['shot','Calls with approaching deadlines have their own section.','Artists look for calls they can still apply for.','S02'],
   ['shot','Artists search to find calls that suit them.','Explore Tailored Opportunities helps artists search.','S01'],
   ['shot','New calls and popular calls, side by side.','Newly Added and Trending show your call to people browsing now.','S03'],
   ['cta','Make your next call easy to find.','List your open call at opencallforartists.com']]},
  {n:'C5 · Looking for artists? Start here',cap:'Looking for artists for your next exhibition, residency or competition? Artists come to our platform to find opportunities, and they apply through the link you add to your call. Post your open call at opencallforartists.com (link in bio).',s:[
-  ['hook','Looking for artists? Start where they’re already looking.','Open calls, in one place, for artists at every level.','S12'],
+  ['hook','Looking for artists? They are already searching here.','Open calls, in one place, for artists at every level.','S12'],
   ['shot','Painters, sculptors, photographers, digital creators.','Emerging, mid-career and professional artists browse our calls.','S06'],
   ['shot','Recently joined artists are shown here.','The Recently Joined Artists section is where new profiles appear.','S06'],
   ['shot','They click Apply Now and go straight to you.','Add your application link when you post your call, and artists click through to apply.','S12'],
@@ -1333,7 +1371,7 @@ const ORG_CAMPAIGN=[
   ['shot','New and trending calls, shown to people browsing now.','Newly Added and Trending show calls to artists browsing right now.','S03'],
   ['cta','Give your call a wider audience.','List your open call at opencallforartists.com']]},
  {n:'C7 · From submission to visibility',cap:'From submission to visibility, here is what happens. Fill in the form, we review it, it goes live, and artists apply through your link. Start your listing at opencallforartists.com (link in bio).',s:[
-  ['hook','From form to front page, in five stages.','Here is what happens to your call.','S10'],
+  ['hook','Hit submit. Then what happens to your call?','Here is what happens to your call.','S10'],
   ['shot','Fill in the form and submit.','Scope, deadlines, requirements and your Apply Now link.','S11'],
   ['shot','We review it for clarity and quality.','Your call is checked before it goes live.','S10'],
   ['shot','It goes live, and artists see it.','Your call appears in the homepage listings.','S12'],
@@ -1345,23 +1383,31 @@ const ORG_CAMPAIGN=[
   ['shot','Exhibitions, residencies, grants, competitions and more.','Every call is reviewed before it goes live.','S10'],
   ['cta','Submit your next call.','List your open call at opencallforartists.com']]}
 ];
+function orgSlides(c){
+  const art=/^C(3|5|8) /.test(c.n);
+  return c.s.map(([k,h,b,shot],i)=>{
+    if(k==='hook')return makeSlide('hookPoster',{label:'FOR ORGANISATIONS',hook:h});
+    if(k==='cta')return makeSlide('ctaBlock',{title:h,body:b,link:WEB_URL_FULL});
+    if(art&&i===1)return makeSlide('splitFact',{label:'',title:h,caption:b});
+    return makeSlide('browserShot',{n:String(i).padStart(2,'0'),title:h,caption:b});
+  });
+}
 ACT.orgCampaign=()=>{
-  let added=0,skipped=0;
+  let added=0,updated=0,kept=0;
   ORG_CAMPAIGN.forEach(c=>{
-    if(S.projects.some(p=>p.name===c.n)){skipped++;return;}
-    const slides=c.s.map(([k,h,b,shot])=>{
-      if(k==='hook')return makeSlide('hookCover',{label:'FOR ORGANISATIONS',hook:h});
-      if(k==='cta')return makeSlide('ctaWeb',{title:h,body:b,link:WEB_URL_FULL});
-      return makeSlide('shot',{title:h,caption:b});
-    });
-    const brief=c.s.map((x,i)=>`Slide ${i+1}: ${x[0]==='hook'?'cover':x[0]==='cta'?'CTA':'screenshot'}${x[3]&&ORG_SHOTS[x[3]]?' · '+x[3]+' · '+ORG_SHOTS[x[3]]:''}`).join('\n');
-    const p=createProject({name:c.n,category:'platform',slides});
-    p.brief=brief+'\n\nBlack and white design. Keep screenshots and artworks in original colour.';
+    const brief=c.s.map((x,i)=>`Slide ${i+1}: ${x[0]==='hook'?'cover':x[0]==='cta'?'CTA':'screenshot'}${x[3]&&ORG_SHOTS[x[3]]?' · '+x[3]+' · '+ORG_SHOTS[x[3]]:''}`).join('\n')+'\n\nBlack and white design. Keep screenshots and artworks in original colour.';
+    const existing=S.projects.find(p=>p.name===c.n);
+    if(existing){
+      if(existing.edited){kept++;return;}
+      existing.slides=orgSlides(c);existing.updated=Date.now();existing.brief=brief;updated++;return;
+    }
+    const p=createProject({name:c.n,category:'platform',slides:orgSlides(c)});
+    p.brief=brief;
     p.caption={opener:c.s[0][1],body:c.cap,cta:'List your open call at '+WEB_URL,hashtags:hashtagsFor('platform'),alts:[]};
     added++;
   });
   save();render();
-  toast(`Added ${added} carousel(s).${skipped?' Skipped '+skipped+' already in the library.':''} Open the Library to edit them.`);
+  toast(`Added ${added}, redesigned ${updated}.${kept?' Kept '+kept+' you edited by hand.':''} Open the Library.`);
 };
 
 /* ============ BOOT ============ */
