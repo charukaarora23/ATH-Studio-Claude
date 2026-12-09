@@ -1,0 +1,160 @@
+[
+ {
+  "id": 11,
+  "slug": "test-title-interview",
+  "interview_title": "Test Title Interview",
+  "interview_category": "Artists Guides",
+  "interview_artistic_fields": "sdfsdf, dsjkfhsdklf",
+  "artist_title": "sdfsdf",
+  "artist_profile_url": "https://opencallforartists.com",
+  "artist_website": "https://opencallforartists.com/",
+  "artist_instagram": "https://www.instagram.com/opencallforartists_/",
+  "created_at": "2025-07-28T03:25:33+00:00",
+  "updated_at": "2025-08-05T06:47:51+00:00",
+  "images": []
+ },
+ {
+  "id": 10,
+  "slug": "hello-title-updated-again-again",
+  "interview_title": "Hello Title Updated Again Again",
+  "interview_category": "Artists Interviews",
+  "interview_artistic_fields": "dfgdfg,dfgdfgdf",
+  "artist_title": "dfdfgd",
+  "artist_profile_url": "https://opencallforartists.com",
+  "artist_website": "https://opencallforartists.com/",
+  "artist_instagram": "https://www.instagram.com/",
+  "created_at": "2025-05-24T14:53:05+00:00",
+  "updated_at": "2025-07-28T03:24:51+00:00",
+  "images": []
+ },
+ {
+  "id": 9,
+  "slug": "andrea-hehrat",
+  "interview_title": "Art Icon Andrea Ehret on Empathy, Emotion and Humanity in an Age of Disconnection.",
+  "interview_category": "Artists Interviews",
+  "interview_artistic_fields": "Art Icon of the Month, Andrea Ehret, Artist Interview, Creative, Journey, dreamy, abstract paintings,",
+  "artist_title": "Andrea Ehret",
+  "artist_profile_url": "https://opencallforartists.com/users/user/3687-andrea-ehret",
+  "artist_website": "https://www.andreaehret.com",
+  "artist_instagram": "https://www.instagram.com/andreacircles",
+  "created_at": "2025-04-08T05:20:05+00:00",
+  "updated_at": "2025-05-25T12:01:19+00:00",
+  "images": [
+   {
+    "file": "assets/interviews/9-01.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250406172635-IMG_5064 - Andrea Ehret.jpg"
+   },
+   {
+    "file": "assets/interviews/9-02.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250406172651-IMG_0791 - Andrea Ehret.jpg"
+   },
+   {
+    "file": "assets/interviews/9-03.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250406172712-IMG_1400 - Andrea Ehret.jpg"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "slug": "the-ultimate-guide-to-finding-art-open-calls-in-2025",
+  "interview_title": "The Ultimate Guide to Finding Art Open Calls in 2025",
+  "interview_category": "Artists Interviews",
+  "interview_artistic_fields": "Artist, Open Call for Artists, Art Submission Opportunity, Global Art Contest, Art Exposure Opportunity, Art Promotion Online",
+  "artist_title": "open call for artists",
+  "artist_profile_url": "https://opencallforartists.com/",
+  "artist_website": "https://opencallforartists.com/",
+  "artist_instagram": "https://www.instagram.com/opencallforartists_/",
+  "created_at": "2025-03-27T03:00:02+00:00",
+  "updated_at": "2025-05-26T15:19:28+00:00",
+  "images": [
+   {
+    "file": "assets/interviews/7-01.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250327025850-WhatsApp Image 2025-03-27 at 7.58.17 AM (1).jpeg"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "slug": "hello-title-1",
+  "interview_title": "Hello Title",
+  "interview_category": "Artists Interviews",
+  "interview_artistic_fields": "Artist, Open Call for Artists, Art Submission Opportunity, Global Art Contest, Art Exposure Opportunity, Art Promotion Online",
+  "artist_title": "open call for artists",
+  "artist_profile_url": "https://opencallforartists.com/",
+  "artist_website": "https://opencallforartists.com/",
+  "artist_instagram": "https://www.instagram.com/opencallforartists_/",
+  "created_at": "2025-03-24T11:38:26+00:00",
+  "updated_at": "2025-06-11T10:55:24+00:00",
+  "images": [
+   {
+    "file": "assets/interviews/6-01.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250324113734-PatronGallery-H10598-1696437678_compressed.jpg"
+   },
+   {
+    "file": "assets/interviews/6-02.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250324113744-5-Tips-For-Submitting-To-Art-Open-Calls_compressed.png"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "slug": "submit-now-memory-art-exhibition-deadline-is-almost-here",
+  "interview_title": "Submit Now! Memory Art Exhibition Deadline is Almost Here",
+  "interview_category": "Artists Interviews",
+  "interview_artistic_fields": "Artist, Open Call for Artists, Art Submission Opportunity, Global Art Contest, Art Exposure Opportunity, Art Promotion Online",
+  "artist_title": "open call for artists",
+  "artist_profile_url": "https://opencallforartists.com/",
+  "artist_website": "https://opencallforartists.com/",
+  "artist_instagram": "https://www.instagram.com/opencallforartists_/",
+  "created_at": "2025-03-21T11:11:49+00:00",
+  "updated_at": "2025-06-11T10:55:19+00:00",
+  "images": [
+   {
+    "file": "assets/interviews/5-01.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250321111033-WhatsApp Image 2025-03-21 at 3.06.38 PM_compressed.jpeg"
+   },
+   {
+    "file": "assets/interviews/5-02.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250321111042-WhatsApp Image 2025-03-21 at 3.06.38 PM (1)_compressed.jpeg"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "slug": "2025-virtual-art-exhibition-open-call-for-global-artists",
+  "interview_title": "2025 Virtual Art Exhibition: Open Call for Global Artists",
+  "interview_category": "Artists Guides",
+  "interview_artistic_fields": "Artist, Open Call for Artists, Art Submission Opportunity, Global Art Contest, Art Exposure Opportunity, Art Promotion Online",
+  "artist_title": "open call for artists",
+  "artist_profile_url": "https://opencallforartists.com/",
+  "artist_website": "https://opencallforartists.com/",
+  "artist_instagram": "https://www.instagram.com/opencallforartists_/",
+  "created_at": "2025-03-18T11:52:33+00:00",
+  "updated_at": "2025-05-26T15:19:28+00:00",
+  "images": [
+   {
+    "file": "assets/interviews/4-01.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250318115202-compressed_art_exhibition.jpeg"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "slug": "submit-your-artwork-now-open-call-for-art-icon-of-the-month",
+  "interview_title": "Submit Your Artwork Now: Open Call for Art Icon of the Month!",
+  "interview_category": "Artists Guides",
+  "interview_artistic_fields": "Artist, Open Call for Artists, Art Submission Opportunity, Global Art Contest, Art Exposure Opportunity, Art Promotion Online",
+  "artist_title": "open call for artists",
+  "artist_profile_url": "https://opencallforartists.com/",
+  "artist_website": "https://opencallforartists.com/",
+  "artist_instagram": "https://www.instagram.com/opencallforartists_/",
+  "created_at": "2025-03-18T11:08:27+00:00",
+  "updated_at": "2025-05-26T15:19:28+00:00",
+  "images": [
+   {
+    "file": "assets/interviews/3-01.jpg",
+    "source": "https://storage.googleapis.com/new_opencall/uploadfile-20250318110737-WhatsApp Image 2025-03-17 at 9.07.06 PM.jpeg"
+   }
+  ]
+ }
+]
