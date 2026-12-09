@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel 1 · How to list your open call · template v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E9E9;font-family:Inter,system-ui,sans-serif;color:#000;padding:40px 24px 80px}
+.review{max-width:1200px;margin:0 auto 32px}
+.review h1{font:400 34px 'Instrument Serif',Georgia,serif}
+.review p{font-size:14px;color:#444;margin-top:6px;line-height:1.5}
+.notes{background:#fff;border-radius:12px;padding:16px 18px;margin-top:16px;font-size:14px;line-height:1.6}
+.notes b{display:block;margin-bottom:4px}
+.grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.wrap{width:540px;height:675px;position:relative}
+.slide{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;transform:scale(.5);transform-origin:0 0;background:#fff}
+.slide.dark{background:#000;color:#fff}
+.tag{position:absolute;left:80px;top:80px;font:600 26px Inter;letter-spacing:.12em;text-transform:uppercase}
+.h{position:absolute;left:80px;width:920px;font-family:'Archivo Black',sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+.p{position:absolute;left:80px;width:920px;font:400 40px/1.4 Inter,sans-serif}
+.rule{position:absolute;left:80px;width:120px;height:8px;background:currentColor}
+/* browser window */
+.frame{position:absolute;left:80px;width:920px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px #000}
+.bar{height:56px;display:flex;align-items:center;gap:12px;padding:0 22px}
+.bar i{width:16px;height:16px;border-radius:50%;background:#fff;display:block}
+.bar .url{margin-left:18px;flex:1;height:26px;border-radius:6px;background:#2a2a2a}
+.shot{background:#EDEDED;position:relative;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;border:4px dashed #8a8a8a;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font:600 30px/1.4 Inter,sans-serif;color:#555;background:#F4F4F4}
+.badge{position:absolute;width:150px;height:150px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font:400 84px 'Archivo Black',sans-serif}
+.check{display:flex;align-items:center;gap:22px;position:absolute;left:80px;font:600 38px Inter,sans-serif}
+.check b{width:52px;height:52px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;border-radius:8px;flex:0 0 auto}
+.cta-box{position:absolute;left:80px;width:920px;height:130px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font:700 52px Inter,sans-serif;border-radius:12px}
+.strip{position:absolute;left:0;width:1080px;height:150px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;gap:34px;font:600 26px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.strip span+span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:34px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<div class="review">
+  <h1>Carousel 1 · How to list your open call on our website</h1>
+  <p>Template v1 for review. Five slides, black and white. Your two screenshots are used as they are, in original colour. Placeholders are marked in grey.</p>
+  <div class="notes">
+    <b>Before we move this to the dashboard</b>
+    Placeholder: slide 3 needs the "Add Open Call" form screenshot (S-10 in the campaign file).<br>
+    Content check: the free plan on the pricing screenshot includes Create Open Call and Explore Listing, so slide 2 says you can start free. Prices are not shown, because the page displays a promotion ("Flat 80% off") that may end.<br>
+    Slide 4 uses the Explore page. The filters it shows (deadline, type, category, eligibility, fee) are the ones listed in the strip.<br>
+    Edit the words in the template files, not the screenshots.
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- 1 · HOOK -->
+  <div class="wrap"><div class="slide dark">
+    <div class="tag">Open Call For Artists · How to list</div>
+    <div class="h" style="top:170px;font-size:124px">Three steps to get your open call on our website.</div>
+    <div class="frame" style="top:700px;height:560px">
+      <div class="bar" style="background:#000"><i></i><i></i><i></i><div class="url"></div></div>
+      <div class="shot" style="height:504px"><img src="explore.webp" alt="Explore page with open call listings" style="object-position:50% 0%"></div>
+    </div>
+    <div class="badge" style="left:820px;top:1140px">→</div>
+  </div></div>
+
+  <!-- 2 · STEP 1: PLAN -->
+  <div class="wrap"><div class="slide">
+    <div class="tag" style="color:#000">Step 1 of 3</div>
+    <div class="h" style="top:150px;font-size:92px">Choose a plan. Start with free.</div>
+    <div class="p" style="top:470px;font-size:36px">Create your organisation account, then pick the plan that suits you. The free plan lets you create an open call and explore listings.</div>
+    <div class="frame" style="top:690px;height:570px;background:#000">
+      <div class="bar"><i></i><i></i><i></i><div class="url"></div></div>
+      <div class="shot" style="height:514px"><img src="pricing.png" alt="Pricing page: plan options" style="object-position:50% 8%"></div>
+    </div>
+  </div></div>
+
+  <!-- 3 · STEP 2: CREATE -->
+  <div class="wrap"><div class="slide">
+    <div class="tag" style="color:#000">Step 2 of 3</div>
+    <div class="h" style="top:150px;font-size:92px">Create your open call in the dashboard.</div>
+    <div class="p" style="top:520px;font-size:36px">Add your scope, deadlines and requirements. Then add an Apply Now link, so artists go straight to your application.</div>
+    <div class="frame" style="top:720px;height:420px;background:#000">
+      <div class="bar"><i></i><i></i><i></i><div class="url"></div></div>
+      <div class="shot" style="height:364px"><div class="ph">PLACEHOLDER: screenshot of the "Add Open Call" form (S-10)</div></div>
+    </div>
+    <div class="check" style="top:1185px"><b>✓</b>Scope and requirements</div>
+    <div class="check" style="top:1255px"><b>✓</b>Deadlines and fee</div>
+  </div></div>
+
+  <!-- 4 · STEP 3: LIVE -->
+  <div class="wrap"><div class="slide">
+    <div class="tag" style="color:#000">Step 3 of 3</div>
+    <div class="h" style="top:150px;font-size:92px">We review it, then it goes live.</div>
+    <div class="p" style="top:470px;font-size:36px">Each call is checked for clarity and quality. Once approved, it appears on Explore, where artists filter by deadline, type, category, eligibility and fee.</div>
+    <div class="frame" style="top:690px;height:490px;background:#000">
+      <div class="bar"><i></i><i></i><i></i><div class="url"></div></div>
+      <div class="shot" style="height:434px"><img src="explore.webp" alt="Explore page: open call listings" style="object-position:50% 0%"></div>
+    </div>
+    <div class="strip" style="top:1200px;height:150px"><span>Deadline</span><span>Type</span><span>Category</span><span>Eligibility</span><span>Fee</span></div>
+  </div></div>
+
+  <!-- 5 · CTA -->
+  <div class="wrap"><div class="slide dark">
+    <div class="tag">Next step</div>
+    <div class="h" style="top:190px;font-size:120px">Your open call, in front of artists.</div>
+    <div class="p" style="top:620px;font-size:44px">Start with the free plan. Create your listing at:</div>
+    <div class="cta-box" style="top:780px">opencallforartists.com</div>
+    <div class="p" style="top:990px;font-size:34px;color:#bbb">Find us on Instagram at @opencallforartists_</div>
+    <div class="rule" style="top:1200px;background:#fff"></div>
+    <div class="p" style="top:1230px;font-size:28px;color:#bbb">Open Call For Artists</div>
+  </div></div>
+
+</div>
+</body>
+</html>
