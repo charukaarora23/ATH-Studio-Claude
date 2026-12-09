@@ -538,6 +538,7 @@ function buildInterviewProject(iv){
     makeSlide('about',{name,body:aboutBody}),
     makeSlide('artquote',{img:art[2]||'',quote:quote?'“'+quote.replace(/^[“"]|[”"]$/g,'')+'”':'[Add a quote from the artist]'}),
     qSlide(0),qSlide(1),
+    ...art.slice(5).map(id=>makeSlide('fullbleed',{img:id})),
     makeSlide('ctaBW',{link:link||'[add interview link]'})
   ];
   let p=iv.projectId&&S.projects.find(x=>x.id===iv.projectId);
@@ -655,13 +656,14 @@ function makeSlide(kind,c={}){
   } else if(kind==='icover'){
     s.bg=COL.black;
     I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
-    R(s,{kind:'rect',x:0,y:0,w:W,h:H,color:COL.black,opacity:0.42,radius:0});
-    T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:0,y:70,w:W,h:44,align:'center',color:COL.white});
+    R(s,{kind:'rect',x:0,y:0,w:W,h:H,color:COL.black,opacity:0.25,radius:0});
+    R(s,{kind:'rect',x:0,y:520,w:W,h:830,color:COL.black,opacity:0.55,radius:0});
+    T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:0,y:70,w:W,h:44,align:'center',color:COL.white,shadow:true});
     const txt=c.title||c.artist||'[Interview title]';
-    const sz=fitT(txt,'Inter',600,false,920,460,1.18,76,40);
-    const h=measureLines(txt,'Inter',sz,600,false,920)*sz*1.18+10;
-    T(s,{text:'ARTIST INTERVIEW',font:'Inter',size:30,weight:600,x:60,y:1220-h-70,w:960,h:44,color:COL.white});
-    T(s,{text:txt,font:'Inter',size:sz,weight:600,x:60,y:1220-h,w:960,h,lh:1.18,color:COL.white});
+    const sz=fitT(txt,'Instrument Serif',400,true,920,460,1.05,120,56);
+    const h=measureLines(txt,'Instrument Serif',sz,400,true,920)*sz*1.05+10;
+    T(s,{text:'ARTIST INTERVIEW',font:'Inter',size:28,weight:600,x:60,y:1220-h-64,w:960,h:44,color:COL.white,shadow:true});
+    T(s,{text:txt,font:'Instrument Serif',italic:true,size:sz,x:60,y:1220-h,w:960,h,lh:1.05,color:COL.white,shadow:true});
   } else if(kind==='fullbleed'){
     s.bg=COL.black;
     I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
@@ -804,7 +806,7 @@ function elDOM(el,sc,interactive){
   Object.assign(n.style,{left:el.x*sc+'px',top:el.y*sc+'px',width:el.w*sc+'px',height:el.h*sc+'px',opacity:el.opacity??1,transform:el.rot?`rotate(${el.rot}deg)`:''});
   if(el.type==='text'){
     const t=document.createElement('div');t.className='txt';
-    t.style.cssText=`font-family:${FONTS[el.font]};font-size:${el.size*sc}px;font-weight:${el.weight};font-style:${el.italic?'italic':'normal'};color:${el.color};text-align:${el.align};line-height:${el.lh};background:${el.bg||'transparent'}`;
+    t.style.cssText=`font-family:${FONTS[el.font]};font-size:${el.size*sc}px;font-weight:${el.weight};font-style:${el.italic?'italic':'normal'};color:${el.color};text-align:${el.align};line-height:${el.lh};background:${el.bg||'transparent'};${el.shadow?'text-shadow:0 2px 18px rgba(0,0,0,.65);':''}`;
     t.textContent=el.text;n.append(t);
   } else if(el.type==='image'){
     if(el.imgId&&IMG[el.imgId]){const i=document.createElement('img');i.src=IMG[el.imgId];i.style.objectFit=el.fit==='contain'?'contain':'cover';i.style.borderRadius=(el.radius*sc)+'px';if(el.mono)i.style.filter='grayscale(1)';i.draggable=false;n.append(i);}
@@ -877,7 +879,7 @@ function paintInsp(){
       <div><label>Size (px)</label><input type="number" data-prop="size" value="${el.size}"></div>
       <div><label>Weight</label><select data-prop="weight">${[400,600,700].map(w=>`<option value="${w}" ${el.weight==w?'selected':''}>${w}</option>`).join('')}</select></div>
       <div><label>Line height</label><input type="number" step="0.05" data-prop="lh" value="${el.lh}"></div></div>
-      <label class="row" style="margin:8px 0"><input type="checkbox" style="width:auto" data-prop="italic" ${el.italic?'checked':''}> Italic</label>
+      <label class="row" style="margin:8px 0"><input type="checkbox" style="width:auto" data-prop="italic" ${el.italic?'checked':''}> Italic</label><label class="row" style="margin:8px 0"><input type="checkbox" style="width:auto" data-prop="shadow" ${el.shadow?'checked':''}> Text shadow (keeps text readable over images)</label>
       <label>Alignment</label><div class="row" style="gap:4px">${['left','center','right'].map(a=>`<button data-act="alignSet" data-v="${a}" class="${el.align===a?'pri':''}">${a}</button>`).join('')}</div>
       <label>Text colour</label>${palette('el','color',el.color)}
       <label>Box background</label><div class="row" style="gap:6px">${palette('el','bg',el.bg||'')}<button data-act="swatch" data-scope="el" data-prop="bg" data-val="">None</button></div>`;
@@ -931,6 +933,7 @@ async function drawText(ctx,el){
   ctx.font=`${el.italic?'italic ':''}${el.weight} ${el.size}px ${fam}`;
   if(el.bg){ctx.fillStyle=el.bg;ctx.fillRect(el.x,el.y,el.w,el.h);}
   ctx.fillStyle=el.color;ctx.textBaseline='middle';
+  if(el.shadow){ctx.shadowColor='rgba(0,0,0,0.65)';ctx.shadowBlur=24;ctx.shadowOffsetY=2;}
   ctx.textAlign=el.align==='center'?'center':el.align==='right'?'right':'left';
   const tx=el.align==='center'?el.x+el.w/2:el.align==='right'?el.x+el.w:el.x;
   const lh=el.size*el.lh;const lines=wrapCanvas(ctx,el.text,el.w);
