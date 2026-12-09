@@ -450,7 +450,6 @@ VIEWS.interviews=(arg)=>{
       <h2>1 · Interview</h2>
       <div class="kv"><div><label>Artist name</label><input data-model="iv:${iv.id}:artist" value="${esc(iv.artist)}"></div>
       <div><label>Instagram handle (without @)</label><input data-model="iv:${iv.id}:handle" value="${esc(iv.handle)}"></div></div>
-      <label>Cover headline (the line under the artist name)</label><input data-model="iv:${iv.id}:headline" value="${esc(iv.headline||'')}">
       <label>Interview link on the website (filled in when you paste a link above)</label><input data-model="iv:${iv.id}:link" value="${esc(iv.link)}">
       <div class="note small" style="margin-bottom:10px"><b>How to build the template:</b><br>1. Paste the interview link below, or open it in another tab.<br>2. Select the whole article text on the website and copy it (Ctrl+C / Cmd+C).<br>3. Paste it into the box below. The template builds itself within a second.<br><span class="muted">The studio cannot open web pages itself, so the text has to be pasted.</span></div>
       <label>Paste the complete interview (or paste the link first)</label>
@@ -467,6 +466,7 @@ VIEWS.interviews=(arg)=>{
       </div>
       <div class="card"><h2>3 · Extracted content</h2>
         ${ex?`<p class="hint">Check every line against the interview. Only the sentences shown here go on the slides. Delete anything that doesn’t belong. Extraction is rule-based and runs in your browser, so nothing is generated or rewritten. (${ex.stats.used} of ${ex.stats.total} sentences used.)</p>
+        <label>Interview title (copied from the article, shown on the cover)</label><input data-model="iv:${iv.id}:extract.title" value="${esc(ex.title||'')}">
         ${exList('background','Background')}${exList('practice','Artistic practice')}${exList('process','Creative process')}${exList('insights','Insights')}${qaBlock(iv)}${quotes}
         <div class="row"><button class="pri" data-act="ivBuild" data-id="${iv.id}">Build carousel</button>${iv.projectId?`<a href="#editor/${iv.projectId}"><button>Open carousel</button></a>`:''}</div>`:'<div class="empty">Paste the interview and click Analyse interview.</div>'}
       </div>
@@ -507,14 +507,15 @@ ACT.ivAnalyse=b=>{const iv=currentIV(b.dataset.id);iv.extract=analyseInterview(i
 ACT.exDel=b=>{const iv=currentIV(b.dataset.id);iv.extract[b.dataset.g].splice(Number(b.dataset.i),1);save();render();};
 ACT.exAdd=b=>{const iv=currentIV(b.dataset.id);if(!iv.extract)iv.extract={background:[],practice:[],process:[],insights:[],quotes:[],qa:[],stats:{total:0,used:0}};const g=b.dataset.g;iv.extract[g]=iv.extract[g]||[];iv.extract[g].push(g==='qa'?{q:'',a:'',src:null}:{t:'',src:null});save();render();};
 function qaBlock(iv){const items=(iv.extract.qa||[]);return `<div style="margin-bottom:14px"><h4>Questions and answers</h4>${items.map((it,i)=>`<div class="item"><div><input data-model="iv:${iv.id}:extract.qa.${i}.q" value="${esc(it.q)}" style="margin-bottom:4px"><textarea data-model="iv:${iv.id}:extract.qa.${i}.a" rows="3">${esc(it.a)}</textarea><small>${it.src?'From line '+it.src+' of the interview':'Added by you'} · one Q&amp;A slide each (first two are used)</small></div><button class="danger" data-act="exDel" data-id="${iv.id}" data-g="qa" data-i="${i}">✕</button></div>`).join('')||'<span class="hint">No questions found. A question is a line ending in “?”, with the answer on the next line.</span>'}<button data-act="exAdd" data-id="${iv.id}" data-g="qa">+ Add question</button></div>`;}
-const SAMPLE_TEXT=`Sample Artist works with sample materials in a sample studio. This is dummy text for layout testing only.
+const SAMPLE_TEXT=`SAMPLE: dummy artist interview title (copied from the article)
+Sample Artist works with sample materials in a sample studio. This is dummy text for layout testing only.
 Sample Artist was born in a small town and studied painting for four years. Their practice focuses on light and memory. They usually begin with long walks and sketches. Then they layer material slowly.
 “Every new series starts with a question I cannot answer yet,” they say. It is important to me that the work feels unfinished. I learned that the work changes when I stop planning.
 What is the first thing you do in a new series?
 Sample answer one. I start by walking the same route every morning and noting how the light changes, then I make small studies before anything large.
 How do you know when a piece is finished?
 Sample answer two. I stop when the next mark would explain the work instead of opening it up.`;
-ACT.ivSample=()=>{const iv={id:uid(),artist:'Sample Artist',handle:'sampleartist',link:'',headline:'SAMPLE: dummy headline to replace',text:SAMPLE_TEXT,photoId:'',artIds:[],extract:null,projectId:'',postId:'',created:Date.now()};iv.extract=analyseInterview(iv.text);S.interviews.push(iv);const p=buildInterviewProject(iv);p.edited=false;save();toast('Sample interview loaded and template built. Replace the sample text with a real interview.');location.hash='#editor/'+p.id;};
+ACT.ivSample=()=>{const iv={id:uid(),artist:'Sample Artist',handle:'sampleartist',link:'',text:SAMPLE_TEXT,photoId:'',artIds:[],extract:null,projectId:'',postId:'',created:Date.now()};iv.extract=analyseInterview(iv.text);S.interviews.push(iv);const p=buildInterviewProject(iv);p.edited=false;save();toast('Sample interview loaded and template built. Replace the sample text with a real interview.');location.hash='#editor/'+p.id;};
 ACT.ivBuild=b=>{
   const iv=currentIV(b.dataset.id);if(!iv.extract){toast('Analyse the interview first.','err');return;}
   iv.extract=iv.extract;const p=buildInterviewProject(iv);p.edited=false;save();toast(`Built ${p.slides.length} slides. Opening the editor.`);location.hash='#editor/'+p.id;
@@ -531,7 +532,7 @@ function buildInterviewProject(iv){
   const art=iv.artIds||[];
   const qSlide=i=>makeSlide('qa',qa[i]?{q:qa[i].q,a:qa[i].a}:{q:'[Question]',a:'[Answer from the interview]'});
   const slides=[
-    makeSlide('icover',{artist:name,headline:iv.headline||'[Headline from the interview]',img:iv.photoId||''}),
+    makeSlide('icover',{title:ex.title||name,img:iv.photoId||''}),
     makeSlide('fullbleed',{img:art[0]||''}),
     makeSlide('fullbleed',{img:art[1]||''}),
     makeSlide('about',{name,body:aboutBody}),
@@ -547,7 +548,10 @@ function buildInterviewProject(iv){
 };
 /* Rule-based extraction: sentences are split from the pasted text and kept verbatim */
 function analyseInterview(text){
-  const clean=(text||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').trim();
+  const allClean=(text||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').trim();
+  const nl=allClean.indexOf('\n');
+  const title=nl>0&&nl<=220?allClean.slice(0,nl).trim():'';
+  const clean=nl>0&&nl<=220?allClean.slice(nl+1).trim():allClean;
   const raw=clean.split(/\n+|(?<=[.!?…])\s+(?=[“"‘'(A-Z0-9])/).map(s=>s.trim());
   const sents=raw.filter(s=>{const w=s.split(/\s+/).length;return w>=5&&w<=70;});
   const RX={background:/\b(born|grew up|based in|lives in|living in|moved to|studied|trained|graduat|degree|school|university|college|began|started|originally|from [A-Z])/i,
@@ -577,6 +581,7 @@ function analyseInterview(text){
     }
   }
   out.stats.used=used.size;
+  out.title=title;
   return out;
 }
 
@@ -649,15 +654,15 @@ function makeSlide(kind,c={}){
     if(c.shot)I(s,{x:80,y:660,w:920,h:600,fit:'contain'});
   } else if(kind==='icover'){
     s.bg=COL.white;
-    I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover',mono:true});
+    I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:0,y:70,w:W,h:44,align:'center',color:COL.white});
-    const txt=`${c.artist||'[Artist name]'}\n${c.headline||'[Headline]'}`;
+    const txt=c.title||c.artist||'[Interview title]';
     const sz=fitT(txt,'Inter',600,false,880,560,1.2,72,40);
     const h=measureLines(txt,'Inter',sz,600,false,880)*sz*1.2+30;
     T(s,{text:txt,font:'Inter',size:sz,weight:600,x:60,y:1220-h,w:960,h,lh:1.2,color:COL.black,bg:COL.white});
   } else if(kind==='fullbleed'){
     s.bg=COL.black;
-    I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover',mono:true});
+    I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:0,y:70,w:W,h:44,align:'center',color:COL.white});
     T(s,{text:WEB_URL_FULL,font:'Inter',size:28,x:0,y:1230,w:W,h:44,align:'center',color:COL.white});
   } else if(kind==='about'){
@@ -668,7 +673,7 @@ function makeSlide(kind,c={}){
     T(s,{text:WEB_URL_FULL,font:'Inter',size:28,x:0,y:1230,w:W,h:44,align:'center',color:COL.black});
   } else if(kind==='artquote'){
     s.bg=COL.white;
-    I(s,{x:240,y:110,w:600,h:760,imgId:c.img||'',fit:'contain',mono:true});
+    I(s,{x:240,y:110,w:600,h:760,imgId:c.img||'',fit:'contain'});
     const q=c.quote||'[Quote]';
     T(s,{text:q,font:'Instrument Serif',size:fitT(q,'Instrument Serif',400,false,900,400,1.15,60,34),x:90,y:920,w:900,h:400,lh:1.15,color:COL.black});
   } else if(kind==='qa'){
@@ -676,7 +681,7 @@ function makeSlide(kind,c={}){
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:24,weight:600,x:0,y:70,w:W,h:40,align:'center',color:COL.black});
     T(s,{text:(c.q||'[Question]').toUpperCase(),font:'Inter',size:30,weight:600,x:90,y:200,w:900,h:120,lh:1.3,color:COL.black});
     const a=c.a||'[Answer]';
-    T(s,{text:a,font:'Instrument Serif',size:fitT(a,'Instrument Serif',400,false,900,820,1.2,64,32),x:90,y:340,w:900,h:820,lh:1.2,color:COL.black});
+    T(s,{text:a,font:'Instrument Serif',size:fitT(a,'Instrument Serif',400,false,900,820,1.25,44,26),x:90,y:340,w:900,h:820,lh:1.2,color:COL.black});
     if(a.length>280)T(s,{text:'Continued in the interview →',font:'Inter',size:30,weight:600,x:90,y:1210,w:900,h:50,color:COL.black});
   } else if(kind==='ctaBW'){
     s.bg=COL.white;
