@@ -655,7 +655,7 @@ VIEWS.website=()=>{
   const section=(kind,title,desc)=>`<div class="card"><h2>${title}</h2><p class="muted small">${desc}</p>${WEB_HOOKS[kind].map((h,i)=>`<div class="item"><div>${esc(h)}</div><button class="pri" data-act="webCreate" data-kind="${kind}" data-i="${i}">Create carousel</button></div>`).join('')}</div>`;
   const tut=TUTORIALS.map((t,i)=>`<div class="item"><div><b>${esc(t.title)}</b><div class="small muted">${t.steps.length} steps</div></div><button data-act="webTut" data-i="${i}">Make tutorial</button></div>`).join('');
   const saved=S.layouts.map(l=>`<div class="item"><div><b>${esc(l.name)}</b> <span class="small muted">${l.slides.length} slides</span></div><button class="pri" data-act="layoutUse" data-id="${l.id}">Use</button></div>`).join('')||'<div class="empty">No saved templates.</div>';
-  return `<div class="card" style="margin-bottom:16px"><h2>Organisation campaign (8 carousels)</h2><p class="muted small">Slide copy, screenshot placeholders, design briefs and captions from ORGANISATION_CAROUSELS.md.</p><button class="pri" data-act="orgCampaign">Add or redesign all 8 in the library</button> <span class="small muted">Carousels already in the library are not duplicated.</span></div><div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
+  return `<div class="card" style="margin-bottom:16px"><h2>Organisation campaign (8 carousels)</h2><p class="muted small">Carousel 1 uses the approved template v1 with your screenshots. The other seven use the designed templates. Screenshot placeholders and design briefs are included.</p><button class="pri" data-act="orgCampaign">Add or redesign all 8 in the library</button> <span class="small muted">Carousels already in the library are not duplicated.</span></div><div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
   <div class="grid g3">${section('artists','For artists','Hooks that make an artist stop and look for their next call.')}${section('organisations','For organisations','Hooks that make an organisation want to list its open call.')}${section('listing','Listing series','Weekly lists. Each item is one real listing.')}</div>
   <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Tutorials</h2>${tut}</div><div class="card"><h2>Confirmed templates</h2>${saved}</div></div>`;
 };
@@ -1384,6 +1384,7 @@ const ORG_CAMPAIGN=[
   ['cta','Submit your next call.','List your open call at opencallforartists.com']]}
 ];
 function orgSlides(c){
+  if(/^C1 /.test(c.n))return c1Slides();
   const art=/^C(3|5|8) /.test(c.n);
   return c.s.map(([k,h,b,shot],i)=>{
     if(k==='hook')return makeSlide('hookPoster',{label:'FOR ORGANISATIONS',hook:h});
@@ -1410,12 +1411,78 @@ ACT.orgCampaign=()=>{
   toast(`Added ${added}, redesigned ${updated}.${kept?' Kept '+kept+' you edited by hand.':''} Open the Library.`);
 };
 
+
+/* ============ CAROUSEL 1 · APPROVED TEMPLATE v1 (How to list your open call) ============ */
+function c1Frame(s,x,y,w,h,imgId,fit){
+  R(s,{kind:'rect',x,y,w,h,color:COL.black,radius:14});
+  [0,1,2].forEach(i=>R(s,{kind:'ellipse',x:x+26+i*30,y:y+20,w:16,h:16,color:COL.white}));
+  R(s,{kind:'rect',x,y:y+56,w,h:h-56,color:COL.light});
+  I(s,{x,y:y+56,w,h:h-56,imgId:imgId||'',fit:fit||'cover'});
+}
+function c1Slides(){
+  const s1={id:uid(),bg:COL.black,els:[]};
+  T(s1,{text:'OPEN CALL FOR ARTISTS · HOW TO LIST',font:'Inter',size:26,weight:600,x:80,y:80,w:920,h:40,color:COL.white});
+  const h1='Three steps to get your open call on our website.';
+  T(s1,{text:h1,font:'Archivo Black',size:fitSize(h1,'Archivo Black',400,false,920,500,1.02,124,60),x:80,y:170,w:920,h:500,lh:1.02,color:COL.white});
+  c1Frame(s1,80,700,920,560,'asset-explore','cover');
+  R(s1,{kind:'ellipse',x:820,y:1140,w:150,h:150,color:COL.white});
+  T(s1,{text:'→',font:'Archivo Black',size:84,x:820,y:1140,w:150,h:150,lh:1.8,align:'center',color:COL.black});
+
+  const step=(tag,head,body)=>{const s={id:uid(),bg:COL.white,els:[]};
+    T(s,{text:tag,font:'Inter',size:26,weight:600,x:80,y:80,w:920,h:40,color:COL.black});
+    T(s,{text:head,font:'Archivo Black',size:fitSize(head,'Archivo Black',400,false,920,260,1.05,92,48),x:80,y:150,w:920,h:300,lh:1.05,color:COL.black});
+    return s;};
+  const s2=step('STEP 1 OF 3','Choose a plan. Start with free.');
+  T(s2,{text:'Create your organisation account, then pick the plan that suits you. The free plan lets you create an open call and explore listings.',font:'Inter',size:36,x:80,y:470,w:920,h:200,lh:1.4,color:COL.black});
+  c1Frame(s2,80,690,920,570,'asset-pricing','cover');
+
+  const s3=step('STEP 2 OF 3','Create your open call in the dashboard.');
+  T(s3,{text:'Add your scope, deadlines and requirements. Then add an Apply Now link, so artists go straight to your application.',font:'Inter',size:36,x:80,y:520,w:920,h:180,lh:1.4,color:COL.black});
+  c1Frame(s3,80,720,920,420,'','cover');
+  R(s3,{kind:'rect',x:80,y:1185,w:52,h:52,color:COL.black,radius:8});
+  T(s3,{text:'✓',font:'Inter',size:34,weight:700,x:80,y:1185,w:52,h:52,lh:1.55,align:'center',color:COL.white});
+  T(s3,{text:'Scope and requirements',font:'Inter',size:38,weight:600,x:156,y:1185,w:800,h:52,lh:1.35,color:COL.black});
+  R(s3,{kind:'rect',x:80,y:1255,w:52,h:52,color:COL.black,radius:8});
+  T(s3,{text:'✓',font:'Inter',size:34,weight:700,x:80,y:1255,w:52,h:52,lh:1.55,align:'center',color:COL.white});
+  T(s3,{text:'Deadlines and fee',font:'Inter',size:38,weight:600,x:156,y:1255,w:800,h:52,lh:1.35,color:COL.black});
+
+  const s4=step('STEP 3 OF 3','We review it, then it goes live.');
+  T(s4,{text:'Each call is checked for clarity and quality. Once approved, it appears on Explore, where artists filter by deadline, type, category, eligibility and fee.',font:'Inter',size:36,x:80,y:470,w:920,h:200,lh:1.4,color:COL.black});
+  c1Frame(s4,80,690,920,490,'asset-explore','cover');
+  R(s4,{kind:'rect',x:0,y:1200,w:W,h:150,color:COL.black});
+  T(s4,{text:'DEADLINE  ·  TYPE  ·  CATEGORY  ·  ELIGIBILITY  ·  FEE',font:'Inter',size:26,weight:600,x:0,y:1200,w:W,h:150,lh:5.77,align:'center',color:COL.white});
+
+  const s5={id:uid(),bg:COL.black,els:[]};
+  T(s5,{text:'NEXT STEP',font:'Inter',size:26,weight:600,x:80,y:90,w:920,h:40,color:COL.white});
+  const h5='Your open call, in front of artists.';
+  T(s5,{text:h5,font:'Archivo Black',size:fitSize(h5,'Archivo Black',400,false,920,400,1.02,120,56),x:80,y:190,w:920,h:400,lh:1.02,color:COL.white});
+  T(s5,{text:'Start with the free plan. Create your listing at:',font:'Inter',size:44,x:80,y:620,w:920,h:120,lh:1.3,color:COL.white});
+  T(s5,{text:WEB_URL_FULL.replace('www.',''),font:'Inter',size:52,weight:700,x:80,y:780,w:920,h:130,lh:2.5,align:'center',color:COL.black,bg:COL.white});
+  T(s5,{text:'Find us on Instagram at @opencallforartists_',font:'Inter',size:34,x:80,y:990,w:920,h:60,color:'#BBBBBB'});
+  R(s5,{kind:'rect',x:80,y:1200,w:120,h:8,color:COL.white});
+  T(s5,{text:'Open Call For Artists',font:'Inter',size:28,x:80,y:1230,w:920,h:44,color:'#BBBBBB'});
+  return [s1,s2,s3,s4,s5];
+}
+/* Copies the two approved screenshots from the assets folder into storage, once. */
+async function loadSampleAssets(){
+  const list=[['asset-pricing','assets/pricing.png'],['asset-explore','assets/explore.webp']];
+  for(const [id,url] of list){
+    if(IMG[id])continue;
+    try{
+      const blob=await (await fetch(url)).blob();
+      const data=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob);});
+      IMG[id]=data;await idbPut(id,data);
+    }catch(e){/* assets folder not reachable: the screenshots can be uploaded in the editor */}
+  }
+}
+
 /* ============ BOOT ============ */
 (async function boot(){
   S=loadState();
   resetTemplates();
   refreshInterviewTemplates();
   try{await openDB();await idbPreload();}catch(e){toast('Image storage is unavailable in this browser. Images will not persist.','err');}
+  await loadSampleAssets();
   if(!location.hash)location.hash='#home';
   render();
   $('#saveState').textContent='Ready';
