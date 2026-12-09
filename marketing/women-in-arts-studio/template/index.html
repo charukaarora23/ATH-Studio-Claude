@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artist interview template · Women in Arts Network</title>
+<meta name="claude:search" content="Template for Women in Arts Network artist interview Instagram carousels. Paste an interview, add the artist's portrait and artwork, and see the slides build: cover, introduction, answer slides with artwork, pull quotes and a closing slide. Black, white and shocking pink, serif text, 1080 by 1350.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--w:#fff;--p:#FF2D95;--m:#666}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 Inter,Arial,sans-serif;color:var(--k);background:#fafafa}
+header.top{padding:22px 28px;border-bottom:2px solid var(--k);background:var(--w);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+header.top h1{font:400 30px 'Libre Baskerville',Georgia,serif;margin:0}
+header.top p{margin:4px 0 0;color:var(--m);max-width:640px}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:calc(100vh - 100px)}
+aside{padding:20px;border-right:1px solid #ddd;background:var(--w);overflow:auto;max-height:calc(100vh - 100px);position:sticky;top:0}
+aside h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin:18px 0 8px}
+aside h3:first-child{margin-top:0}
+label{display:block;font-size:12px;color:var(--m);margin-bottom:10px}
+input,textarea{width:100%;font:inherit;color:var(--k);border:1px solid #bbb;padding:7px 9px;margin-top:4px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--p);outline-offset:-1px}
+button{font:inherit;border:1px solid var(--k);background:var(--w);padding:7px 12px;cursor:pointer}
+button:hover{background:var(--k);color:var(--w)}
+button.pink{background:var(--p);border-color:var(--p);color:var(--k)}
+.ans{border:1px solid #ddd;padding:12px;margin-bottom:12px;background:var(--w)}
+.ans .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.warn{color:#8a0030;background:#ffe5f2;padding:4px 6px;font-size:12px;margin-top:4px;display:inline-block}
+.ok{color:#222;font-size:12px;margin-bottom:10px}
+main{padding:24px;overflow:auto}
+.strip{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.cell{display:flex;flex-direction:column;gap:6px}
+.cell small{color:var(--m);font-size:12px}
+.wrap{zoom:.36;width:1080px;height:1350px;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+/* slide, 1080 x 1350 */
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Inter,Arial,sans-serif}
+.s.w{background:#fff;color:#000}.s.k{background:#000;color:#fff}
+.hd{position:absolute;left:90px;top:84px;font:500 22px Inter,Arial,sans-serif;letter-spacing:5px;text-transform:uppercase}
+.kick{position:absolute;left:90px;right:90px;font:500 26px Inter,Arial,sans-serif;color:var(--p);text-transform:uppercase;letter-spacing:2px;line-height:1.3}
+.serif{position:absolute;left:90px;right:90px;font-family:'Libre Baskerville',Georgia,serif;font-weight:400;overflow:hidden}
+.sans{position:absolute;left:90px;right:90px;font:400 30px Inter,Arial,sans-serif}
+.ft{position:absolute;left:90px;bottom:70px;font:500 26px Inter,Arial,sans-serif}
+.arrow{position:absolute;right:90px;bottom:60px;width:96px;height:96px;border-radius:50%;background:var(--p);color:var(--k);font:400 44px/96px Inter,Arial,sans-serif;text-align:center}
+.art{position:absolute;left:90px;top:150px;width:900px;height:470px;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;background:#2a2a2a;color:#aaa;display:flex;align-items:center;justify-content:center;font:500 30px Inter,Arial,sans-serif}
+.band{position:absolute;left:0;right:0;top:800px;bottom:0;background:rgba(0,0,0,.86)}
+mark.hl{background:var(--p);color:inherit;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.quoted::before{content:"\201C"}
+.quoted::after{content:"\201D"}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Artist interview template</h1>
+    <p>Paste the interview and the artist's details. Answers and quotes must match the interview word for word; the template checks each quote against the answer text. Headings are optional and are written by you.</p>
+  </div>
+  <div style="display:flex;gap:8px"><button id="reset">Reset sample</button></div>
+</header>
+<div class="layout">
+  <aside>
+    <h3>Artist</h3>
+    <label>Name<input id="name"></label>
+    <label>Instagram handle (leave blank if not provided)<input id="handle" placeholder="@handle"></label>
+    <label>Location (if provided)<input id="location"></label>
+    <label>Interview link (leave blank if not provided)<input id="website" placeholder="https://"></label>
+    <label>Cover quote (exact sentence from the interview)<textarea id="coverQuote"></textarea></label>
+    <label>Introduction line (put {{ }} around words to highlight them in pink)<textarea id="intro"></textarea></label>
+    <h3>Portrait and artwork</h3>
+    <label>Portrait<input type="file" id="portrait" accept="image/*"></label>
+    <label>Artwork images (matched to answers by position, including unused answers)<input type="file" id="artworks" accept="image/*" multiple></label>
+    <div id="artStatus" class="ok"></div>
+    <h3>Answers in the interview</h3>
+    <div id="answers"></div>
+    <button id="addAns">+ Add answer</button>
+  </aside>
+  <main>
+    <div class="strip" id="slides"></div>
+  </main>
+</div>
+<script>
+'use strict';
+const KEY='wian-artist-interview-template-v1';
+/* Sample = the Robin Berning reference slides. Only wording shown in those slides is used. */
+const SAMPLE={
+  name:'Robin Berning', handle:'', location:'Scottsdale, Arizona', website:'',
+  coverQuote:'I believe creativity has no expiration date.',
+  intro:'{{Robin Berning}} is an artist based in Scottsdale, Arizona.',
+  answers:[
+    {kicker:'',text:'Robin Berning trained in interior design and architectural drafting, then spent decades in the painting and finishing industry. Now she knots, tufts and weaves desert light into sculptures that fill rooms.',quote:'',hl:'',on:true},
+    {kicker:'From Iowa fields to the Sonoran desert',text:'Growing up in Iowa surrounded me with changing seasons, agricultural patterns, organic textures, and the quiet beauty of simplicity…',quote:'Growing up in Iowa surrounded me with changing seasons, agricultural patterns, organic textures, and the quiet beauty of simplicity…',hl:'',on:true},
+    {kicker:'The twilight hour she wanted to hold onto',text:'I’m captivated by the transformation of the Sonoran Desert at twilight, when daylight softens, shadows deepen, and the landscape takes on an entirely different character…',quote:'I’m captivated by the transformation of the Sonoran Desert at twilight, when daylight softens, shadows deepen, and the landscape takes on an entirely different character…',hl:'',on:true},
+    {kicker:'',text:'It was my son\'s unwavering belief in my creative potential, and his encouragement that inspired me to pick up a paintbrush.',quote:'It was my son\'s unwavering belief in my creative potential, and his encouragement that inspired me to pick up a paintbrush.',hl:'',on:true},
+    {kicker:'The painting a blind person can read by hand',text:'For me, texture is much more than a visual element. It gives a painting another dimension of expression…',quote:'For me, texture is much more than a visual element. It gives a painting another dimension of expression…',hl:'',on:true}
+  ]
+};
+let D=load();
+let IMG={portrait:'',art:[]};
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.answers)return s;}catch(e){}return JSON.parse(JSON.stringify(SAMPLE));}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* {{phrase}} becomes a pink highlight; all other text is escaped */
+function rich(t){return esc(t).replace(/\{\{([\s\S]*?)\}\}/g,'<mark class="hl">$1</mark>');}
+function plain(t){return String(t||'').replace(/\{\{|\}\}/g,'');}
+/* font size by text length: long text gets smaller type */
+function fitText(text,max,min){const n=plain(text).length;return n>420?min:n>300?Math.round((max+min)/2):max;}
+function fitArt(text){const n=plain(text).length;return n>260?34:n>160?40:44;}
+function hasVal(v){return String(v??'').trim()!=='';}
+function handleLine(h){return hasVal(h)?'@'+String(h).trim().replace(/^@/,''):'';}
+/* answers that count: switched on, with text */
+function active(){return D.answers.map((a,i)=>({a,i})).filter(x=>x.a.on&&hasVal(x.a.text));}
+function allText(){return D.answers.map(a=>a.text).join(' ');}
+function norm(s){return String(s).replace(/\s+/g,' ').trim();}
+
+function header(){return `<div class="hd">Women in Arts Network</div>`;}
+function footer(){const h=handleLine(D.handle);return `${h?`<div class="ft">${esc(h)}</div>`:''}<div class="arrow">→</div>`;}
+function slideCover(){
+  const p=IMG.portrait?`<img src="${IMG.portrait}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">`:`<div class="ph">Portrait</div>`;
+  const q=hasVal(D.coverQuote)?D.coverQuote:D.name;
+  const size=plain(q).length>60?60:72;
+  return `<section class="s k">${p}<div class="band"></div>${header()}
+    <div class="kick" style="top:850px">Artist interview</div>
+    <div class="serif" style="top:905px;height:240px;font-size:${size}px;line-height:1.1;color:#fff">${rich(q)}</div>
+    <div class="sans" style="top:1160px;font-size:30px;color:#fff">An interview with ${esc(D.name)}${hasVal(D.location)?' · '+esc(D.location):''}</div>
+    ${footer()}</section>`;
+}
+function slideIntro(){
+  const t=hasVal(D.intro)?D.intro:'{{'+D.name+'}} is an artist'+(hasVal(D.location)?' based in '+D.location+'.':'.');
+  return `<section class="s w">${header()}
+    <div class="serif" style="top:300px;height:640px;font-size:${fitText(t,84,56)}px;line-height:1.2;color:#000">${rich(t)}</div>
+    <div class="sans" style="top:1000px;font-size:30px">${esc(D.name)}${hasVal(D.handle)?'&nbsp;&nbsp;'+esc(handleLine(D.handle)):''}</div>
+    ${footer()}</section>`;
+}
+/* answer slide: optional heading, optional artwork, body text.
+   quoted=true shows the answer as a quotation (used when the whole answer is the quote). */
+function slideAnswer(a,img,dark,quoted){
+  const bg=dark?'k':'w';const fg=dark?'#fff':'#000';
+  const media=img?`<img class="art" src="${img}" alt="">`:'';
+  const top=img?660:150;
+  const bodyTop=img?(hasVal(a.kicker)?760:700):(hasVal(a.kicker)?230:150);
+  const size=img?fitArt(a.text):fitText(a.text,52,30);
+  return `<section class="s ${bg}">${header()}${media}
+    ${hasVal(a.kicker)?`<div class="kick" style="top:${top}px">${esc(a.kicker)}</div>`:''}
+    <div class="serif ${quoted?'quoted':''}" style="top:${bodyTop}px;height:${1200-bodyTop}px;font-size:${size}px;line-height:1.28;color:${fg}">${rich(a.text)}</div>
+    ${footer()}</section>`;
+}
+/* pull quote: one sentence from the answer, shown large */
+function slideQuote(a,img,dark){
+  const bg=dark?'k':'w';const fg=dark?'#fff':'#000';
+  const media=img?`<img class="art" src="${img}" alt="">`:'';
+  const top=img?660:300;
+  const size=img?46:fitText(a.quote,80,54);
+  return `<section class="s ${bg}">${header()}${media}
+    <div class="serif quoted" style="top:${top}px;height:${1200-top}px;font-size:${size}px;line-height:1.22;color:${fg}">${esc(a.quote)}</div>
+    ${footer()}</section>`;
+}
+function slideClose(){
+  return `<section class="s k">${header()}
+    <div class="serif" style="top:330px;height:420px;font-size:112px;line-height:1.12;color:#fff">Continued in the interview →</div>
+    ${hasVal(D.website)?`<div class="sans" style="top:820px;color:#fff;font-size:28px">${esc(D.website)}</div>`:''}
+    ${footer()}</section>`;
+}
+
+function build(){
+  const list=[];const on=active();
+  list.push({html:slideCover(),issue:hasVal(D.coverQuote)?null:'Add a cover quote from the interview.'});
+  list.push({html:slideIntro(),issue:null});
+  on.forEach((x,n)=>{
+    const a=x.a;const dark=n%2===1;const img=IMG.art[x.i]||'';
+    const q=hasVal(a.quote)?norm(a.quote):'';
+    const quoteIsWholeAnswer=q&&q===norm(a.text);
+    const quoteFound=q&&allText().split(/\s+/).join(' ').includes(q);
+    if(quoteIsWholeAnswer){
+      list.push({html:slideAnswer(a,img,dark,true),issue:null});
+    }else{
+      list.push({html:slideAnswer(a,img,dark,false),issue:null});
+      if(q){
+        list.push({html:slideQuote({quote:q},img,!dark),issue:quoteFound?null:'This pull quote is not an exact sentence in the interview. Check punctuation and apostrophes.'});
+      }
+    }
+  });
+  list.push({html:slideClose(),issue:hasVal(D.website)?null:'Add the interview link.'});
+  return list;
+}
+function paintSlides(){
+  const list=build();
+  document.getElementById('slides').innerHTML=list.map((s,i)=>`<div class="cell"><div class="wrap">${s.html}</div><small>${i+1} of ${list.length}${s.issue?` · <span class="warn">${esc(s.issue)}</span>`:''}</small></div>`).join('');
+}
+function paintForm(){
+  const set=(id,v)=>document.getElementById(id).value=v||'';
+  set('name',D.name);set('handle',D.handle);set('location',D.location);set('website',D.website);set('coverQuote',D.coverQuote);set('intro',D.intro);
+  document.getElementById('answers').innerHTML=D.answers.map((a,i)=>`<div class="ans">
+    <div class="row"><label style="margin:0"><input type="checkbox" data-i="${i}" data-f="on" ${a.on?'checked':''} style="width:auto;margin:0 6px 0 0"> Use this answer</label><button data-del="${i}">Remove</button></div>
+    <label style="margin-top:8px">Heading above the answer (optional, written by you)<input data-i="${i}" data-f="kicker" value="${esc(a.kicker)}"></label>
+    <label>Answer text (verbatim)<textarea data-i="${i}" data-f="text">${esc(a.text)}</textarea></label>
+    <label>Pull quote (optional: an exact sentence from the answer)<textarea data-i="${i}" data-f="quote" style="min-height:60px">${esc(a.quote)}</textarea></label>
+    <label>Phrase to highlight in pink (optional, exact words from the answer)<input data-i="${i}" data-f="hl" value="${esc(a.hl)}"></label>
+    ${hasVal(a.hl)&&!a.text.includes(a.hl)?'<span class="warn">This phrase is not in the answer text.</span>':''}
+  </div>`).join('');
+  const art=IMG.art.filter(Boolean).length;
+  document.getElementById('artStatus').textContent=(art?art+' artwork image(s) loaded':'No artwork loaded: answers show as text only')+(IMG.portrait?'; portrait loaded':'')+'. Images are not saved between visits, so re-upload them after reloading.';
+}
+function paintAll(){paintSlides();paintForm();persist();}
+const FIELDS=['name','handle','location','website','coverQuote','intro'];
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(FIELDS.includes(t.id)){D[t.id]=t.value;persist();paintSlides();return;}
+  if(t.dataset.i!==undefined&&t.dataset.f&&t.type!=='checkbox'){D.answers[+t.dataset.i][t.dataset.f]=t.value;persist();paintSlides();}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.i!==undefined&&t.dataset.f==='on'){D.answers[+t.dataset.i].on=t.checked;paintAll();return;}
+  if(t.id==='portrait'&&t.files[0]){readFile(t.files[0]).then(u=>{IMG.portrait=u;paintAll();});return;}
+  if(t.id==='artworks'){Promise.all([...t.files].map(readFile)).then(us=>{IMG.art=us;paintAll();});return;}
+});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.del!==undefined){D.answers.splice(+t.dataset.del,1);paintAll();}
+  if(t.id==='addAns'){D.answers.push({kicker:'',text:'',quote:'',hl:'',on:true});paintAll();}
+  if(t.id==='reset'){D=JSON.parse(JSON.stringify(SAMPLE));IMG={portrait:'',art:[]};paintAll();}
+});
+function readFile(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f);});}
+paintAll();
+</script>
+</body>
+</html>
