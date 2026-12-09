@@ -716,7 +716,6 @@ function makeSlide(kind,c={}){
     s.bg=COL.black;
     I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
     R(s,{kind:'rect',x:0,y:0,w:W,h:H,color:COL.black,opacity:0.25,radius:0});
-    R(s,{kind:'rect',x:0,y:520,w:W,h:830,color:COL.black,opacity:0.55,radius:0});
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:0,y:70,w:W,h:44,align:'center',color:COL.white,shadow:true});
     const txt=c.title||c.artist||'[Interview title]';
     const sz=fitT(txt,'Instrument Serif',400,true,920,460,1.05,120,56);
@@ -746,8 +745,8 @@ function makeSlide(kind,c={}){
     s.bg=COL.white;
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:24,weight:600,x:0,y:70,w:W,h:40,align:'center',color:COL.black});
     T(s,{text:(c.q||'[Question]').toUpperCase(),font:'Inter',size:28,weight:600,x:90,y:170,w:900,h:100,lh:1.3,color:COL.black});
-    const short=limitAnswer(c.a||'[Answer]',220);
-    T(s,{text:short.text,font:'Instrument Serif',size:fitT(short.text,'Instrument Serif',400,false,900,380,1.25,40,26),x:90,y:290,w:900,h:380,lh:1.25,color:COL.black});
+    const short=limitAnswer(c.a||'[Answer]',150);
+    T(s,{text:short.text,font:'Instrument Serif',size:fitT(short.text,'Instrument Serif',400,false,900,380,1.25,38,26),x:90,y:290,w:900,h:380,lh:1.25,color:COL.black});
     I(s,{x:200,y:700,w:680,h:440,imgId:c.img||'',fit:'contain'});
     if(short.truncated)T(s,{text:'Continued in the interview →',font:'Inter',size:28,weight:600,x:90,y:1190,w:900,h:50,color:COL.black});
   } else if(kind==='ctaBW'){
@@ -931,7 +930,23 @@ ACT.swatch=b=>{const scope=b.dataset.scope,key=b.dataset.prop,val=b.dataset.val;
 ACT.alignSet=b=>{const e=selEl();if(!e)return;const h=snap();e.align=b.dataset.v;pushHist(h);save();paintEditor();};
 ACT.edPickImg=async b=>{const e=selEl();if(!e)return;const f=await pickFiles('image/*');if(!f[0])return;const h=snap();e.imgId=await storeImage(f[0]);pushHist(h);save();paintEditor();};
 ACT.edClearImg=()=>{const e=selEl();if(!e)return;const h=snap();e.imgId='';pushHist(h);save();paintEditor();};
-ACT.edPreview=()=>{const p=P();const body=`<div class="row between"><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">${esc(p.name)} · preview</h2><button data-act="closeModal">Close</button></div><p class="hint">Preview of all ${p.slides.length} slides. Click Download PNG to export.</p><div class="preview-row" id="pv"></div>`;openModal(body,true);const pv=$('#pv');p.slides.forEach((s,i)=>{const w=document.createElement('div');w.innerHTML=`<div class="small muted" style="margin-bottom:4px">${i+1}</div>`;const ph=document.createElement('div');ph.className='phone';const scr=document.createElement('div');scr.style.borderRadius='14px';scr.style.overflow='hidden';scr.append(slideDOM(s,0.34,false));ph.append(scr);w.append(ph);pv.append(w);});};
+ACT.edPreview=()=>{
+  const p=P();const n=p.slides.length;const cols=Math.min(n,4);const rows=Math.ceil(n/cols);
+  const body=`<div class="row between"><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">${esc(p.name)} · preview</h2><button data-act="closeModal">Close</button></div><p class="hint">All ${n} slides on one screen. Click Download PNG to export.</p><div id="pv" style="display:grid;grid-template-columns:repeat(${cols},auto);gap:12px;justify-content:center;margin-top:10px"></div>`;
+  openModal(body,true);
+  const pv=$('#pv');
+  const availW=Math.min(window.innerWidth*0.9,1100)-60;
+  const cellW=(availW-(cols-1)*12)/cols;
+  const scW=(cellW-24)/W;
+  const scH=((window.innerHeight*0.72)/rows-90)/H;
+  const sc=Math.max(0.1,Math.min(0.5,scW,scH));
+  p.slides.forEach((s,i)=>{
+    const w=document.createElement('div');w.innerHTML=`<div class="small muted" style="margin-bottom:2px">${i+1}</div>`;
+    const ph=document.createElement('div');ph.className='phone';
+    const scr=document.createElement('div');scr.style.borderRadius='14px';scr.style.overflow='hidden';
+    scr.append(slideDOM(s,sc,false));ph.append(scr);w.append(ph);pv.append(w);
+  });
+};
 ACT.edDownload=async b=>{const p=P();const jpg=b.dataset.f==='jpg';toast('Preparing '+p.slides.length+' slide(s)…');
   for(let i=0;i<p.slides.length;i++){const c=await renderSlideCanvas(p.slides[i],1);const blob=await new Promise(r=>c.toBlob(r,jpg?'image/jpeg':'image/png',0.95));download(blob,`${slug(p.name)}-${String(i+1).padStart(2,'0')}.${jpg?'jpg':'png'}`);await sleep(350);}
   toast('Downloaded. If your browser blocked the files, allow multiple downloads for this page.');};
