@@ -655,7 +655,7 @@ VIEWS.website=()=>{
   const section=(kind,title,desc)=>`<div class="card"><h2>${title}</h2><p class="muted small">${desc}</p>${WEB_HOOKS[kind].map((h,i)=>`<div class="item"><div>${esc(h)}</div><button class="pri" data-act="webCreate" data-kind="${kind}" data-i="${i}">Create carousel</button></div>`).join('')}</div>`;
   const tut=TUTORIALS.map((t,i)=>`<div class="item"><div><b>${esc(t.title)}</b><div class="small muted">${t.steps.length} steps</div></div><button data-act="webTut" data-i="${i}">Make tutorial</button></div>`).join('');
   const saved=S.layouts.map(l=>`<div class="item"><div><b>${esc(l.name)}</b> <span class="small muted">${l.slides.length} slides</span></div><button class="pri" data-act="layoutUse" data-id="${l.id}">Use</button></div>`).join('')||'<div class="empty">No saved templates.</div>';
-  return `<div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
+  return `<div class="card" style="margin-bottom:16px"><h2>Organisation campaign (8 carousels)</h2><p class="muted small">Slide copy, screenshot placeholders, design briefs and captions from ORGANISATION_CAROUSELS.md.</p><button class="pri" data-act="orgCampaign">Add all 8 to the library</button> <span class="small muted">Carousels already in the library are not duplicated.</span></div><div class="note" style="margin-bottom:16px">Black and white only. Screenshots, images and listing details are placeholders to replace. Check every claim against the live website before publishing.</div>
   <div class="grid g3">${section('artists','For artists','Hooks that make an artist stop and look for their next call.')}${section('organisations','For organisations','Hooks that make an organisation want to list its open call.')}${section('listing','Listing series','Weekly lists. Each item is one real listing.')}</div>
   <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Tutorials</h2>${tut}</div><div class="card"><h2>Confirmed templates</h2>${saved}</div></div>`;
 };
@@ -1292,6 +1292,78 @@ document.addEventListener('drop',e=>{
   const files=[...(e.dataTransfer?.files||[])].filter(f=>f.type.startsWith('image/'));
   if(files.length){e.preventDefault();addImageFiles(iv,files);toast(`Added ${files.length} artwork image(s).`);}
 });
+
+/* ============ ORGANISATION CAMPAIGN (from ORGANISATION_CAROUSELS.md) ============ */
+const ORG_SHOTS={S01:'Homepage hero: "Explore Tailored Opportunities" search bar',S02:'Homepage "Closing Soon" row',S03:'Homepage "Newly Added" row',S04:'Homepage "Trending / Most Viewed" row',S05:'Homepage "Featured Organizations"',S06:'Homepage "Recently Joined Artists"',S07:'Pricing page: free and premium options',S08:'Sign-up screen, organisation option',S09:'Organisation dashboard with "Add Open Call"',S10:'"Add Open Call" form, top section',S11:'"Add Open Call" form, deadlines and Apply Now link',S12:'Published listing page (test call)',S13:'Articles / Artist Interviews section'};
+const ORG_CAMPAIGN=[
+ {n:'C1 · How to list your open call',cap:'Your open call deserves a place where artists are already looking. Here is how to list it with us in five steps: sign up as an organisation, choose a listing option, add your call in the dashboard, and we review it before it goes live. Start at opencallforartists.com (link in bio).',s:[
+  ['hook','Your open call, live on our website. Five steps.','Here is how an organisation lists an opportunity.','S01'],
+  ['shot','Create your organisation account.','Click Sign Up on the homepage and choose the organisation option. Confirm your email to activate it.','S08'],
+  ['shot','Pick a listing option.','Free listings give basic visibility. Premium listings give enhanced visibility and reach.','S07'],
+  ['shot','Add your call in the dashboard.','Click Add Open Call and fill in the scope, deadlines and requirements. Add an Apply Now link so artists go straight to your application.','S10'],
+  ['cta','We review it, then it goes live.','Every call is checked for clarity and quality before it is published. You can edit it from your dashboard at any time.','S12']]},
+ {n:'C2 · Benefits of listing',cap:'A listing with us puts your call on the homepage, where artists browse closing and newly added calls. Free listings give basic visibility, and premium listings reach further. You can edit your call any time. List your open call at opencallforartists.com (link in bio).',s:[
+  ['hook','What a listing here actually gets you.','Visibility, in front of artists who are already searching.','S04'],
+  ['shot','Shown in the places artists look.','Calls appear in Closing Soon, Newly Added and Trending, which are the sections artists browse.','S02'],
+  ['shot','Free is basic. Premium reaches further.','Free listings give basic visibility. Premium listings give enhanced visibility and reach.','S07'],
+  ['shot','Artists save calls to come back to.','A heart icon saves a call to the artist’s profile, so your listing stays in their list.','S12'],
+  ['cta','Edit your call whenever it changes.','Update dates and details from your dashboard. Add or change your Apply Now link at any time.','S09']]},
+ {n:'C3 · Why list with us',cap:'Galleries, curators and residencies use our platform to reach artists looking for opportunities. Exhibitions, residencies, grants and competitions, each one reviewed before it goes live. List your next call at opencallforartists.com (link in bio).',s:[
+  ['hook','Why galleries and curators list with us.','Your call, in front of artists looking for one.','S05'],
+  ['shot','Exhibitions, residencies, grants and competitions.','Everything that matters to artists, in one place.','S05'],
+  ['shot','Painters, sculptors, photographers and digital creators.','Artists from emerging to professional levels browse our calls.','S06'],
+  ['shot','Every call is reviewed before it goes live.','We check clarity and quality, so artists can trust what they read.','S10'],
+  ['cta','Share your next call here.','List your open call at opencallforartists.com']]},
+ {n:'C4 · Give your call visibility',cap:'Deadlines are what artists look for first. Our Closing Soon, Newly Added and Trending sections put your call in front of artists who are browsing right now. List your call at opencallforartists.com (link in bio).',s:[
+  ['hook','A call nobody sees doesn’t get applications.','Here is how your call gets seen.','S02'],
+  ['shot','Calls with approaching deadlines have their own section.','Artists look for calls they can still apply for.','S02'],
+  ['shot','Artists search to find calls that suit them.','Explore Tailored Opportunities helps artists search.','S01'],
+  ['shot','New calls and popular calls, side by side.','Newly Added and Trending show your call to people browsing now.','S03'],
+  ['cta','Make your next call easy to find.','List your open call at opencallforartists.com']]},
+ {n:'C5 · Looking for artists? Start here',cap:'Looking for artists for your next exhibition, residency or competition? Artists come to our platform to find opportunities, and they apply through the link you add to your call. Post your open call at opencallforartists.com (link in bio).',s:[
+  ['hook','Looking for artists? Start where they’re already looking.','Open calls, in one place, for artists at every level.','S12'],
+  ['shot','Painters, sculptors, photographers, digital creators.','Emerging, mid-career and professional artists browse our calls.','S06'],
+  ['shot','Recently joined artists are shown here.','The Recently Joined Artists section is where new profiles appear.','S06'],
+  ['shot','They click Apply Now and go straight to you.','Add your application link when you post your call, and artists click through to apply.','S12'],
+  ['cta','Post your call and meet artists who are looking.','Post your open call at opencallforartists.com']]},
+ {n:'C6 · Your next call deserves a wider audience',cap:'A call is only as good as the number of artists who find it. Our search, interviews and homepage sections help the right artists discover your opportunity. List it at opencallforartists.com (link in bio).',s:[
+  ['hook','The right artist can’t apply to a call they never find.','Here is how we help them find yours.','S01'],
+  ['shot','Artists search by what they need.','Explore Tailored Opportunities lets artists search for calls that suit them.','S01'],
+  ['shot','Your call sits next to real stories.','Artist Interviews, Articles and Guides bring artists to the site, and your call is a click away.','S13'],
+  ['shot','New and trending calls, shown to people browsing now.','Newly Added and Trending show calls to artists browsing right now.','S03'],
+  ['cta','Give your call a wider audience.','List your open call at opencallforartists.com']]},
+ {n:'C7 · From submission to visibility',cap:'From submission to visibility, here is what happens. Fill in the form, we review it, it goes live, and artists apply through your link. Start your listing at opencallforartists.com (link in bio).',s:[
+  ['hook','From form to front page, in five stages.','Here is what happens to your call.','S10'],
+  ['shot','Fill in the form and submit.','Scope, deadlines, requirements and your Apply Now link.','S11'],
+  ['shot','We review it for clarity and quality.','Your call is checked before it goes live.','S10'],
+  ['shot','It goes live, and artists see it.','Your call appears in the homepage listings.','S12'],
+  ['cta','Artists click Apply Now and go to you.','Start your listing at opencallforartists.com']]},
+ {n:'C8 · Exhibition, competition or residency?',cap:'Organising an exhibition, a competition, a residency or a grant? You can list it with us. Artists browse our calls to find their next opportunity, and every listing is reviewed before it goes live. Submit your call at opencallforartists.com (link in bio).',s:[
+  ['hook','Organising an exhibition, competition or residency?','List it with us.','S05'],
+  ['shot','Exhibitions.','Exhibition calls reach artists who are looking to show their work.','S05'],
+  ['shot','Residencies, grants and competitions.','Opportunities for funding and recognition.','S05'],
+  ['shot','Exhibitions, residencies, grants, competitions and more.','Every call is reviewed before it goes live.','S10'],
+  ['cta','Submit your next call.','List your open call at opencallforartists.com']]}
+];
+ACT.orgCampaign=()=>{
+  let added=0,skipped=0;
+  ORG_CAMPAIGN.forEach(c=>{
+    if(S.projects.some(p=>p.name===c.n)){skipped++;return;}
+    const slides=c.s.map(([k,h,b,shot])=>{
+      if(k==='hook')return makeSlide('hookCover',{label:'FOR ORGANISATIONS',hook:h});
+      if(k==='cta')return makeSlide('ctaWeb',{title:h,body:b,link:WEB_URL_FULL});
+      return makeSlide('shot',{title:h,caption:b});
+    });
+    const brief=c.s.map((x,i)=>`Slide ${i+1}: ${x[0]==='hook'?'cover':x[0]==='cta'?'CTA':'screenshot'}${x[3]&&ORG_SHOTS[x[3]]?' · '+x[3]+' · '+ORG_SHOTS[x[3]]:''}`).join('\n');
+    const p=createProject({name:c.n,category:'platform',slides});
+    p.brief=brief+'\n\nBlack and white design. Keep screenshots and artworks in original colour.';
+    p.caption={opener:c.s[0][1],body:c.cap,cta:'List your open call at '+WEB_URL,hashtags:hashtagsFor('platform'),alts:[]};
+    added++;
+  });
+  save();render();
+  toast(`Added ${added} carousel(s).${skipped?' Skipped '+skipped+' already in the library.':''} Open the Library to edit them.`);
+};
+
 /* ============ BOOT ============ */
 (async function boot(){
   S=loadState();
