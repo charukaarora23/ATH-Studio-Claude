@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Women in Arts Network · Marketing and Creative Studio</title>
+<style>
+:root{--k:#000;--w:#fff;--p:#FF2D95;--g1:#f4f4f4;--g2:#e2e2e2;--g3:#8a8a8a;--g4:#4a4a4a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:14px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--k);background:var(--g1)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em;margin:0}
+h1{font-size:40px;line-height:1.05}
+h2{font-size:26px;line-height:1.15}
+h3{font-size:17px;line-height:1.3}
+p{margin:0 0 10px}
+small,.muted{color:var(--g4);font-size:12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--w);border:1px solid var(--k);padding:7px 12px;border-radius:0;white-space:nowrap}
+button:hover{background:var(--k);color:var(--w)}
+button.pink{background:var(--p);border-color:var(--p);color:var(--k)}
+button.pink:hover{background:var(--k);border-color:var(--k);color:var(--p)}
+button.ghost{border-color:var(--g2)}
+button.sm{padding:4px 8px;font-size:12px}
+button:disabled{opacity:.35;cursor:default;background:var(--w);color:var(--k)}
+input,select,textarea{border:1px solid #bdbdbd;background:#fff;padding:7px 9px;border-radius:0;width:100%;min-width:0}
+input[type=checkbox],input[type=radio],input[type=color]{width:auto;padding:0}
+input[type=color]{height:32px;width:44px;padding:2px;border:1px solid var(--k)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p);outline-offset:-1px;border-color:var(--k)}
+label{display:block;font-size:12px;color:var(--g4);margin-bottom:10px}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--k)}
+label.inline{display:inline-flex;align-items:center;gap:6px;margin-right:12px;color:var(--k)}
+textarea{min-height:84px;resize:vertical}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside.side{background:var(--k);color:var(--w);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.mark{font-family:Georgia,serif;font-size:21px;line-height:1.05;margin:0 6px 14px}
+.mark b{color:var(--p);font-weight:700}
+.nav a{display:block;color:var(--w);text-decoration:none;padding:8px 10px;font-size:13.5px;border-left:3px solid transparent}
+.nav a:hover{background:#161616}
+.nav a.on{border-left-color:var(--p);color:var(--p);background:#111}
+.nav .n{display:inline-block;width:24px;color:#777;font-variant-numeric:tabular-nums}
+.nav a.on .n{color:var(--p)}
+.nav hr{border:0;border-top:1px solid #2a2a2a;margin:10px 0}
+.sidefoot{margin-top:auto;font-size:11.5px;color:#9a9a9a;padding:10px 6px 0}
+main.main{padding:30px 36px 60px;min-width:0}
+.bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;border-bottom:2px solid var(--k);padding-bottom:14px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--p);font-weight:700;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--w);border:1px solid var(--k);padding:18px}
+.card.flat{border-color:var(--g2)}
+.card h3{margin-bottom:10px}
+.stat{background:var(--w);border:1px solid var(--k);padding:16px}
+.stat b{display:block;font-family:Georgia,serif;font-size:38px;line-height:1}
+.stat span{font-size:12px;color:var(--g4);text-transform:uppercase;letter-spacing:.08em}
+.stat.hot{background:var(--k);color:var(--w)}
+.stat.hot b{color:var(--p)}
+.stat.hot span{color:#ccc}
+.tabs{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--k);width:max-content;max-width:100%}
+.tabs button{border:0;border-right:1px solid var(--k)}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--p);color:var(--k)}
+.list{display:flex;flex-direction:column;gap:0;border:1px solid var(--k);background:var(--w)}
+.li{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--g2)}
+.li:last-child{border-bottom:0}
+.li:hover{background:#fafafa}
+.li .t{flex:1;min-width:0}
+.li .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border:1px solid var(--k);letter-spacing:.03em;white-space:nowrap}
+.pill.idea{border-style:dashed}
+.pill.ready{background:var(--g2)}
+.pill.design{border-color:var(--k);background:var(--w)}
+.pill.dready{background:var(--p);border-color:var(--p)}
+.pill.sched{background:var(--k);color:var(--w)}
+.pill.pub{background:var(--k);color:var(--p);border-color:var(--k)}
+.banner{border:1px solid var(--p);border-left:6px solid var(--p);background:var(--w);padding:12px 14px;margin-bottom:18px;font-size:13px}
+.missing{color:var(--k);background:#ffe5f2;padding:2px 6px;border:1px dashed var(--p)}
+.empty{padding:26px;border:1px dashed var(--g3);text-align:center;color:var(--g4);background:var(--w)}
+.toasts{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--k);color:var(--w);padding:10px 14px;border-left:4px solid var(--p);max-width:380px;font-size:13px}
+.toast.err{border-left-color:#ff0000}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:40;overflow:auto}
+.modal[hidden]{display:none}
+.sheet{background:var(--w);border:2px solid var(--k);width:min(640px,100%);padding:22px;position:relative}
+.sheet.wide{width:min(1000px,100%)}
+.sheet .x{position:absolute;right:12px;top:10px}
+.cal-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.cal-top select{width:auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--k);border-left:1px solid var(--k);background:var(--w)}
+.cal .hd{padding:6px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-right:1px solid var(--k);border-bottom:1px solid var(--k);background:var(--k);color:var(--w)}
+.day{min-height:118px;padding:6px;border-right:1px solid var(--k);border-bottom:1px solid var(--k);display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0}
+.day:hover{background:#fff7fb}
+.day.empty{background:var(--g1);cursor:default}
+.day.today .dn{background:var(--p);padding:0 5px}
+.day.over{outline:3px solid var(--p);outline-offset:-3px}
+.dn{font-weight:700;font-size:13px}
+.week .day{min-height:340px}
+.chip{border:1px solid var(--k);background:var(--w);padding:4px 6px;font-size:12px;cursor:grab;display:flex;flex-direction:column;gap:1px;border-left:6px solid var(--k);min-width:0}
+.chip.cat-magazine{border-left-color:var(--p)}
+.chip.cat-interview{border-left-color:var(--g3)}
+.chip.cat-portfolio{border-left-color:var(--w);box-shadow:inset 0 0 0 1px var(--k)}
+.chip.cat-artist{background:var(--p);border-color:var(--p);border-left-color:var(--k)}
+.chip b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.chip small{font-size:10.5px;color:var(--g4)}
+.chip.done{text-decoration:line-through;opacity:.55}
+.more{font-size:11px;color:var(--g4)}
+.tray{min-height:60px;border:1px dashed var(--g3);background:var(--w);padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tray.over{outline:3px solid var(--p)}
+.tray .chip{width:200px}
+table.tb{width:100%;border-collapse:collapse;background:var(--w);border:1px solid var(--k)}
+table.tb th,table.tb td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--g2);vertical-align:middle}
+table.tb th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--k);color:var(--w)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.idea{background:var(--w);border:1px solid var(--k);padding:12px;display:flex;flex-direction:column;gap:8px}
+.idea .g{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--g4)}
+.idea h3{font-size:15px}
+.idea .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.thumb-img{width:96px;height:96px;object-fit:cover;border:1px solid var(--k);display:block}
+.tile{position:relative;width:110px}
+.tile img{width:110px;height:110px;object-fit:cover;border:1px solid var(--k);display:block}
+.tile .xb{position:absolute;top:2px;right:2px;padding:0 5px;font-size:11px;background:var(--w)}
+.pdfbox{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--k);background:var(--w);font-size:13px}
+.pick{display:grid;grid-template-columns:28px 130px 1fr;gap:8px;align-items:start;padding:10px;border-bottom:1px solid var(--g2)}
+.pick:last-child{border-bottom:0}
+.pick.on{background:#fff3f9}
+.quote{border-left:4px solid var(--p);padding:8px 12px;margin:8px 0;background:var(--w);font-family:Georgia,serif;font-style:italic}
+.bars .bar2{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.bars .bar2 i{display:block;height:14px;background:var(--k)}
+.bars .bar2 i.p{background:var(--p)}
+/* editor */
+.editor{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr);height:100vh;min-height:620px}
+.etop{grid-column:1/4;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--k);color:var(--w);position:relative;z-index:3}
+.etop input,.etop select{width:auto;background:#111;color:var(--w);border-color:#444}
+.etop .pname{width:260px}
+.etop button{background:#111;color:var(--w);border-color:#444}
+.etop button:hover{background:var(--p);color:var(--k);border-color:var(--p)}
+.etop button.pink{background:var(--p);color:var(--k);border-color:var(--p)}
+.etools{background:var(--w);border-right:1px solid var(--k);padding:14px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.etools h4{margin:10px 0 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--g4)}
+.etools button{text-align:left;width:100%}
+.layers{list-style:none;margin:0;padding:0;border:1px solid var(--k)}
+.layers li{display:flex;gap:4px;align-items:center;padding:5px 6px;border-bottom:1px solid var(--g2);font-size:12px;cursor:pointer}
+.layers li.on{background:var(--p)}
+.layers li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layers li button{padding:1px 5px;font-size:11px;border-color:var(--g3)}
+.ecanvas{display:flex;flex-direction:column;min-width:0;min-height:0;background:#1c1c1c}
+.stagewrap{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px;min-height:0}
+#stageHost{flex:none}
+.slide{position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45);background:#fff}
+.el{position:absolute;box-sizing:border-box;user-select:none}
+.el.t-image{overflow:hidden}
+.el.t-image img{pointer-events:none}
+.el .ph{width:100%;height:100%;background:#e9e9e9;border:1px dashed #888;display:flex;align-items:center;justify-content:center;color:#555;font:600 14px Inter,Arial,sans-serif;text-align:center;padding:8px}
+.el.locked{cursor:not-allowed}
+.el.sel{outline:2px solid var(--p);outline-offset:1px}
+.el.sel.locked{outline-style:dashed}
+.rz{position:absolute;width:14px;height:14px;background:var(--p);border:2px solid var(--k);cursor:nwse-resize;z-index:9}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:12px 14px;background:#111;border-top:1px solid #333;align-items:center;min-height:150px}
+.thumb{flex:none;position:relative;border:2px solid transparent;cursor:pointer;background:#000}
+.thumb.on{border-color:var(--p)}
+.thumb .thumbnum{position:absolute;left:4px;top:2px;color:var(--w);font-size:11px;z-index:2;background:#000;padding:0 4px}
+.thumb>.slide{box-shadow:none}
+.slidectl{flex:none;width:140px;display:flex;flex-direction:column;gap:6px}
+.slidectl button{background:#111;color:var(--w);border-color:#444;width:100%;text-align:left}
+.slidectl button:hover{background:var(--p);color:var(--k);border-color:var(--p)}
+.slidectl .row button{text-align:center;width:auto;flex:1}
+.slidectl .danger{color:#ffb3d9}
+.einsp{background:var(--w);border-left:1px solid var(--k);padding:14px;overflow:auto}
+.einsp h4{margin:12px 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--g4)}
+.einsp .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.einsp label{margin-bottom:8px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.sw button{width:30px;height:30px;padding:0;border:1px solid var(--k)}
+.sw button:hover{outline:2px solid var(--p)}
+.caption-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.preview-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;background:#111;padding:14px}
+.preview-grid .slide{box-shadow:none}
+@media (max-width:1100px){
+ .app{grid-template-columns:1fr}
+ aside.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+ .mark{margin:0 12px 0 0}
+ .nav{display:flex;flex-wrap:wrap;gap:2px}
+ .nav a{border-left:0;border-bottom:3px solid transparent;padding:6px 8px}
+ .nav a.on{border-bottom-color:var(--p);border-left:0}
+ .nav hr,.sidefoot{display:none}
+ .split,.caption-grid{grid-template-columns:1fr}
+ .grid4{grid-template-columns:repeat(2,1fr)}
+ .editor{grid-template-columns:1fr;height:auto}
+ .etools{border-right:0;border-bottom:1px solid var(--k);flex-direction:row;flex-wrap:wrap}
+ .etools>*{width:auto}
+ .einsp{border-left:0;border-top:1px solid var(--k)}
+ .ecanvas{min-height:70vh}
+ .editor{grid-template-rows:auto auto minmax(0,1fr) auto auto}
+}
+@media (max-width:720px){
+ main.main{padding:20px 16px 40px}
+ .grid2,.grid3,.grid4{grid-template-columns:1fr}
+ .cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .day{min-height:86px;padding:4px}
+ .chip small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="mark">Women in Arts<br><b>Network</b> studio</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidefoot" id="sidefoot">Saved in this browser only.</div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet"><button class="x" data-act="closeModal">Close</button><div id="sheetBody"></div></div></div>
+<div class="toasts" id="toasts"></div>
+<input type="file" id="picker" hidden>
+
+<script>
+'use strict';
+/* ============================================================
+   CONSTANTS
+   ============================================================ */
+const KEY='wian-studio-v1', DB_NAME='wian-studio', SLIDE_W=1080, SLIDE_H=1350;
+const FONT0='Inter, Arial, sans-serif';
+const FONTS=[[FONT0,'Sans (Inter / Arial)'],['Georgia, serif','Serif (Georgia)'],['"Times New Roman", serif','Times New Roman'],['Arial, sans-serif','Arial'],['"Courier New", monospace','Courier New']];
+const STATUSES=['Idea','Content Ready','Design in Progress','Design Ready','Scheduled','Published'];
+const CAT_LABEL={exhibition:'Virtual exhibition',magazine:'Women in Arts Magazine',interview:'Artist interview',portfolio:'Portfolio promotion',artist:'Meet our artist of the week'};
+const PROJ_CAT={exhibition:'Virtual exhibitions',magazine:'Women in Arts Magazine',interview:'Artist interviews',portfolio:'Portfolio promotion',tutorial:'Website tutorials',artist:'Meet our artist of the week',draft:'Draft designs'};
+const STAGES=['Planning','In progress','Closed'];
+const DEFAULT_BRAND={black:'#000000',white:'#FFFFFF',pink:'#FF2D95',font:FONT0,saved:[]};
+const BRAND_TAGS=['#WomenInArts','#WomenInArtsNetwork','#FemaleArtists','#WomenArtists'];
+const FIELD_LABEL={description:'About',theme:'Theme',eligibility:'Who can take part',submission:'What to submit and how',benefits:'Benefits',requirements:'Artist requirements',faq:'Questions and answers',dates:'Important dates',applyUrl:'Apply'};
+const WEEKDAY=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const WEBSITE='https://womeninartsnetwork.com/';
+const NEEDS={exhibition:['name','theme','description','eligibility','submission','dates.deadline','applyUrl'],magazine:['name','theme','description','submission','dates.deadline','benefits','requirements','applyUrl']};
+
+/* Ideas taken from the brief. Exhibition and magazine ideas pull their text from the campaign record only. */
+const IDEAS=[
+ {id:'ex-announce',cat:'exhibition',title:'Announcing {name}',fields:['description','dates']},
+ {id:'ex-theme',cat:'exhibition',title:'Introducing the theme: {theme}',fields:['theme','description']},
+ {id:'ex-understand',cat:'exhibition',title:'Understanding the theme',fields:['theme','description']},
+ {id:'ex-why',cat:'exhibition',title:'Why artists should participate',fields:['benefits','description']},
+ {id:'ex-submit',cat:'exhibition',title:'What artists can submit',fields:['submission']},
+ {id:'ex-who',cat:'exhibition',title:'Who can participate',fields:['eligibility']},
+ {id:'ex-apply',cat:'exhibition',title:'How to apply',fields:['submission','applyUrl','dates']},
+ {id:'ex-highlights',cat:'exhibition',title:'Exhibition highlights',fields:['description']},
+ {id:'ex-inspiration',cat:'exhibition',title:'Artwork inspiration',fields:['theme']},
+ {id:'ex-faq',cat:'exhibition',title:'Frequently asked questions',fields:['faq']},
+ {id:'ex-reminder',cat:'exhibition',title:'Application reminder',fields:['dates','applyUrl']},
+ {id:'ex-final',cat:'exhibition',title:'Final week reminder',fields:['dates','applyUrl']},
+ {id:'ex-last',cat:'exhibition',title:'Last chance to apply',fields:['dates','applyUrl']},
+ {id:'mg-intro',cat:'magazine',title:'Introducing Women in Arts Magazine Issue 2',fields:['description','theme']},
+ {id:'mg-what',cat:'magazine',title:'What is Women in Arts Magazine?',fields:['description']},
+ {id:'mg-inside',cat:'magazine',title:'Inside Issue 2',fields:['theme','description']},
+ {id:'mg-why',cat:'magazine',title:'Why should women artists be part of this magazine?',fields:['benefits']},
+ {id:'mg-concept',cat:'magazine',title:'A closer look at the magazine concept',fields:['theme','description']},
+ {id:'mg-expect',cat:'magazine',title:'What artists can expect',fields:['requirements','benefits']},
+ {id:'mg-benefits',cat:'magazine',title:'Benefits of being featured',fields:['benefits']},
+ {id:'mg-guide',cat:'magazine',title:'Magazine submission guide',fields:['submission','requirements','applyUrl']},
+ {id:'mg-meet',cat:'magazine',title:'Meet the artists featured in the issue',fields:['description']},
+ {id:'mg-bts',cat:'magazine',title:'Behind the scenes of the magazine',fields:['description']},
+ {id:'mg-reminder',cat:'magazine',title:'Application reminder',fields:['dates','applyUrl']},
+ {id:'mg-final',cat:'magazine',title:'Final call for submissions',fields:['dates','applyUrl']}
+];
+const PF_GROUPS=[
+ ['Portfolio education',['Why Every Artist Needs a Professional Portfolio','What Makes a Good Artist Portfolio?','Your Artwork Deserves Its Own Space','Why Your Instagram Shouldn\'t Be Your Only Portfolio','What Should an Artist Portfolio Include?','How to Present Your Artwork Professionally','The Importance of Having an Online Art Portfolio']],
+ ['Quick portfolio creation',['Create Your Portfolio in 3 Simple Steps','Build Your Artist Portfolio in Minutes','Your Portfolio Is Just a Few Steps Away','How to Create Your Portfolio on Women in Arts Network','From Artwork to Online Portfolio','A Simple Guide to Setting Up Your Artist Portfolio']],
+ ['Visibility and exposure',['Get Your Artwork Seen','Make Your Art Easier to Discover','Give Your Artwork a Professional Online Home','Let Galleries and Curators Explore Your Work','Build Your Online Presence as an Artist','Your Next Opportunity Starts With Being Visible']],
+ ['Website features and tutorials',['How to Create Your Portfolio','How to Add Your Artwork','How to Edit Your Artist Profile','How to Update Your Portfolio','How to Share Your Portfolio','How to Showcase Your Work on Our Website']]
+];
+/* Only this carousel's points come from the brief's own example text. Other ideas get a draft slide to write. */
+const PF_POINTS={'Why Your Instagram Shouldn\'t Be Your Only Portfolio':null,'Why You Need a Professional Artist Portfolio':['Give your artwork a dedicated online space.','Present your artistic identity professionally.','Make it easier for galleries and curators to explore your work.','Let more people discover your artwork.']};
+const PF_LIST=[];
+PF_GROUPS.forEach(([g,items])=>items.forEach(t=>PF_LIST.push({id:'pf-'+PF_LIST.length,group:g,title:t})));
+PF_LIST.push({id:'pf-why',group:'Brief example',title:'Why You Need a Professional Artist Portfolio'});
+const PF_CTAS=['Create Your Portfolio','Join Women in Arts Network','Showcase Your Artwork','Build Your Online Presence','Explore the Network'];
+const TUTORIAL_STEPS=['Visit Women in Arts Network','Set up your artist profile and add your information','Upload your artwork and complete your portfolio'];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let S=loadState();
+const IMG={};              // image and PDF data URLs, keyed by id. Kept in IndexedDB.
+const imgCache=new Map();  // decoded Image objects for canvas drawing
+let IDB=null, pending=null;
+const ED={pid:null,si:0,sel:null,zoom:1,scale:0.5,undo:[],redo:[]};
+const CAL={ym:todayISO().slice(0,7),week:todayISO(),view:'month',cat:'all',campaign:'all',status:'all'};
+const LIB={tab:'all',q:''};
+const VIEW={campaignFilter:''};
+
+function freshState(){return {v:1,brand:JSON.parse(JSON.stringify(DEFAULT_BRAND)),campaigns:[],posts:[],projects:[],interviews:[],spotlights:[],docs:[]};}
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(freshState(),s,{brand:Object.assign(JSON.parse(JSON.stringify(DEFAULT_BRAND)),s.brand||{})});}catch(e){}
+  return freshState();
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));$('#sidefoot').textContent='Saved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+' · this browser only';}
+  catch(e){toast('Browser storage is full. Download a backup from the Library.',true);}
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);}
+function $(s,r=document){return r.querySelector(s);}
+function $$(s,r=document){return [...r.querySelectorAll(s)];}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function isoOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function todayISO(){return isoOf(new Date());}
+function dateOf(iso){const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d);}
+function addDays(iso,n){const d=dateOf(iso);d.setDate(d.getDate()+n);return isoOf(d);}
+function mondayOf(iso){const d=dateOf(iso);return addDays(iso,-((d.getDay()+6)%7));}
+function fmtDate(iso){if(!iso)return 'No date';return dateOf(iso).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+function monthLabel(ym){const[y,m]=ym.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});}
+function shiftMonth(ym,n){const[y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function slug(s){return String(s||'untitled').normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,60)||'untitled';}
+function toast(msg,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),4200);}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);}
+function textDownload(text,name){download(new Blob([text],{type:'text/plain;charset=utf-8'}),name);}
+function setPath(obj,path,val){const k=path.split('.');let o=obj;for(let i=0;i<k.length-1;i++){if(o[k[i]]===undefined||o[k[i]]===null)o[k[i]]={};o=o[k[i]];}o[k[k.length-1]]=val;}
+function getPath(obj,path){return path.split('.').reduce((o,k)=>o==null?undefined:o[k],obj);}
+function hasVal(v){return v!==undefined&&v!==null&&String(v).trim()!=='';}
+function fillTpl(tpl,vals){return tpl.replace(/\{(\w+)\}/g,(m,k)=>hasVal(vals[k])?String(vals[k]).trim():'['+k+' to add]');}
+function mark(text){return text==null?'':text;}
+function pickFiles(accept,multiple){return new Promise(res=>{const i=$('#picker');i.value='';i.accept=accept;i.multiple=!!multiple;i.onchange=()=>res([...i.files]);i.click();});}
+function readURL(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});}
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});}
+function shrink(src,mime){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const max=2000;const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL(mime,0.92));};im.onerror=rej;im.src=src;});}
+
+/* ============================================================
+   FILE STORAGE (IndexedDB, falls back to memory)
+   ============================================================ */
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>{IDB=r.result;res();};r.onerror=()=>{toast('Files will not survive a reload in this browser.',true);res();};}catch(e){res();}});}
+function idbPut(id,data){return new Promise(res=>{if(!IDB)return res();const t=IDB.transaction('files','readwrite');t.objectStore('files').put(data,id);t.oncomplete=()=>res();t.onerror=()=>res();});}
+function idbDel(id){return new Promise(res=>{if(!IDB)return res();const t=IDB.transaction('files','readwrite');t.objectStore('files').delete(id);t.oncomplete=()=>res();t.onerror=()=>res();});}
+function idbLoadAll(){return new Promise(res=>{if(!IDB)return res();const t=IDB.transaction('files','readonly');const st=t.objectStore('files');const k=st.getAllKeys(),v=st.getAll();t.oncomplete=()=>{k.result.forEach((key,i)=>IMG[key]=v.result[i]);res();};t.onerror=()=>res();});}
+async function storeFile(file){
+  const id=uid();let data;
+  if(file.type==='application/pdf')data=await readURL(file);
+  else if(/^image\//.test(file.type))data=await shrink(await readURL(file),file.type==='image/png'?'image/png':'image/jpeg');
+  else throw new Error('Use a JPEG, PNG, WebP or PDF file.');
+  IMG[id]=data;await idbPut(id,data);return id;
+}
+async function uploadImage(){const f=await pickFiles('image/*',false);if(!f||!f.length)return null;try{return await storeFile(f[0]);}catch(e){toast(e.message,true);return null;}}
+async function uploadImages(){const fs=await pickFiles('image/*',true);const ids=[];for(const f of fs||[]){try{ids.push(await storeFile(f));}catch(e){toast(e.message,true);}}return ids;}
+function downloadFile(id,name){const src=IMG[id];if(!src)return toast('That file is not in storage any more.',true);fetch(src).then(r=>r.blob()).then(b=>download(b,name));}
+
+/* ============================================================
+   CANVAS RENDERER (export and thumbnails share the same model)
+   ============================================================ */
+function imgObj(id){
+  if(!id||!IMG[id])return Promise.resolve(null);
+  if(imgCache.has(id))return Promise.resolve(imgCache.get(id));
+  return loadImg(IMG[id]).then(i=>{imgCache.set(id,i);return i;}).catch(()=>null);
+}
+function fontCSS(f){return f||FONT0;}
+function wrapCanvas(ctx,text,maxW){
+  const out=[];String(text).split('\n').forEach(par=>{const words=par.split(' ');let line='';
+    words.forEach(wd=>{const t=line?line+' '+wd:wd;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=wd;}else line=t;});out.push(line);});
+  return out;
+}
+function roundPath(ctx,x,y,w,h,r){r=Math.min(r||0,w/2,h/2);ctx.beginPath();if(r<=0){ctx.rect(x,y,w,h);return;}ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawText(ctx,el){
+  ctx.font=`${el.italic?'italic ':''}${el.weight||400} ${el.size}px ${fontCSS(el.font)}`;
+  if('letterSpacing' in ctx)ctx.letterSpacing=(el.ls||0)+'px';
+  if(el.bg&&el.bg!=='transparent'){ctx.fillStyle=el.bg;ctx.fillRect(el.x,el.y,el.w,el.h);}
+  ctx.fillStyle=el.color||'#000';ctx.textBaseline='top';ctx.textAlign='left';
+  ctx.beginPath();ctx.rect(el.x,el.y,el.w,el.h);ctx.clip();
+  const lh=el.size*(el.lh||1.25);
+  wrapCanvas(ctx,el.text||'',el.w).forEach((ln,i)=>{
+    const tw=ctx.measureText(ln).width;
+    const x=el.align==='center'?el.x+(el.w-tw)/2:el.align==='right'?el.x+el.w-tw:el.x;
+    ctx.fillText(ln,x,el.y+i*lh);
+  });
+  if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+}
+async function drawImage(ctx,el){
+  ctx.save();roundPath(ctx,el.x,el.y,el.w,el.h,el.radius);ctx.clip();
+  const img=await imgObj(el.imgId);
+  if(img){
+    const s=el.fit==='contain'?Math.min(el.w/img.width,el.h/img.height):Math.max(el.w/img.width,el.h/img.height);
+    const dw=img.width*s,dh=img.height*s;const px=(el.px??50)/100,py=(el.py??50)/100;
+    ctx.drawImage(img,el.x+(el.w-dw)*px,el.y+(el.h-dh)*py,dw,dh);
+  }else{ctx.fillStyle='#e9e9e9';ctx.fillRect(el.x,el.y,el.w,el.h);}
+  ctx.restore();
+}
+function drawShape(ctx,el){
+  const c=el.color||'#000';ctx.fillStyle=c;ctx.strokeStyle=c;const sw=el.strokeW||8;ctx.lineWidth=sw;
+  if(el.kind==='rect'){roundPath(ctx,el.x,el.y,el.w,el.h,el.radius);ctx.fill();}
+  else if(el.kind==='circle'){ctx.beginPath();ctx.ellipse(el.x+el.w/2,el.y+el.h/2,el.w/2,el.h/2,0,0,Math.PI*2);ctx.fill();}
+  else if(el.kind==='frame'){ctx.strokeRect(el.x+sw/2,el.y+sw/2,el.w-sw,el.h-sw);}
+  else if(el.kind==='line'||el.kind==='arrow'){
+    const yc=el.y+el.h/2,hs=Math.max(24,sw*4);
+    ctx.beginPath();ctx.moveTo(el.x,yc);ctx.lineTo(el.x+el.w-(el.kind==='arrow'?hs*0.6:0),yc);ctx.stroke();
+    if(el.kind==='arrow'){ctx.beginPath();ctx.moveTo(el.x+el.w,yc);ctx.lineTo(el.x+el.w-hs,yc-hs*0.5);ctx.lineTo(el.x+el.w-hs,yc+hs*0.5);ctx.closePath();ctx.fill();}
+  }
+}
+async function drawEl(ctx,el){
+  ctx.save();ctx.globalAlpha=el.opacity??1;
+  if(el.type==='text')drawText(ctx,el);
+  else if(el.type==='image')await drawImage(ctx,el);
+  else drawShape(ctx,el);
+  ctx.restore();
+}
+async function renderSlide(slide){
+  const c=document.createElement('canvas');c.width=SLIDE_W;c.height=SLIDE_H;
+  const ctx=c.getContext('2d');ctx.fillStyle=slide.bg||'#fff';ctx.fillRect(0,0,SLIDE_W,SLIDE_H);
+  for(const el of slide.els)await drawEl(ctx,el);
+  return c;
+}
+function canvasBlob(c,fmt){return new Promise(res=>c.toBlob(res,fmt==='jpeg'?'image/jpeg':'image/png',0.95));}
+async function slideBlob(slide,fmt){return canvasBlob(await renderSlide(slide),fmt);}
+
+/* ZIP (stored, no compression) so a whole carousel downloads as one file */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],central=[];let offset=0;const dt=new Date();
+  const dosTime=(dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()>>1);
+  const dosDate=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate();
+  files.forEach(f=>{
+    const nameB=enc.encode(f.name),crc=crc32(f.data),size=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint16(10,dosTime,true);lh.setUint16(12,dosDate,true);lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);
+    lh.setUint16(26,nameB.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),nameB,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+    ch.setUint16(12,dosTime,true);ch.setUint16(14,dosDate,true);ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);
+    ch.setUint16(28,nameB.length,true);ch.setUint32(42,offset,true);
+    central.push(new Uint8Array(ch.buffer),nameB);
+    offset+=30+nameB.length+size;
+  });
+  const cdSize=central.reduce((a,b)=>a+b.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cdSize,true);end.setUint32(16,offset,true);
+  return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'});
+}
+async function zipSlides(p,fmt){
+  const files=[];
+  for(let i=0;i<p.slides.length;i++){
+    const blob=await slideBlob(p.slides[i],fmt);
+    files.push({name:`${String(i+1).padStart(2,'0')}-${slug(p.name)}.${fmt==='jpeg'?'jpg':'png'}`,data:new Uint8Array(await blob.arrayBuffer())});
+  }
+  download(makeZip(files),`${slug(p.name)}-${fmt}.zip`);
+}
+
+/* ============================================================
+   SLIDE MODEL AND TEMPLATES
+   ============================================================ */
+const mctx=document.createElement('canvas').getContext('2d');
+function newEl(type,o){
+  const base={id:uid(),type,x:0,y:0,w:300,h:100,opacity:1,locked:false};
+  if(type==='text')return Object.assign(base,{text:'',font:S.brand.font||FONT0,size:48,weight:400,italic:false,color:'#000000',align:'left',lh:1.25,ls:0,bg:'transparent'},o);
+  if(type==='image')return Object.assign(base,{imgId:'',fit:'cover',px:50,py:50,radius:0,name:'Image'},o);
+  return Object.assign(base,{kind:'rect',color:'#000000',radius:0,strokeW:8},o);
+}
+function blankSlide(bg){return {id:uid(),bg:bg||'#FFFFFF',els:[]};}
+function push(sl,type,o){const el=newEl(type,o);sl.els.push(el);return el;}
+function fitSize(text,{w,h,font=FONT0,weight=700,italic=false,max=120,min=28,lh=1.25}){
+  for(let s=max;s>=min;s-=2){mctx.font=`${italic?'italic ':''}${weight} ${s}px ${font}`;const n=wrapCanvas(mctx,text||'',w).length;if(n*s*lh<=h)return s;}
+  return min;
+}
+/* text box whose size is fitted to its box (max size given) */
+function tx(sl,o){
+  const st=styleOf(o.style||'black');
+  const size=o.max?fitSize(o.text,{w:o.w,h:o.h,weight:o.weight||400,italic:o.italic,max:o.max,min:o.min||24,lh:o.lh||1.25}):(o.size||40);
+  return push(sl,'text',{x:o.x,y:o.y,w:o.w,h:o.h,text:o.text||'',size,weight:o.weight||400,italic:!!o.italic,color:o.color||st.fg,align:o.align||'left',lh:o.lh||1.25,ls:o.ls||0,font:o.font||S.brand.font||FONT0});
+}
+function bar(sl,x,y,st){return push(sl,'shape',{kind:'rect',x,y,w:120,h:12,color:st.acc});}
+function styleOf(n){const b=S.brand;const m={black:{bg:b.black,fg:b.white,acc:b.pink},white:{bg:b.white,fg:b.black,acc:b.pink},pink:{bg:b.pink,fg:b.black,acc:b.black}};return m[n]||m.black;}
+function handleLine(h){return h?'@'+String(h).replace(/^@/,''):'';}
+
+function coverSlide(o){
+  const st=styleOf(o.style);const sl=blankSlide(st.bg);
+  let ty=300;
+  if(o.imgId){push(sl,'image',{x:0,y:0,w:SLIDE_W,h:820,imgId:o.imgId,fit:'cover',px:50,py:40,name:'Cover image'});ty=880;}
+  if(o.kicker)tx(sl,{style:o.style,x:90,y:ty,w:900,h:50,text:o.kicker.toUpperCase(),size:30,weight:700,color:st.acc,ls:5});
+  if(o.title)tx(sl,{style:o.style,x:90,y:ty+60,w:900,h:o.imgId?260:600,text:o.title,max:o.imgId?112:150,min:48,weight:800,lh:1.05});
+  if(o.sub)tx(sl,{style:o.style,x:90,y:o.imgId?1200:1080,w:900,h:100,text:o.sub,max:38,min:26,weight:400});
+  return sl;
+}
+function textSlide(o){
+  const st=styleOf(o.style);const sl=blankSlide(st.bg);
+  bar(sl,90,110,st);
+  if(o.kicker)tx(sl,{style:o.style,x:90,y:150,w:900,h:44,text:o.kicker.toUpperCase(),size:26,weight:700,color:st.acc,ls:4});
+  if(o.title)tx(sl,{style:o.style,x:90,y:210,w:900,h:260,text:o.title,max:96,min:40,weight:800,lh:1.08});
+  if(o.body)tx(sl,{style:o.style,x:90,y:o.title?520:250,w:900,h:o.handle?640:900,text:o.body,max:58,min:28,weight:400,lh:1.32});
+  if(o.handle)tx(sl,{style:o.style,x:90,y:1240,w:900,h:50,text:o.handle,size:30,weight:600,color:st.fg});
+  return sl;
+}
+function quoteSlide(o){
+  const st=styleOf(o.style);const sl=blankSlide(st.bg);
+  push(sl,'text',{x:90,y:150,w:200,h:200,text:'“',size:260,weight:700,color:st.acc,font:'Georgia, serif',lh:1});
+  tx(sl,{style:o.style,x:90,y:360,w:900,h:620,text:o.quote,max:84,min:34,weight:500,italic:true,lh:1.25,font:'Georgia, serif'});
+  if(o.by)tx(sl,{style:o.style,x:90,y:1030,w:900,h:60,text:'— '+o.by,size:34,weight:700,color:st.acc});
+  return sl;
+}
+function artSlide(o){
+  const st=styleOf(o.style);const sl=blankSlide(st.bg);
+  const cells=o.items.slice(0,4);
+  const pos=[[90,130],[570,130],[90,660],[570,660]];
+  cells.forEach((it,i)=>{
+    const [x,y]=pos[i];
+    push(sl,'image',{x,y,w:420,h:440,imgId:it.imgId||'',fit:'cover',name:'Artwork'});
+    if(hasVal(it.title)||hasVal(it.desc))tx(sl,{style:o.style,x,y:y+456,w:420,h:110,text:[it.title,it.desc].filter(hasVal).join('\n'),max:30,min:20,weight:600,lh:1.3});
+  });
+  return sl;
+}
+function ctaSlide(o){
+  const st=styleOf(o.style);const sl=blankSlide(st.bg);
+  bar(sl,90,250,st);
+  tx(sl,{style:o.style,x:90,y:300,w:900,h:420,text:o.headline,max:120,min:52,weight:800,lh:1.05});
+  if(o.cta)tx(sl,{style:o.style,x:90,y:770,w:900,h:70,text:o.cta,size:46,weight:700,color:st.acc});
+  if(o.url)tx(sl,{style:o.style,x:90,y:880,w:900,h:70,text:o.url,size:36,weight:500});
+  if(o.handle)tx(sl,{style:o.style,x:90,y:1240,w:900,h:50,text:o.handle,size:30,weight:600});
+  return sl;
+}
+function imageSlide(o){
+  const st=styleOf(o.style);const sl=blankSlide(st.bg);
+  push(sl,'image',{x:90,y:110,w:900,h:960,imgId:o.imgId||'',fit:'cover',name:'Photo'});
+  if(o.caption)tx(sl,{style:o.style,x:90,y:1110,w:900,h:150,text:o.caption,max:40,min:24,weight:500});
+  return sl;
+}
+
+/* ============================================================
+   PROJECTS (carousels)
+   ============================================================ */
+function newProject(o){
+  const p={id:uid(),name:o.name||'Untitled carousel',category:o.category||'draft',status:'Idea',scheduled:'',created:Date.now(),updated:Date.now(),
+    slides:o.slides&&o.slides.length?o.slides:[blankSlide(styleOf(o.style||'black').bg)],
+    caption:{opener:'',body:'',cta:'',hashtags:'',alts:[]},brief:o.brief||'',refs:[],
+    campaignId:o.campaignId||'',postId:o.postId||'',interviewId:o.interviewId||'',spotlightId:o.spotlightId||'',
+    notes:o.notes||'',verify:(o.verify||[]).map(t=>({t,done:false}))};
+  S.projects.push(p);save();return p;
+}
+function projectOf(id){return S.projects.find(p=>p.id===id);}
+function campaignOf(id){return S.campaigns.find(c=>c.id===id);}
+function postOf(id){return S.posts.find(p=>p.id===id);}
+function postStatus(post){const pr=post.projectId?projectOf(post.projectId):null;return pr?pr.status:post.status;}
+function statusClass(s){return ({'Idea':'idea','Content Ready':'ready','Design in Progress':'design','Design Ready':'dready','Scheduled':'sched','Published':'pub'})[s]||'idea';}
+function statusPill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`;}
+
+/* Templates */
+function campaignCarousel(c,idea){
+  const style=c.kind==='magazine'?'white':'black';
+  const slides=[];
+  const title=idea?fillTpl(idea.title,{name:c.name,theme:c.theme}):(c.name||'Untitled');
+  slides.push(coverSlide({style,kicker:c.kind==='magazine'?'Women in Arts Magazine':'Virtual exhibition',title,sub:c.theme?'Theme: '+c.theme:''}));
+  const fields=idea?idea.fields:['description','theme','dates','submission','applyUrl'];
+  const missing=[];
+  fields.forEach(f=>{
+    const body=campaignFieldText(c,f);
+    if(!body){missing.push(FIELD_LABEL[f]||f);return;}
+    slides.push(textSlide({style,kicker:FIELD_LABEL[f]||f,body}));
+  });
+  slides.push(ctaSlide({style,headline:c.kind==='magazine'?'Submit to the magazine':'Apply to the exhibition',url:c.applyUrl||'',cta:c.applyUrl?'':'',handle:'@womeninartsnetwork'}));
+  const verify=missing.map(m=>'Add "'+m+'" to the campaign before publishing this carousel.');
+  if(!c.dates||!c.dates.deadline)verify.push('Add the deadline to the campaign.');
+  return {slides,verify};
+}
+function campaignFieldText(c,f){
+  if(f==='dates'){const d=c.dates||{};const lines=[];if(d.start)lines.push('Opens: '+fmtDate(d.start));if(d.deadline)lines.push('Deadline: '+fmtDate(d.deadline));if(d.end)lines.push('Ends: '+fmtDate(d.end));return lines.join('\n');}
+  return hasVal(c[f])?String(c[f]).trim():'';
+}
+function interviewCarousel(iv,picks){
+  const style='white';const slides=[];const verify=[];
+  const items=(iv.analysis&&iv.analysis.items)||[];
+  slides.push(coverSlide({style,kicker:'Artist interview',title:iv.artistName||'Artist name',sub:handleLine(iv.handle),imgId:iv.portraitId||iv.artIds[0]||''}));
+  picks.slice(0,4).forEach((id,i)=>{
+    const it=items.find(x=>x.id===id);if(!it)return;
+    const quote=trimAnswer(it.a);
+    if(quote.trimmed)verify.push(`Answer on slide ${i+2} was shortened at a sentence end. Check it against the full interview.`);
+    const artId=iv.artIds[i%Math.max(1,iv.artIds.length)]||'';
+    const sl=blankSlide(styleOf(style).bg);const st=styleOf(style);
+    if(artId){push(sl,'image',{x:0,y:0,w:SLIDE_W,h:520,imgId:artId,fit:'cover',name:'Artwork'});}
+    const top=artId?580:150;
+    tx(sl,{style,x:90,y:top,w:900,h:50,text:(it.tag||'In their words').toUpperCase(),size:26,weight:700,color:st.acc,ls:4});
+    if(hasVal(it.q))tx(sl,{style,x:90,y:top+60,w:900,h:120,text:it.q,max:40,min:26,weight:600,italic:true,lh:1.25});
+    tx(sl,{style,x:90,y:top+(hasVal(it.q)?200:70),w:900,h:1260-(top+(hasVal(it.q)?200:70)),text:quote.text,max:50,min:28,weight:400,lh:1.32});
+    slides.push(sl);
+  });
+  slides.push(ctaSlide({style,headline:'Read the full interview',url:iv.websiteUrl||'',cta:'',handle:handleLine(iv.handle)}));
+  if(!iv.websiteUrl)verify.push('Add the website interview link before publishing.');
+  return {slides,verify};
+}
+function trimAnswer(a){
+  const t=String(a||'').trim();if(t.length<=300)return {text:t,trimmed:false};
+  const cut=t.slice(0,300);const m=cut.match(/^[\s\S]*[.!?](?=\s|$)/);
+  if(m&&m[0].length>120)return {text:m[0],trimmed:true};
+  return {text:cut.trimEnd()+'…',trimmed:true};
+}
+function spotlightCarousel(sp){
+  const style='black';const slides=[];const verify=[];const st=styleOf(style);
+  const included=(sp.artworks||[]).filter(a=>a.include);
+  slides.push(coverSlide({style,kicker:'Meet our artist of the week',title:sp.name||'Artist name',sub:sp.location||'',imgId:sp.portraitId||''}));
+  const intro=[sp.location,handleLine(sp.handle)].filter(hasVal).join('  ·  ');
+  slides.push(textSlide({style,kicker:'Artist',title:sp.name||'Artist name',body:intro}));
+  for(let i=0;i<included.length;i+=4){
+    const sl=artSlide({style,items:included.slice(i,i+4).map(a=>({imgId:a.imgId,title:a.title,desc:a.desc}))});
+    slides.push(sl);
+  }
+  if(!included.length)verify.push('No artworks are selected for this spotlight.');
+  if(hasVal(sp.bio))slides.push(textSlide({style,kicker:'About the artist',body:sp.bio}));
+  else verify.push('Add a biography before publishing, or remove this slide.');
+  if(hasVal(sp.statement))slides.push(quoteSlide({style,quote:sp.statement,by:sp.name}));
+  slides.push(ctaSlide({style,headline:`Explore ${sp.name||'the artist'}’s portfolio`,url:sp.portfolioUrl||'',cta:'',handle:handleLine(sp.handle)}));
+  if(!sp.portfolioUrl)verify.push('Add the portfolio link.');
+  return {slides,verify};
+}
+function portfolioCarousel(title,points,ctaText){
+  const style='pink';const slides=[];const verify=[];
+  slides.push(coverSlide({style,kicker:'Women in Arts Network',title}));
+  if(points&&points.length)points.forEach(pt=>slides.push(textSlide({style,body:pt})));
+  else{slides.push(textSlide({style,title:'[Write the first point]',body:''}));verify.push('Write the points for this carousel. The slides are empty drafts.');}
+  slides.push(ctaSlide({style,headline:ctaText||'Create your portfolio',url:WEBSITE,cta:'',handle:'@womeninartsnetwork'}));
+  verify.push('Check any website feature against the live site before publishing.');
+  return {slides,verify};
+}
+function tutorialCarousel(){
+  const style='pink';const slides=[];const verify=[];
+  slides.push(coverSlide({style,kicker:'Website tutorial',title:'Create your portfolio in 3 simple steps'}));
+  TUTORIAL_STEPS.forEach((t,i)=>{
+    const sl=blankSlide(styleOf(style).bg);const st=styleOf(style);
+    bar(sl,90,110,st);
+    tx(sl,{style,x:90,y:150,w:900,h:44,text:'STEP '+(i+1),size:26,weight:700,color:st.acc,ls:4});
+    tx(sl,{style,x:90,y:210,w:900,h:250,text:t,max:70,min:40,weight:800,lh:1.1});
+    push(sl,'image',{x:90,y:500,w:900,h:700,imgId:'',fit:'contain',name:'Website screenshot'});
+    slides.push(sl);
+  });
+  slides.push(ctaSlide({style,headline:'Your portfolio is ready. Share your work.',url:WEBSITE,cta:'',handle:'@womeninartsnetwork'}));
+  verify.push('Each step must be checked against the live website. The website could not be read from the studio.');
+  verify.push('Replace each screenshot placeholder with a screenshot from the live site.');
+  return {slides,verify};
+}
+
+/* ============================================================
+   CAPTIONS
+   ============================================================ */
+function hashtagsFor(category,extra){
+  const base=[...BRAND_TAGS];
+  const per={exhibition:['#VirtualExhibition','#ArtOpportunities'],magazine:['#WomenInArtsMagazine','#ArtMagazine'],interview:['#ArtistInterview','#ContemporaryArt'],portfolio:['#ArtistPortfolio','#ArtistsOnInstagram'],artist:['#ArtistOfTheWeek','#ArtistSpotlight'],tutorial:['#HowTo','#ArtistPortfolio'],draft:[]};
+  base.push(...(per[category]||[]));
+  base.push(...(extra||[]));
+  return [...new Set(base)].slice(0,15).join(' ');
+}
+function themeTags(c){if(!c||!hasVal(c.theme))return [];return [...new Set(c.theme.replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>3).slice(0,3).map(w=>'#'+w[0].toUpperCase()+w.slice(1).toLowerCase()))];}
+function generateCaption(p){
+  const c=p.campaignId?campaignOf(p.campaignId):null;
+  const cap={opener:'',body:'',cta:'',hashtags:'',alts:[]};const verify=[];
+  if(p.category==='artist'&&p.spotlightId){
+    const sp=S.spotlights.find(x=>x.id===p.spotlightId)||{};
+    cap.opener=`Meet ${sp.name||'our artist'}, our Artist of the Week.`;
+    cap.alts=[`This week we are celebrating ${sp.name||'an artist'}.`,`${sp.name||'A new artist'} has joined the Network. Meet them here.`,`Our Artist of the Week is ${sp.name||'a new artist on the Network'}.`];
+    cap.body=hasVal(sp.bio)?sp.bio.trim():(hasVal(sp.statement)?sp.statement.trim():'');
+    if(!cap.body)verify.push('Add a biography or statement for the caption.');
+    cap.cta=hasVal(sp.portfolioUrl)?`Explore the portfolio: ${sp.portfolioUrl}`:'';
+    if(!cap.cta)verify.push('Add the portfolio link for the caption.');
+    cap.hashtags=hashtagsFor('artist',sp.location?['#'+sp.location.replace(/[^\p{L}\p{N}]/gu,'')]:[]);
+  }else if(p.category==='interview'&&p.interviewId){
+    const iv=S.interviews.find(x=>x.id===p.interviewId)||{};
+    cap.opener=`Our latest interview is with ${iv.artistName||'an artist'}.`;
+    cap.alts=[`A conversation with ${iv.artistName||'an artist'} about their work.`,`${iv.artistName||'This artist'} talks about their practice.`,`Read ${iv.artistName||'this artist'}’s interview.`];
+    cap.body=hasVal(iv.captionQuote)?`“${iv.captionQuote.trim()}”`:'';
+    if(!cap.body)verify.push('Choose a quote from the interview for the caption.');
+    cap.cta=hasVal(iv.websiteUrl)?`Read the full interview: ${iv.websiteUrl}`:'';
+    if(!cap.cta)verify.push('Add the interview link for the caption.');
+    cap.hashtags=hashtagsFor('interview',iv.handle?['@'+String(iv.handle).replace(/^@/,'')]:[]);
+  }else if((p.category==='exhibition'||p.category==='magazine')&&c){
+    const label=c.kind==='magazine'?'Women in Arts Magazine':'Virtual exhibition';
+    cap.opener=c.name||label;
+    cap.alts=[`${label}: the details are here.`,`Now open: ${c.name||label}.`,`Thinking of applying? Here is what you need to know about ${c.name||label}.`];
+    cap.body=[c.theme?'Theme: '+c.theme:'',c.dates&&c.dates.deadline?'Deadline: '+fmtDate(c.dates.deadline):'',c.description||''].filter(hasVal).join('\n\n');
+    if(!c.dates||!c.dates.deadline)verify.push('Add the deadline to the caption.');
+    cap.cta=hasVal(c.applyUrl)?`Apply here: ${c.applyUrl}`:'';
+    if(!cap.cta)verify.push('Add the application link.');
+    cap.hashtags=hashtagsFor(p.category,themeTags(c));
+  }else if(p.category==='portfolio'||p.category==='tutorial'){
+    cap.opener=p.name;
+    cap.alts=['Your artwork deserves its own space.','A professional portfolio gives your work a home of its own.','Where will galleries and curators find your work?'];
+    cap.body=hasVal(p.brief)?p.brief.trim():'';
+    if(!cap.body)verify.push('Write the caption body.');
+    cap.cta=`${PF_CTAS[0]}: ${WEBSITE}`;
+    cap.hashtags=hashtagsFor(p.category);
+  }else{
+    cap.opener=p.name;cap.hashtags=hashtagsFor(p.category);verify.push('Choose the campaign or source record for this carousel to generate the caption.');
+  }
+  cap.verify=verify;
+  return cap;
+}
+
+/* ============================================================
+   INTERVIEW ANALYSIS (rule-based, nothing is rewritten)
+   ============================================================ */
+function tagFor(q){
+  const t=q.toLowerCase();
+  if(/(begin|start|grow|child|background|train|study|school|journey|first|path|born|move)/.test(t))return 'Creative journey';
+  if(/(process|material|technique|medium|studio|practice|routine|method|tools?|work(ing)? )/.test(t))return 'Artistic practice';
+  if(/(inspir|influence|why|dream|idea|theme|meaning|mean|about)/.test(t))return 'Inspiration';
+  return 'In their words';
+}
+function splitSentences(t){return (String(t).match(/[^.!?]+[.!?]+["”’']?|[^.!?]+$/g)||[]).map(s=>s.trim()).filter(Boolean);}
+function analyseInterview(text){
+  const lines=String(text||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const items=[];let curQ=null,ans=[];
+  const flush=()=>{if(curQ&&ans.length)items.push({id:uid(),tag:tagFor(curQ.text),q:curQ.text,a:ans.join(' '),line:curQ.line});curQ=null;ans=[];};
+  lines.forEach((ln,i)=>{
+    if(/\?$/.test(ln)&&ln.length<260){flush();curQ={text:ln,line:i+1};}
+    else if(curQ)ans.push(ln);
+  });
+  flush();
+  if(!items.length){
+    lines.filter(l=>l.length>200).forEach((l,i)=>items.push({id:uid(),tag:'In their words',q:'',a:l,line:i+1}));
+  }
+  const quotes=[];
+  items.forEach(it=>splitSentences(it.a).forEach(s=>{const w=s.split(/\s+/).length;if(w>=12&&w<=35)quotes.push({text:s,q:it.q,tag:it.tag});}));
+  return {items,quotes:quotes.slice(0,12),created:Date.now(),words:lines.join(' ').split(/\s+/).filter(Boolean).length};
+}
+
+/* ============================================================
+   CALENDAR AND PLANNING
+   ============================================================ */
+function postsFiltered(){
+  return S.posts.filter(p=>(CAL.cat==='all'||p.category===CAL.cat)&&(CAL.campaign==='all'||p.campaignId===CAL.campaign)&&(CAL.status==='all'||postStatus(p)===CAL.status));
+}
+function postsOn(iso){return postsFiltered().filter(p=>p.date===iso);}
+function chip(p){
+  const st=postStatus(p);
+  return `<div class="chip cat-${p.category}${st==='Published'?' done':''}" draggable="true" data-drag="${p.id}" data-act="openPost" data-id="${p.id}" title="${esc(p.title)}"><b>${esc(p.title)||'Untitled'}</b><small>${esc(CAT_LABEL[p.category]||p.category)} · ${esc(st)}</small></div>`;
+}
+function postsExist(filter){return S.posts.some(filter);}
+function poolsFor(){
+  const pools={exhibition:[],magazine:[],interview:[],portfolio:[],artist:[]};
+  S.campaigns.filter(c=>c.stage!=='Closed').forEach(c=>{
+    const list=c.kind==='magazine'?'magazine':'exhibition';
+    IDEAS.filter(i=>i.cat===list).forEach(i=>{
+      if(postsExist(p=>p.campaignId===c.id&&p.ideaId===i.id))return;
+      pools[list].push({title:fillTpl(i.title,{name:c.name,theme:c.theme}),campaignId:c.id,ideaId:i.id});
+    });
+  });
+  S.interviews.forEach(iv=>{if(!postsExist(p=>p.refId===iv.id))pools.interview.push({title:'Interview: '+(iv.artistName||'Untitled'),refId:iv.id});});
+  PF_LIST.forEach(pf=>{if(!postsExist(p=>p.ideaId===pf.id))pools.portfolio.push({title:pf.title,ideaId:pf.id});});
+  S.spotlights.forEach(sp=>{if(!postsExist(p=>p.refId===sp.id))pools.artist.push({title:'Artist of the week: '+(sp.name||'Untitled'),refId:sp.id});});
+  return pools;
+}
+function planMonth(ym,days,counts){
+  const[y,m]=ym.split('-').map(Number);const dim=new Date(y,m,0).getDate();
+  const firstWd=(new Date(y,m-1,1).getDay()+6)%7;
+  const slotsByWeek={};
+  for(let d=1;d<=dim;d++){
+    const wd=(new Date(y,m-1,d).getDay()+6)%7;
+    if(!days.includes(wd))continue;
+    const wk=Math.floor((d-1+firstWd)/7);
+    (slotsByWeek[wk]=slotsByWeek[wk]||[]).push(ym+'-'+String(d).padStart(2,'0'));
+  }
+  const pools=poolsFor();let added=0,left=0;
+  Object.keys(slotsByWeek).map(Number).sort((a,b)=>a-b).forEach(wk=>{
+    const slots=[...slotsByWeek[wk]];const cats=Object.keys(counts).filter(c=>counts[c]>0);
+    const need={};cats.forEach(c=>need[c]=counts[c]);
+    let progress=true;
+    while(slots.length&&progress){progress=false;
+      for(const c of cats){
+        if(!slots.length)break;
+        if(need[c]>0&&pools[c].length){const it=pools[c].shift();const date=slots.shift();addPost(c,it,date);need[c]--;added++;progress=true;}
+      }
+    }
+    cats.forEach(c=>left+=need[c]);
+  });
+  return {added,left};
+}
+function addPost(cat,item,date){
+  const p={id:uid(),title:item.title,category:cat,campaignId:item.campaignId||'',ideaId:item.ideaId||'',refId:item.refId||'',date:date||'',status:'Idea',projectId:'',notes:'',createdAt:Date.now()};
+  S.posts.push(p);return p;
+}
+function setPostDate(id,iso){const p=postOf(id);if(!p)return;p.date=iso||'';save();}
+
+/* ============================================================
+   PAGES
+   ============================================================ */
+const NAV=[
+ ['overview','00','Overview'],['calendar','01','Monthly content calendar'],['exhibitions','02','Virtual exhibitions'],['magazine','03','Women in Arts Magazine Issue 2'],
+ ['interviews','04','Artist interviews'],['portfolio','05','Portfolio promotion'],['artist','06','Meet our artist of the week'],['design','07','Design studio'],
+ ['captions','08','Captions and hashtags'],['library','09','Content library'],['brand','','Brand settings']
+];
+function route(){const h=(location.hash||'#overview').slice(1);const[r,arg]=h.split('/');return {r:NAV.some(n=>n[0]===r)||r==='exhibition'||r==='interview'||r==='spotlight'||r==='editor'||r==='captions'?r:'overview',arg:arg||''};}
+function renderNav(r){
+  $('#nav').innerHTML=NAV.map(([k,n,l])=>{const on=(r===k)||(k==='exhibitions'&&r==='exhibition')||(k==='interviews'&&r==='interview')||(k==='artist'&&r==='spotlight')||(k==='design'&&r==='editor')||(k==='captions'&&r==='captions');return `<a href="#${k}" class="${on?'on':''}"><span class="n">${n}</span>${l}</a>${k==='design'||k==='library'?'<hr>':''}`;}).join('');
+}
+function render(){
+  const {r,arg}=route();renderNav(r);
+  if(r==='editor'){ED.pid=arg;const p=projectOf(arg);if(!p){location.hash='#design';return;}
+    $('#main').innerHTML=editorShell(p);$('#main').style.padding='0';ED.si=Math.min(ED.si,p.slides.length-1);paintEditor();return;}
+  $('#main').style.padding='';
+  const pages={overview:overviewPage,calendar:calendarPage,exhibitions:exhibitionsPage,exhibition:()=>campaignPage(arg,'exhibition'),magazine:magazinePage,interviews:interviewsPage,interview:()=>interviewPage(arg),portfolio:portfolioPage,artist:artistPage,spotlight:()=>spotlightPage(arg),design:designPage,captions:()=>captionsPage(arg),library:libraryPage,brand:brandPage};
+  $('#main').innerHTML=(pages[r]||overviewPage)();
+}
+function header(kick,title,actions,sub){
+  return `<div class="bar"><div><div class="kick">${esc(kick)}</div><h1>${title}</h1>${sub?`<p class="muted" style="margin-top:8px;max-width:720px">${sub}</p>`:''}</div><div class="row">${actions||''}</div></div>`;
+}
+
+function overviewPage(){
+  const today=todayISO();const ym=todayISO().slice(0,7);
+  const monthPosts=S.posts.filter(p=>p.date&&p.date.startsWith(ym));
+  const upcoming=S.posts.filter(p=>p.date&&p.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
+  const campaignsActive=S.campaigns.filter(c=>c.stage==='In progress');
+  const awaiting=S.projects.filter(p=>p.status==='Design Ready');
+  const completed=S.projects.filter(p=>p.status==='Scheduled'||p.status==='Published');
+  const scheduled=S.posts.filter(p=>postStatus(p)==='Scheduled');
+  const published=S.posts.filter(p=>postStatus(p)==='Published');
+  const cats=['exhibition','magazine','interview','portfolio','artist'];
+  const maxC=Math.max(1,...cats.map(c=>monthPosts.filter(p=>p.category===c).length));
+  return header('Overview','Marketing and creative studio',
+    `<a href="#calendar"><button class="pink">Open calendar</button></a><a href="#design"><button>Design studio</button></a>`,
+    `Instagram content for Women in Arts Network, in one place. Figures below come from what is saved in this browser.`)+
+  `<div class="grid4" style="margin-bottom:18px">
+    <div class="stat hot"><span>Planned this month</span><b>${monthPosts.length}</b></div>
+    <div class="stat"><span>Designs awaiting approval</span><b>${awaiting.length}</b></div>
+    <div class="stat"><span>Completed designs</span><b>${completed.length}</b></div>
+    <div class="stat"><span>Campaigns in progress</span><b>${campaignsActive.length}</b></div>
+    <div class="stat"><span>Scheduled posts</span><b>${scheduled.length}</b></div>
+    <div class="stat"><span>Published posts</span><b>${published.length}</b></div>
+    <div class="stat"><span>Carousels saved</span><b>${S.projects.length}</b></div>
+    <div class="stat"><span>Artists in the studio</span><b>${S.interviews.length+S.spotlights.length}</b></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Upcoming posts</h3>${upcoming.length?`<div class="list">${upcoming.map(p=>`<div class="li" data-act="openPost" data-id="${p.id}" style="cursor:pointer"><div class="t"><b>${esc(p.title)}</b><small>${esc(fmtDate(p.date))} · ${esc(CAT_LABEL[p.category]||p.category)}</small></div>${statusPill(postStatus(p))}</div>`).join('')}</div>`:'<div class="empty">No dated posts yet. Add one in the calendar.</div>'}</div>
+    <div class="card"><h3>Content categories this month</h3><div class="bars" style="margin-top:12px">${cats.map(c=>{const n=monthPosts.filter(p=>p.category===c).length;return `<div class="bar2"><span>${CAT_LABEL[c]}</span><i class="${c==='magazine'?'p':''}" style="width:${Math.round(n/maxC*100)}%;min-width:${n?4:0}px"></i><b>${n}</b></div>`;}).join('')}</div>
+      <h3 style="margin-top:18px">Campaigns in progress</h3>${campaignsActive.length?campaignsActive.map(c=>`<p><a href="#${c.kind==='magazine'?'magazine':'exhibition/'+c.id}">${esc(c.name||'Untitled campaign')}</a> <small>${esc(CAT_LABEL[c.kind])}</small></p>`).join(''):'<p class="muted">Set a campaign stage to In progress to list it here.</p>'}
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Designs awaiting approval</h3>${awaiting.length?`<div class="list">${awaiting.map(p=>`<div class="li"><div class="t"><b>${esc(p.name)}</b><small>${esc(PROJ_CAT[p.category]||p.category)} · ${p.slides.length} slides</small></div><a href="#editor/${p.id}"><button class="sm">Open</button></a></div>`).join('')}</div>`:'<div class="empty">Nothing waiting. Mark a design "Design Ready" in the editor to list it here.</div>'}</div>`;
+}
+
+/* 01 calendar */
+function calendarPage(){
+  const ym=CAL.ym;
+  const campaignOpts=`<option value="all">All campaigns</option>`+S.campaigns.map(c=>`<option value="${c.id}" ${CAL.campaign===c.id?'selected':''}>${esc(c.name||'Untitled')}</option>`).join('');
+  const catOpts=`<option value="all">All categories</option>`+Object.keys(CAT_LABEL).map(k=>`<option value="${k}" ${CAL.cat===k?'selected':''}>${CAT_LABEL[k]}</option>`).join('');
+  const stOpts=`<option value="all">All statuses</option>`+STATUSES.map(s=>`<option ${CAL.status===s?'selected':''}>${s}</option>`).join('');
+  const tools=`<div class="cal-top">
+    <div class="tabs"><button data-act="calView" data-v="month" class="${CAL.view==='month'?'on':''}">Month</button><button data-act="calView" data-v="week" class="${CAL.view==='week'?'on':''}">Week</button><button data-act="calView" data-v="list" class="${CAL.view==='list'?'on':''}">List</button></div>
+    <button data-act="calPrev">←</button><b style="min-width:150px;text-align:center;font-family:Georgia,serif;font-size:18px">${CAL.view==='week'?'Week of '+fmtDate(mondayOf(CAL.week)):monthLabel(ym)}</b><button data-act="calNext">→</button>
+    <button data-act="calToday" class="ghost">Today</button>
+    <select data-cal="cat" style="width:auto">${catOpts}</select>
+    <select data-cal="campaign" style="width:auto">${campaignOpts}</select>
+    <select data-cal="status" style="width:auto">${stOpts}</select>
+    <span class="grow"></span>
+    <button data-act="planOpen">Plan a month</button>
+    <button class="pink" data-act="newPost" data-date="${todayISO()}">+ New post</button>
+  </div>`;
+  const tray=S.posts.filter(p=>!p.date&&(CAL.cat==='all'||p.category===CAL.cat)&&(CAL.campaign==='all'||p.campaignId===CAL.campaign));
+  const trayHTML=`<div class="kick" style="margin:0 0 6px">Unscheduled (drop here to remove a date)</div><div class="tray" data-drop="none">${tray.map(chip).join('')||'<small>No unscheduled posts. Drag a post here to clear its date.</small>'}</div>`;
+  let body='';
+  if(CAL.view==='month'){
+    const[y,m]=ym.split('-').map(Number);const first=(new Date(y,m-1,1).getDay()+6)%7;const days=new Date(y,m,0).getDate();
+    let cells=WEEKDAY.map(d=>`<div class="hd">${d}</div>`).join('');
+    for(let i=0;i<first;i++)cells+='<div class="day empty"></div>';
+    for(let d=1;d<=days;d++){
+      const iso=ym+'-'+String(d).padStart(2,'0');const list=postsOn(iso);
+      cells+=`<div class="day${iso===todayISO()?' today':''}" data-drop="${iso}" data-daynew="${iso}"><div class="dn">${d}</div>${list.slice(0,4).map(chip).join('')}${list.length>4?`<div class="more">+${list.length-4} more · open the list view</div>`:''}</div>`;
+    }
+    body=`<div class="cal">${cells}</div>`;
+  }else if(CAL.view==='week'){
+    const mon=mondayOf(CAL.week);
+    let cells=WEEKDAY.map((d,i)=>`<div class="hd">${d} ${dateOf(addDays(mon,i)).getDate()}</div>`).join('');
+    for(let i=0;i<7;i++){const iso=addDays(mon,i);cells+=`<div class="day${iso===todayISO()?' today':''}" data-drop="${iso}" data-daynew="${iso}" style="min-height:360px"><div class="dn">${dateOf(iso).getDate()}</div>${postsOn(iso).map(chip).join('')}</div>`;}
+    body=`<div class="cal week">${cells}</div>`;
+  }else{
+    const list=postsFiltered().filter(p=>p.date).sort((a,b)=>a.date.localeCompare(b.date));
+    body=list.length?`<table class="tb"><thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Campaign</th><th>Status</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td>${esc(fmtDate(p.date))}</td><td><a href="#" data-act="openPost" data-id="${p.id}">${esc(p.title)}</a></td><td>${esc(CAT_LABEL[p.category])}</td><td>${esc(campaignOf(p.campaignId)?.name||'')}</td><td><select data-m="post:${p.id}:status" style="width:auto">${STATUSES.map(s=>`<option ${postStatus(p)===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="sm" data-act="dupPost" data-id="${p.id}">Duplicate</button> <button class="sm danger" data-act="delPost" data-id="${p.id}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No dated posts match these filters.</div>';
+  }
+  const nav=`<div class="row" style="margin-bottom:10px"><small class="muted">Click a day to add a post on that day. Drag posts to move them. Click a post to edit every field.</small></div>`;
+  return header('01 · Monthly content calendar','Content calendar',`<a href="#library"><button class="ghost">Library</button></a>`)+tools+nav+(CAL.view==='list'?'':trayHTML)+body;
+}
+function openPostModal(id,opts={}){
+  const p=id?postOf(id):{id:'',title:'',category:'exhibition',campaignId:'',date:opts.date||'',status:'Idea',projectId:'',notes:'',ideaId:'',refId:''};
+  if(!p)return;
+  const pr=p.projectId?projectOf(p.projectId):null;
+  const cs=S.campaigns;
+  openSheet(`<div class="kick">${id?'Edit post':'New post'}</div><h2 style="margin-bottom:14px">${id?esc(p.title||'Untitled'):'Add to the calendar'}</h2>
+  <label>Title<input id="pTitle" value="${esc(p.title)}"></label>
+  <div class="grid2"><label>Category<select id="pCat">${Object.keys(CAT_LABEL).map(k=>`<option value="${k}" ${p.category===k?'selected':''}>${CAT_LABEL[k]}</option>`).join('')}</select></label>
+  <label>Campaign<select id="pCamp"><option value="">None</option>${cs.map(c=>`<option value="${c.id}" ${p.campaignId===c.id?'selected':''}>${esc(c.name||'Untitled')}</option>`).join('')}</select></label></div>
+  <div class="grid2"><label>Date<input type="date" id="pDate" value="${esc(p.date||'')}"></label>
+  <label>Status${pr?' <small>(from linked design)</small>':''}<select id="pStatus">${STATUSES.map(s=>`<option ${postStatus(p)===s?'selected':''}>${s}</option>`).join('')}</select></label></div>
+  <label>Notes<textarea id="pNotes">${esc(p.notes||'')}</textarea></label>
+  <div class="row" style="margin-top:14px">
+    <button class="pink" data-act="savePost" data-id="${id||''}">Save</button>
+    ${id?`<button data-act="dupPost" data-id="${id}">Duplicate</button>`:''}
+    ${id&&pr?`<a href="#editor/${pr.id}"><button>Open design</button></a>`:(id?`<button data-act="makeFromPost" data-id="${id}">Make carousel</button>`:'')}
+    <span class="grow"></span>
+    ${id?`<button class="danger" data-act="delPost" data-id="${id}">Delete</button>`:''}
+  </div>`);
+}
+function openSheet(html,wide){$('#sheetBody').innerHTML=html;$('#sheet').className='sheet'+(wide?' wide':'');$('#modal').hidden=false;}
+function closeModal(){$('#modal').hidden=true;}
+function planOpen(){
+  openSheet(`<div class="kick">Plan a month</div><h2 style="margin-bottom:10px">Schedule ideas across the month</h2>
+  <p class="muted">Choose the days, then type how many posts you want each week in each category. The studio places ideas from the campaigns, interviews and spotlights you have saved. Nothing is added until you press Plan.</p>
+  <div class="grid2"><label>Month<input type="month" id="pym" value="${CAL.ym}"></label>
+  <div><small>Days</small><div class="row" style="margin-top:6px">${WEEKDAY.map((d,i)=>`<label class="inline"><input type="checkbox" name="pdays" value="${i}" ${[1,3].includes(i)?'checked':''}> ${d}</label>`).join('')}</div></div></div>
+  <div class="grid3" style="margin-top:6px">${Object.keys(CAT_LABEL).map(k=>`<label>${CAT_LABEL[k]} per week<input type="number" min="0" max="7" id="pc-${k}" value="0"></label>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="pink" data-act="planRun">Plan month</button><button data-act="closeModal">Cancel</button></div>`);
+}
+
+/* 02 exhibitions list and campaign detail */
+function exhibitionsPage(){
+  const list=S.campaigns.filter(c=>c.kind==='exhibition');
+  return header('02 · Virtual exhibition marketing','Virtual exhibitions',`<button class="pink" data-act="newCampaign" data-kind="exhibition">+ New exhibition</button>`,
+    'Each exhibition has its own brief, source files and content directions. Only the details you enter are used. Empty fields are flagged, never filled in.')+
+  (list.length?`<div class="list">${list.map(c=>`<div class="li"><div class="t"><b>${esc(c.name||'Untitled exhibition')}</b><small>Theme: ${esc(c.theme||'[to add]')} · Deadline: ${esc(c.dates&&c.dates.deadline?fmtDate(c.dates.deadline):'[to add]')} · Stage: ${esc(c.stage)}</small></div><span class="pill">${missingCount(c)} missing</span><a href="#exhibition/${c.id}"><button class="sm">Open</button></a></div>`).join('')}</div>`:'<div class="empty">No exhibitions yet. Create one, then add its brief.</div>');
+}
+function missingCount(c){return missingFields(c).length;}
+function missingFields(c){
+  const req=NEEDS[c.kind]||[];
+  return req.filter(k=>!hasVal(getPath(c,k)));
+}
+function fieldInput(c,label,key,type='text',ph=''){
+  const v=getPath(c,key)||'';
+  const m=`data-m="campaign:${c.id}:${key}"`;
+  if(type==='area')return `<label>${label}<textarea ${m} placeholder="${esc(ph)}">${esc(v)}</textarea></label>`;
+  return `<label>${label}<input type="${type}" ${m} value="${esc(v)}" placeholder="${esc(ph)}"></label>`;
+}
+function campaignPage(id,kind){
+  const c=campaignOf(id);
+  if(!c){return '<div class="empty">That campaign no longer exists. <a href="#exhibitions">Back to exhibitions</a></div>';}
+  const miss=missingFields(c);
+  const isMag=c.kind==='magazine';
+  const brief=`<div class="card"><h3>${isMag?'Magazine brief':'Exhibition brief'}</h3><p class="muted">Enter only what you have. Empty fields show as "[to add]" in the carousels.</p>
+    ${fieldInput(c,isMag?'Magazine name':'Exhibition name','name')}
+    ${fieldInput(c,'Theme','theme')}
+    ${fieldInput(c,'Complete description','description','area')}
+    ${fieldInput(c,'Who can take part (eligibility)','eligibility','area')}
+    ${fieldInput(c,'Submission requirements and how to submit','submission','area')}
+    ${isMag?fieldInput(c,'Benefits of being featured','benefits','area')+fieldInput(c,'Artist requirements','requirements','area'):fieldInput(c,'Benefits of taking part','benefits','area')}
+    ${fieldInput(c,'Questions and answers (FAQ)','faq','area')}
+    <div class="grid3">${fieldInput(c,'Opens','dates.start','date')}${fieldInput(c,'Deadline','dates.deadline','date')}${fieldInput(c,'Ends','dates.end','date')}</div>
+    ${fieldInput(c,isMag?'Submission or website link':'Application link','applyUrl','url','https://')}
+    ${fieldInput(c,'Notes','notes','area')}
+    ${fieldInput(c,'Campaign performance notes','performance','area')}
+  </div>`;
+  const side=`<div class="card"><h3>Status</h3>
+    <label>Stage<select data-m="campaign:${c.id}:stage">${STAGES.map(s=>`<option ${c.stage===s?'selected':''}>${s}</option>`).join('')}</select></label>
+    ${miss.length?`<p><span class="missing">Missing: ${miss.map(k=>esc(FIELD_LABEL[k.split('.')[0]]||k.replace('.',' '))).join(', ')}</span></p>`:'<p class="muted">Brief is complete.</p>'}
+    <div style="margin-top:12px" class="row"><a href="#calendar"><button data-act="calCampaign" data-id="${c.id}">Open this campaign in the calendar</button></a></div>
+    <button class="danger" style="margin-top:14px" data-act="delCampaign" data-id="${c.id}">Delete campaign</button>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Source files</h3><p class="muted">PDFs and images are stored for download. The studio does not read PDF text, so paste key text into the brief.</p>
+    <div class="list" style="margin-bottom:10px">${(S.docs.filter(d=>d.campaignId===c.id).map(d=>`<div class="li"><div class="t"><b>${esc(d.name)}</b><small>${d.type==='application/pdf'?'PDF':'Image'}</small></div><button class="sm" data-act="dlDoc" data-id="${d.id}" data-name="${esc(d.name)}">Download</button><button class="sm danger" data-act="delDoc" data-id="${d.id}">Remove</button></div>`).join(''))||'<div class="li"><span class="muted">No files yet.</span></div>'}</div>
+    <button data-act="uploadDocs" data-id="${c.id}">Upload PDFs or images</button></div>`;
+  const cat=isMag?'magazine':'exhibition';
+  const ideas=IDEAS.filter(i=>i.cat===cat).map(i=>{
+    const used=S.posts.filter(p=>p.campaignId===c.id&&p.ideaId===i.id).length;
+    const needs=i.fields.filter(f=>f==='dates'?!(c.dates&&c.dates.deadline):!hasVal(c[f]));
+    return `<div class="idea"><span class="g">${esc(CAT_LABEL[cat])}</span><h3>${esc(fillTpl(i.title,{name:c.name,theme:c.theme}))}</h3>
+      <small>${needs.length?`<span class="missing">Needs: ${needs.map(n=>esc(FIELD_LABEL[n]||n)).join(', ')}</span>`:'Uses your brief text'}</small>
+      <div class="acts"><button class="sm" data-act="ideaCal" data-id="${i.id}" data-c="${c.id}">Add to calendar${used?` (${used})`:''}</button><button class="sm pink" data-act="ideaCarousel" data-id="${i.id}" data-c="${c.id}">Make carousel</button></div></div>`;
+  }).join('');
+  const projects=S.projects.filter(p=>p.campaignId===c.id);
+  return header(isMag?'03 · Women in Arts Magazine':'02 · Virtual exhibition',esc(c.name||(isMag?'Women in Arts Magazine – Issue 2':'Untitled exhibition')),
+    `<button data-act="newPost" data-date="" data-campaign="${c.id}">+ Post to calendar</button><a href="#library"><button class="ghost">Library</button></a>`,
+    isMag?'Dedicated workspace for Issue 2: its brief, promotion carousels and campaign calendar.':'A dedicated workspace for this exhibition, from brief to published post.')+
+  `<div class="split"><div>${brief}
+    <div class="card" style="margin-top:14px"><h3>Content directions</h3><p class="muted">Each direction is built from your brief. Missing details stay marked until you add them.</p><div class="ideas">${ideas}</div></div>
+    <div class="card" style="margin-top:14px"><h3>Carousels for this campaign</h3>${projects.length?`<div class="list">${projects.map(p=>`<div class="li"><div class="t"><b>${esc(p.name)}</b><small>${p.slides.length} slides · ${esc(p.status)}</small></div><a href="#editor/${p.id}"><button class="sm">Edit</button></a></div>`).join('')}</div>`:'<p class="muted">None yet.</p>'}</div>
+  </div><div>${side}</div></div>`;
+}
+function magazinePage(){
+  let c=S.campaigns.find(x=>x.kind==='magazine');
+  if(!c){c=newCampaign('magazine',{name:'Women in Arts Magazine – Issue 2'});}
+  return campaignPage(c.id,'magazine');
+}
+function newCampaign(kind,extra={}){
+  const c=Object.assign({id:uid(),kind,name:'',theme:'',description:'',eligibility:'',submission:'',benefits:'',requirements:'',faq:'',applyUrl:'',notes:'',performance:'',stage:'Planning',dates:{start:'',deadline:'',end:''},createdAt:Date.now()},extra);
+  S.campaigns.push(c);save();return c;
+}
+
+/* 04 interviews */
+function interviewsPage(){
+  return header('04 · Artist interview creator','Artist interviews',`<button class="pink" data-act="newInterview">+ New interview</button>`,
+    'Paste the complete interview. The studio finds the questions and answers, keeps the artist’s words, and builds a carousel on the fixed interview template. Edit any slide afterwards.')+
+  (S.interviews.length?`<div class="list">${S.interviews.map(iv=>`<div class="li"><div class="t"><b>${esc(iv.artistName||'Untitled')}</b><small>${esc(handleLine(iv.handle)||'No handle')} · ${iv.analysis?iv.analysis.items.length+' answers found':'Not analysed yet'}</small></div><a href="#interview/${iv.id}"><button class="sm">Open</button></a></div>`).join('')}</div>`:'<div class="empty">No interviews yet.</div>');
+}
+function interviewPage(id){
+  const iv=S.interviews.find(x=>x.id===id);
+  if(!iv)return '<div class="empty">Interview not found. <a href="#interviews">Back</a></div>';
+  const items=iv.analysis?iv.analysis.items:[];
+  const picks=iv.picks||[];
+  const pickRows=items.map((it,i)=>`<div class="pick ${picks.includes(it.id)?'on':''}">
+      <input type="checkbox" data-act="togglePick" data-id="${iv.id}" data-item="${it.id}" ${picks.includes(it.id)?'checked':''} aria-label="Use on slide">
+      <div><input data-m="interview:${iv.id}:analysis.items.${i}.tag" value="${esc(it.tag)}" style="font-size:12px;padding:4px 6px"><small>Line ${it.line}</small></div>
+      <div><div style="font-weight:600;margin-bottom:4px">${esc(it.q)||'(No question line)'}</div><textarea data-m="interview:${iv.id}:analysis.items.${i}.a" style="min-height:70px">${esc(it.a)}</textarea></div></div>`).join('');
+  const quotes=iv.analysis?iv.analysis.quotes:[];
+  return header('04 · Artist interview',esc(iv.artistName||'Untitled interview'),`<button data-act="deleteInterview" data-id="${iv.id}" class="danger">Delete</button>`,
+  `Interview text is kept exactly as pasted. Analysis only sorts and selects it. Edits you make here change only this record.`)+
+  `<div class="split"><div>
+    <div class="card"><h3>Interview details</h3>
+      <div class="grid2"><label>Artist name<input data-m="interview:${iv.id}:artistName" value="${esc(iv.artistName)}"></label>
+      <label>Instagram handle<input data-m="interview:${iv.id}:handle" value="${esc(iv.handle)}" placeholder="@handle"></label></div>
+      <label>Website interview link<input type="url" data-m="interview:${iv.id}:websiteUrl" value="${esc(iv.websiteUrl)}" placeholder="https://"></label>
+      <label>Complete interview text<textarea data-m="interview:${iv.id}:text" style="min-height:260px">${esc(iv.text)}</textarea></label>
+      <div class="row"><button class="pink" data-act="analyseInterview" data-id="${iv.id}">Analyse interview</button><small class="muted">${iv.analysis?'Analysed '+new Date(iv.analysis.created).toLocaleString('en-GB'):'Analyse after pasting the text.'}</small></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Answers found <small>(tick up to four for the carousel, in order)</small></h3>
+      ${items.length?pickRows:'<p class="muted">Nothing analysed yet. Questions are lines ending with a question mark. The answer is the text under each question.</p>'}
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Quotes found</h3>
+      ${quotes.length?quotes.map(q=>`<div class="quote">“${esc(q.text)}”<div class="row" style="margin-top:6px"><small>${esc(q.tag)}</small><span class="grow"></span><button class="sm" data-act="useQuote" data-id="${iv.id}" data-q="${esc(q.text)}">Use in caption</button></div></div>`).join(''):'<p class="muted">Quotes appear after analysis: sentences of 12 to 35 words from the answers.</p>'}
+    </div>
+  </div><div>
+    <div class="card"><h3>Images</h3>
+      <label>Artist portrait</label>
+      <div class="row" style="margin-bottom:12px">${iv.portraitId?`<div class="tile"><img src="${IMG[iv.portraitId]||''}" alt=""></div>`:'<small class="muted">No portrait yet.</small>'}<button class="sm" data-act="ivPortrait" data-id="${iv.id}">${iv.portraitId?'Replace':'Upload'}</button></div>
+      <label>Artwork images (the first is used on slide 2)</label>
+      <div class="thumbs" style="margin-bottom:10px">${iv.artIds.map((a,i)=>`<div class="tile"><img src="${IMG[a]||''}" alt=""><button class="sm xb" data-act="ivArtRemove" data-id="${iv.id}" data-i="${i}">✕</button></div>`).join('')||'<small class="muted">No artwork yet.</small>'}</div>
+      <button data-act="ivArtAdd" data-id="${iv.id}">Add artwork</button>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Carousel</h3>
+      <p class="muted">Template: cover, up to four answer slides, closing slide with the link. Captions are generated from the selected text.</p>
+      <button class="pink" data-act="ivBuild" data-id="${iv.id}" ${picks.length?'':'disabled'}>Build carousel</button>
+      ${iv.projectId?`<p style="margin-top:10px"><a href="#editor/${iv.projectId}">Open the carousel</a></p>`:''}
+    </div>
+  </div></div>`;
+}
+
+/* 05 portfolio promotion */
+function portfolioPage(){
+  const groups=PF_GROUPS.map(([g])=>g);
+  const cards=PF_LIST.map(pf=>{
+    const posted=S.posts.filter(p=>p.ideaId===pf.id).length;
+    return `<div class="idea"><span class="g">${esc(pf.group)}</span><h3>${esc(pf.title)}</h3>
+      <div class="acts"><button class="sm" data-act="pfCal" data-id="${pf.id}">Add to calendar${posted?` (${posted})`:''}</button><button class="sm pink" data-act="pfCarousel" data-id="${pf.id}">Make carousel</button></div></div>`;
+  }).join('');
+  return header('05 · Portfolio promotion and website marketing','Portfolio promotion',`<a href="${WEBSITE}" target="_blank" rel="noopener"><button>Open the website</button></a>`,
+    'Carousels that encourage artists to create a portfolio. The website could not be read from this studio, so no website step or feature is verified yet. Check each one before publishing.')+
+  `<div class="banner"><b>Not verified:</b> the website steps below come from the brief only. Check every step on the live site (${esc(WEBSITE)}) before a carousel is published. Screenshot slots are empty until you add real screenshots.</div>
+  <div class="split"><div>
+    <div class="card"><h3>Ready-made carousels</h3>
+      <div class="row" style="margin-top:10px">
+        <button class="pink" data-act="tutorialMake">Create the 3-step tutorial</button>
+        <button data-act="whyMake">Why you need a professional artist portfolio</button>
+      </div>
+      <p class="muted" style="margin-top:10px">The 3-step tutorial has a screenshot slot on each step. The "why" carousel uses the wording from the brief.</p>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Idea library</h3><p class="muted">Grouped by the four themes in the brief. Add an idea to the calendar or make a draft carousel from it.</p><div class="ideas" style="margin-top:12px">${cards}</div></div>
+  </div><div>
+    <div class="card"><h3>Conversion calls to action</h3><p class="muted">Pick one for each carousel. Copy and paste into the closing slide.</p><div class="list" style="margin-top:10px">${PF_CTAS.map(c=>`<div class="li"><div class="t"><b>${esc(c)}</b></div><button class="sm" data-act="copyText" data-text="${esc(c)}">Copy</button></div>`).join('')}</div></div>
+    <div class="card" style="margin-top:14px"><h3>Pinterest references</h3><p class="muted">The studio does not take Pinterest references yet. Save them as images on the campaign or carousel record for now; they are not analysed automatically.</p></div>
+  </div></div>`;
+}
+
+/* 06 artist of the week */
+function artistPage(){
+  return header('06 · Meet our artist of the week','Artist of the week',`<button class="pink" data-act="newSpotlight">+ New spotlight</button>`,
+    'Built for each new artist who creates a portfolio. Only the details you enter appear. Missing details are left off the slides and flagged in the checklist.')+
+  (S.spotlights.length?`<div class="list">${S.spotlights.map(sp=>`<div class="li"><div class="t"><b>${esc(sp.name||'Untitled')}</b><small>${esc(sp.location||'Location not given')} · ${sp.artworks.length} artworks</small></div><a href="#spotlight/${sp.id}"><button class="sm">Open</button></a></div>`).join('')}</div>`:'<div class="empty">No spotlights yet.</div>');
+}
+function spotlightPage(id){
+  const sp=S.spotlights.find(x=>x.id===id);
+  if(!sp)return '<div class="empty">Spotlight not found. <a href="#artist">Back</a></div>';
+  const arts=sp.artworks.map((a,i)=>`<div class="pick ${a.include?'on':''}" style="grid-template-columns:28px 96px 1fr">
+     <input type="checkbox" data-act="spotToggle" data-id="${sp.id}" data-i="${i}" ${a.include?'checked':''} aria-label="Include on slides">
+     <img src="${IMG[a.imgId]||''}" alt="" style="width:96px;height:96px;object-fit:cover;border:1px solid #000">
+     <div><input data-m="spot:${sp.id}:artworks.${i}.title" value="${esc(a.title)}" placeholder="Artwork title (only if given)" style="margin-bottom:6px">
+     <textarea data-m="spot:${sp.id}:artworks.${i}.desc" style="min-height:60px" placeholder="Short description (only if given)">${esc(a.desc)}</textarea>
+     <div class="row" style="margin-top:6px"><button class="sm" data-act="spotMove" data-id="${sp.id}" data-i="${i}" data-d="-1">Move up</button><button class="sm" data-act="spotMove" data-id="${sp.id}" data-i="${i}" data-d="1">Move down</button><button class="sm danger" data-act="spotArtRemove" data-id="${sp.id}" data-i="${i}">Remove</button></div></div></div>`).join('');
+  const included=sp.artworks.filter(a=>a.include).length;
+  return header('06 · Artist spotlight',esc(sp.name||'Untitled artist'),`<button class="danger" data-act="deleteSpot" data-id="${sp.id}">Delete</button>`,'Enter the artist’s details. Nothing here is generated: the carousel uses only these fields.')+
+  `<div class="split"><div>
+    <div class="card"><h3>Artist information</h3>
+      <div class="grid2"><label>Full name<input data-m="spot:${sp.id}:name" value="${esc(sp.name)}"></label><label>Location (if provided)<input data-m="spot:${sp.id}:location" value="${esc(sp.location)}"></label></div>
+      <div class="grid2"><label>Instagram handle<input data-m="spot:${sp.id}:handle" value="${esc(sp.handle)}" placeholder="@handle"></label><label>Portfolio link<input type="url" data-m="spot:${sp.id}:portfolioUrl" value="${esc(sp.portfolioUrl)}" placeholder="https://"></label></div>
+      <label>Biography<textarea data-m="spot:${sp.id}:bio" style="min-height:140px">${esc(sp.bio)}</textarea></label>
+      <label>Artist statement (if available)<textarea data-m="spot:${sp.id}:statement">${esc(sp.statement)}</textarea></label>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Artworks <small>(${included} included, in this order)</small></h3>
+      ${arts||'<p class="muted">No artworks yet. Upload several at once.</p>'}
+      <button style="margin-top:10px" data-act="spotArtAdd" data-id="${sp.id}">Add artworks</button>
+    </div>
+  </div><div>
+    <div class="card"><h3>Portrait</h3><div class="row" style="margin-bottom:10px">${sp.portraitId?`<img src="${IMG[sp.portraitId]}" alt="" style="width:120px;height:120px;object-fit:cover;border:1px solid #000">`:'<small class="muted">No portrait yet.</small>'}</div>
+      <button data-act="spotPortrait" data-id="${sp.id}">${sp.portraitId?'Replace portrait':'Upload portrait'}</button></div>
+    <div class="card" style="margin-top:14px"><h3>Carousel</h3><p class="muted">Cover, introduction, artwork slides (four per slide), biography, statement if given, and the portfolio link.</p>
+      <button class="pink" data-act="spotBuild" data-id="${sp.id}">Build carousel</button>
+      ${sp.projectId?`<p style="margin-top:10px"><a href="#editor/${sp.projectId}">Open the carousel</a></p>`:''}</div>
+  </div></div>`;
+}
+
+/* 07 design studio list */
+function designPage(){
+  return header('07 · Fully editable graphic design studio','Design studio',`<button class="pink" data-act="newBlank">+ New blank carousel</button>`,
+    'Every carousel opens in an editor with independent text, image and shape layers. Your work is saved in this browser as you edit.')+
+  (S.projects.length?`<div class="list">${S.projects.slice().sort((a,b)=>b.updated-a.updated).map(p=>`<div class="li"><div class="t"><b>${esc(p.name)}</b><small>${esc(PROJ_CAT[p.category]||p.category)} · ${p.slides.length} slides · updated ${new Date(p.updated).toLocaleDateString('en-GB')}</small></div>${statusPill(p.status)}<a href="#editor/${p.id}"><button class="sm pink">Open editor</button></a></div>`).join('')}</div>`:'<div class="empty">No carousels yet. Start from a campaign, interview, spotlight or portfolio idea, or open a blank carousel.</div>');
+}
+
+/* 08 captions */
+function captionsPage(id){
+  const p=projectOf(id);
+  if(!p){
+    return header('08 · Captions and hashtags','Captions and hashtags','',"Pick a carousel to write its caption.")+
+    (S.projects.length?`<div class="list">${S.projects.map(x=>`<div class="li"><div class="t"><b>${esc(x.name)}</b><small>${esc(PROJ_CAT[x.category]||x.category)}</small></div><a href="#captions/${x.id}"><button class="sm">Captions</button></a></div>`).join('')}</div>`:'<div class="empty">No carousels yet.</div>');
+  }
+  const cap=p.caption;
+  return header('08 · Captions and hashtags',esc(p.name),`<button class="pink" data-act="genCaption" data-id="${p.id}">Generate from carousel</button><a href="#editor/${p.id}"><button>Back to editor</button></a>`,
+    'Captions are built from the campaign, interview or spotlight record. Each field is editable and can be copied on its own.')+
+  `<div class="caption-grid"><div>
+    <div class="card"><h3>Caption</h3>
+      <label>Opening line<textarea data-m="project:${p.id}:caption.opener" style="min-height:60px">${esc(cap.opener)}</textarea></label>
+      <label>Main caption<textarea data-m="project:${p.id}:caption.body" style="min-height:160px">${esc(cap.body)}</textarea></label>
+      <label>Call to action<textarea data-m="project:${p.id}:caption.cta" style="min-height:60px">${esc(cap.cta)}</textarea></label>
+      <label>Hashtags<textarea data-m="project:${p.id}:caption.hashtags" style="min-height:80px">${esc(cap.hashtags)}</textarea></label>
+      <div class="row"><button data-act="copyCap" data-id="${p.id}" data-part="opener">Copy opener</button><button data-act="copyCap" data-id="${p.id}" data-part="body">Copy body</button><button data-act="copyCap" data-id="${p.id}" data-part="cta">Copy CTA</button><button data-act="copyCap" data-id="${p.id}" data-part="hashtags">Copy hashtags</button><button class="pink" data-act="copyCap" data-id="${p.id}" data-part="all">Copy full caption</button><button data-act="dlCap" data-id="${p.id}">Download .txt</button></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Alternative openers</h3>
+      ${(cap.alts||[]).map((a,i)=>`<div class="row" style="margin-bottom:8px"><span style="flex:1">${esc(a)}</span><button class="sm" data-act="useAlt" data-id="${p.id}" data-i="${i}">Use</button></div>`).join('')||'<p class="muted">Generate a caption to see alternatives.</p>'}
+    </div>
+  </div><div>
+    <div class="card"><h3>Before you publish</h3>
+      ${(p.verify&&p.verify.length)?p.verify.map((v,i)=>`<label class="inline" style="display:flex;margin:0 0 8px"><input type="checkbox" data-m="project:${p.id}:verify.${i}.done" ${v.done?'checked':''}><span style="${v.done?'text-decoration:line-through;color:#888':''}">${esc(v.t)}</span></label>`).join(''):'<p class="muted">No checks. Generate a caption to see what needs checking.</p>'}
+      ${cap.verify&&cap.verify.length?`<p class="muted" style="margin-top:10px">Generated notes: ${cap.verify.map(esc).join(' ')}</p>`:''}
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Status</h3>
+      <label>Status<select data-m="project:${p.id}:status">${STATUSES.map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select></label>
+      <label>Scheduled for<input type="date" data-m="project:${p.id}:scheduled" value="${esc(p.scheduled)}"></label>
+    </div>
+  </div></div>`;
+}
+
+/* 09 library */
+function libraryPage(){
+  const tabs=[['all','All'],['exhibition','Virtual exhibitions'],['magazine','Women in Arts Magazine'],['interview','Artist interviews'],['portfolio','Portfolio promotion'],['tutorial','Website tutorials'],['artist','Artist of the week'],['draft','Drafts'],['published','Published'],['captions','Captions']];
+  let list=S.projects.slice().sort((a,b)=>b.updated-a.updated);
+  if(LIB.tab==='published')list=list.filter(p=>p.status==='Published');
+  else if(LIB.tab==='captions')list=list.filter(p=>p.caption&&(p.caption.opener||p.caption.body));
+  else if(LIB.tab!=='all')list=list.filter(p=>p.category===LIB.tab);
+  if(LIB.q)list=list.filter(p=>(p.name+' '+(p.caption?.opener||'')).toLowerCase().includes(LIB.q.toLowerCase()));
+  return header('09 · Content library and downloads','Content library',`<button data-act="backupDl">Download backup (all data)</button><button data-act="restoreUp">Restore backup</button>`,
+    'Every carousel, campaign, interview and spotlight saved in this browser. Back up before clearing browser data.')+
+  `<div class="row" style="margin-bottom:14px"><div class="tabs">${tabs.map(([k,l])=>`<button class="${LIB.tab===k?'on':''}" data-act="libTab" data-k="${k}">${l}</button>`).join('')}</div><input id="libQ" placeholder="Search by name or opener" value="${esc(LIB.q)}" style="max-width:280px"></div>`+
+  (list.length?`<table class="tb"><thead><tr><th>Project</th><th>Category</th><th>Status</th><th>Scheduled</th><th>Slides</th><th>Caption</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td><a href="#editor/${p.id}"><b>${esc(p.name)}</b></a></td><td>${esc(PROJ_CAT[p.category]||p.category)}</td><td>${statusPill(p.status)}</td><td>${esc(p.scheduled?fmtDate(p.scheduled):'')}</td><td>${p.slides.length}</td><td>${p.caption&&p.caption.opener?'Yes':'<span class="muted">No</span>'}</td>
+    <td><div class="row"><a href="#editor/${p.id}"><button class="sm">Open</button></a><button class="sm" data-act="dupProject" data-id="${p.id}">Duplicate</button><button class="sm" data-act="pngAll" data-id="${p.id}">PNG ZIP</button><button class="sm" data-act="jpgAll" data-id="${p.id}">JPEG ZIP</button><button class="sm" data-act="projJson" data-id="${p.id}">JSON</button><button class="sm" data-act="dlCap" data-id="${p.id}">Caption .txt</button><button class="sm danger" data-act="delProject" data-id="${p.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nothing here yet.</div>')+
+  `<h3 style="margin-top:26px">Campaigns and interviews</h3><div class="list" style="margin-top:10px">${S.campaigns.map(c=>`<div class="li"><div class="t"><b>${esc(c.name||'Untitled')}</b><small>${esc(CAT_LABEL[c.kind])} · ${esc(c.stage)}</small></div><a href="#${c.kind==='magazine'?'magazine':'exhibition/'+c.id}"><button class="sm">Open</button></a></div>`).join('')}${S.interviews.map(iv=>`<div class="li"><div class="t"><b>${esc(iv.artistName||'Untitled')}</b><small>Artist interview</small></div><a href="#interview/${iv.id}"><button class="sm">Open</button></a></div>`).join('')}${S.spotlights.map(sp=>`<div class="li"><div class="t"><b>${esc(sp.name||'Untitled')}</b><small>Artist of the week</small></div><a href="#spotlight/${sp.id}"><button class="sm">Open</button></a></div>`).join('')}</div>`;
+}
+/* Brand settings */
+function brandPage(){
+  const b=S.brand;
+  return header('Settings','Brand settings','<button class="pink" data-act="brandSave">Save brand</button><button data-act="brandReset">Reset to defaults</button>',
+    'Black, white and shocking pink are the brand colours. The pink shown is a placeholder: confirm the exact hex before the studio is used for publishing. Fonts are the sans and serif choices below.')+
+  `<div class="grid2"><div class="card"><h3>Brand colours</h3>
+    ${['black','white','pink'].map(k=>`<div class="row" style="margin-bottom:12px"><input type="color" id="bc-${k}" value="${b[k]}"><label style="flex:1;margin:0">${k[0].toUpperCase()+k.slice(1)}<input id="bh-${k}" value="${b[k]}" style="margin-top:4px"></label></div>`).join('')}
+    <button data-act="brandSaveSwatch">Save current pink as a swatch</button>
+    <div class="sw" style="margin-top:12px">${(b.saved||[]).map(c=>`<button style="background:${c}" data-act="copyText" data-text="${c}" title="${c}"></button>`).join('')||'<small class="muted">No saved swatches.</small>'}</div>
+  </div><div class="card"><h3>Default font for new text</h3>
+    <label>Font<select id="brandFont">${FONTS.map(([v,l])=>`<option value="${esc(v)}" ${b.font===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+    <p class="muted">Existing carousels keep their own fonts. Change the font on each text box in the editor.</p>
+    <div style="margin-top:14px;padding:18px;background:${b.black};color:${b.white}"><div style="font:800 34px ${b.font}">Women in Arts Network</div><div style="font:400 16px ${b.font};color:${b.pink}">Shocking pink accent</div></div>
+  </div></div>`;
+}
+
+/* ============================================================
+   DESIGN EDITOR
+   ============================================================ */
+const THUMB_S=0.1;
+function editorShell(p){
+  const cats=Object.keys(PROJ_CAT).map(k=>`<option value="${k}" ${p.category===k?'selected':''}>${PROJ_CAT[k]}</option>`).join('');
+  const sts=STATUSES.map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('');
+  const camp=p.campaignId&&campaignOf(p.campaignId);
+  return `<div class="editor">
+  <header class="etop">
+    <input class="pname" data-m="project:${p.id}:name" value="${esc(p.name)}" aria-label="Project name">
+    <select data-m="project:${p.id}:category" aria-label="Category">${cats}</select>
+    <select data-m="project:${p.id}:status" aria-label="Status">${sts}</select>
+    <input type="date" data-m="project:${p.id}:scheduled" value="${esc(p.scheduled)}" aria-label="Scheduled date" style="width:150px">
+    <button id="bUndo" data-act="undo">Undo</button><button id="bRedo" data-act="redo">Redo</button>
+    <span class="grow"></span>
+    <button data-act="zoomOut">−</button><span id="zoomLbl" style="min-width:44px;text-align:center"></span><button data-act="zoomIn">+</button>
+    <button data-act="preview">Preview all</button>
+    <button data-act="dlSlide" data-fmt="png">Slide PNG</button>
+    <button data-act="dlSlide" data-fmt="jpeg">Slide JPEG</button>
+    <button class="pink" data-act="dlAll" data-fmt="png">All PNG (ZIP)</button>
+    <button data-act="dlAll" data-fmt="jpeg">All JPEG (ZIP)</button>
+    <a href="#captions/${p.id}"><button>Captions</button></a>
+    <button data-act="projJson" data-id="${p.id}">Save JSON</button>
+  </header>
+  <aside class="etools">
+    <h4>Add</h4>
+    <button data-act="addText">Text</button>
+    <button data-act="addImage">Image (upload)</button>
+    <button data-act="addShape" data-kind="rect">Rectangle</button>
+    <button data-act="addShape" data-kind="circle">Circle</button>
+    <button data-act="addShape" data-kind="frame">Frame</button>
+    <button data-act="addShape" data-kind="line">Line</button>
+    <button data-act="addShape" data-kind="arrow">Arrow</button>
+    <h4>Layers (top first)</h4>
+    <ul class="layers" id="layers"></ul>
+    <small class="muted">Drag on the slide to move. Corner handle resizes. Double-click text to edit. Delete removes the selected layer.</small>
+    <h4>Shortcuts</h4>
+    <small class="muted">Ctrl/⌘+Z undo · Ctrl/⌘+Shift+Z redo · Ctrl/⌘+D duplicate · arrows nudge (Shift for 10)</small>
+    ${camp?`<h4>Campaign</h4><small>${esc(camp.name||'Untitled')}</small>`:''}
+  </aside>
+  <section class="ecanvas">
+    <div class="stagewrap" id="stageWrap"><div id="stageHost"></div></div>
+    <div class="strip" id="strip"></div>
+  </section>
+  <aside class="einsp" id="inspector"></aside>
+  </div>`;
+}
+function curP(){return projectOf(ED.pid);}
+function curSlide(){const p=curP();return p?p.slides[ED.si]:null;}
+function selEl(){const sl=curSlide();return sl&&ED.sel?sl.els.find(e=>e.id===ED.sel)||null:null;}
+function beginEdit(){if(!pending)pending=JSON.stringify(curP().slides);}
+function commitEdit(){
+  if(!pending)return;const p=curP();const now=JSON.stringify(p.slides);
+  if(now!==pending){ED.undo.push(pending);if(ED.undo.length>120)ED.undo.shift();ED.redo=[];p.updated=Date.now();save();}
+  pending=null;
+}
+function mutate(fn){
+  const p=curP();if(!p)return;
+  const before=JSON.stringify(p.slides);fn();
+  if(JSON.stringify(p.slides)!==before){ED.undo.push(before);if(ED.undo.length>120)ED.undo.shift();ED.redo=[];p.updated=Date.now();save();}
+  paintEditor();
+}
+function undo(){const p=curP();if(!p||!ED.undo.length)return;ED.redo.push(JSON.stringify(p.slides));p.slides=JSON.parse(ED.undo.pop());afterHistory();}
+function redo(){const p=curP();if(!p||!ED.redo.length)return;ED.undo.push(JSON.stringify(p.slides));p.slides=JSON.parse(ED.redo.pop());afterHistory();}
+function afterHistory(){ED.si=Math.min(ED.si,curP().slides.length-1);if(!selEl())ED.sel=null;save();paintEditor();}
+function slideHTML(sl,s,interactive){
+  const els=sl.els.map(el=>elHTML(el,s,interactive)).join('');
+  let handle='';
+  if(interactive){const el=selEl();if(el&&!el.locked)handle=`<div class="rz" data-rz="${el.id}" style="left:${(el.x+el.w)*s-7}px;top:${(el.y+el.h)*s-7}px"></div>`;}
+  return `<div class="slide" style="width:${SLIDE_W*s}px;height:${SLIDE_H*s}px;background:${sl.bg}">${els}${handle}</div>`;
+}
+function elHTML(el,s,interactive){
+  const sel=interactive&&ED.sel===el.id;
+  const cls=`el t-${el.type}${sel?' sel':''}${el.locked?' locked':''}`;
+  const pos=`left:${el.x*s}px;top:${el.y*s}px;width:${el.w*s}px;height:${el.h*s}px;opacity:${el.opacity??1}`;
+  const attr=interactive?` data-el="${el.id}"`:'';
+  if(el.type==='text'){
+    return `<div class="${cls}"${attr} style="${pos};color:${el.color};font-family:${fontCSS(el.font)};font-size:${el.size*s}px;font-weight:${el.weight};font-style:${el.italic?'italic':'normal'};text-align:${el.align};line-height:${el.lh||1.25};letter-spacing:${(el.ls||0)*s}px;background:${el.bg&&el.bg!=='transparent'?el.bg:'transparent'};white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden">${esc(el.text)}</div>`;
+  }
+  if(el.type==='image'){
+    const src=IMG[el.imgId];
+    const inner=src?`<img alt="" draggable="false" src="${src}" style="width:100%;height:100%;display:block;object-fit:${el.fit==='contain'?'contain':'cover'};object-position:${el.px??50}% ${el.py??50}%">`:`<div class="ph">${interactive?'Double-click to add an image':''}</div>`;
+    return `<div class="${cls}"${attr} style="${pos};border-radius:${(el.radius||0)*s}px;overflow:hidden">${inner}</div>`;
+  }
+  const c=el.color||'#000';
+  if(el.kind==='line'||el.kind==='arrow'){
+    const sw=el.strokeW||8,hs=Math.max(24,sw*4),yc=el.h/2;
+    const body=el.kind==='arrow'
+      ?`<line x1="0" y1="${yc}" x2="${el.w-hs*0.6}" y2="${yc}" stroke="${c}" stroke-width="${sw}"/><polygon points="${el.w},${yc} ${el.w-hs},${yc-hs*0.5} ${el.w-hs},${yc+hs*0.5}" fill="${c}"/>`
+      :`<line x1="0" y1="${yc}" x2="${el.w}" y2="${yc}" stroke="${c}" stroke-width="${sw}"/>`;
+    return `<div class="${cls}"${attr} style="${pos}"><svg viewBox="0 0 ${el.w} ${el.h}" width="${el.w*s}" height="${el.h*s}" preserveAspectRatio="none" style="display:block;overflow:visible">${body}</svg></div>`;
+  }
+  let st=pos;
+  if(el.kind==='frame')st+=`;border:${(el.strokeW||8)*s}px solid ${c};box-sizing:border-box`;
+  else st+=`;background:${c};border-radius:${el.kind==='circle'?'50%':(el.radius||0)*s+'px'}`;
+  return `<div class="${cls}"${attr} style="${st}"></div>`;
+}
+function paintStage(){
+  const p=curP();const sl=curSlide();if(!p||!sl)return;
+  const wrap=$('#stageWrap');
+  const availW=Math.max(260,wrap.clientWidth-40),availH=Math.max(260,wrap.clientHeight-40);
+  const base=Math.min(availW/SLIDE_W,availH/SLIDE_H);
+  ED.scale=base*ED.zoom;
+  $('#stageHost').innerHTML=slideHTML(sl,ED.scale,true);
+  $('#zoomLbl').textContent=Math.round(ED.zoom*100)+'%';
+}
+function paintStrip(){
+  const p=curP();if(!p)return;
+  $('#strip').innerHTML=p.slides.map((sl,i)=>`<div class="thumb${i===ED.si?' on':''}" draggable="true" data-thumb="${i}" data-act="selSlide" data-i="${i}"><span class="thumbnum">${i+1}</span>${slideHTML(sl,THUMB_S,false)}</div>`).join('')+
+    `<div class="slidectl"><button data-act="addSlide">+ Blank slide</button><button data-act="dupSlide">Duplicate slide</button><button data-act="delSlide" class="danger">Delete slide</button><div class="row" style="gap:4px"><button data-act="moveSlide" data-d="-1">←</button><button data-act="moveSlide" data-d="1">→</button></div></div>`;
+}
+function paintLayers(){
+  const sl=curSlide();if(!sl)return;
+  $('#layers').innerHTML=sl.els.slice().reverse().map(el=>{
+    const label=el.type==='text'?(el.text||'Text').slice(0,28):el.type==='image'?(el.name||'Image'):el.kind+(el.kind==='frame'?'':'');
+    return `<li class="${ED.sel===el.id?'on':''}" data-act="layerSel" data-id="${el.id}"><span>${el.locked?'🔒 ':''}${esc(label)||'Text'}</span><button data-act="layerFwd" data-id="${el.id}" title="Bring forward">▲</button><button data-act="layerBack" data-id="${el.id}" title="Send backward">▼</button><button data-act="layerLock" data-id="${el.id}">${el.locked?'Unlock':'Lock'}</button><button data-act="layerDup" data-id="${el.id}">Dup</button><button data-act="layerDel" data-id="${el.id}">✕</button></li>`;
+  }).join('')||'<li><span class="muted">No layers on this slide.</span></li>';
+}
+const SW=()=>{const b=S.brand;return [b.black,b.white,b.pink,...(b.saved||[])];};
+function swatches(){return `<div class="sw">${[...new Set(SW())].map(c=>`<button style="background:${c}" data-act="swatch" data-c="${c}" title="${c}" aria-label="Use ${c}"></button>`).join('')}</div>`;}
+function paintInsp(){
+  const p=curP();const sl=curSlide();if(!p||!sl)return;
+  const el=selEl();
+  let h='';
+  if(!el){
+    h=`<div class="kick">Slide ${ED.si+1} of ${p.slides.length}</div><h2 style="font-size:20px;margin-bottom:6px">Slide background</h2>
+    <div class="row"><input type="color" data-scope="slide" data-k="bg" value="${sl.bg}"><small class="muted">${sl.bg}</small></div>
+    ${swatches()}
+    <h4>Brand</h4><p class="muted">Select a layer on the slide to change its text, image or shape. Use the buttons on the left to add layers.</p>
+    <h4>Slide order</h4><div class="row"><button class="sm" data-act="moveSlide" data-d="-1">Move left</button><button class="sm" data-act="moveSlide" data-d="1">Move right</button><button class="sm" data-act="dupSlide">Duplicate</button><button class="sm danger" data-act="delSlide">Delete</button></div>`;
+  }else if(el.type==='text'){
+    h=`<div class="kick">Text layer</div>
+    <label>Text<textarea data-k="text" data-t="str" rows="4">${esc(el.text)}</textarea></label>
+    <div class="g2"><label>Size<input type="number" data-k="size" data-t="num" value="${el.size}" min="8" max="400"></label><label>Weight<select data-k="weight" data-t="num">${[300,400,500,600,700,800,900].map(w=>`<option value="${w}" ${el.weight==w?'selected':''}>${w}</option>`).join('')}</select></label></div>
+    <label>Font<select data-k="font" data-t="str">${FONTS.map(([v,l])=>`<option value="${esc(v)}" ${el.font===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+    <div class="g2"><label>Align<select data-k="align" data-t="str">${['left','center','right'].map(a=>`<option ${el.align===a?'selected':''}>${a}</option>`).join('')}</select></label><label>Italic<input type="checkbox" data-k="italic" data-t="bool" ${el.italic?'checked':''}></label></div>
+    <div class="g2"><label>Line height<input type="number" step="0.05" data-k="lh" data-t="num" value="${el.lh}"></label><label>Letter spacing<input type="number" step="1" data-k="ls" data-t="num" value="${el.ls||0}"></label></div>
+    <label>Text colour</label><div class="row"><input type="color" data-k="color" data-t="str" value="${el.color}"></div>${swatches()}
+    <label>Box background<div class="row"><input type="color" data-k="bg" data-t="str" value="${el.bg&&el.bg!=='transparent'?el.bg:'#ffffff'}"><button class="sm" data-act="clearBg">None</button></div></label>`;
+  }else if(el.type==='image'){
+    h=`<div class="kick">Image layer</div>
+    <div class="row" style="margin-bottom:10px"><button data-act="replaceImage" data-id="${el.id}">${el.imgId?'Replace image':'Upload image'}</button>${el.imgId?`<button class="danger" data-act="clearImage" data-id="${el.id}">Remove image</button>`:''}</div>
+    <div class="g2"><label>Fit<select data-k="fit" data-t="str">${['cover','contain'].map(f=>`<option ${el.fit===f?'selected':''}>${f}</option>`).join('')}</select></label><label>Corner radius<input type="number" data-k="radius" data-t="num" value="${el.radius||0}"></label></div>
+    <div class="g2"><label>Focus X %<input type="range" min="0" max="100" data-k="px" data-t="num" value="${el.px??50}"></label><label>Focus Y %<input type="range" min="0" max="100" data-k="py" data-t="num" value="${el.py??50}"></label></div>
+    <small class="muted">Focus moves the crop inside the frame.</small>`;
+  }else{
+    h=`<div class="kick">${el.kind} layer</div>`;
+    if(el.kind==='rect'||el.kind==='circle'||el.kind==='frame'||el.kind==='line'||el.kind==='arrow'){
+      h+=`<label>Colour</label><div class="row"><input type="color" data-k="color" data-t="str" value="${el.color}"></div>${swatches()}`;
+    }
+    if(el.kind==='rect')h+=`<label>Corner radius<input type="number" data-k="radius" data-t="num" value="${el.radius||0}"></label>`;
+    if(el.kind==='frame'||el.kind==='line'||el.kind==='arrow')h+=`<label>Stroke width<input type="number" data-k="strokeW" data-t="num" value="${el.strokeW||8}"></label>`;
+  }
+  if(el){
+    h+=`<h4>Position and size</h4><div class="g2">
+      <label>X<input type="number" data-k="x" data-t="num" value="${Math.round(el.x)}"></label><label>Y<input type="number" data-k="y" data-t="num" value="${Math.round(el.y)}"></label>
+      <label>Width<input type="number" data-k="w" data-t="num" value="${Math.round(el.w)}"></label><label>Height<input type="number" data-k="h" data-t="num" value="${Math.round(el.h)}"></label></div>
+      <div class="g2"><label>Opacity<input type="range" min="0" max="1" step="0.05" data-k="opacity" data-t="num" value="${el.opacity??1}"></label><label>Locked<input type="checkbox" data-k="locked" data-t="bool" ${el.locked?'checked':''}></label></div>
+      <div class="row"><button class="sm" data-act="layerFwd" data-id="${el.id}">Bring forward</button><button class="sm" data-act="layerBack" data-id="${el.id}">Send backward</button><button class="sm" data-act="layerDup" data-id="${el.id}">Duplicate</button><button class="sm danger" data-act="layerDel" data-id="${el.id}">Delete</button></div>`;
+  }
+  $('#inspector').innerHTML=h;
+}
+function paintEditor(){
+  if(!curP())return;
+  $('#bUndo').disabled=!ED.undo.length;$('#bRedo').disabled=!ED.redo.length;
+  paintStage();paintStrip();paintLayers();paintInsp();
+}
+function addEl(type,o){
+  const sl=curSlide();if(!sl)return;
+  mutate(()=>{
+    const cx=Math.round(SLIDE_W/2),cy=Math.round(SLIDE_H/2);
+    let el;
+    if(type==='text')el=newEl('text',Object.assign({x:cx-380,y:cy-120,w:760,h:240,text:'Your text',size:72,weight:700,color:S.brand.black||'#000000',font:S.brand.font||FONT0},o));
+    else if(type==='image')el=newEl('image',Object.assign({x:cx-300,y:cy-300,w:600,h:600,name:'Image'},o));
+    else el=newEl('shape',Object.assign({x:cx-150,y:cy-150,w:300,h:300,color:S.brand.pink||'#FF2D95'},o));
+    sl.els.push(el);ED.sel=el.id;
+  });
+}
+function findEl(id){const sl=curSlide();return sl?sl.els.find(e=>e.id===id):null;}
+function delEl(){const sl=curSlide();if(!sl||!ED.sel)return;mutate(()=>{sl.els=sl.els.filter(e=>e.id!==ED.sel);});ED.sel=null;paintEditor();}
+function layerOp(id,op){
+  const sl=curSlide();if(!sl)return;const i=sl.els.findIndex(e=>e.id===id);if(i<0)return;
+  mutate(()=>{
+    if(op==='fwd'&&i<sl.els.length-1){[sl.els[i],sl.els[i+1]]=[sl.els[i+1],sl.els[i]];}
+    else if(op==='back'&&i>0){[sl.els[i],sl.els[i-1]]=[sl.els[i-1],sl.els[i]];}
+    else if(op==='lock'){sl.els[i].locked=!sl.els[i].locked;}
+    else if(op==='dup'){const c=JSON.parse(JSON.stringify(sl.els[i]));c.id=uid();c.x+=30;c.y+=30;sl.els.splice(i+1,0,c);ED.sel=c.id;}
+    else if(op==='del'){sl.els.splice(i,1);if(ED.sel===id)ED.sel=null;}
+  });
+}
+function selectSlide(i){ED.si=i;ED.sel=null;paintEditor();}
+function slideOp(op,d){
+  const p=curP();if(!p)return;const i=ED.si;
+  mutate(()=>{
+    if(op==='add'){p.slides.splice(i+1,0,blankSlide(p.slides[i]?.bg));ED.si=i+1;}
+    else if(op==='dup'){const c=JSON.parse(JSON.stringify(p.slides[i]));c.id=uid();c.els.forEach(e=>e.id=uid());p.slides.splice(i+1,0,c);ED.si=i+1;}
+    else if(op==='del'){if(p.slides.length>1){p.slides.splice(i,1);ED.si=Math.max(0,i-1);}else toast('A carousel needs at least one slide.',true);}
+    else if(op==='move'){const j=i+d;if(j>=0&&j<p.slides.length){[p.slides[i],p.slides[j]]=[p.slides[j],p.slides[i]];ED.si=j;}}
+  });
+  ED.sel=null;paintEditor();
+}
+function fmtFile(fmt){return fmt==='jpeg'?'jpg':'png';}
+function editorInput(t){ /* live inspector edits, no repaint of the panel */
+  const k=t.dataset.k;if(!k)return;
+  const p=curP();if(!p)return;
+  if(!pending)beginEdit();
+  if(t.dataset.scope==='slide'){curSlide().bg=t.value;}
+  else{const el=selEl();if(!el)return;el[k]=readVal(t);}
+  paintStage();
+}
+function readVal(t){if(t.dataset.t==='bool')return t.checked;if(t.dataset.t==='num'){const n=Number(t.value);return isNaN(n)?0:n;}return t.value;}
+function editorChange(t){
+  const k=t.dataset.k;if(!k)return;
+  const p=curP();if(!p)return;
+  if(!pending)beginEdit();
+  if(t.dataset.scope==='slide'){curSlide().bg=t.value;}
+  else{const el=selEl();if(!el)return;
+    el[k]=readVal(t);
+    if(['w','h'].includes(k))el[k]=Math.max(10,el[k]);
+    if(k==='opacity')el[k]=Math.max(0,Math.min(1,el[k]));}
+  commitEdit();paintEditor();
+}
+function editInline(node,el){
+  beginEdit();node.contentEditable='true';node.focus();
+  const r=document.createRange();r.selectNodeContents(node);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+  const done=()=>{node.contentEditable='false';el.text=node.innerText.replace(/\n$/,'');commitEdit();paintEditor();};
+  node.onblur=done;
+  node.onkeydown=e=>{if(e.key==='Escape'){node.blur();}};
+}
+function stageDown(e){
+  if(e.button!==0)return;
+  const rz=e.target.closest('[data-rz]');
+  const hit=e.target.closest('[data-el]');
+  if(hit&&hit.isContentEditable)return;
+  if(rz){const el=findEl(rz.dataset.rz);if(el&&!el.locked)startGesture('resize',el.id,e);return;}
+  if(!hit){ED.sel=null;paintEditor();return;}
+  ED.sel=hit.dataset.el;const el=findEl(ED.sel);
+  if(el&&el.locked){paintEditor();return;}
+  startGesture('move',ED.sel,e);
+}
+function startGesture(mode,id,e){
+  const el=findEl(id);if(!el)return;
+  e.preventDefault();beginEdit();
+  const g={mode,id,sx:e.clientX,sy:e.clientY,ox:el.x,oy:el.y,ow:el.w,oh:el.h,moved:false};
+  paintEditor();
+  const move=ev=>{const dx=(ev.clientX-g.sx)/ED.scale,dy=(ev.clientY-g.sy)/ED.scale;const el=findEl(g.id);if(!el)return;
+    if(g.mode==='move'){el.x=Math.round(g.ox+dx);el.y=Math.round(g.oy+dy);}
+    else{el.w=Math.max(20,Math.round(g.ow+dx));el.h=Math.max(20,Math.round(g.oh+dy));}
+    g.moved=true;paintStage();};
+  const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);commitEdit();paintEditor();};
+  window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);
+}
+function stageDbl(e){
+  const hit=e.target.closest('[data-el]');if(!hit)return;
+  const el=findEl(hit.dataset.el);if(!el)return;
+  if(el.type==='text'&&!el.locked)editInline(hit,el);
+  else if(el.type==='image'&&!el.locked)replaceImage(el.id);
+}
+async function replaceImage(id){
+  const el=findEl(id);if(!el)return;
+  const img=await uploadImage();if(!img)return;
+  mutate(()=>{el.imgId=img;});
+}
+async function addImageLayer(){
+  const img=await uploadImage();if(!img)return;
+  addEl('image',{imgId:img,fit:'cover'});
+}
+
+/* drag thumbnails to reorder */
+let dragFrom=null;
+document.addEventListener('dragstart',e=>{
+  const t=e.target.closest('[data-thumb]');if(t){dragFrom=Number(t.dataset.thumb);e.dataTransfer.setData('text/plain','slide:'+dragFrom);return;}
+  const c=e.target.closest('[data-drag]');if(c){e.dataTransfer.setData('text/plain','post:'+c.dataset.drag);}
+});
+document.addEventListener('dragover',e=>{
+  if(e.target.closest('[data-thumb]')||e.target.closest('[data-drop]'))e.preventDefault();
+  const d=e.target.closest('[data-drop]');if(d)d.classList.add('over');
+});
+document.addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if(d)d.classList.remove('over');});
+document.addEventListener('drop',e=>{
+  $$('.over').forEach(n=>n.classList.remove('over'));
+  const th=e.target.closest('[data-thumb]');
+  if(th&&dragFrom!==null){
+    e.preventDefault();const to=Number(th.dataset.thumb);const p=curP();
+    if(p&&to!==dragFrom){mutate(()=>{const [m]=p.slides.splice(dragFrom,1);p.slides.splice(to,0,m);});ED.si=to;}
+    dragFrom=null;paintEditor();return;
+  }
+  const d=e.target.closest('[data-drop]');if(!d)return;
+  e.preventDefault();
+  const raw=e.dataTransfer.getData('text/plain')||'';if(!raw.startsWith('post:'))return;
+  const id=raw.slice(5);const target=d.dataset.drop;
+  const post=postOf(id);if(!post)return;
+  post.date=target==='none'?'':target;
+  if(post.projectId){}
+  save();render();
+});
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function linkedProject(post){return post.projectId?projectOf(post.projectId):null;}
+function projectForPost(post){
+  const cat=post.category;const c=post.campaignId?campaignOf(post.campaignId):null;
+  if((cat==='exhibition'||cat==='magazine')&&c){
+    const idea=IDEAS.find(i=>i.id===post.ideaId);
+    const t=campaignCarousel(c,idea);
+    return newProject({name:post.title,category:cat,slides:t.slides,campaignId:c.id,postId:post.id,verify:t.verify,style:cat==='magazine'?'white':'black'});
+  }
+  if(cat==='interview'&&post.refId){
+    const iv=S.interviews.find(x=>x.id===post.refId);
+    if(iv)return buildInterview(iv,post.id);
+  }
+  if(cat==='artist'&&post.refId){
+    const sp=S.spotlights.find(x=>x.id===post.refId);
+    if(sp)return buildSpot(sp,post.id);
+  }
+  if(cat==='portfolio'&&post.ideaId==='pf-why'){return portfolioProject('Why You Need a Professional Artist Portfolio',PF_POINTS['Why You Need a Professional Artist Portfolio'],post.id);}
+  if(cat==='portfolio'){
+    const pf=PF_LIST.find(x=>x.id===post.ideaId);
+    if(pf&&pf.title.startsWith('Create Your Portfolio in 3')){const t=tutorialCarousel();return newProject({name:post.title,category:'tutorial',slides:t.slides,verify:t.verify,postId:post.id,style:'pink'});}
+    return portfolioProject(post.title,null,post.id,pf?pf.title:'');
+  }
+  return newProject({name:post.title,category:cat,postId:post.id});
+}
+function portfolioProject(title,points,postId,_){
+  const t=portfolioCarousel(title,points,'Create your portfolio');
+  return newProject({name:title,category:'portfolio',slides:t.slides,verify:t.verify,postId:postId||'',style:'pink'});
+}
+function buildInterview(iv,postId){
+  if(!iv.analysis)return toastNull('Analyse the interview first.');
+  const picks=(iv.picks&&iv.picks.length?iv.picks:iv.analysis.items.slice(0,4).map(i=>i.id));
+  const t=interviewCarousel(iv,picks);
+  const existing=iv.projectId?projectOf(iv.projectId):null;
+  if(existing){existing.slides=t.slides;existing.verify=t.verify.map(x=>({t:x,done:false}));existing.updated=Date.now();save();return existing;}
+  const p=newProject({name:'Interview: '+(iv.artistName||'Untitled'),category:'interview',slides:t.slides,verify:t.verify,interviewId:iv.id,postId:postId||'',style:'white'});
+  iv.projectId=p.id;save();return p;
+}
+function buildSpot(sp,postId){
+  const t=spotlightCarousel(sp);
+  const existing=sp.projectId?projectOf(sp.projectId):null;
+  if(existing){existing.slides=t.slides;existing.verify=t.verify.map(x=>({t:x,done:false}));existing.updated=Date.now();save();return existing;}
+  const p=newProject({name:'Artist of the week: '+(sp.name||'Untitled'),category:'artist',slides:t.slides,verify:t.verify,spotlightId:sp.id,postId:postId||'',style:'black'});
+  sp.projectId=p.id;save();return p;
+}
+function toastNull(m){toast(m,true);return null;}
+function gotoProject(p){if(p)location.hash='#editor/'+p.id;}
+
+const ACT={
+  /* calendar */
+  calView(d){CAL.view=d.v;render();},
+  calPrev(){if(CAL.view==='week'){CAL.week=addDays(CAL.week,-7);}else CAL.ym=shiftMonth(CAL.ym,-1);render();},
+  calNext(){if(CAL.view==='week'){CAL.week=addDays(CAL.week,7);}else CAL.ym=shiftMonth(CAL.ym,1);render();},
+  calToday(){CAL.ym=todayISO().slice(0,7);CAL.week=todayISO();render();},
+  calCampaign(d){CAL.campaign=d.id;render();},
+  newPost(d){openPostModal(null,{date:d.date||''});if(d.campaign){const sel=$('#pCamp');if(sel)sel.value=d.campaign;}},
+  openPost(d){openPostModal(d.id);},
+  savePost(d){
+    const title=$('#pTitle').value.trim()||'Untitled post';
+    const cat=$('#pCat').value,camp=$('#pCamp').value,date=$('#pDate').value,status=$('#pStatus').value,notes=$('#pNotes').value;
+    if(d.id){
+      const p=postOf(d.id);if(!p)return;
+      Object.assign(p,{title,category:cat,campaignId:camp,date,notes});
+      const pr=linkedProject(p);if(pr)pr.status=status;else p.status=status;
+    }else{
+      const p={id:uid(),title,category:cat,campaignId:camp,date,status,projectId:'',notes,ideaId:'',refId:'',createdAt:Date.now()};
+      S.posts.push(p);
+    }
+    save();closeModal();render();toast('Post saved.');
+  },
+  delPost(d){if(!confirm('Delete this post from the calendar? Its carousel stays in the library.'))return;S.posts=S.posts.filter(p=>p.id!==d.id);save();closeModal();render();},
+  dupPost(d){const p=postOf(d.id);if(!p)return;const c=Object.assign({},p,{id:uid(),title:p.title+' (copy)',projectId:'',status:'Idea',createdAt:Date.now()});S.posts.push(c);save();closeModal();render();toast('Post duplicated.');},
+  makeFromPost(d){const post=postOf(d.id);if(!post)return;const pr=projectForPost(post);if(!pr)return;post.projectId=pr.id;save();closeModal();gotoProject(pr);},
+  planOpen(){planOpen();},
+  planRun(){
+    const ym=$('#pym').value;const days=$$('input[name=pdays]:checked').map(i=>Number(i.value));
+    const counts={};Object.keys(CAT_LABEL).forEach(k=>counts[k]=Math.max(0,Math.floor(Number($('#pc-'+k).value)||0)));
+    if(!ym||!days.length){toast('Choose a month and at least one day.',true);return;}
+    if(!Object.values(counts).some(Boolean)){toast('Type how many posts you want in at least one category.',true);return;}
+    const r=planMonth(ym,days,counts);save();CAL.ym=ym;closeModal();render();
+    toast(`Added ${r.added} posts.${r.left?` ${r.left} still unplaced: add more days or more ideas in the campaigns.`:''}`,r.left>0);
+  },
+  closeModal(){closeModal();},
+
+  /* campaigns */
+  newCampaign(d){const c=newCampaign(d.kind,{name:''});location.hash='#exhibition/'+c.id;},
+  delCampaign(d){if(!confirm('Delete this campaign and its source files? Posts stay but lose the campaign link.'))return;S.campaigns=S.campaigns.filter(c=>c.id!==d.id);S.posts.forEach(p=>{if(p.campaignId===d.id)p.campaignId='';});S.docs=S.docs.filter(x=>{if(x.campaignId===d.id){idbDel(x.id);delete IMG[x.id];return false;}return true;});save();location.hash='#exhibitions';},
+  uploadDocs(d){pickFiles('application/pdf,image/*',true).then(async fs=>{for(const f of fs||[]){try{const id=await storeFile(f);S.docs.push({id,name:f.name,type:f.type,campaignId:d.id});}catch(e){toast(e.message,true);}}save();render();});},
+  dlDoc(d){downloadFile(d.id,d.name||'file');},
+  delDoc(d){S.docs=S.docs.filter(x=>x.id!==d.id);idbDel(d.id);delete IMG[d.id];save();render();},
+  ideaCal(d){const i=IDEAS.find(x=>x.id===d.id);const c=campaignOf(d.c);if(!i||!c)return;addPost(c.kind,{title:fillTpl(i.title,{name:c.name,theme:c.theme}),campaignId:c.id,ideaId:i.id},'');save();toast('Added to the calendar with no date. Drag it onto a day.');render();},
+  ideaCarousel(d){const i=IDEAS.find(x=>x.id===d.id);const c=campaignOf(d.c);if(!i||!c)return;const t=campaignCarousel(c,i);const p=newProject({name:fillTpl(i.title,{name:c.name,theme:c.theme}),category:c.kind,slides:t.slides,campaignId:c.id,verify:t.verify,style:c.kind==='magazine'?'white':'black'});gotoProject(p);},
+
+  /* interviews */
+  newInterview(){const iv={id:uid(),artistName:'',handle:'',websiteUrl:'',text:'',portraitId:'',artIds:[],analysis:null,picks:[],projectId:'',captionQuote:''};S.interviews.push(iv);save();location.hash='#interview/'+iv.id;},
+  deleteInterview(d){if(!confirm('Delete this interview record? Its carousel stays in the library.'))return;S.interviews=S.interviews.filter(x=>x.id!==d.id);save();location.hash='#interviews';},
+  analyseInterview(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;if(!hasVal(iv.text)){toast('Paste the interview text first.',true);return;}iv.analysis=analyseInterview(iv.text);iv.picks=iv.analysis.items.slice(0,4).map(i=>i.id);save();render();toast(`Found ${iv.analysis.items.length} question and answer pairs.`);},
+  togglePick(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.picks=iv.picks||[];const i=iv.picks.indexOf(d.item);if(i>=0)iv.picks.splice(i,1);else{if(iv.picks.length>=4){toast('Four answers fit on the carousel. Untick one first.',true);render();return;}iv.picks.push(d.item);}save();render();},
+  useQuote(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.captionQuote=d.q;save();toast('Quote set for the caption.');},
+  ivPortrait(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;iv.portraitId=id;save();render();});},
+  ivArtAdd(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImages().then(ids=>{if(!ids.length)return;iv.artIds.push(...ids);save();render();});},
+  ivArtRemove(d){const iv=S.interviews.find(x=>x.id===d.id);iv.artIds.splice(Number(d.i),1);save();render();},
+  ivBuild(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;const p=buildInterview(iv);if(p){save();gotoProject(p);}},
+
+  /* spotlights */
+  newSpotlight(){const sp={id:uid(),name:'',location:'',bio:'',handle:'',portfolioUrl:'',statement:'',portraitId:'',artworks:[],projectId:''};S.spotlights.push(sp);save();location.hash='#spotlight/'+sp.id;},
+  deleteSpot(d){if(!confirm('Delete this spotlight record?'))return;S.spotlights=S.spotlights.filter(x=>x.id!==d.id);save();location.hash='#artist';},
+  spotPortrait(d){const sp=S.spotlights.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;sp.portraitId=id;save();render();});},
+  spotArtAdd(d){const sp=S.spotlights.find(x=>x.id===d.id);uploadImages().then(ids=>{ids.forEach(id=>sp.artworks.push({id:uid(),imgId:id,title:'',desc:'',include:true}));save();render();});},
+  spotToggle(d){const sp=S.spotlights.find(x=>x.id===d.id);const a=sp.artworks[Number(d.i)];a.include=!a.include;save();render();},
+  spotMove(d){const sp=S.spotlights.find(x=>x.id===d.id);const i=Number(d.i),j=i+Number(d.d);if(j<0||j>=sp.artworks.length)return;[sp.artworks[i],sp.artworks[j]]=[sp.artworks[j],sp.artworks[i]];save();render();},
+  spotArtRemove(d){const sp=S.spotlights.find(x=>x.id===d.id);sp.artworks.splice(Number(d.i),1);save();render();},
+  spotBuild(d){const sp=S.spotlights.find(x=>x.id===d.id);if(!sp)return;const p=buildSpot(sp);save();gotoProject(p);},
+
+  /* portfolio */
+  pfCal(d){const pf=PF_LIST.find(x=>x.id===d.id);if(!pf)return;addPost('portfolio',{title:pf.title,ideaId:pf.id},'');save();toast('Added to the calendar with no date.');},
+  pfCarousel(d){const pf=PF_LIST.find(x=>x.id===d.id);if(!pf)return;let p;if(pf.title.startsWith('Create Your Portfolio in 3')){const t=tutorialCarousel();p=newProject({name:pf.title,category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});}else{p=portfolioProject(pf.title,PF_POINTS[pf.title]||null,'');}gotoProject(p);},
+  tutorialMake(){const t=tutorialCarousel();const p=newProject({name:'Create your portfolio in 3 simple steps',category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});gotoProject(p);},
+  whyMake(){gotoProject(portfolioProject('Why You Need a Professional Artist Portfolio',PF_POINTS['Why You Need a Professional Artist Portfolio'],''));},
+
+  /* editor */
+  selSlide(d){selectSlide(Number(d.i));},
+  addSlide(){slideOp('add');},
+  dupSlide(){slideOp('dup');},
+  delSlide(){slideOp('del');},
+  moveSlide(d){slideOp('move',Number(d.d));},
+  addText(){addEl('text');},
+  addImage(){addImageLayer();},
+  addShape(d){addEl('shape',{kind:d.kind});},
+  layerSel(d){ED.sel=d.id;paintEditor();},
+  layerFwd(d){layerOp(d.id,'fwd');},
+  layerBack(d){layerOp(d.id,'back');},
+  layerLock(d){layerOp(d.id,'lock');},
+  layerDup(d){layerOp(d.id,'dup');},
+  layerDel(d){layerOp(d.id,'del');},
+  replaceImage(d){replaceImage(d.id);},
+  clearImage(d){mutate(()=>{const el=findEl(d.id);if(el)el.imgId='';});},
+  clearBg(){mutate(()=>{const el=selEl();if(el)el.bg='transparent';});},
+  swatch(d){const el=selEl();if(!el)return;mutate(()=>{if(el.type==='text')el.color=d.c;else if(el.type==='shape')el.color=d.c;});},
+  undo(){undo();},
+  redo(){redo();},
+  zoomIn(){ED.zoom=Math.min(1.6,ED.zoom+0.1);paintStage();},
+  zoomOut(){ED.zoom=Math.max(0.5,ED.zoom-0.1);paintStage();},
+  preview(){
+    const p=curP();if(!p)return;
+    openSheet(`<div class="kick">Preview</div><h2 style="margin-bottom:10px">${esc(p.name)}</h2><div class="preview-grid">${p.slides.map((sl,i)=>`<div><div class="kick" style="color:#fff">${i+1}</div>${slideHTML(sl,0.36,false)}</div>`).join('')}</div>`,true);
+  },
+  dlSlide(d){const p=curP();if(!p)return;slideBlob(curSlide(),d.fmt).then(b=>download(b,`${slug(p.name)}-${String(ED.si+1).padStart(2,'0')}.${fmtFile(d.fmt)}`));},
+  dlAll(d){const p=curP();if(!p)return;zipSlides(p,d.fmt);toast('Preparing the ZIP. It downloads when every slide is rendered.');},
+  pngAll(d){const p=projectOf(d.id);if(p)zipSlides(p,'png');},
+  jpgAll(d){const p=projectOf(d.id);if(p)zipSlides(p,'jpeg');},
+  projJson(d){const p=projectOf(d.id);if(!p)return;const used=new Set();p.slides.forEach(sl=>sl.els.forEach(el=>{if(el.imgId)used.add(el.imgId);}));const images={};used.forEach(id=>{if(IMG[id])images[id]=IMG[id];});download(new Blob([JSON.stringify({kind:'wian-carousel',version:1,project:p,images},null,1)],{type:'application/json'}),slug(p.name)+'.json');},
+  dupProject(d){const p=projectOf(d.id);if(!p)return;const c=JSON.parse(JSON.stringify(p));c.id=uid();c.name=p.name+' (copy)';c.created=Date.now();c.updated=Date.now();c.postId='';c.slides.forEach(sl=>{sl.id=uid();sl.els.forEach(e=>e.id=uid());});c.status='Idea';S.projects.push(c);save();render();toast('Duplicated.');},
+  delProject(d){if(!confirm('Delete this carousel? This cannot be undone, except from a backup.'))return;S.projects=S.projects.filter(p=>p.id!==d.id);S.posts.forEach(p=>{if(p.projectId===d.id)p.projectId='';});save();render();},
+  newBlank(){const p=newProject({name:'Untitled carousel',category:'draft',style:'black'});gotoProject(p);},
+
+  /* captions */
+  genCaption(d){const p=projectOf(d.id);if(!p)return;if(p.caption.body||p.caption.opener){if(!confirm('Replace the caption you have written with a new generated one?'))return;}const cap=generateCaption(p);p.caption={opener:cap.opener,body:cap.body,cta:cap.cta,hashtags:cap.hashtags,alts:cap.alts};p.verify=[...(p.verify||[]).filter(v=>v.done),...cap.verify.map(t=>({t,done:false}))];save();render();toast('Caption generated. Check the details before posting.');},
+  copyCap(d){const p=projectOf(d.id);if(!p)return;const c=p.caption;const text=d.part==='all'?[c.opener,c.body,c.cta,c.hashtags].filter(hasVal).join('\n\n'):c[d.part]||'';copyText(text);},
+  useAlt(d){const p=projectOf(d.id);if(!p)return;p.caption.opener=p.caption.alts[Number(d.i)];save();render();},
+  dlCap(d){const p=projectOf(d.id);if(!p)return;const c=p.caption;textDownload([c.opener,c.body,c.cta,c.hashtags].filter(hasVal).join('\n\n'),slug(p.name)+'-caption.txt');},
+  copyText(d){copyText(d.text);},
+
+  /* library */
+  libTab(d){LIB.tab=d.k;render();},
+  backupDl(){
+    const images={};Object.keys(IMG).forEach(k=>images[k]=IMG[k]);
+    download(new Blob([JSON.stringify({kind:'wian-studio-backup',version:1,state:S,images})],{type:'application/json'}),'wian-studio-backup-'+todayISO()+'.json');
+  },
+  restoreUp(){
+    pickFiles('application/json',false).then(async fs=>{const f=fs&&fs[0];if(!f)return;
+      try{const j=JSON.parse(await f.text());if(j.kind!=='wian-studio-backup')throw new Error('Not a studio backup.');
+        S=Object.assign(freshState(),j.state);Object.keys(j.images||{}).forEach(async k=>{IMG[k]=j.images[k];await idbPut(k,j.images[k]);});
+        save();render();toast('Backup restored.');}catch(e){toast('Could not restore: '+e.message,true);}
+    });
+  },
+
+  /* brand */
+  brandSave(){const b=S.brand;['black','white','pink'].forEach(k=>{const v=$('#bh-'+k).value.trim();if(/^#[0-9a-f]{6}$/i.test(v))b[k]=v;});b.font=$('#brandFont').value;save();render();toast('Brand saved. New carousels use these colours.');},
+  brandSaveSwatch(){const v=S.brand.pink;S.brand.saved=[...new Set([...(S.brand.saved||[]),v])];save();render();},
+  brandReset(){if(!confirm('Reset brand colours and font to the defaults?'))return;S.brand=JSON.parse(JSON.stringify(DEFAULT_BRAND));save();render();}
+};
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Copied.'),()=>fallbackCopy(t));
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy');toast('Copied.');}catch(e){toast('Copy failed. Select the text and copy it.',true);}ta.remove();}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+document.addEventListener('click',e=>{
+  const act=e.target.closest('[data-act]');
+  if(act){
+    const fn=ACT[act.dataset.act];
+    if(fn){if(act.tagName==='A')e.preventDefault();fn(act.dataset,act,e);}
+    return;
+  }
+  const dn=e.target.closest('[data-daynew]');
+  if(dn)openPostModal(null,{date:dn.dataset.daynew});
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='picker')return;
+  if(t.matches('[data-cal]')){CAL[t.dataset.cal]=t.value;render();return;}
+  if(t.closest('#inspector')&&t.dataset.k){editorChange(t);return;}
+  if(t.dataset.m){bindModel(t,true);return;}
+  if(t.id&&t.id.startsWith('bc-')){const k=t.id.slice(3);const h=$('#bh-'+k);if(h)h.value=t.value;}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='libQ'){LIB.q=t.value;const cur=t.selectionStart;render();const n=$('#libQ');if(n){n.focus();n.setSelectionRange(cur,cur);}return;}
+  if(t.id&&t.id.startsWith('bc-')){const k=t.id.slice(3);const h=$('#bh-'+k);if(h)h.value=t.value;return;}
+  if(t.closest('#inspector')&&t.dataset.k){editorInput(t);return;}
+  if(t.dataset.m&&t.type!=='checkbox'&&t.type!=='date'&&t.type!=='month'){bindModel(t,false);return;}
+  if(t.dataset.m&&t.type==='date')bindModel(t,false);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('#modal').hidden){closeModal();return;}
+  if(route().r!=='editor')return;
+  const t=e.target;
+  if(t.matches&&(t.matches('input,textarea,select')||t.isContentEditable)){return;}
+  const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+  if(mod&&k==='z'&&!e.shiftKey){e.preventDefault();undo();}
+  else if(mod&&(k==='y'||(k==='z'&&e.shiftKey))){e.preventDefault();redo();}
+  else if(mod&&k==='d'){e.preventDefault();if(ED.sel)layerOp(ED.sel,'dup');}
+  else if((e.key==='Delete'||e.key==='Backspace')&&ED.sel){e.preventDefault();delEl();}
+  else if(e.key.startsWith('Arrow')&&ED.sel){
+    const el=selEl();if(!el||el.locked)return;e.preventDefault();
+    const step=e.shiftKey?10:1;
+    mutate(()=>{if(e.key==='ArrowLeft')el.x-=step;if(e.key==='ArrowRight')el.x+=step;if(e.key==='ArrowUp')el.y-=step;if(e.key==='ArrowDown')el.y+=step;});
+  }
+});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#stageHost'))stageDown(e);});
+document.addEventListener('dblclick',e=>{if(e.target.closest('#stageHost'))stageDbl(e);});
+window.addEventListener('hashchange',()=>{ED.sel=null;render();});
+window.addEventListener('resize',()=>{if(route().r==='editor')paintStage();});
+
+/* Form fields bound to records. Live typing saves without repainting; a committed change repaints the editor when it is open. */
+function bindModel(t,commit){
+  const parts=t.dataset.m.split(':');const type=parts[0],id=parts[1];const path=parts.slice(2).join(':');
+  const coll={campaign:S.campaigns,interview:S.interviews,spot:S.spotlights,post:S.posts,project:S.projects}[type];
+  if(!coll)return;
+  const rec=coll.find(x=>x.id===id);if(!rec)return;
+  const val=t.type==='checkbox'?t.checked:t.value;
+  if(type==='post'&&path==='status'){const pr=linkedProject(rec);if(pr)pr.status=val;else rec.status=val;}
+  else setPath(rec,path,val);
+  save();
+  if(commit&&route().r==='editor')paintEditor();
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+(async function boot(){
+  await openDB();
+  await idbLoadAll();
+  if(!location.hash)location.hash='#overview';
+  render();
+  save();
+})();
+</script>
+</body>
+</html>
