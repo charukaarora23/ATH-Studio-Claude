@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1600px;height:1180px;overflow:hidden;background:#F9EEE5;position:relative;font-family:Inter;color:#1C1310}
+h1{position:absolute;left:70px;top:48px;margin:0;font:400 64px/1 "Archivo Black";letter-spacing:-2px;text-transform:uppercase}
+h1 i{display:block;font:italic 400 58px/1 "Instrument Serif";text-transform:none;letter-spacing:0;color:#850020;margin-top:4px}
+.sub{position:absolute;right:70px;top:62px;width:430px;font:500 17px/1.45 Inter;text-align:right}
+.p{position:absolute;width:420px;filter:drop-shadow(22px 26px 8px rgba(60,20,10,.32))}
+.lab{position:absolute;font:800 12px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:#850020}
+.n{position:absolute;width:30px;height:30px;border-radius:50%;background:#1C1310;color:#F9EEE5;font:400 14px/30px "Archivo Black";text-align:center;box-shadow:0 0 0 3px #F9EEE5}
+ol{position:absolute;left:70px;top:1010px;right:70px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 34px;font:500 14.5px/1.4 Inter}
+ol li{display:flex;gap:10px}ol b{font-weight:800}
+ol .n{position:static;flex:none;box-shadow:none;width:26px;height:26px;line-height:26px;font-size:12px}
+.pencils{position:absolute;left:1130px;top:228px;width:420px;height:300px}
+.pencils i{position:absolute;bottom:0;width:26px;border-radius:3px 3px 0 0}
+.pencils i::before{content:"";position:absolute;left:0;top:-34px;border:13px solid transparent;border-bottom:34px solid #E9C9A4;border-top:0}
+.pencils i::after{content:"";position:absolute;left:8px;top:-34px;border:5px solid transparent;border-bottom:13px solid var(--c);border-top:0}
+</style></head><body>
+<h1>Tear it. Zip it.<i>keep the bag.</i></h1>
+<div class="sub">One pouch per title. Rip the top off, the zip lock stays, the bag gets a second life. Sized for the 8.5 in square books.</div>
+<div class="lab" style="left:110px;top:222px">Front</div>
+<div class="lab" style="left:620px;top:222px">Back</div>
+<div class="lab" style="left:1130px;top:222px;left:1130px">After: torn, zipped, kept</div>
+<div class="p" data-pack="dog" style="left:90px;top:250px;transform:rotate(-2deg)"></div>
+<div class="p" data-pack="dog" data-side="back" style="left:600px;top:250px;transform:rotate(1.5deg)"></div>
+<div class="pencils" style="transform:rotate(3deg)">
+ <i style="left:70px;height:210px;background:#FF0000;--c:#FF0000;transform:rotate(-7deg)"></i>
+ <i style="left:120px;height:250px;background:#025054;--c:#025054;transform:rotate(-2deg)"></i>
+ <i style="left:176px;height:190px;background:#FFA1C2;--c:#FFA1C2;transform:rotate(3deg)"></i>
+ <i style="left:236px;height:236px;background:#B7D9FF;--c:#B7D9FF;transform:rotate(7deg)"></i>
+ <i style="left:290px;height:170px;background:#FFF3B2;--c:#D9B700;transform:rotate(12deg)"></i>
+</div>
+<div class="p" data-pack="dog" data-torn="1" style="left:1110px;top:270px;transform:rotate(3deg)"></div>
+<div class="n" style="left:72px;top:300px">1</div>
+<div class="n" style="left:72px;top:348px">2</div>
+<div class="n" style="left:480px;top:470px">3</div>
+<div class="n" style="left:72px;top:590px">4</div>
+<div class="n" style="left:480px;top:712px">5</div>
+<div class="n" style="left:590px;top:520px">6</div>
+<div class="n" style="left:1000px;top:470px">7</div>
+<div class="n" style="left:590px;top:742px">8</div>
+<ol>
+<li><span class="n">1</span><span><b>Tear strip + notch.</b> Rips clean across. "Tear here. No going back."</span></li>
+<li><span class="n">2</span><span><b>Zip lock under the tear.</b> The bag reseals, so nobody bins it.</span></li>
+<li><span class="n">3</span><span><b>Collect sticker + number.</b> 01/05. One colour and icon per title.</span></li>
+<li><span class="n">4</span><span><b>One fat icon, one fat word.</b> Reads from across the room and in a 1-second scroll.</span></li>
+<li><span class="n">5</span><span><b>Flavour name.</b> Every book gets one. "Good boy energy." "Main character."</span></li>
+<li><span class="n">6</span><span><b>Art Facts.</b> A nutrition label parody. The panel people screenshot.</span></li>
+<li><span class="n">7</span><span><b>Unboxing prompt + QR.</b> "Film the unboxing, we repost." QR to the artists.</span></li>
+<li><span class="n">8</span><span><b>Second-life line.</b> "Don't bin the bag." Pencil case, brush roll, snack stash.</span></li>
+</ol>
+<script src="pack.js"></script><script>mount()</script></body></html>
