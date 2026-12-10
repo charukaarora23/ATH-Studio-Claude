@@ -291,20 +291,37 @@ const WEEK_GROUPS={interview:'Artist interviews',artists:'Open calls for artists
 function weekPlan(){if(!S.weekPlan)S.weekPlan=WEEK_PLAN_DEFAULT.map(x=>Object.assign({},x));return S.weekPlan;}
 let HOME={open:null};
 /* Finds the carousel behind a plan row. Once found, the row remembers it (pid). */
+const WEEK_ORG_IDX={orgs:[2,7],web:[0]};
 function weekProject(i){
   const plan=weekPlan();const x=plan[i];
   if(x.pid){const p=S.projects.find(q=>q.id===x.pid);if(p)return p;}
   const ord=plan.slice(0,i).filter(y=>y.key===x.key).length;
-  const pools={
-    interview:()=>S.interviews.filter(iv=>iv.projectId).map(iv=>S.projects.find(q=>q.id===iv.projectId)).filter(Boolean),
-    orgs:()=>S.projects.filter(q=>/^Carousel [1-8] · /.test(q.name)).sort((u,v)=>u.name.localeCompare(v.name)),
-    web:()=>S.projects.filter(q=>/^Carousel 1 · /.test(q.name)),
-    paid:()=>S.projects.filter(q=>/^Open calls · Paid · set/.test(q.name)),
-    free:()=>S.projects.filter(q=>/^Open calls · Free · set/.test(q.name)),
-    artists:()=>S.projects.filter(q=>/^Open calls for artists · ending/.test(q.name))};
-  const p=(pools[x.key]?pools[x.key]():[])[ord]||null;
+  let p=null;
+  if(x.key==='orgs'||x.key==='web'){const c=ORG_CAMPAIGN[WEEK_ORG_IDX[x.key][ord]||0];p=S.projects.find(q=>q.name===c.n)||null;}
+  else{
+    const pools={
+      interview:()=>S.interviews.filter(iv=>iv.projectId).map(iv=>S.projects.find(q=>q.id===iv.projectId)).filter(Boolean),
+      paid:()=>S.projects.filter(q=>/^Open calls · Paid · set/.test(q.name)),
+      free:()=>S.projects.filter(q=>/^Open calls · Free · set/.test(q.name)),
+      artists:()=>S.projects.filter(q=>/^Open calls for artists · ending/.test(q.name))};
+    p=(pools[x.key]?pools[x.key]():[])[ord]||null;
+  }
   if(p)x.pid=p.id;
   return p;
+}
+/* Makes the carousel a plan row needs, if it does not exist yet, then returns it. */
+async function weekEnsure(i){
+  const plan=weekPlan();const x=plan[i];const ord=plan.slice(0,i).filter(y=>y.key===x.key).length;
+  if(x.key==='artists'){ACT.homeArtistsWeek({dataset:{i:String(i)}});return weekProject(i);}
+  if(x.key==='interview'){if(!S.interviews.some(iv=>iv.projectId))await ACT.devImport();}
+  else if(x.key==='orgs'||x.key==='web'){
+    const c=ORG_CAMPAIGN[WEEK_ORG_IDX[x.key][ord]||0];
+    if(!S.projects.some(q=>q.name===c.n)){orgProject(c);}
+  }
+  else if(x.key==='paid'){if(!S.projects.some(q=>/^Open calls · Paid · set/.test(q.name)))ACT.buildPaidSets();}
+  else if(x.key==='free'){if(!S.projects.some(q=>/^Open calls · Free · set/.test(q.name)))ACT.buildFreeSets();}
+  save();
+  return weekProject(i);
 }
 function weekEmptyAction(i){
   const k=weekPlan()[i].key;
@@ -340,7 +357,7 @@ function weekPanelHTML(){
       <td>${rowBtn(x,i)}</td></tr>`).join('')}
     </tbody></table>${panel}</div>`;
 }
-ACT.weekOpen=b=>{HOME.open=Number(b.dataset.i);render();};
+ACT.weekOpen=async b=>{const i=Number(b.dataset.i);HOME.open=i;if(!weekProject(i))await weekEnsure(i);save();render();};
 ACT.weekClose=()=>{HOME.open=null;render();};
 ACT.homeArtistsWeek=b=>{
   const now=new Date();const today=iso(now);const d=(now.getDay()+6)%7+1;
@@ -1106,8 +1123,8 @@ function ivPackage(p){
     </div></div>`;
 }
 function paintIvPackage(p){
-  p.slides.forEach((s,i)=>{const box=document.getElementById(`ivs-${p.id}-${i}`);if(box)box.append(slideDOM(s,0.2,false));});
-  composeStory(p).then(cv=>{const box=$('#storyBox');if(!box)return;cv.style.cssText='width:216px;height:384px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.2)';box.append(cv);}).catch(()=>{});
+  p.slides.forEach((s,i)=>{const box=document.getElementById(`ivs-${p.id}-${i}`);if(box){box.innerHTML='';box.append(slideDOM(s,0.2,false));}});
+  composeStory(p).then(cv=>{const box=$('#storyBox');if(!box)return;box.innerHTML='';cv.style.cssText='width:216px;height:384px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.2)';box.append(cv);}).catch(()=>{});
 }
 
 ACT.edPreview=()=>{
