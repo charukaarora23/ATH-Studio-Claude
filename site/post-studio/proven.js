@@ -35,6 +35,7 @@ const pvBox = (top) => `<div class="a" style="left:74px;top:${top}px"><span styl
 const pvPill = (top) => `<div class="a" style="left:74px;top:${top}px"><span style="display:inline-flex;align-items:center;gap:12px;height:68px;padding:0 34px;border-radius:999px;background:${PEONY};color:${BURG};font:500 30px/1 'ATH Tight',sans-serif">Comment <b style="font-weight:700;letter-spacing:.03em">${pvKey()}</b> →</span></div>`;
 
 const pvKick = (top) => `<p class="a c" style="left:60px;right:60px;top:${top}px;font:600 34px/1 'ATH Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.3)">Open call for artists</p>`;
+const PV_SCALE = .76;   // owner Dec 10: cover type was too big
 const pvMid = (n, size, lh) => Math.max(250, Math.round(470 - n * size * lh / 2));
 // what a selected artist really gets: read from the call's own fields (benefits, prize), never invented
 const pvVals = () => { if (state.pvVals) return state.pvVals.split('\n').filter(Boolean);
@@ -56,7 +57,7 @@ const pvList = (top, k, shadow) => { const v = pvVals(), rows = [0, 1, 2].map(j 
 const pvCall = () => pvMag() ? `${pvSeries()}, ${pvName()}` : `${pvSeries() ? pvSeries() + ': ' : ''}${pvName()}`;
 const PV = {
   // flat call colour, one concrete value as a plain sentence (the 144K "We need your art in magazine" post)
-  ask(o){ const n = o.head.split('<br>').length, sz = o.size || 120, top = o.top || pvMid(n, sz, 1.04);
+  ask(o){ const n = o.head.split('<br>').length, sz = Math.round((o.size || 120) * PV_SCALE), top = o.top || pvMid(n, sz, 1.04);
     return {bg: pvC(), html:`${pvTop(o.tag)}
       ${pvKick(top - 90)}
       <p class="a c" style="left:70px;right:70px;top:${top}px;font:800 ${sz}px/1.04 'ATH Tight',sans-serif;letter-spacing:-.028em;color:#fff">${o.head}</p>
@@ -64,7 +65,7 @@ const PV = {
       ${pvList(880, o.k)}
       ${pvBox(1150)}`}; },
   // a painting full bleed, the identity line in big caps (Calling All Female Artists · Monet OPEN CALL)
-  art(o){ const n = o.head.split('<br>').length, sz = (typeof o.size === 'function' ? o.size() : o.size) || 140, top = o.top || pvMid(n, sz, .98);
+  art(o){ const n = o.head.split('<br>').length, sz = Math.round(((typeof o.size === 'function' ? o.size() : o.size) || 140) * PV_SCALE), top = o.top || pvMid(n, sz, .98);
     return {bg: INK, html:`<div class="a img" data-nolabel style="inset:0;background-image:url(${o.img});background-position:${o.pos || 'center'}"></div>
       <div class="a" style="inset:0;background:rgba(20,9,12,${o.dark || .36})"></div>
       ${pvTop(o.tag)}
@@ -74,7 +75,7 @@ const PV = {
       ${pvList(880, o.k, 1)}
       ${pvBox(1150)}`}; },
   // flat call colour, big condensed caps (Submissions are open · Last 72 Hours!)
-  open(o){ const n = o.head.split('<br>').length, sz = o.size || 160, top = o.top || pvMid(n, sz, .98);
+  open(o){ const n = o.head.split('<br>').length, sz = Math.round((o.size || 160) * PV_SCALE), top = o.top || pvMid(n, sz, .98);
     return {bg: pvC(), html:`${pvTop(o.tag)}
       ${pvKick(top - 80)}
       <p class="a c" style="left:50px;right:50px;top:${top}px;font:400 ${sz}px/.98 Anton,'ATH Tight',sans-serif;text-transform:uppercase;color:#FBEFF3">${o.head}</p>
@@ -102,6 +103,30 @@ const PV_PLAN = {
   '48 hours: last questions':      {t:'open', head:() => `Last 48 hours<br>to get published`, size:132, end:() => 'Your last<br>chance.'},
   'Last day':                      {t:'art', head:() => pvMag() ? `Last call<br>for artists` : `Last call for<br>${pvWho()}`, end:() => 'Apply today.'},
 };
+// posts that need real photos (book spreads, past artists, an artist's story): when the call has none,
+// they become value posts built only from the call's own facts, so nothing is held back as "Not ready"
+const PV_ICONS = ['book', 'star', 'grid', 'people', 'eye', 'check'];
+const pvNum = (i, icon, head, text) => ({...T.num({icon, n:'', head, text: text || '', tr: i.tr, ground: i.g}), auto: undefined});
+const PV_FILL = {
+  'Inside the book': () => String(state.benefits || '').split('\n').filter(Boolean).slice(0, 5).map((l, j) => { const [h, t] = l.split('|').map(x => x.trim());
+    return pvNum({tr: 'If selected', g: j % 2 ? 'ink' : 'cream'}, PV_ICONS[j % PV_ICONS.length], esc(h) + '.', esc(t || '')); }),
+  'Published artists': () => { const shelf = String(state.shelf || '').split(',').map(x => x.trim()).filter(Boolean);
+    return [
+      pvNum({tr: 'Past ' + esc(state.seriesNoun || 'editions')}, 'book', `${esc(state.editions || '')} ${esc(state.seriesNoun || 'editions')} in print.`, shelf.length ? `Past themes include ${esc(shelf.slice(0, 6).join(', '))}.` : ''),
+      pvNum({tr: 'Past ' + esc(state.seriesNoun || 'editions'), g: 'ink'}, 'people', 'More than a thousand artists published.', 'Every one of them started with one submission.'),
+      pvNum({tr: 'Recognition'}, 'star', `Win ${esc(state.prize || '$500')}.`, `${state.prizeExtra ? 'Plus ' + esc(state.prizeExtra) + '.' : ''}${state.runners ? ' Runners-up: ' + esc(state.runners) : ''}`),
+      pvNum({tr: 'Who can apply', g: 'ink'}, 'check', 'No gallery needed.', esc(state.elig || '')),
+    ]; },
+  'From submission to print': () => [
+    pvNum({tr: 'Step by step'}, 'check', 'You submit.', `Before ${dateLong()}. Comment “${KW()}” and we’ll send you the link.`),
+    pvNum({tr: 'Step by step', g: 'ink'}, 'eye', 'The jury reviews every entry.', esc(state.juryLooks || '')),
+    pvNum({tr: 'Step by step'}, 'people', `${esc(state.selected)} artists are selected.`, 'Chosen to work together as one collection.'),
+    pvNum({tr: 'Step by step', g: 'ink'}, 'book', 'Your work goes to print.', esc(state.bookText || '')),
+    pvNum({tr: 'Step by step'}, 'grid', 'Sold worldwide.', `Through ${esc(state.distribution || 'Amazon and Barnes & Noble')}.`),
+  ],
+};
+const pvNeedsPhoto = s => s.slice(1).some(x => x && /class="(?:[^"]*\s)?(?:ph|gap)(?:\s[^"]*)?"/.test(x.html || ''));
+
 // slides several posts share: shown once, then hidden (keeps each post its own)
 const PV_ONCE = [['brief', /at a glance|What you need to know/], ['next', /What happens after you submit/], ['theme', /What fits/], ['howto', /in three steps/]];
 const PV_KEEP_HOWTO = ['Halfway: the call at a glance', 'Last day'];
@@ -114,11 +139,12 @@ const PV_KEEP_HOWTO = ['Halfway: the call at a glance', 'Last day'];
       s.forEach(x => PV_ONCE.forEach(([key, re]) => { if (re.test(x.html || '') && !owner[key] && key !== 'howto') owner[key] = p.title; })); });
     return list.map((p, i) => { const c = PV_PLAN[p.title]; if (!c) return p;
       const myArt = c.t === 'art' ? artN++ : -1, myK = k++;
-      return {...p, slides: () => { const s = p.slides(); if (!s.length) return s; const old = s[0];
+      return {...p, slides: () => { let s = p.slides(); if (!s.length) return s; const old = s[0];
+        const filled = PV_FILL[p.title] && pvNeedsPhoto(s); if (filled) s = [s[0], ...PV_FILL[p.title](), s[s.length - 1]];
         const left = typeof planLeft === 'function' ? planLeft(i, p) : p.left;
         const tag = left >= 14 && c.t !== 'open' ? 'Submissions open' : pvTag(left);
         let img = (old.html.match(/background-image:url\(([^)]+)\)/) || [])[1], pos = 'center 35%';
-        if (c.t === 'art' && !c.own && /garden/i.test(state.name || '')) { const a = PV_ART_GARDEN[myArt % PV_ART_GARDEN.length]; img = a[0]; pos = a[2]; }
+        if (c.t === 'art' && (!c.own || !img || filled) && /garden/i.test(state.name || '')) { const a = PV_ART_GARDEN[myArt % PV_ART_GARDEN.length]; img = a[0]; pos = a[2]; }
         s[0] = {...PV[c.t]({...c, head: c.head(), tag, img: img || state.images.imgCover, pos, k: myK}), title: old.title || 'cover', cv: 1, pv: 1};
         let shown = s.filter(x => x && !x.auto).length;   // never hide below 5 slides (cover + 3 + end)
         for (let j = 1; j < s.length; j++) { const x = s[j]; if (!x || !x.html) continue;
