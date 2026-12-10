@@ -347,7 +347,7 @@ VIEWS.calendar=()=>{
   <div class="cal-head">
     <div class="row"><button data-act="calNav" data-d="-1">‹</button><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px;min-width:260px">${title}</h2><button data-act="calNav" data-d="1">›</button><button data-act="calToday">Today</button></div>
     <div class="row"><div class="tabs" style="margin:0">${['month','week','list'].map(v=>`<button class="${CAL.view===v?'on':''}" data-act="calView" data-v="${v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div>
-    <button class="pri" data-act="planEngagementWeek">Plan this week (8 open-call carousels)</button> <button class="pri" data-act="genMonth">Generate month plan</button><button data-act="exportCal" data-f="csv">Export CSV</button><button data-act="exportCal" data-f="json">Export JSON</button></div>
+    <button class="pri" data-act="planEngagementWeek">Plan this week (8 open-call carousels)</button> <button data-act="buildFreeSets" class="pri">All free open calls → carousels</button> <button data-act="buildPaidSets" class="pri">All paid open calls → carousels</button> <button class="pri" data-act="genMonth">Generate month plan</button><button data-act="exportCal" data-f="csv">Export CSV</button><button data-act="exportCal" data-f="json">Export JSON</button></div>
   </div>
   <div class="row between" style="margin-bottom:10px">${filters}<span class="hint">Drag any post onto a day to reschedule it. Click a post to edit everything about it.</span></div>
   <div class="hint" style="margin-bottom:6px">Unscheduled (drag onto a day)</div>
@@ -1640,6 +1640,8 @@ ACT.devImport=()=>{
 /* ============ ENGAGEMENT PLAN: 8 open-call carousels a week (6 calls each) ============ */
 const EN={carousels:8,perCarousel:6,rest:182};
 function daysBetween(a,b){return Math.round((parseISO(b)-parseISO(a))/86400000);}
+ACT.buildFreeSets=()=>ACT.buildOpenCallSets('Free');
+ACT.buildPaidSets=()=>ACT.buildOpenCallSets('Paid');
 ACT.planEngagementWeek=()=>{
   const data=window.OCFA_OPEN_CALLS||[];
   const today=iso(new Date());
@@ -1670,6 +1672,32 @@ ACT.planEngagementWeek=()=>{
   }
   save();render();
   toast(`Planned ${made} carousel(s) with ${EN.perCarousel} calls each${skipped?', '+skipped+' skipped (not enough eligible calls)':''}. Organisations featured in the last 6 months were left out.`);
+};
+/* All active free (or paid) open calls, split into carousels of 6 or more calls each. */
+ACT.buildOpenCallSets=(kind)=>{
+  const today=iso(new Date());
+  const pool=(window.OCFA_OPEN_CALLS||[]).filter(c=>c.fee===kind && c.deadline>=today);
+  if(!pool.length)return toast(`No active ${kind.toLowerCase()} open calls.`,'err');
+  const n=Math.floor(pool.length/6);
+  if(!n)return toast(`Only ${pool.length} active ${kind.toLowerCase()} calls: a carousel needs at least 6.`,'err');
+  const sets=[];for(let i=0;i<n;i++)sets.push(pool.slice(i*6,(i+1)*6));
+  sets[n-1]=sets[n-1].concat(pool.slice(n*6));
+  let made=0,kept=0;
+  sets.forEach((calls,i)=>{
+    const name=`Open calls · ${kind} · set ${String(i+1).padStart(2,'0')} (${calls.length} calls)`;
+    if(S.projects.some(p=>p.name===name)){kept++;return;}
+    const hook=kind==='Free'?'Free-entry open calls to apply to now':'Open calls to apply to now';
+    const cover=makeSlide('hookPoster',{label:kind==='Free'?'FREE ENTRY':'OPEN CALLS',hook});
+    const items=calls.map((c,j)=>makeSlide('listItem',{n:String(j+1).padStart(2,'0'),title:c.title,meta:`${c.org} · deadline ${c.deadline} · ${[c.city,c.country].filter(Boolean).join(', ')}`}));
+    const end=makeSlide('ctaWeb',{title:'See every listing',body:'Find the full details and apply on our website',link:WEB_URL_FULL});
+    const p=createProject({name,category:'platform',slides:[cover,...items,end]});
+    p.brief=calls.map(c=>`${c.title} · ${c.org} · ${c.fee} · ${c.link}`).join('\n');
+    p.caption={opener:hook,body:calls.map(c=>`${c.title} (${c.org}), deadline ${c.deadline}`).join('\n'),cta:'Find all listings at '+WEB_URL,hashtags:hashtagsFor('platform'),alts:[]};
+    newPost({key:'set-'+kind+'-'+(i+1),category:'platform',date:'',title:name,status:'Idea',audience:'Artists',notes:'Open-call set: '+kind.toLowerCase()+'.',projectId:p.id});
+    made++;
+  });
+  save();render();
+  toast(`Made ${made} ${kind.toLowerCase()} carousel(s) from ${pool.length} calls${kept?' ('+kept+' already existed)':''}. Find them in the Library.`);
 };
 /* ============ BOOT ============ */
 (async function boot(){
