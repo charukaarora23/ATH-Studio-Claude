@@ -1015,6 +1015,7 @@ VIEWS.editor=(arg)=>{
         <button data-act="zoom" data-d="-0.1">−</button><span class="small" id="zoomLabel">${Math.round(ed.zoom*100)}%</span><button data-act="zoom" data-d="0.1">+</button>
         <span class="small muted">|</span>
         <button data-act="stockOpen">Stock photos</button>
+        <button data-act="mixImages" title="Swap this carousel's photos with the other images in your library">Mix images</button>
         <button data-act="edPreview">Preview all slides</button>
         <button class="pri" data-act="edDownload" data-f="png">Download PNG</button><button data-act="edDownload" data-f="jpg">Download JPEG</button>
         ${p.interviewId?'<button data-act="rebuildIV">Rebuild template</button>':''}<button data-act="edSaveLayout">Save as layout</button><a href="#captions/${p.id}"><button>Caption →</button></a>
@@ -1152,6 +1153,25 @@ function paintIvPackage(p){
 
 /* ============ STOCK PHOTOS: your own library, saved with the studio data, usable in any carousel ============ */
 function stockList(){if(!S.stock)S.stock=[];return S.stock;}
+
+/* Photos available to mix: your stock library plus the artwork set. Screenshots are never swapped. */
+function mixPool(){
+  const ids=[...stockList().map(x=>x.id),...Object.keys(IMG).filter(k=>/^(ua-|art-)/.test(k))];
+  return [...new Set(ids)].filter(id=>IMG[id]);
+}
+ACT.mixImages=()=>{
+  const p=P();if(!p)return;
+  const pool=mixPool();
+  if(!pool.length)return toast('No photos to mix yet. Add stock photos first.','err');
+  const before=snap();
+  let k=[...p.id].reduce((a,c)=>a+c.charCodeAt(0),0);
+  let n=0;
+  p.slides.forEach(s=>s.els.forEach(e=>{
+    if(e.type==='image'&&e.imgId&&!/^asset-/.test(e.imgId)&&!e.locked){e.imgId=pool[k%pool.length];k++;n++;}
+  }));
+  if(!n)return toast('This carousel has no photos to mix.','err');
+  pushHist(before);save();paintEditor();toast(`Mixed ${n} photo(s) from ${pool.length} in your library.`);
+};
 ACT.stockOpen=()=>{
   const list=stockList();
   const grid=list.length?list.map(x=>`<div style="width:150px"><div style="width:150px;height:150px;border-radius:10px;overflow:hidden;background:#EDEDED"><img src="${IMG[x.id]||''}" style="width:100%;height:100%;object-fit:cover"></div><div class="small" style="margin:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.name)}</div><div class="row" style="gap:4px"><button class="pri" data-act="stockUse" data-id="${x.id}">Use on slide</button><button class="danger" data-act="stockRemove" data-id="${x.id}">×</button></div></div>`).join(''):'<div class="empty">No stock photos yet. Add photos from your computer. They are saved with your studio data and can be used in any carousel.</div>';
