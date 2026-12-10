@@ -781,27 +781,28 @@ function makeSlide(kind,c={}){
     T(s,{text:c.caption||'[Caption]',font:'Inter',size:30,x:80,y:1060,w:920,h:120,lh:1.35,color:COL.black});
   } else if(kind==='listItem'){
     s.bg=COL.white;
-    T(s,{text:c.n||'01',font:'Archivo Black',size:150,x:80,y:50,w:500,h:170,lh:1,color:COL.black});
+    T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:24,weight:400,x:460,y:70,w:540,h:40,align:'right',color:COL.black});
+    T(s,{text:c.n||'01',font:'Instrument Serif',size:150,x:80,y:50,w:500,h:170,lh:1,color:COL.black});
     const tt=c.title||'[Listing title]';
-    T(s,{text:tt,font:'Instrument Serif',size:fitT(tt,'Instrument Serif',400,false,920,240,1.1,84,40),x:80,y:230,w:920,h:240,lh:1.1,color:COL.black});
-    T(s,{text:c.meta||'',font:'Inter',size:30,weight:600,x:80,y:480,w:920,h:60,color:COL.black});
-    I(s,{x:80,y:590,w:920,h:600,imgId:c.img||'',fit:'contain'});
+    T(s,{text:tt,font:'Instrument Serif',size:fitSize(tt,'Instrument Serif',400,false,920,240,1.1,80,40),x:80,y:230,w:920,h:240,lh:1.1,color:COL.black});
+    T(s,{text:c.meta||'',font:'Inter',size:30,weight:400,x:80,y:480,w:920,h:60,color:COL.black});
+    I(s,{x:80,y:590,w:920,h:600,imgId:c.img||'',fit:'cover'});
   } else if(kind==='ctaWeb'){
     s.bg=COL.black;
+    T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:24,weight:400,x:460,y:70,w:540,h:40,align:'right',color:COL.white});
     const ct=c.title||'[Call to action]';
-    T(s,{text:ct,font:'Archivo Black',size:fitT(ct,'Archivo Black',400,false,920,380,1.05,96,44),x:80,y:300,w:920,h:380,lh:1.05,color:COL.white});
-    T(s,{text:c.body||'',font:'Inter',size:40,x:80,y:720,w:920,h:160,lh:1.35,color:COL.white});
-    T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:44,weight:700,x:80,y:920,w:920,h:70,color:COL.white});
+    T(s,{text:ct,font:'Instrument Serif',size:fitSize(ct,'Instrument Serif',400,false,920,380,1.05,110,48),x:80,y:300,w:920,h:380,lh:1.05,color:COL.white});
+    T(s,{text:c.body||'',font:'Inter',size:40,weight:400,x:80,y:720,w:920,h:160,lh:1.35,color:COL.white});
+    T(s,{text:c.link||WEB_URL_FULL,font:'Inter',size:44,weight:400,x:80,y:920,w:920,h:70,color:COL.white});
   } else if(kind==='hookPoster'){
     s.bg=COL.black;
-    T(s,{text:c.label||'OPEN CALL FOR ARTISTS',font:'Inter',size:26,weight:600,x:80,y:70,w:920,h:40,color:COL.white});
-    R(s,{kind:'rect',x:80,y:120,w:140,h:8,color:COL.white});
+    T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:24,weight:400,x:460,y:70,w:540,h:40,align:'right',color:COL.white});
     const hk=c.hook||'[Hook]';
-    T(s,{text:hk,font:'Archivo Black',size:fitT(hk,'Archivo Black',400,false,920,380,1.02,110,48),x:80,y:160,w:920,h:380,lh:1.02,color:COL.white});
+    T(s,{text:hk,font:'Instrument Serif',size:fitSize(hk,'Instrument Serif',400,false,920,380,1.02,120,52),x:80,y:150,w:920,h:380,lh:1.02,color:COL.white});
     R(s,{kind:'rect',x:60,y:560,w:960,h:660,color:COL.white});
     I(s,{x:80,y:580,w:920,h:620,imgId:c.img||'',fit:'cover'});
     R(s,{kind:'ellipse',x:860,y:1110,w:150,h:150,color:COL.white});
-    T(s,{text:'→',font:'Archivo Black',size:72,x:860,y:1110,w:150,h:150,lh:2.1,align:'center',color:COL.black});
+    T(s,{text:'→',font:'Inter',size:72,weight:400,x:860,y:1110,w:150,h:150,lh:2.1,align:'center',color:COL.black});
   } else if(kind==='browserShot'){
     s.bg=COL.white;
     if(c.n)T(s,{text:c.n,font:'Archivo Black',size:200,x:80,y:40,w:400,h:230,lh:1,color:COL.black});
@@ -817,11 +818,10 @@ function makeSlide(kind,c={}){
   } else if(kind==='splitFact'){
     s.bg=COL.black;
     I(s,{x:540,y:0,w:540,h:H,imgId:c.img||'',fit:'cover'});
-    T(s,{text:c.label||'',font:'Inter',size:26,weight:600,x:70,y:90,w:420,h:40,color:COL.white});
+    T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:24,weight:400,x:560,y:70,w:460,h:40,align:'right',color:COL.white,shadow:true});
     const tt=c.title||'[Title]';
-    T(s,{text:tt,font:'Archivo Black',size:fitT(tt,'Archivo Black',400,false,420,800,1.05,84,36),x:70,y:180,w:420,h:800,lh:1.05,color:COL.white});
-    R(s,{kind:'rect',x:70,y:1030,w:120,h:8,color:COL.white});
-    T(s,{text:c.caption||'',font:'Inter',size:28,x:70,y:1070,w:420,h:200,lh:1.35,color:COL.white});
+    T(s,{text:tt,font:'Instrument Serif',size:fitSize(tt,'Instrument Serif',400,false,420,800,1.05,84,36),x:70,y:180,w:420,h:800,lh:1.05,color:COL.white});
+    T(s,{text:c.caption||'',font:'Inter',size:28,weight:400,x:70,y:1070,w:420,h:200,lh:1.35,color:COL.white});
   } else if(kind==='ctaBlock'){
     s.bg=COL.black;
     T(s,{text:'NEXT STEP',font:'Inter',size:26,weight:600,x:80,y:90,w:920,h:40,color:COL.white});
@@ -1659,8 +1659,8 @@ ACT.planEngagementWeek=()=>{
     pick.forEach(c=>{used.add(c.org_id);S.featuredOrgs[c.org_id]=today;});
     pick.forEach(c=>{const k=groups[kind].indexOf(c);if(k>=0)groups[kind].splice(k,1);});
     const hook=kind==='Free'?`${EN.perCarousel} free-entry open calls closing soon`:`${EN.perCarousel} open calls closing soon`;
-    const cover=(made%2===0)?makeSlide('hookPoster',{label:'OPEN CALLS THIS WEEK',hook}):makeSlide('splitFact',{label:kind==='Free'?'FREE ENTRY':'OPEN CALLS',title:hook,caption:'Deadlines and details on the next slides.'});
-    const items=pick.map((c,j)=>makeSlide('listItem',{n:String(j+1).padStart(2,'0'),title:c.title,meta:`${c.org} · ${c.deadline} · ${[c.city,c.country].filter(Boolean).join(', ')}`}));
+    const cover=(made%2===0)?makeSlide('hookPoster',{label:'OPEN CALLS THIS WEEK',hook,img:uaId(made)}):makeSlide('splitFact',{label:kind==='Free'?'FREE ENTRY':'OPEN CALLS',title:hook,img:uaId(made),caption:'Deadlines and details on the next slides.'});
+    const items=pick.map((c,j)=>makeSlide('listItem',{n:String(j+1).padStart(2,'0'),title:c.title,img:uaId(made*7+j+1),meta:`${c.org} · ${c.deadline} · ${[c.city,c.country].filter(Boolean).join(', ')}`}));
     const end=makeSlide('ctaWeb',{title:'See every listing',body:'Find the full details and apply on our website',link:WEB_URL_FULL});
     const name=`Weekly ${today} · ${kind} #${made+1}`;
     const p=createProject({name,category:'platform',slides:[cover,...items,end]});
@@ -1687,8 +1687,8 @@ ACT.buildOpenCallSets=(kind)=>{
     const name=`Open calls · ${kind} · set ${String(i+1).padStart(2,'0')} (${calls.length} calls)`;
     if(S.projects.some(p=>p.name===name)){kept++;return;}
     const hook=kind==='Free'?'Free-entry open calls to apply to now':'Open calls to apply to now';
-    const cover=makeSlide('hookPoster',{label:kind==='Free'?'FREE ENTRY':'OPEN CALLS',hook});
-    const items=calls.map((c,j)=>makeSlide('listItem',{n:String(j+1).padStart(2,'0'),title:c.title,meta:`${c.org} · deadline ${c.deadline} · ${[c.city,c.country].filter(Boolean).join(', ')}`}));
+    const cover=makeSlide('hookPoster',{label:kind==='Free'?'FREE ENTRY':'OPEN CALLS',hook,img:uaId(i)});
+    const items=calls.map((c,j)=>makeSlide('listItem',{n:String(j+1).padStart(2,'0'),title:c.title,img:uaId(i*7+j+1),meta:`${c.org} · deadline ${c.deadline} · ${[c.city,c.country].filter(Boolean).join(', ')}`}));
     const end=makeSlide('ctaWeb',{title:'See every listing',body:'Find the full details and apply on our website',link:WEB_URL_FULL});
     const p=createProject({name,category:'platform',slides:[cover,...items,end]});
     p.brief=calls.map(c=>`${c.title} · ${c.org} · ${c.fee} · ${c.link}`).join('\n');
