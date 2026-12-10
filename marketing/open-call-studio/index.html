@@ -913,6 +913,7 @@ VIEWS.editor=(arg)=>{
         <span class="small muted">|</span>
         <button data-act="zoom" data-d="-0.1">−</button><span class="small" id="zoomLabel">${Math.round(ed.zoom*100)}%</span><button data-act="zoom" data-d="0.1">+</button>
         <span class="small muted">|</span>
+        <button data-act="edMode" data-m="edit" class="${ed.mode=='board'?'':'pri'}">Edit slide</button><button data-act="edMode" data-m="board" class="${ed.mode==='board'?'pri':''}">Board view</button>
         <button data-act="edPreview">Preview all slides</button>
         <button class="pri" data-act="edDownload" data-f="png">Download PNG</button><button data-act="edDownload" data-f="jpg">Download JPEG</button>
         ${p.interviewId?'<button data-act="rebuildIV">Rebuild template</button>':''}<button data-act="edSaveLayout">Save as layout</button><a href="#captions/${p.id}"><button>Caption →</button></a>
@@ -954,6 +955,61 @@ ACT.swatch=b=>{const scope=b.dataset.scope,key=b.dataset.prop,val=b.dataset.val;
 ACT.alignSet=b=>{const e=selEl();if(!e)return;const h=snap();e.align=b.dataset.v;pushHist(h);save();paintEditor();};
 ACT.edPickImg=async b=>{const e=selEl();if(!e)return;const f=await pickFiles('image/*');if(!f[0])return;const h=snap();e.imgId=await storeImage(f[0]);pushHist(h);save();paintEditor();};
 ACT.edClearImg=()=>{const e=selEl();if(!e)return;const h=snap();e.imgId='';pushHist(h);save();paintEditor();};
+
+/* ============ BOARD VIEW: all slides side by side, caption and CTA, Instagram story per carousel ============ */
+ACT.edMode=b=>{ed.mode=b.dataset.m;render();};
+function paintBoard(p,st){
+  st.style.display='block';st.style.width='100%';
+  const grid=document.createElement('div');
+  grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:18px';
+  p.slides.forEach((s,i)=>{
+    const cell=document.createElement('div');
+    cell.innerHTML=`<div class="small muted" style="margin-bottom:4px">Slide ${i+1}</div>`;
+    const box=document.createElement('div');box.style.cssText='border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);background:#fff;width:fit-content';
+    box.append(slideDOM(s,0.2,false));cell.append(box);grid.append(cell);
+  });
+  st.append(grid);
+  const c=p.caption||{};
+  const text=boardText(p);
+  const cap=document.createElement('div');
+  cap.style.cssText='background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:18px';
+  cap.innerHTML=`<div class="row between" style="margin-bottom:8px"><b>Caption, call to action and hashtags</b><button class="pri" data-act="boardCopy" data-id="${p.id}">Copy all</button></div>
+    <div style="white-space:pre-wrap;font-size:14px;line-height:1.5">${esc(text)}</div>`;
+  st.append(cap);
+  const stories=document.createElement('div');
+  stories.style.cssText='background:#fff;border-radius:12px;padding:18px 22px';
+  stories.innerHTML=`<div class="row between" style="margin-bottom:10px"><b>Instagram story (9:16)</b><button data-act="storyDownload" data-id="${p.id}">Download story PNG</button></div><div id="storyBox"></div>`;
+  st.append(stories);
+  composeStory(p).then(cv=>{const box=$('#storyBox');if(!box)return;cv.style.cssText='width:216px;height:384px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.2)';box.append(cv);}).catch(()=>{});
+}
+function boardText(p){
+  const c=p.caption||{};
+  const tags=Array.isArray(c.hashtags)?c.hashtags.join(' '):(c.hashtags||'');
+  return [c.opener,c.body,c.cta,tags].filter(x=>x&&String(x).trim()).join('\n\n')||'No caption yet. Add one on the Captions page.';
+}
+ACT.boardCopy=async b=>{const p=S.projects.find(x=>x.id===b.dataset.id);if(!p)return;try{await navigator.clipboard.writeText(boardText(p));toast('Caption, CTA and hashtags copied.');}catch(e){toast('Copy is blocked here. Select the text and copy it.','err');}};
+function wrapWords(ctx,text,maxW){
+  const out=[];let line='';
+  String(text).split(/\s+/).forEach(w=>{const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=w;}else line=t;});
+  if(line)out.push(line);return out;
+}
+/* One story per carousel: the first slide's top square, the hook in serif, and a link sticker. Built from the same slides. */
+async function composeStory(p){
+  await document.fonts.ready;
+  await document.fonts.load('72px "Instrument Serif"');await document.fonts.load('40px Inter');
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const ctx=cv.getContext('2d');
+  ctx.fillStyle='#000';ctx.fillRect(0,0,1080,1920);
+  const first=await renderSlideCanvas(p.slides[0],1);
+  ctx.drawImage(first,90,160,900,1125);
+  ctx.fillStyle='#fff';ctx.font='42px Inter, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='top';
+  ctx.fillText('Swipe to read the full carousel',540,1360);
+  ctx.textAlign='left';
+  ctx.fillStyle='#fff';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(80,1700,920,120,60);else ctx.rect(80,1700,920,120);ctx.fill();
+  ctx.fillStyle='#000';ctx.font='44px Inter, system-ui, sans-serif';ctx.textAlign='center';
+  ctx.fillText('Link in bio · '+WEB_URL,540,1735);ctx.textAlign='left';
+  return cv;
+}
+ACT.storyDownload=async b=>{const p=S.projects.find(x=>x.id===b.dataset.id);if(!p)return;const cv=await composeStory(p);cv.toBlob(bl=>download(bl,slug(p.name)+'-story.png'),'image/png');};
 ACT.edPreview=()=>{
   const p=P();const n=p.slides.length;const cols=Math.min(n,4);const rows=Math.ceil(n/cols);
   const body=`<div class="row between"><h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">${esc(p.name)} · preview</h2><button data-act="closeModal">Close</button></div><p class="hint">All ${n} slides on one screen. Click Download PNG to export.</p><div id="pv" style="display:grid;grid-template-columns:repeat(${cols},auto);gap:12px;justify-content:center;margin-top:10px"></div>`;
@@ -994,6 +1050,7 @@ function paintEditor(){
 }
 function paintStage(){
   const p=P();const st=$('#stage');if(!st||!p)return;st.innerHTML='';
+  if(ed.mode==='board'){paintBoard(p,st);return;}
   const d=slideDOM(p.slides[ed.si],ed.zoom,true);d.id='slideCanvas';st.append(d);
   d.addEventListener('pointerdown',onStageDown);
   d.addEventListener('dblclick',onStageDbl);
