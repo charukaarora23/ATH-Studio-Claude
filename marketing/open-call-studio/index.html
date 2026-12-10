@@ -688,15 +688,16 @@ function buildInterviewProject(iv){
   const name=iv.artist||'Artist';const link=iv.link;
   const first=(ex.background[0]||{}).t||'';
   /* Fixed 8-slide template: cover, two full-bleed artworks, about, artist quote, two Q&A, CTA. Images are black and white. */
-  const bioSrc=[...ex.background,...ex.practice].map(x=>x.t).filter(Boolean);
-  const bioText=bioSrc.join(' ').split(/(?<=[.!?])\s+/).slice(0,2).join(' ').slice(0,260)||'[Add a two-line bio]';
+  const notOrg=x=>x&&!/open call for artists|opencallforartists/i.test(x.t);
+  const introSrc=[ex.background.find(notOrg),ex.practice.find(notOrg),ex.background.filter(notOrg)[1],ex.practice.filter(notOrg)[1]].filter(Boolean).map(x=>x.t);
+  const bioText=[...new Set(introSrc)].join(' ').split(/(?<=[.!?])\s+/).slice(0,3).join(' ').slice(0,340)||'[Add a short introduction: who the artist is and what they make]';
   const qa=(ex.qa||[]).filter(x=>x.q&&x.a);
   const aboutBody=[...ex.background,...ex.practice,...ex.process].map(x=>x.t).filter(Boolean).join(' ')||ex.insights.map(x=>x.t).join(' ')||'[Add a short introduction to the artist]';
   const quote=(ex.quotes[0]||{}).t||'';
   const art=iv.artIds||[];
   const qSlide=i=>makeSlide('qa',Object.assign(qa[i]?{q:qa[i].q,a:qa[i].a}:{q:'[Question]',a:'[Answer from the interview]'},{img:art[3+i]||''}));
   const slides=[
-    makeSlide('icover',{title:ex.title||name,img:iv.photoId||(iv.artIds||[])[0]||''}),
+    makeSlide('icover',{title:ex.title||quote.replace(/^[“"]|[”"]$/g,'')||'',img:iv.photoId||(iv.artIds||[])[0]||''}),
     makeSlide('about',{name,bio:bioText,img:iv.photoId||(iv.artIds||[])[0]||''}),
     makeSlide('artquote',{img:art[2]||'',quote:quote?'“'+quote.replace(/^[“"]|[”"]$/g,'')+'”':'[Add a quote from the artist]'}),
     qSlide(0),qSlide(1),
@@ -891,7 +892,7 @@ function makeSlide(kind,c={}){
     I(s,{x:0,y:0,w:W,h:H,imgId:c.img||'',fit:'cover'});
     R(s,{kind:'rect',x:0,y:0,w:W,h:H,color:COL.black,opacity:0.25,radius:0});
     T(s,{text:'OPEN CALL FOR ARTISTS',font:'Inter',size:28,weight:600,x:0,y:70,w:W,h:44,align:'center',color:COL.white,shadow:true});
-    const txt=c.title||c.artist||'[Interview title]';
+    const txt=c.title||'[Interview title]';
     const sz=fitT(txt,'Instrument Serif',400,true,920,460,1.05,120,56);
     const h=measureLines(txt,'Instrument Serif',sz,400,true,920)*sz*1.05+10;
     T(s,{text:'ARTIST INTERVIEW',font:'Inter',size:28,weight:600,x:60,y:1220-h-64,w:960,h:44,color:COL.white,shadow:true});
