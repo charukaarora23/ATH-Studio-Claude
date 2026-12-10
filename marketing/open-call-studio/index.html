@@ -289,28 +289,63 @@ const WEEK_PLAN_DEFAULT=[
 const WEEK_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const WEEK_GROUPS={interview:'Artist interviews',artists:'Open calls for artists',orgs:'Organisations',web:'Website promotion',paid:'Paid listings',free:'Free listings'};
 function weekPlan(){if(!S.weekPlan)S.weekPlan=WEEK_PLAN_DEFAULT.map(x=>Object.assign({},x));return S.weekPlan;}
+let HOME={open:null};
+/* Finds the carousel behind a plan row. Once found, the row remembers it (pid). */
+function weekProject(i){
+  const plan=weekPlan();const x=plan[i];
+  if(x.pid){const p=S.projects.find(q=>q.id===x.pid);if(p)return p;}
+  const ord=plan.slice(0,i).filter(y=>y.key===x.key).length;
+  const pools={
+    interview:()=>S.interviews.filter(iv=>iv.projectId).map(iv=>S.projects.find(q=>q.id===iv.projectId)).filter(Boolean),
+    orgs:()=>S.projects.filter(q=>/^Carousel [1-8] · /.test(q.name)).sort((u,v)=>u.name.localeCompare(v.name)),
+    web:()=>S.projects.filter(q=>/^Carousel 1 · /.test(q.name)),
+    paid:()=>S.projects.filter(q=>/^Open calls · Paid · set/.test(q.name)),
+    free:()=>S.projects.filter(q=>/^Open calls · Free · set/.test(q.name)),
+    artists:()=>S.projects.filter(q=>/^Open calls for artists · ending/.test(q.name))};
+  const p=(pools[x.key]?pools[x.key]():[])[ord]||null;
+  if(p)x.pid=p.id;
+  return p;
+}
+function weekEmptyAction(i){
+  const k=weekPlan()[i].key;
+  if(k==='artists')return `<button class="pri" data-act="homeArtistsWeek" data-i="${i}">Build this week’s artist carousel</button>`;
+  if(k==='paid')return '<button class="pri" data-act="buildPaidSets">Build the paid listing carousels</button>';
+  if(k==='free')return '<button class="pri" data-act="buildFreeSets">Build the free listing carousels</button>';
+  if(k==='interview')return '<a href="#interviews"><button class="pri">Go to artist interviews</button></a>';
+  return '<a href="#website"><button class="pri">Go to website promotion</button></a>';
+}
 function weekPanelHTML(){
   const plan=weekPlan();const now=new Date();const d=(now.getDay()+6)%7+1;
   const todays=plan.map((x,i)=>({x,i})).filter(o=>o.x.day===d);
   const counts=Object.keys(WEEK_GROUPS).map(k=>{const n=plan.filter(x=>x.key===k).length;return n?`${n} ${WEEK_GROUPS[k].toLowerCase()}`:null;}).filter(Boolean).join(' · ');
   const dateLabel=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const act=x=>x.key==='artists'?'<button class="pri" data-act="homeArtistsWeek">Build this week’s artist carousel</button>':`<a href="${x.go}"><button>Open</button></a>`;
+  const openBtn=(x,i)=>x.key==='artists'&&!x.pid?`<button class="pri" data-act="homeArtistsWeek" data-i="${i}">Build this week’s artist carousel</button>`:`<button class="pri" data-act="weekOpen" data-i="${i}">Open</button>`;
+  const rowBtn=(x,i)=>x.key==='artists'&&!x.pid?`<button data-act="homeArtistsWeek" data-i="${i}">Build</button>`:`<button data-act="weekOpen" data-i="${i}">Open</button>`;
+  let panel='';
+  if(HOME.open!==null&&plan[HOME.open]){
+    const x=plan[HOME.open];const p=weekProject(HOME.open);
+    if(p){setTimeout(()=>paintIvPackage(p),0);
+      panel=`<div class="row between" style="margin:18px 0 10px"><h2 style="margin:0">${esc(x.name)}: ${esc(p.name)}</h2><button data-act="weekClose">Close</button></div>${ivPackage(p)}`;}
+    else panel=`<div class="card" style="margin-top:18px"><div class="row between"><b>No carousel for “${esc(x.name)}” yet.</b><button data-act="weekClose">Close</button></div><p class="muted small">Create it first. It will open here.</p><div style="margin-top:8px">${weekEmptyAction(HOME.open)}</div></div>`;
+  }
   return `<div class="card" style="margin-bottom:16px;border:2px solid #000">
     <div class="row between" style="flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">Today · ${esc(dateLabel)}</h2>
     <p class="muted small" style="margin:4px 0 0">${todays.length?`Today’s post${todays.length>1?'s':''}: ${todays.map(o=>esc(o.x.name)).join(' and ')}.`:'Nothing is scheduled for today.'}</p></div>
-    <div class="row" style="gap:6px">${todays.map(o=>act(o.x)).join('')}</div></div></div>
+    <div class="row" style="gap:6px">${todays.map(o=>openBtn(o.x,o.i)).join('')}</div></div></div>
   <div class="card" style="margin-bottom:16px"><div class="row between" style="flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">This week’s posts</h2>
     <p class="muted small" style="margin:4px 0 0">${plan.length} posts a week: ${esc(counts)}. Change the day with the menu on each row. The monthly calendar below is unchanged.</p></div></div>
     <table style="margin-top:12px"><thead><tr><th>#</th><th>Post</th><th>What it is</th><th>Day</th><th></th></tr></thead><tbody>
     ${plan.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td class="small muted">${esc(x.desc)}</td>
       <td><select data-week-day="${i}">${WEEK_DAYS.map((dn,k)=>`<option value="${k+1}" ${x.day===k+1?'selected':''}>${dn}</option>`).join('')}</select></td>
-      <td>${x.key==='artists'?'<button data-act="homeArtistsWeek">Build</button>':`<a href="${x.go}"><button>Open</button></a>`}</td></tr>`).join('')}
-    </tbody></table></div>`;
+      <td>${rowBtn(x,i)}</td></tr>`).join('')}
+    </tbody></table>${panel}</div>`;
 }
-ACT.homeArtistsWeek=()=>{
+ACT.weekOpen=b=>{HOME.open=Number(b.dataset.i);render();};
+ACT.weekClose=()=>{HOME.open=null;render();};
+ACT.homeArtistsWeek=b=>{
   const now=new Date();const today=iso(now);const d=(now.getDay()+6)%7+1;
   const sun=iso(new Date(now.getTime()+(7-d)*864e5));
-  const calls=(window.OCFA_OPEN_CALLS||[]).filter(c=>c.deadline>=today&&c.deadline<=sun).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,7);
+  const calls=(window.OCFA_OPEN_CALLS||[]).filter(c=>c.deadline>=today&&c.deadline<=sun).sort((x,y)=>x.deadline.localeCompare(y.deadline)).slice(0,7);
   if(!calls.length)return toast('No open calls for artists close between today and Sunday.','err');
   const slides=[orgSlide({lay:'bleed',h:`${calls.length} open call${calls.length>1?'s':''} for artists, ending this week`,b:'Find the full details and apply on our website.',art:[0]}),
     ...calls.map((c,j)=>orgSlide({lay:'item',num:String(j+1).padStart(2,'0'),h:c.title,b:`${c.org} · deadline ${c.deadline}${c.fee?' · '+c.fee:''}`,art:[j+1]})),
@@ -318,7 +353,9 @@ ACT.homeArtistsWeek=()=>{
   const p=createProject({name:`Open calls for artists · ending ${sun}`,category:'platform',slides});
   p.brief=calls.map(c=>`${c.title} · ${c.org} · ${c.fee} · ${c.link}`).join('\n');
   p.caption={opener:`${calls.length} open calls for artists, ending this week`,body:calls.map(c=>`${c.title} (${c.org}), deadline ${c.deadline}`).join('\n'),cta:'Find all listings at '+WEB_URL,hashtags:hashtagsFor('platform'),alts:[]};
-  save();location.hash='#editor/'+p.id;
+  const i=b&&b.dataset&&b.dataset.i!==undefined?Number(b.dataset.i):weekPlan().findIndex(x=>x.key==='artists');
+  weekPlan()[i].pid=p.id;HOME.open=i;
+  save();render();toast('Built the artist carousel. It is open below.');
 };
 VIEWS.home=()=>{
   const now=new Date(),ym=iso(now).slice(0,7);
