@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATH snack pack: tear, reseal, keep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --cream:#F9EEE5; --ink:#1C1310; --burgundy:#850020; --red:#FF0000; --sky:#B7D9FF;
+  --peony:#FAD2E1; --lemon:#FFF3B2; --petrol:#025054; --pistachio:#D0D996; --blood:#DD4E28; --hot:#FFA1C2;
+  --serif:"Instrument Serif", Georgia, serif; --sans:"Inter", Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);padding:48px 32px 96px}
+.wrap-page{max-width:1180px;margin:0 auto}
+.kicker{font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy)}
+h1{font:400 76px/0.95 var(--serif);margin:14px 0 18px;letter-spacing:-.02em}
+h1 i{color:var(--burgundy)}
+.lede{max-width:720px;font-size:17px;line-height:1.5;margin:0 0 56px}
+.board{display:grid;gap:56px}
+.card{border-top:3px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:1fr;gap:22px}
+.card h2{font:400 40px/1 var(--serif);margin:0}
+.card h2 i{color:var(--burgundy)}
+.card .why{font-size:15px;line-height:1.55;max-width:760px;margin:0}
+.stage{background:#EBD9CA;border-radius:22px;padding:44px 28px 36px;display:flex;flex-direction:column;align-items:center;gap:30px;position:relative;overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;align-items:flex-start}
+.note{font:500 12.5px/1.55 var(--sans);color:#4A3A33;max-width:900px;text-align:center}
+.note b{color:var(--ink)}
+
+/* ---------- pillow pack: crimped top + bottom, tear strip, zip rail ---------- */
+.pack{position:relative;width:230px;height:330px;flex:none;filter:drop-shadow(0 12px 14px rgba(28,19,16,.22))}
+.pack .bag{position:absolute;inset:0;background:var(--bg,var(--burgundy));color:var(--fg,var(--cream));
+  clip-path:var(--clip,none);overflow:hidden}
+/* the side shine, like real foil */
+.pack .bag::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 25%,rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 58%);pointer-events:none}
+.pack .bag::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.10),transparent 12%,transparent 88%,rgba(0,0,0,.10));pointer-events:none}
+/* tear strip across the top */
+.pack .tear{position:absolute;left:0;right:0;top:0;height:46px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 6px,rgba(255,255,255,.14) 6px 7px);
+  border-bottom:2px dashed rgba(249,238,229,.85);display:flex;align-items:center;justify-content:center;font:800 9px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:inherit;z-index:2}
+.pack .tear span{background:var(--bg,var(--burgundy));padding:0 10px}
+.pack .tear::before{content:"✂";position:absolute;left:14px;font-size:14px;letter-spacing:0;top:50%;transform:translateY(-50%)}
+/* the zip-lock rail below the tear */
+.pack .zip{position:absolute;left:0;right:0;top:66px;height:14px;z-index:2}
+.pack .zip::before{content:"";position:absolute;left:18px;right:18px;top:0;height:5px;background:repeating-linear-gradient(90deg,var(--fg,#F9EEE5) 0 4px,transparent 4px 8px);opacity:.9}
+.pack .zip::after{content:"";position:absolute;left:18px;right:18px;top:8px;height:5px;background:repeating-linear-gradient(90deg,var(--fg,#F9EEE5) 0 4px,transparent 4px 8px);opacity:.55}
+.pack .zip-label{position:absolute;left:0;right:0;top:86px;text-align:center;font:800 8px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:inherit;opacity:.85}
+/* front panel */
+.pack .face{position:absolute;left:0;right:0;top:112px;bottom:52px;padding:0 18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.pack .kick{font:800 8.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+.pack .big{font:400 46px/0.9 var(--serif);margin:8px 0 6px;letter-spacing:-.01em}
+.pack .big i{color:var(--hot)}
+.pack .bag[style*="--peony"] ~ .face .big i{color:var(--burgundy)}
+.pack .flavour{font:800 15px/1.05 var(--sans);text-transform:uppercase;letter-spacing:.02em}
+.pack .stamp{position:absolute;right:12px;top:150px;width:58px;height:58px;border-radius:50%;background:var(--red);color:var(--cream);font:800 7.5px/1.15 var(--sans);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg);border:2px dotted var(--cream)}
+/* bottom crimp strip with a serial */
+.pack .foot{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 8px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.12);z-index:2}
+.pack .foot b{font-weight:800}
+
+/* pouch that comes out of the pack: the "keep" version */
+.pouch{position:relative;width:250px;height:250px;flex:none;border-radius:16px 16px 26px 26px;background:var(--bg,var(--burgundy));color:var(--fg,var(--cream));filter:drop-shadow(0 12px 14px rgba(28,19,16,.22));overflow:hidden}
+.pouch::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 25%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 58%)}
+.pouch .zipper{position:absolute;left:0;right:0;top:34px;height:16px;background:repeating-linear-gradient(90deg,var(--fg) 0 4px,transparent 4px 9px);opacity:.9}
+.pouch .zipper.two{top:52px;opacity:.55}
+.pouch .pull{position:absolute;left:50%;top:32px;transform:translateX(-50%);width:32px;height:28px;border:3px solid var(--fg);border-radius:0 0 14px 14px;border-top:0;background:var(--bg)}
+.pouch .p-face{position:absolute;left:0;right:0;top:82px;bottom:0;padding:0 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pouch .p-face .big{font:400 40px/0.95 var(--serif)}
+.pouch .p-face .big i{color:var(--hot)}
+.pouch .p-face .sm{font:800 8.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:10px}
+.pouch .heart{position:absolute;right:18px;bottom:16px;width:30px;height:30px;color:var(--red)}
+
+/* small variant stickers & collector card */
+.card-tag{position:relative;width:200px;height:260px;flex:none;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:6px 6px 0 var(--ink)}
+.card-tag .n{font:800 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--burgundy)}
+.card-tag .art{flex:1;margin:12px 0;border-radius:6px;background:var(--bg);position:relative;overflow:hidden}
+.card-tag .art span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 46px/1 var(--serif);color:var(--fg)}
+.card-tag .nm{font:400 26px/1 var(--serif)}
+.card-tag .nm i{color:var(--burgundy)}
+.card-tag .meta{font:700 8px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+
+/* row of 4 sticker-stamps (the collect-them-all grid) */
+.stamp-set{display:grid;grid-template-columns:repeat(4,128px);gap:14px}
+.s{width:128px;height:128px;border:2px dashed var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;background:var(--bg);color:var(--fg);overflow:hidden}
+.s .big{font:400 30px/1 var(--serif)}
+.s .big i{color:var(--hot)}
+.s .num{position:absolute;left:8px;top:6px;font:800 8px/1 var(--sans);letter-spacing:.14em}
+.s.blank{background:transparent;color:var(--ink);font:800 10px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-align:center;border-color:#B9A59A;color:#7A6A63}
+
+.bigsticker{position:absolute;right:-28px;top:-28px;width:150px;height:150px;border-radius:50%;background:var(--lemon);color:var(--ink);font:800 11px/1.25 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:center;display:flex;align-items:center;justify-content:center;transform:rotate(10deg);border:3px solid var(--ink)}
+
+footer.notes{margin-top:64px;border-top:3px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;font-size:14px;line-height:1.55}
+footer.notes h3{font:400 26px/1.05 var(--serif);margin:0 0 8px}
+footer.notes p{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap-page">
+  <div class="kicker">Arts to Hearts · snack pack concepts · draft</div>
+  <h1>Tear it. <i>Zip it.</i> Keep it.</h1>
+  <p class="lede">A pillow pack with a crimped seal, a tear strip across the top, and a zip-lock rail under it. Once torn, the pack reseals and turns into a small pouch that people keep. Each pack carries one artwork; the set collects into a series.</p>
+
+  <div class="board">
+
+  <!-- ===== 01 ===== -->
+  <section class="card">
+    <h2>01 · <i>The Gallery Mix</i>: four flavours, one tear</h2>
+    <p class="why">Four snack-pack flavours, each named after a way of making art, not a fruit. Every pack has the same crimp, tear strip and zip rail, and the colour does the sorting. Use it for the magazine's sampler.</p>
+    <div class="stage">
+      <div class="row">
+        <div class="pack">
+          <div class="bag" style="--bg:var(--burgundy);--fg:var(--cream);--clip:polygon(0 4%,4% 0,8% 4%,12% 0,16% 4%,20% 0,24% 4%,28% 0,32% 4%,36% 0,40% 4%,44% 0,48% 4%,52% 0,56% 4%,60% 0,64% 4%,68% 0,72% 4%,76% 0,80% 4%,84% 0,88% 4%,92% 0,96% 4%,100% 0,100% 96%,96% 100%,92% 96%,88% 100%,84% 96%,80% 100%,76% 96%,72% 100%,68% 96%,64% 100%,60% 96%,56% 100%,52% 96%,48% 100%,44% 96%,40% 100%,36% 96%,32% 100%,28% 96%,24% 100%,20% 96%,16% 100%,12% 96%,8% 100%,4% 96%,0 100%)"></div>
+          <div class="tear"><span>tear here</span></div>
+          <div class="zip"></div>
+          <div class="zip-label">reseal · reuse</div>
+          <div class="face"><div class="kick">Flavour 01</div><div class="big">Oil <i>&amp;</i> honey</div><div class="flavour">Slow-dry gold</div></div>
+          <div class="stamp">Keep<br>me</div>
+          <div class="foot"><span>ATH · 01 / 04</span><b>Pack me up</b></div>
+        </div>
+        <div class="pack">
+          <div class="bag" style="--bg:var(--sky);--fg:var(--ink);--clip:polygon(0 4%,4% 0,8% 4%,12% 0,16% 4%,20% 0,24% 4%,28% 0,32% 4%,36% 0,40% 4%,44% 0,48% 4%,52% 0,56% 4%,60% 0,64% 4%,68% 0,72% 4%,76% 0,80% 4%,84% 0,88% 4%,92% 0,96% 4%,100% 0,100% 96%,96% 100%,92% 96%,88% 100%,84% 96%,80% 100%,76% 96%,72% 100%,68% 96%,64% 100%,60% 96%,56% 100%,52% 96%,48% 100%,44% 96%,40% 100%,36% 96%,32% 100%,28% 96%,24% 100%,20% 96%,16% 100%,12% 96%,8% 100%,4% 96%,0 100%)"></div>
+          <div class="tear"><span>tear here</span></div>
+          <div class="zip"></div>
+          <div class="zip-label">reseal · reuse</div>
+          <div class="face"><div class="kick">Flavour 02</div><div class="big">Wet <i>clay</i></div><div class="flavour">Ceramic, cold</div></div>
+          <div class="stamp">New<br>shoot</div>
+          <div class="foot"><span>ATH · 02 / 04</span><b>Pack me up</b></div>
+        </div>
+        <div class="pack">
+          <div class="bag" style="--bg:var(--peony);--fg:var(--burgundy);--clip:polygon(0 4%,4% 0,8% 4%,12% 0,16% 4%,20% 0,24% 4%,28% 0,32% 4%,36% 0,40% 4%,44% 0,48% 4%,52% 0,56% 4%,60% 0,64% 4%,68% 0,72% 4%,76% 0,80% 4%,84% 0,88% 4%,92% 0,96% 4%,100% 0,100% 96%,96% 100%,92% 96%,88% 100%,84% 96%,80% 100%,76% 96%,72% 100%,68% 96%,64% 100%,60% 96%,56% 100%,52% 96%,48% 100%,44% 96%,40% 100%,36% 96%,32% 100%,28% 96%,24% 100%,20% 96%,16% 100%,12% 96%,8% 100%,4% 96%,0 100%)"></div>
+          <div class="tear"><span>tear here</span></div>
+          <div class="zip"></div>
+          <div class="zip-label">reseal · reuse</div>
+          <div class="face"><div class="kick">Flavour 03</div><div class="big">Pastel <i>sorbet</i></div><div class="flavour">Charcoal, no</div></div>
+          <div class="foot"><span>ATH · 03 / 04</span><b>Pack me up</b></div>
+        </div>
+        <div class="pack">
+          <div class="bag" style="--bg:var(--pistachio);--fg:var(--ink);--clip:polygon(0 4%,4% 0,8% 4%,12% 0,16% 4%,20% 0,24% 4%,28% 0,32% 4%,36% 0,40% 4%,44% 0,48% 4%,52% 0,56% 4%,60% 0,64% 4%,68% 0,72% 4%,76% 0,80% 4%,84% 0,88% 4%,92% 0,96% 4%,100% 0,100% 96%,96% 100%,92% 96%,88% 100%,84% 96%,80% 100%,76% 96%,72% 100%,68% 96%,64% 100%,60% 96%,56% 100%,52% 96%,48% 100%,44% 96%,40% 100%,36% 96%,32% 100%,28% 96%,24% 100%,20% 96%,16% 100%,12% 96%,8% 100%,4% 96%,0 100%)"></div>
+          <div class="tear"><span>tear here</span></div>
+          <div class="zip"></div>
+          <div class="zip-label">reseal · reuse</div>
+          <div class="face"><div class="kick">Flavour 04</div><div class="big">Still <i>life</i></div><div class="flavour">Fruit, sitting still</div></div>
+          <div class="stamp">Limited</div>
+          <div class="foot"><span>ATH · 04 / 04</span><b>Pack me up</b></div>
+        </div>
+      </div>
+      <p class="note"><b>Specs:</b> pillow seal with zigzag crimp (same as the references) · tear strip 46 px deep, dashed cut line · zip rail sits 20 px under the tear so the pack reseals after opening · 4 colours from the brand palette: burgundy-500, sky-300, peony, pistachio.</p>
+    </div>
+  </section>
+
+  <!-- ===== 02 ===== -->
+  <section class="card">
+    <h2>02 · <i>Keep It</i>: the pack becomes a pouch</h2>
+    <p class="why">Torn open and zipped shut, the pack turns into a small pouch. The zip rails keep the seal, and the pull tab hangs from the top. Pouches are designed to be kept as pencil cases, passport holders or tote pins. This is the collectible version.</p>
+    <div class="stage">
+      <div class="row">
+        <div class="pouch" style="--bg:var(--burgundy);--fg:var(--cream)">
+          <div class="zipper"></div><div class="zipper two"></div><div class="pull"></div>
+          <div class="p-face"><div class="big">Keep <i>it.</i></div><div class="sm">Reseal · reuse · collect the set</div></div>
+          <svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.5-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2.2 0 3.6 1.2 4.5 2.6.9-1.4 2.3-2.6 4.5-2.6 3.9 0 5.7 4.1 4 7.5C19 16.5 12 21 12 21z"/></svg>
+        </div>
+        <div class="pouch" style="--bg:var(--peony);--fg:var(--burgundy)">
+          <div class="zipper"></div><div class="zipper two"></div><div class="pull"></div>
+          <div class="p-face"><div class="big">Oil <i>&amp; honey</i></div><div class="sm">Flavour 01 · the first one</div></div>
+          <svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.5-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2.2 0 3.6 1.2 4.5 2.6.9-1.4 2.3-2.6 4.5-2.6 3.9 0 5.7 4.1 4 7.5C19 16.5 12 21 12 21z"/></svg>
+        </div>
+      </div>
+      <p class="note"><b>Specs:</b> pouch is the pack after the tear strip is removed and the zip is run shut · two zip rails (one for seal, one for the reseal) · pull tab stays attached to the top edge · printed side is the same artwork as the pack front, so the two read as one object.</p>
+    </div>
+  </section>
+
+  <!-- ===== 03 ===== -->
+  <section class="card">
+    <h2>03 · <i>Collect Them All</i>: stamps inside the sleeve</h2>
+    <p class="why">Each pack holds a paper stamp-card with its number. Four cards form a row, and the blank slots invite people to finish the set. Quirks in the copy: the packs say "Eat the art, keep the bag."</p>
+    <div class="stage">
+      <div class="stamp-set">
+        <div class="s" style="--bg:var(--burgundy);--fg:var(--cream)"><span class="num">01/12</span><span class="big">Oil <i>&amp;</i></span></div>
+        <div class="s" style="--bg:var(--sky);--fg:var(--ink)"><span class="num">02/12</span><span class="big">Wet <i>clay</i></span></div>
+        <div class="s" style="--bg:var(--peony);--fg:var(--burgundy)"><span class="num">03/12</span><span class="big">Sorbet</span></div>
+        <div class="s" style="--bg:var(--pistachio);--fg:var(--ink)"><span class="num">04/12</span><span class="big">Still <i>life</i></span></div>
+        <div class="s blank">05<br>??</div>
+        <div class="s blank">06<br>??</div>
+        <div class="s blank">07<br>??</div>
+        <div class="s blank">08<br>??</div>
+      </div>
+      <p class="note"><b>Specs:</b> 128 px stamp slots with a dashed edge · the stamp card is printed on uncoated cream · blank slots show the next pack number · dashed border stays visible on the blank slots only.</p>
+    </div>
+  </section>
+
+  <!-- ===== 04 ===== -->
+  <section class="card">
+    <h2>04 · <i>The Tag</i>: the collector card inside each pack</h2>
+    <p class="why">The paper card is a tiny collectible. Tag style with a hard ink drop shadow, one artwork per card, and a serial number. It is printed separately from the pack so people can keep it in a wallet.</p>
+    <div class="stage">
+      <div class="row">
+        <div class="card-tag">
+          <div class="n">No. 01 · 12</div>
+          <div class="art" style="--bg:var(--burgundy);--fg:var(--cream)"><span>oil<br>&amp;<br>honey</span></div>
+          <div><div class="nm">Oil <i>&amp; honey</i></div><div class="meta">Slow-dry gold · Keep me</div></div>
+        </div>
+        <div class="card-tag" style="transform:rotate(3deg)">
+          <div class="n">No. 02 · 12</div>
+          <div class="art" style="--bg:var(--sky);--fg:var(--burgundy)"><span>wet<br>clay</span></div>
+          <div><div class="nm">Wet <i>clay</i></div><div class="meta">Ceramic, cold · Keep me</div></div>
+        </div>
+      </div>
+      <p class="note"><b>Specs:</b> card 2 × 3.25 in, rounded 10 px corners, 2 px ink-900 border, hard 6 px ink shadow · card art is the pack's colour · serial on every card.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <footer class="notes">
+    <div><h3>The mechanic</h3><p>Tear, reseal, keep. Every pack is designed so the tear strip and zip rail stay useful after opening, so the pouch is a real object rather than rubbish.</p></div>
+    <div><h3>What to pick</h3><p>Concept 01 is the sampler; concept 02 is the collectible pouch; concept 03 is the collect-them-all sleeve. We can run one or combine them.</p></div>
+    <div><h3>Next</h3><p>Once you pick, I'll make print-ready pack artwork (flat die-line, bleed and seal zones) and the stamp-card set.</p></div>
+  </footer>
+</div>
+</body>
+</html>
