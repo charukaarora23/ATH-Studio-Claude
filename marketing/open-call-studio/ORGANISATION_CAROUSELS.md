@@ -22,7 +22,9 @@ Only the points below are used in the copy. Everything else is marked **VERIFY**
 - **Canvas:** 1080 × 1350 px (4:5). Keep text 80 px from the edges.
 - **Background, type and graphics:** white (#FFFFFF), black (#000000), and greys (#6B6B6B, #D9D9D9). Nothing else.
 - **Colour exceptions (keep original colours):** website screenshots, dashboard screenshots, artwork, artist photos, and open-call images. Never convert these to black and white.
-- **Type:** Archivo Black for headlines (tight, big). Instrument Serif italic for one accent word or a short quote per slide. Inter for supporting copy and labels.
+- **Type:** Instrument Serif (regular) for headlines. Inter (regular) for supporting copy and labels. No bold weights. The same fonts as the artist interview templates.
+- **Label:** "OPEN CALL FOR ARTISTS" in Inter, top right corner of every slide.
+- **Screenshot slots:** each screenshot slot is a grey placeholder labelled with its ID (for example [S01]). Replace it with the screenshot in the editor.
 - **Screenshot treatment:** place every screenshot in a clean browser-window frame (black 3 px outline, 16 px corner radius, grey address bar). Crop to the relevant area only.
 - **Pop of colour:** each carousel uses one or two colourful images as the only colour on the slide.
 
