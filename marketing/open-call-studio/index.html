@@ -632,31 +632,52 @@ function analyseInterview(text){
 }
 
 /* ============ 4 · WEBSITE PROMOTION ============ */
-function buildWebSlides(kind,hook){
-  if(kind==='artists')return [
-    makeSlide('hookCover',{label:'FOR ARTISTS',hook}),
-    makeSlide('point',{title:'Opportunities are scattered everywhere.',body:'Calls appear on many websites, newsletters and social feeds. It is easy to miss the one that fits your practice.'}),
-    makeSlide('point',{title:'Open Call For Artists brings them together.',body:'Explore opportunities from different organisations in one place.'}),
-    makeSlide('shot',{title:'Browse the opportunities',caption:'[Caption: what this screenshot shows]'}),
-    makeSlide('shot',{title:'Open a call to read the details',caption:'[Caption: deadline, eligibility, how to apply]'}),
-    makeSlide('ctaWeb',{title:'Find your next opportunity',body:'Explore open calls at',link:WEB_URL_FULL})];
-  if(kind==='organisations')return [
-    makeSlide('hookCover',{label:'FOR ORGANISATIONS',hook}),
-    makeSlide('point',{title:'Artists are looking for their next call.',body:'Artists use our platform to find open calls, exhibitions and awards from organisations like yours.'}),
-    makeSlide('point',{title:'List once. Get seen by the community.',body:'Your open call is published alongside opportunities from other organisations.'}),
-    makeSlide('shot',{title:'Add your open call',caption:'[Caption: the listing form, with the fields you fill in]'}),
-    makeSlide('shot',{title:'Your listing reaches artists',caption:'[Caption: how the listing appears to artists]'}),
-    makeSlide('ctaWeb',{title:'List your open call',body:'Add your opportunity at',link:WEB_URL_FULL})];
+const WEB_COPY={
+  artists:[
+    {lay:'top',h:'Opportunities are scattered everywhere.',b:'Calls appear on many websites, newsletters and social feeds. It is easy to miss the one that fits your practice.',shots:['S01']},
+    {lay:'top',h:'Open Call For Artists brings them together.',b:'Explore opportunities from different organisations in one place, with deadlines, fees and how to apply.',shots:['S04']},
+    {lay:'top',h:'Filter by what matters to you.',b:'Filter by deadline, type, category, eligibility and fee. Save a call with the heart icon and come back to it.',shots:['S02']}],
+  organisations:[
+    {lay:'top',h:'Artists are looking for their next call.',b:'Artists use our platform to find open calls, exhibitions, residencies and grants from organisations like yours.',shots:['S05']},
+    {lay:'top',h:'Every call is reviewed before it goes live.',b:'We check clarity and quality, so artists can trust what they read.',shots:['S10']},
+    {lay:'top',h:'Your call reaches artists on the homepage.',b:'Calls appear in Closing Soon, Newly Added and Trending, which are the sections artists browse.',shots:['S02','S03']}]
+};
+const WEB_CTA={artists:['Find your next opportunity.','Explore open calls at opencallforartists.com'],organisations:['List your open call.','List your open call at opencallforartists.com']};
+const LISTING_RULES=[
+  c=>/exhibit/i.test(c.title),
+  c=>c.deadline<=iso(new Date(Date.now()+30*864e5)),
+  c=>/residenc/i.test(c.category)];
+function listingPick(i){
+  const today=iso(new Date());
+  return (window.OCFA_OPEN_CALLS||[]).filter(c=>c.deadline>=today).sort((a,b)=>a.deadline.localeCompare(b.deadline)).filter(LISTING_RULES[i]).slice(0,7);
+}
+function buildWebSlides(kind,hook,i=0){
+  if(kind==='listing'){
+    const calls=listingPick(i);
+    return [
+      orgSlide({lay:'bleed',h:hook,b:`${calls.length} live listings from our website, with deadlines and how to apply.`,art:[i]}),
+      ...calls.map((c,j)=>orgSlide({lay:'item',num:String(j+1).padStart(2,'0'),h:c.title,b:`${c.org} · deadline ${c.deadline}${c.fee?' · '+c.fee:''}`,art:[i*7+j+1]})),
+      orgSlide({lay:'cta',h:'See every listing.',b:'Find the full details and apply on our website.',band:'Find every listing at opencallforartists.com'})];
+  }
+  const copy=WEB_COPY[kind];
   return [
-    makeSlide('hookCover',{label:'THIS WEEK ON OPEN CALL FOR ARTISTS',hook}),
-    ...Array.from({length:7},(_,i)=>makeSlide('listItem',{n:String(i+1).padStart(2,'0'),title:'[Listing title]',meta:'[Organisation] · [Deadline]'})),
-    makeSlide('ctaWeb',{title:'See every listing',body:'Find all of them on our website',link:WEB_URL_FULL})];
+    orgSlide({lay:'bleed',h:hook,b:kind==='artists'?'Open Call For Artists brings calls from organisations together in one place.':'Artists are browsing open calls right now.',art:[i]}),
+    ...copy.map(sp=>orgSlide(sp)),
+    orgSlide({lay:'cta',h:WEB_CTA[kind][0],b:'',band:WEB_CTA[kind][1]})];
 }
 ACT.webCreate=b=>{
-  const kind=b.dataset.kind;const hook=WEB_HOOKS[kind][Number(b.dataset.i)];
+  const kind=b.dataset.kind;const i=Number(b.dataset.i);const hook=WEB_HOOKS[kind][i];
   const cta={artists:'Explore open calls at '+WEB_URL,organisations:'List your open call at '+WEB_URL,listing:'Find every listing at '+WEB_URL}[kind];
-  const p=createProject({name:hook,category:'platform',slides:buildWebSlides(kind,hook)});
-  p.caption={opener:hook,body:'',cta,hashtags:hashtagsFor('platform'),alts:[]};save();location.hash='#editor/'+p.id;
+  let calls=[];
+  if(kind==='listing'){
+    calls=listingPick(i);
+    if(!calls.length)return toast('No live listings match this series yet.','err');
+    if(calls.length<7)toast(`Only ${calls.length} live listings match. The carousel has ${calls.length}.`);
+  }
+  const p=createProject({name:hook,category:'platform',slides:buildWebSlides(kind,hook,i)});
+  p.brief=kind==='listing'?calls.map(c=>`${c.title} · ${c.org} · ${c.fee} · ${c.link}`).join('\n'):'Instrument Serif headlines, Inter text, black and white. Keep artwork and screenshots in original colour. Replace each grey screenshot placeholder with its screenshot.';
+  p.caption={opener:hook,body:calls.map(c=>`${c.title} (${c.org}), deadline ${c.deadline}`).join('\n'),cta,hashtags:hashtagsFor('platform'),alts:[]};
+  save();location.hash='#editor/'+p.id;
 };
 VIEWS.website=()=>{
   const section=(kind,title,desc)=>`<div class="card"><h2>${title}</h2><p class="muted small">${desc}</p>${WEB_HOOKS[kind].map((h,i)=>`<div class="item"><div>${esc(h)}</div><button class="pri" data-act="webCreate" data-kind="${kind}" data-i="${i}">Create carousel</button></div>`).join('')}</div>`;
@@ -1518,6 +1539,11 @@ function orgSlide(sp){
       T(s,{text:'✓',font:'Inter',size:200,weight:400,x:80,y:620,w:920,h:260,lh:1.2,align:'center',color:COL.black});
       ocShot(s,80,800,920,470,shots[0]);
     }
+  } else if(sp.lay==='item'){
+    T(s,{text:sp.num,font:'Instrument Serif',size:200,weight:400,x:80,y:90,w:500,h:230,lh:1,color:COL.black});
+    ocHead(s,sp.h,80,330,920,220,COL.black,96);
+    ocBody(s,sp.b,560,120,COL.black,34);
+    art.slice(0,1).forEach(k=>I(s,{x:80,y:720,w:920,h:500,imgId:uaId(k),fit:'cover'}));
   } else if(sp.lay==='cta'){
     const bare=!shots.length&&!art.length;
     if(bare){ocHead(s,sp.h,80,330,920,460,COL.black,150);ocBody(s,sp.b,800,130,COL.black);}
