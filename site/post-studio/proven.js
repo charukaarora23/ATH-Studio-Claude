@@ -34,74 +34,104 @@ const pvBox = (top) => `<div class="a" style="left:74px;top:${top}px"><span styl
   <p style="font:400 26px/1 'ATH Tight',sans-serif;color:#fff;margin:12px 0 0 2px;opacity:.92">Or find the link in bio</p></div>`;
 const pvPill = (top) => `<div class="a" style="left:74px;top:${top}px"><span style="display:inline-flex;align-items:center;gap:12px;height:68px;padding:0 34px;border-radius:999px;background:${PEONY};color:${BURG};font:500 30px/1 'ATH Tight',sans-serif">Comment <b style="font-weight:700;letter-spacing:.03em">${pvKey()}</b> →</span></div>`;
 
-const pvKick = (top, c = 'c') => `<p class="a ${c}" style="${c === 'c' ? 'left:60px;right:60px' : 'left:74px;right:120px'};top:${top}px;font:600 34px/1 'ATH Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)">Open call for artists</p>`;
-const pvOff = () => pvOffer().replace(/<br>/g, ' ').replace(/<\/?em>/g, '');
-const pvMid = (n, size, lh) => Math.round(520 - n * size * lh / 2);
+const pvKick = (top) => `<p class="a c" style="left:60px;right:60px;top:${top}px;font:600 34px/1 'ATH Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.3)">Open call for artists</p>`;
+const pvMid = (n, size, lh) => Math.max(250, Math.round(470 - n * size * lh / 2));
+// what a selected artist really gets: read from the call's own fields (benefits, prize), never invented
+const pvVals = () => { if (state.pvVals) return state.pvVals.split('\n').filter(Boolean);
+  const v = [], ben = String(state.benefits || ''), has = re => re.test(ben);
+  if (pvMag()) { v.push('A two-page feature with your interview');
+    if (has(/Amazon/i)) v.push('Sold on Amazon and Barnes & Noble');
+    const sub = ben.match(/([\d,]+K?\+)[^\n]*subscribers|Promotion to ([\d,]+\+)/i); if (sub) v.push(`Promoted to ${sub[1] || sub[2]} subscribers`);
+    if (has(/certificate/i)) v.push('An official certificate'); }
+  else { v.push(`Published in a hardcover art book`);
+    if (has(/Amazon/i)) v.push('Sold on Amazon and Barnes & Noble');
+    if (has(/Certificate/i)) v.push('A certificate for your CV');
+    const f = ben.match(/([\d,]+K\+) followers · ([\d,]+K\+) email/); if (f) v.push(`Shared with ${f[1]} followers and ${f[2]} email subscribers`);
+    if (has(/collectors/i)) v.push('Introduced to collectors, galleries and curators'); }
+  v.push(`Win ${state.prize || '$500'}${!pvMag() && state.prizeExtra ? ' + ' + state.prizeExtra : ''}`);
+  return v.map(esc); };
+// three values under the call name; each post starts the list somewhere else, so every cover shows something new
+const pvList = (top, k, shadow) => { const v = pvVals(), rows = [0, 1, 2].map(j => v[(k + j) % v.length]);
+  return `<div class="a" style="left:74px;right:90px;top:${top}px;color:#fff;font:500 34px/1.2 'ATH Tight',sans-serif;letter-spacing:-.01em${shadow ? ';text-shadow:0 1px 14px rgba(0,0,0,.55)' : ''}">${rows.map(r => `<div style="display:flex;gap:16px;align-items:baseline;margin:0 0 14px"><span style="flex:none;font-weight:700;color:${PEONY}">✓</span><span>${r}</span></div>`).join('')}</div>`; };
+const pvCall = () => pvMag() ? `${pvSeries()}, ${pvName()}` : `${pvSeries() ? pvSeries() + ': ' : ''}${pvName()}`;
 const PV = {
-  // flat call colour, one plain sentence in big Inter Tight (the 144K "We need your art in magazine" post, without hand lettering)
-  ask(o){ const n = o.head.split('<br>').length, sz = o.size || 128, top = o.top || pvMid(n, sz, 1);
+  // flat call colour, one concrete value as a plain sentence (the 144K "We need your art in magazine" post)
+  ask(o){ const n = o.head.split('<br>').length, sz = o.size || 120, top = o.top || pvMid(n, sz, 1.04);
     return {bg: pvC(), html:`${pvTop(o.tag)}
       ${pvKick(top - 90)}
       <p class="a c" style="left:70px;right:70px;top:${top}px;font:800 ${sz}px/1.04 'ATH Tight',sans-serif;letter-spacing:-.028em;color:#fff">${o.head}</p>
-      <p class="a" style="left:74px;right:120px;top:930px;font:400 60px/1.02 'ATH Tight',sans-serif;letter-spacing:-.03em;color:#fff">${pvMag() ? `${pvSeries()}, ${pvName()}` : `${pvSeries() ? pvSeries() + ': ' : ''}${pvName()}`}</p>
-      <p class="a" style="left:74px;right:160px;top:${pvMag() ? 1060 : 1060}px;font:400 30px/1.3 'ATH Tight',sans-serif;color:#fff">${pvOff()}</p>
-      ${pvBox(1170)}`}; },
+      <p class="a" style="left:74px;right:120px;top:800px;font:600 44px/1.05 'ATH Tight',sans-serif;letter-spacing:-.025em;color:#fff">${pvCall()}</p>
+      ${pvList(880, o.k)}
+      ${pvBox(1150)}`}; },
   // a painting full bleed, the identity line in big caps (Calling All Female Artists · Monet OPEN CALL)
-  art(o){ const n = o.head.split('<br>').length, sz = o.size || 150, top = o.top || pvMid(n, sz, .98);
+  art(o){ const n = o.head.split('<br>').length, sz = (typeof o.size === 'function' ? o.size() : o.size) || 140, top = o.top || pvMid(n, sz, .98);
     return {bg: INK, html:`<div class="a img" data-nolabel style="inset:0;background-image:url(${o.img});background-position:${o.pos || 'center'}"></div>
-      <div class="a" style="inset:0;background:rgba(20,9,12,${o.dark || .3})"></div>
+      <div class="a" style="inset:0;background:rgba(20,9,12,${o.dark || .36})"></div>
       ${pvTop(o.tag)}
       ${pvKick(top - 80)}
       <p class="a c" style="left:50px;right:50px;top:${top}px;font:400 ${sz}px/.98 Anton,'ATH Tight',sans-serif;text-transform:uppercase;letter-spacing:.005em;color:#FBF4F6;text-shadow:0 2px 24px rgba(0,0,0,.4)">${o.head}</p>
-      <p class="a" style="left:74px;right:120px;top:915px;font:400 64px/1.02 'ATH Tight',sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.4)">${pvMag() ? `${pvSeries()}, ${pvName()}` : pvName()}</p>
-      <p class="a" style="left:74px;right:160px;top:${pvMag() ? 1065 : 995}px;font:400 30px/1.3 'ATH Tight',sans-serif;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5)">${pvOff()}</p>
-      ${pvBox(1160)}`}; },
+      <p class="a" style="left:74px;right:120px;top:800px;font:600 44px/1.05 'ATH Tight',sans-serif;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)">${pvCall()}</p>
+      ${pvList(880, o.k, 1)}
+      ${pvBox(1150)}`}; },
   // flat call colour, big condensed caps (Submissions are open · Last 72 Hours!)
-  open(o){ const n = o.head.split('<br>').length, sz = o.size || 170, top = o.top || pvMid(n, sz, .98) - 40;
+  open(o){ const n = o.head.split('<br>').length, sz = o.size || 160, top = o.top || pvMid(n, sz, .98);
     return {bg: pvC(), html:`${pvTop(o.tag)}
       ${pvKick(top - 80)}
       <p class="a c" style="left:50px;right:50px;top:${top}px;font:400 ${sz}px/.98 Anton,'ATH Tight',sans-serif;text-transform:uppercase;color:#FBEFF3">${o.head}</p>
-      <p class="a" style="left:74px;right:120px;top:880px;font:400 84px/1 'ATH Tight',sans-serif;letter-spacing:-.035em;color:#fff">${pvMag() ? `${pvSeries()},<br>${pvName()}` : `${pvSeries() ? pvSeries() + ':<br>' : ''}${pvName()}`}</p>
-      <p class="a" style="left:74px;right:160px;top:1075px;font:400 28px/1.3 'ATH Tight',sans-serif;color:#fff">${pvOff()}</p>
-      ${pvBox(1170)}`}; },
+      <p class="a" style="left:74px;right:120px;top:800px;font:600 44px/1.05 'ATH Tight',sans-serif;letter-spacing:-.025em;color:#fff">${pvCall()}</p>
+      ${pvList(880, o.k)}
+      ${pvBox(1150)}`}; },
 };
 
-// each post's cover: the searched words (open call, call for artists, submissions, get published, win $500, calling all ___ artists),
-// the call's own subject, an exact time tag. Magazine and book calls get their own lines.
-const pvT = () => /^open$/i.test(state.theme || '') || !state.theme ? '' : String(state.theme).toLowerCase() + ' ';   // "garden "
-const pvWhere = () => pvMag() ? 'our 4th anniversary issue' : 'a hardcover art book';
+// each post's cover leads with one real thing the artist gets (or the doubt it clears), in the words people search
+const pvT = () => /^open$/i.test(state.theme || '') || !state.theme ? '' : String(state.theme).toLowerCase() + ' ';
+const pvBen = re => String(state.benefits || '').match(re);
 const PV_PLAN = {
-  'What you can submit':           {t:'art', head:() => `Calling all<br>${pvWho()}`},
-  'Inside the book':               {t:'ask', head:() => pvMag() ? `We need<br>your art in<br>Issue ${esc(state.edition || '')}` : `We need<br>your ${pvT()}art<br>in our book`},
-  'Your questions, answered':      {t:'ask', head:() => `No gallery?<br>You can still<br>apply`},
-  'Published artists':             {t:'art', head:() => pvMag() ? `Get published<br>in the magazine` : `Get published<br>in a hardcover<br>art book`, own:1, dark:.45, size:130},
-  'Photograph your art for print': {t:'ask', head:() => `Submit with<br>a phone photo`},
-  'Halfway: the call at a glance': {t:'open', head:() => `Submissions<br>are open`},
-  'From submission to print':      {t:'art', head:() => pvMag() ? `From your<br>studio to<br>the magazine` : `From your<br>studio to<br>the book`, own:1, dark:.45, size:130},
-  'How selection works':           {t:'ask', head:() => `Every entry<br>is seen by<br>the jury`},
-  'Prepare your submission':       {t:'open', head:() => `Call for<br>artists`},
-  'One week left':                 {t:'art', head:() => `Calling all<br>${pvWho()}`},
-  'Five mistakes to avoid':        {t:'ask', head:() => `5 mistakes<br>that cost<br>artists a place`, size:118},
-  'Why artists apply':             {t:'ask', head:() => `Win ${esc(state.prize || '$500')}<br>and get<br>published`},
-  '48 hours: last questions':      {t:'open', head:() => `Last 48 hours<br>to submit`, size:150},
-  'Last day':                      {t:'art', head:() => `Last call for<br>${pvWho()}`},
+  'What you can submit':           {t:'art', size:() => pvMag() ? 108 : 0, head:() => pvMag() ? `Calling all artists<br>who have<br>started over` : `Calling all<br>${pvWho()}`, end:() => pvMag() ? 'Which one is<br>your work?' : 'Which one is<br>your garden?'},
+  'Inside the book':               {t:'ask', head:() => pvMag() ? `Two pages<br>in print: your art<br>and your words` : `Your ${pvT()}art<br>in a hardcover<br>book`, end:() => pvMag() ? 'Want your<br>two pages?' : 'Want your<br>page?'},
+  'Your questions, answered':      {t:'ask', head:() => `Self-taught?<br>You can still<br>get published`, end:() => 'Another question?<br>Ask below.'},
+  'Published artists':             {t:'art', head:() => pvMag() ? `Get published<br>in the magazine` : `Get published<br>in a hardcover<br>art book`, own:1, dark:.5, size:126, end:() => 'Tag an artist who<br>belongs here.'},
+  'Photograph your art for print': {t:'ask', head:() => `Get published<br>from a<br>phone photo`, end:() => 'Photo ready?'},
+  'Halfway: the call at a glance': {t:'open', head:() => `Submissions<br>are open`, end:() => 'Send this to an<br>artist who’d fit.'},
+  'From submission to print':      {t:'art', head:() => `Sold on Amazon<br>and Barnes<br>& Noble`, own:1, dark:.5, size:126, end:() => 'Your work,<br>in print.'},
+  'How selection works':           {t:'ask', head:() => `What the<br>jury looks for`, end:() => 'Send your<br>strongest work.'},
+  'Prepare your submission':       {t:'open', head:() => `One artwork<br>is enough<br>to apply`, size:140, end:() => 'Get your<br>piece ready.'},
+  'One week left':                 {t:'art', head:() => pvMag() ? `Calling<br>all artists` : `Calling all<br>${pvWho()}`, end:() => 'One week<br>to apply.'},
+  'Five mistakes to avoid':        {t:'ask', head:() => `5 reasons a<br>good entry gets<br>passed over`, size:112, end:() => 'All easy<br>to fix.'},
+  'Why artists apply':             {t:'ask', head:() => `A juried<br>credit for<br>your CV`, end:() => 'Make it<br>count.'},
+  '48 hours: last questions':      {t:'open', head:() => `Last 48 hours<br>to get published`, size:132, end:() => 'Your last<br>chance.'},
+  'Last day':                      {t:'art', head:() => pvMag() ? `Last call<br>for artists` : `Last call for<br>${pvWho()}`, end:() => 'Apply today.'},
 };
+// slides several posts share: shown once, then hidden (keeps each post its own)
+const PV_ONCE = [['brief', /at a glance|What you need to know/], ['next', /What happens after you submit/], ['theme', /What fits/], ['howto', /in three steps/]];
+const PV_KEEP_HOWTO = ['Halfway: the call at a glance', 'Last day'];
 
 (() => { const base = monthPosts;
   monthPosts = function(){ const list = base(); if (state.coverSet !== 'proven') return list;
-    let artN = 0;
+    let artN = 0, k = 0; const seen = {};
+    // which repeated slide each post keeps: the first post that has it (howto only in two posts)
+    const owner = {}; list.forEach(p => { if (!PV_PLAN[p.title]) return; let s; try { s = p.slides(); } catch (e) { return; }
+      s.forEach(x => PV_ONCE.forEach(([key, re]) => { if (re.test(x.html || '') && !owner[key] && key !== 'howto') owner[key] = p.title; })); });
     return list.map((p, i) => { const c = PV_PLAN[p.title]; if (!c) return p;
-      const myArt = c.t === 'art' ? artN++ : -1;
+      const myArt = c.t === 'art' ? artN++ : -1, myK = k++;
       return {...p, slides: () => { const s = p.slides(); if (!s.length) return s; const old = s[0];
         const left = typeof planLeft === 'function' ? planLeft(i, p) : p.left;
         const tag = left >= 14 && c.t !== 'open' ? 'Submissions open' : pvTag(left);
         let img = (old.html.match(/background-image:url\(([^)]+)\)/) || [])[1], pos = 'center 35%';
         if (c.t === 'art' && !c.own && /garden/i.test(state.name || '')) { const a = PV_ART_GARDEN[myArt % PV_ART_GARDEN.length]; img = a[0]; pos = a[2]; }
-        s[0] = {...PV[c.t]({...c, head: c.head(), tag, img: img || state.images.imgCover, pos}), title: old.title || 'cover', cv: 1, pv: 1};
+        s[0] = {...PV[c.t]({...c, head: c.head(), tag, img: img || state.images.imgCover, pos, k: myK}), title: old.title || 'cover', cv: 1, pv: 1};
+        let shown = s.filter(x => x && !x.auto).length;   // never hide below 5 slides (cover + 3 + end)
+        for (let j = 1; j < s.length; j++) { const x = s[j]; if (!x || !x.html) continue;
+          PV_ONCE.forEach(([key, re]) => { if (!re.test(x.html) || s[j].auto || shown <= 5) return;
+            if (key === 'howto' ? !PV_KEEP_HOWTO.includes(p.title) : owner[key] !== p.title) { s[j] = {...x, auto: 'dup'}; shown--; } });
+          // no "01–05" counters (no AI markers)
+          s[j] = {...s[j], html: s[j].html.replace(/(letter-spacing:-\.0[67]em;line-height:\.8\d?;color:[^"]*">)\d\d(<\/p>)/, '$1$2')}; }
+        // the last slide says what this post was for
+        const L = s.length - 1; if (c.end && /Apply via link in bio|Closes /.test(s[L].html || '') && typeof T !== 'undefined') s[L] = {...T.cta({head: c.end()}), title: s[L].title};
         return s; }}; }); };
 })();
 
 // covers changed again: clear the old cover's saved text edits once per call (positions no longer match)
-function pvMigrate(){ if (state.coverSet !== 'proven' || state.pv2) return; const titles = Object.keys(PV_PLAN);
+function pvMigrate(){ if (state.coverSet !== 'proven' || state.pv3) return; const titles = Object.keys(PV_PLAN);
   ['texts', 'moves', 'pos'].forEach(k => { const o = state[k]; if (!o) return; Object.keys(o).forEach(key => { if (titles.some(t => key.includes('|' + t + '|0|') || key.startsWith(t + '|0|'))) delete o[key]; }); });
-  state.pv2 = 1; }
+  state.pv3 = 1; }

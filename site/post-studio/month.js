@@ -750,7 +750,7 @@ ${tags}`},
  {left:24, title:'Your questions, answered', kind:'Carousel · questions', slides:() => [
    T.hook({img:EX.meadow, pos:'center 40%', tr:'Your questions', head:pick(`Never exhibited? Self-taught? Read this.`, `What artists ask us before they apply.`, `Thinking about the ${name}? Read this first.`), sub:pick('Straight answers to the questions we get most.', 'The answers, in plain words.', 'Everything artists ask us, answered.')}),
    T.qa({q:'I’m self-taught. Can I apply?', a:'Yes. No degree, gallery or exhibition history needed.', more:'The jury judges the work, not the CV.', ground:'call'}),
-   T.qa({q:'I don’t live in the US.', a:`Open to ${esc(state.who || 'artists')} worldwide, 18 and over.`, more:'Past editions include artists from every continent.', ground:'cream'}),
+   T.qa({q:'I don’t live in the US.', a:`Open to ${esc(state.who || 'artists')} worldwide, 18 and over.`, more:esc(state.levels || ''), ground:'cream'}),
    T.qa({q:'Is digital work accepted?', a:'Yes. Any medium, traditional or digital.', more:'Painting, photography, illustration, textile, sculpture, mixed media.', ground:'call'}),
    T.qa({q:'Can I submit AI-generated work?', a:'No. Original work only.', ground:'cream'}),
    {...T.qa({q:'Is there a fee?', a:'', more:''}), auto:'fee'},   // the fee is never shown in posts (user, Nov 2026: backlash); the slide keeps its place for saved edits
@@ -860,7 +860,7 @@ ${tags}`},
 
  {left:9, title:'Prepare your submission', kind:'Carousel · checklist', slides:() => [
    T.count({img:ART[2], pos:'center 40%', big:'9', unit:'days left', info:`9 days to get your work into the ${name}. Here’s what to get ready.`}),
-   T.check({head:'Prepare your artworks.', tr:'Before you submit', items:[`Choose your strongest ${themedWorks()}`,'Photograph each one in daylight, straight on','Note title, medium and size for each','Add your name and country','Submit through your link or the link in bio'], top:420, foot:'Most artists finish in about ten minutes.'}),
+   T.check({head:'Prepare your artworks.', tr:'Before you submit', items:[`Choose your strongest ${themedWorks()}`,'Photograph each one in daylight, straight on','Note title, medium and size for each','Add your name and country','Submit through your link or the link in bio'], top:420}),
    T.brief({head:'What you need to know.'}),
    T.howto(),
    T.next(),
@@ -872,7 +872,6 @@ ${tags}`},
 ☐ Note title, medium and size
 ☐ Add your name and country
 
-Most artists finish in about ten minutes.
 ${kwLine()}
 ${closeLn()}
 
@@ -937,14 +936,14 @@ ${tags}`},
  {left:2, title:'48 hours: last questions', kind:'Carousel · questions', slides:() => [
    T.count({img:ART[3], big:'48', unit:'hours left', info:'Then the jury starts. Your last questions, answered.'}),
    T.qa({q:'Is it too late to apply?', a:`No. Submissions are open until ${dateLong()}.`, more: CMODE() ? ctaSentence() : `${VERB} “${KW()}” and we’ll send you the brief and your link.`, ground:'cream', tr:'Last questions'}),
-   T.qa({q:'How long does it take?', a:'About ten minutes.', more:'Have your photos, titles, medium and sizes ready, then submit through the link in bio.', tr:'Last questions', ground:'call'}),
+   T.qa({q:'Do I need a gallery or a degree?', a:'No.', more:esc(state.elig || 'No degree, gallery or exhibition history needed.'), tr:'Last questions', ground:'call'}),
    T.qa({q:'Will my work really be seen?', a:'Every eligible entry is reviewed by the jury.', more:'Selected work is published and sold worldwide.', ground:'ink', tr:'Last questions'}),
    T.qa({q:'Can I submit more than one artwork?', a:gap(state.multiArt,'Confirm the rule'), more:'Choose the works that best represent you.', ground:'cream', tr:'Last questions'}),
    T.cta({kicker:'48 hours left'}),
  ], caption:() => `48 hours left. Your last questions about the ${N()} open call:
 
 · Too late? No, submissions are open until ${dateLong()}.
-· How long does it take? About ten minutes.
+· Do I need a gallery or a degree? No.
 · Will my work be seen? Every eligible entry is reviewed by the jury.
 
 ${kwLine()}
