@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATH toffee-wrapper packaging: concept mocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* ATH master tokens (design-system/04-colour.md) */
+:root{
+  --cream:#F9EEE5; --ink:#1C1310; --burgundy:#850020; --red:#FF0000; --sky:#B7D9FF;
+  --peony:#FAD2E1; --lemon:#FFF3B2; --petrol:#025054; --pistachio:#D0D996; --chilli:#AA0003;
+  --serif:"Instrument Serif", Georgia, serif; --sans:"Inter", Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);padding:48px 32px 96px}
+header{max-width:1100px;margin:0 auto 48px}
+header .kicker{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy)}
+header h1{font:400 64px/1 var(--serif);margin:12px 0 16px;letter-spacing:-.01em}
+header p{max-width:680px;font-size:17px;line-height:1.5;margin:0}
+section.concept{max-width:1100px;margin:0 auto 88px;display:grid;grid-template-columns:1fr;gap:28px}
+.concept-head{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;align-items:baseline;border-top:2px solid var(--ink);padding-top:16px}
+.concept-head .num{font:400 44px/1 var(--serif);color:var(--burgundy)}
+.concept-head h2{font:400 34px/1.1 var(--serif);margin:0}
+.concept-head p{grid-column:2;margin:0;font-size:15px;line-height:1.55;max-width:760px}
+.stage{background:#EFE0D3;border-radius:18px;padding:56px 24px 40px;display:flex;flex-direction:column;align-items:center;gap:36px}
+.row{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-end}
+.spec{font:500 12px/1.5 var(--sans);color:#4A3A33;max-width:900px;text-align:center}
+.spec b{color:var(--ink)}
+
+/* ---------- Wrapper base: a flat candy wrapper, twisted ends ---------- */
+.wrap{position:relative;width:340px;height:210px;flex:none;filter:drop-shadow(0 14px 16px rgba(28,19,16,.22))}
+.wrap .body{position:absolute;inset:0 26px;overflow:hidden;background:var(--ground,var(--burgundy))}
+.wrap .end{position:absolute;top:50%;width:52px;height:120px;transform:translateY(-50%);background:var(--ground,var(--burgundy))}
+.wrap .end.l{left:0;clip-path:polygon(0 0,100% 18%,70% 50%,100% 82%,0 100%)}
+.wrap .end.r{right:0;clip-path:polygon(100% 0,0 18%,30% 50%,0 82%,100% 100%)}
+/* crimp lines where the twist meets the body */
+.wrap .crimp{position:absolute;top:0;bottom:0;width:6px;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.18),rgba(0,0,0,0))}
+.wrap .crimp.l{left:26px}.wrap .crimp.r{right:26px;transform:scaleX(-1)}
+/* the 'foil' sheen across the body */
+.wrap .body::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 46%,rgba(255,255,255,0) 60%);pointer-events:none}
+.wrap .ends-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,rgba(0,0,0,.12));pointer-events:none}
+
+/* inside the body: a centre label, a border band, a logo */
+.label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 16px}
+.label img.logo{width:118px;display:block}
+.label .series{font:600 9px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;margin-top:12px}
+.label .title{font:400 30px/0.95 var(--serif);margin:8px 0 0}
+.label .title i{font-style:italic}
+.label .issue{font:500 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center}
+.photo.tint{background-blend-mode:multiply}
+
+/* ---------- Concept 1: Classic burgundy, portrait window ---------- */
+.c1{--ground:var(--burgundy);color:var(--cream)}
+.c1 .window{position:absolute;left:50%;top:42%;width:108px;height:118px;transform:translate(-50%,-50%);border-radius:64px 64px 6px 6px;background-image:url("../campaigns/creative-fund/art/night-bloom.jpg");background-size:cover;background-position:50% 30%;border:3px solid var(--peony);box-shadow:0 0 0 4px var(--burgundy)}
+.c1 .frame-title{position:absolute;left:0;right:0;top:12px;text-align:center;font:600 9px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--peony)}
+.c1 .frame-foot{position:absolute;left:0;right:0;bottom:12px;text-align:center}
+.c1 .frame-foot .title{font:400 26px/1 var(--serif);color:var(--cream)}
+.c1 .frame-foot .title i{color:var(--peony)}
+.c1 .frame-foot .series{font:600 8.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--peony);margin-top:6px}
+
+/* ---------- Concept 2: Sky stripe, serif ticket ---------- */
+.c2{--ground:var(--sky);color:var(--ink)}
+.c2 .stripes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(133,0,32,.9) 22px 26px)}
+.c2 .stripes::after{content:"";position:absolute;inset:0;background:var(--sky);clip-path:polygon(0 0,100% 0,100% 0,0 0);}
+.c2 .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:200px;height:150px;background:var(--cream);border:2px solid var(--ink);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.c2 .panel .no{font:600 8.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy)}
+.c2 .panel .title{font:400 34px/0.95 var(--serif);margin:10px 0 6px;color:var(--burgundy)}
+.c2 .panel .title i{color:var(--ink)}
+.c2 .panel .rule{width:70%;height:1px;background:var(--ink);margin:4px 0 8px}
+.c2 .panel img{width:92px}
+.c2 .panel .serial{font:500 8px/1 var(--sans);letter-spacing:.16em;margin-top:8px}
+
+/* ---------- Concept 3: Peony magazine, sticker ---------- */
+.c3{--ground:var(--peony);color:var(--burgundy)}
+.c3 .cover{position:absolute;left:44%;top:52%;transform:translate(-50%,-50%) rotate(-3deg);width:98px;height:116px;background-image:url("../campaigns/creative-fund/art/flower-portrait.jpg");background-size:cover;background-position:center;box-shadow:0 4px 0 var(--ink);border:2px solid var(--cream)}
+.c3 .masthead{position:absolute;top:10px;left:0;right:0;text-align:center;font:400 26px/1 var(--serif);color:var(--burgundy)}
+.c3 .masthead i{color:var(--burgundy)}
+.c3 .sticker{position:absolute;right:22px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--red);color:var(--cream);display:flex;align-items:center;justify-content:center;text-align:center;font:600 8px/1.1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transform:rotate(12deg)}
+.c3 .tag{position:absolute;left:22px;top:150px;font:600 9px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy)}
+
+/* ---------- Concept 4: Petrol catalogue, lemon band ---------- */
+.c4{--ground:var(--petrol);color:var(--cream)}
+.c4 .band{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:58px;background:var(--lemon);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.c4 .band .t{font:400 24px/1 var(--serif);color:var(--ink)}
+.c4 .band .t i{color:var(--burgundy)}
+.c4 .band .n{font:600 9px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-align:right}
+.c4 .top,.c4 .bottom{position:absolute;left:0;right:0;text-align:center;font:600 8.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--cream)}
+.c4 .top{top:16px}.c4 .bottom{bottom:16px}
+.c4 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(249,238,229,.18) 1px,transparent 1.5px);background-size:12px 12px}
+
+/* ---------- Concept 5: Hearts pattern, bookplate, mix ---------- */
+.c5{--ground:var(--burgundy);color:var(--cream)}
+.c5 .hearts{position:absolute;inset:0;background-image:radial-gradient(circle at 50% 50%,var(--peony) 0 0),none;opacity:0}
+.c5 .pattern{position:absolute;inset:0;background-image:url("../logo/svg/monogram_ballet-on-chilli.svg");background-size:34px 34px;background-repeat:repeat;opacity:.13}
+.c5 .plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:186px;height:136px;background:var(--cream);color:var(--burgundy);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 3px var(--burgundy),0 0 0 5px var(--peony)}
+.c5 .plate .title{font:400 30px/1 var(--serif)}
+.c5 .plate .title i{color:var(--red)}
+.c5 .plate .sub{font:600 8px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-top:8px}
+.c5 .plate img{width:86px;margin-top:10px}
+
+/* 'open' the wrap: hinge reveal showing the book's back cover */
+.c6{--ground:var(--cream);color:var(--ink)}
+.c6 .inside{position:absolute;inset:0;background:var(--sky);display:flex;align-items:center;justify-content:center;padding:14px}
+.c6 .inside p{margin:0;font:400 19px/1.2 var(--serif);text-align:center;color:var(--burgundy)}
+.c6 .inside small{display:block;font:600 8px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-top:8px}
+
+/* ---------- Mini shelf / flat die-line ---------- */
+.dieline{position:relative;width:700px;height:300px;background:#FDF8F3;border:1px dashed #7A6A63;border-radius:6px}
+.dieline .panel{position:absolute;top:50px;height:200px;border:1px solid #B9A59A;display:flex;align-items:center;justify-content:center;font:600 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#4A3A33;text-align:center;padding:8px}
+.dieline .cut{position:absolute;top:0;bottom:0;border-left:1px dashed #B9A59A}
+.dieline .fold{position:absolute;top:50px;bottom:50px;border-left:1px dotted #850020}
+.dieline .legend{position:absolute;left:12px;top:10px;font:500 11px/1.4 var(--sans);color:#4A3A33}
+.shelf{display:flex;gap:4px;align-items:flex-end;justify-content:center;padding:0 0 4px;flex-wrap:wrap}
+.shelf .wrap{width:170px;height:105px}
+.shelf .wrap .body{inset:0 13px}
+.shelf .wrap .end{width:26px;height:60px}
+
+footer.notes{max-width:1100px;margin:0 auto;border-top:2px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;font-size:14px;line-height:1.55}
+footer.notes h3{font:400 22px/1.1 var(--serif);margin:0 0 8px;color:var(--burgundy)}
+footer.notes p{margin:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Arts to Hearts · packaging concepts · draft</div>
+  <h1>Every book, unwrapped.</h1>
+  <p>A toffee-wrapper format for each title: twist ends, a crimped body, and one window or panel carrying that book's cover art. The shelf reads as one family because the ends, the logo and the type placement never change. Only the ground colour and the window change per title. Stand-in art is taken from the Creative Fund set until the photo shoot files are shared.</p>
+</header>
+
+<!-- ============ 01 ============ -->
+<section class="concept">
+  <div class="concept-head">
+    <div class="num">01</div>
+    <h2>Burgundy portrait window</h2>
+    <p>The closest to a classic sweet wrapper. Burgundy foil with cream twist ends. A rounded arch window frames the cover art, with the title sitting in the foot. Best for the 101 Art Book series, where the cover is the product.</p>
+  </div>
+  <div class="stage">
+    <div class="row">
+      <div class="wrap c1">
+        <div class="body">
+          <div class="photo" style="background:none"></div>
+          <div class="label" style="justify-content:flex-start;padding-top:0"></div>
+          <div class="frame-title">Art to Hearts</div>
+          <div class="window"></div>
+          <div class="frame-foot"><div class="title">Dog <i>faces</i></div><div class="series">101 Art Book · Vol. 04</div></div>
+          <div class="crimp l"></div><div class="crimp r"></div>
+        </div>
+        <div class="end l"></div><div class="end r"></div>
+        <div class="ends-shade"></div>
+      </div>
+      <div class="wrap c1">
+        <div class="body">
+          <div class="frame-title">Art to Hearts</div>
+          <div class="window" style="background-image:url('../campaigns/creative-fund/art/flower-portrait.jpg')"></div>
+          <div class="frame-foot"><div class="title">Flowers <i>&amp; faces</i></div><div class="series">101 Art Book · Vol. 05</div></div>
+          <div class="crimp l"></div><div class="crimp r"></div>
+        </div>
+        <div class="end l"></div><div class="end r"></div>
+        <div class="ends-shade"></div>
+      </div>
+    </div>
+    <p class="spec"><b>Specs:</b> burgundy-500 foil · cream-100 type · peony frame line · window art cropped to arch · a single logo per wrap, stacked, on the back panel.</p>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="concept">
+  <div class="concept-head">
+    <div class="num">02</div>
+    <h2>Sky stripe ticket</h2>
+    <p>Sky-300 ground with burgundy pinstripes, like the old wrapped-sweet stripe. A cream paper ticket sits in the centre with a numbered serial. Built for The Big Book of … Artists series, where the ticket reads as a collector's card.</p>
+  </div>
+  <div class="stage">
+    <div class="row">
+      <div class="wrap c2">
+        <div class="body">
+          <div class="stripes"></div>
+          <div class="panel">
+            <div class="no">The Big Book of · No. 12</div>
+            <div class="title">Frida <i>Kahlo</i></div>
+            <div class="rule"></div>
+            <img src="../logo/svg/logo_burgundy-on-cream.svg" alt="Arts to Hearts logo">
+            <div class="serial">ATH-BBA-0012</div>
+          </div>
+          <div class="crimp l"></div><div class="crimp r"></div>
+        </div>
+        <div class="end l"></div><div class="end r"></div>
+        <div class="ends-shade"></div>
+      </div>
+    </div>
+    <p class="spec"><b>Specs:</b> sky-300 ground · burgundy-500 stripes · cream-100 ticket with ink-900 rule · serial number on every wrap. Ticket is printed so collectors can keep the card.</p>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="concept">
+  <div class="concept-head">
+    <div class="num">03</div>
+    <h2>Peony magazine sticker</h2>
+    <p>For Arts to Hearts Magazine. Peony paint ground, a tilted cover thumbnail, and a red sticker with the issue call-out. Each issue changes the cover and the sticker. The masthead never moves.</p>
+  </div>
+  <div class="stage">
+    <div class="row">
+      <div class="wrap c3">
+        <div class="body">
+          <div class="masthead">arts <i>to</i> hearts</div>
+          <div class="cover"></div>
+          <div class="tag">Issue 12 · Winter</div>
+          <div class="sticker">New<br>photo<br>shoot</div>
+          <div class="crimp l"></div><div class="crimp r"></div>
+        </div>
+        <div class="end l"></div><div class="end r"></div>
+        <div class="ends-shade"></div>
+      </div>
+      <div class="wrap c3">
+        <div class="body">
+          <div class="masthead">arts <i>to</i> hearts</div>
+          <div class="cover" style="background-image:url('../campaigns/creative-fund/art/night-bloom.jpg')"></div>
+          <div class="tag">Issue 13 · Spring</div>
+          <div class="sticker">Limited<br>edition</div>
+          <div class="crimp l"></div><div class="crimp r"></div>
+        </div>
+        <div class="end l"></div><div class="end r"></div>
+        <div class="ends-shade"></div>
+      </div>
+    </div>
+    <p class="spec"><b>Specs:</b> peony paint · burgundy-500 masthead · red-500 sticker (large display word only, per the colour rules) · cover thumbnail with an ink-900 offset shadow.</p>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="concept">
+  <div class="concept-head">
+    <div class="num">04</div>
+    <h2>Petrol catalogue band</h2>
+    <p>For the ATH Catalog and the Fine Art Prize work. Petrol ground with a lemon band across the middle and a dot texture. The band carries the title and the year, so the catalogue can be read at a distance on a shelf.</p>
+  </div>
+  <div class="stage">
+    <div class="row">
+      <div class="wrap c4">
+        <div class="body">
+          <div class="dots"></div>
+          <div class="top">ATH Catalog</div>
+          <div class="band"><div class="t">Fine Art <i>Prize</i></div><div class="n">Vol. 2<br>2026</div></div>
+          <div class="bottom">Arts to Hearts Project</div>
+          <div class="crimp l"></div><div class="crimp r"></div>
+        </div>
+        <div class="end l"></div><div class="end r"></div>
+        <div class="ends-shade"></div>
+      </div>
+    </div>
+    <p class="spec"><b>Specs:</b> petrol paint · lemon band · ink-900 type on the band · cream-100 small caps on petrol (8.07:1, AAA).</p>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="concept">
+  <div class="concept-head">
+    <div class="num">05</div>
+    <h2>Monogram bookplate</h2>
+    <p>A repeat of the ballet-on-chilli monogram across the wrap, with a cream bookplate in the centre. Works as a series "family" pack: one wrap per title, sold as a set on a single shelf.</p>
+  </div>
+  <div class="stage">
+    <div class="row">
+      <div class="wrap c5">
+        <div class="body">
+          <div class="pattern"></div>
+          <div class="plate">
+            <div class="title">Dog <i>&amp;</i> Friends</div>
+            <div class="sub">101 Art Book · Vol. 06</div>
+            <img src="../logo/svg/monogram_burgundy-on-cream.svg" alt="ATH monogram">
+          </div>
+          <div class="crimp l"></div><div class="crimp r"></div>
+        </div>
+        <div class="end l"></div><div class="end r"></div>
+        <div class="ends-shade"></div>
+      </div>
+    </div>
+    <p class="spec"><b>Specs:</b> burgundy-500 ground · monogram at 13% opacity repeat · cream-100 plate with a peony keyline · monogram on the plate in burgundy-500.</p>
+  </div>
+</section>
+
+<!-- ============ Shelf and die-line ============ -->
+<section class="concept">
+  <div class="concept-head">
+    <div class="num">✦</div>
+    <h2>Shelf family and die-line</h2>
+    <p>The five formats side by side, to check that they read as one range, and a flat die-line for the printer. Each wrap has the same twist depth and crimp width, so the set stacks cleanly.</p>
+  </div>
+  <div class="stage">
+    <div class="shelf">
+      <div class="wrap c1"><div class="body"><div class="frame-title" style="font-size:7px">Art to Hearts</div><div class="window" style="width:78px;height:92px"></div><div class="frame-foot"><div class="title" style="font-size:16px">Dog <i>faces</i></div></div><div class="crimp l"></div><div class="crimp r"></div></div><div class="end l"></div><div class="end r"></div><div class="ends-shade"></div></div>
+      <div class="wrap c2"><div class="body"><div class="stripes"></div><div class="panel" style="width:120px;height:90px"><div class="title" style="font-size:20px">Frida <i>Kahlo</i></div></div><div class="crimp l"></div><div class="crimp r"></div></div><div class="end l"></div><div class="end r"></div><div class="ends-shade"></div></div>
+      <div class="wrap c3"><div class="body"><div class="masthead" style="font-size:15px;top:6px">arts <i>to</i> hearts</div><div class="cover" style="width:70px;height:92px;top:58%"></div><div class="crimp l"></div><div class="crimp r"></div></div><div class="end l"></div><div class="end r"></div><div class="ends-shade"></div></div>
+      <div class="wrap c4"><div class="body"><div class="dots"></div><div class="band" style="height:36px"><div class="t" style="font-size:15px">Catalog</div></div><div class="crimp l"></div><div class="crimp r"></div></div><div class="end l"></div><div class="end r"></div><div class="ends-shade"></div></div>
+      <div class="wrap c5"><div class="body"><div class="pattern"></div><div class="plate" style="width:110px;height:86px"><div class="title" style="font-size:16px">Dog <i>&amp;</i></div></div><div class="crimp l"></div><div class="crimp r"></div></div><div class="end l"></div><div class="end r"></div><div class="ends-shade"></div></div>
+    </div>
+    <div class="dieline" style="margin-top:12px">
+      <div class="legend">Die-line, flat (not to scale). Dashed = cut. Dotted = fold. 2 mm bleed on all sides.</div>
+      <div class="cut" style="left:70px"></div>
+      <div class="cut" style="left:630px"></div>
+      <div class="fold" style="left:260px"></div>
+      <div class="fold" style="left:440px"></div>
+      <div class="panel" style="left:70px;width:190px">Back panel<br>logo · barcode · copy</div>
+      <div class="panel" style="left:260px;width:180px">Front panel<br>window / label</div>
+      <div class="panel" style="left:440px;width:190px">Side panel<br>series · ISBN</div>
+      <div class="panel" style="left:70px;width:0;border:none"></div>
+      <div class="panel" style="left:0;width:60px;top:50px;height:200px;border-right:none;color:#7A6A63">twist</div>
+      <div class="panel" style="left:640px;width:60px;top:50px;height:200px;border-left:none;color:#7A6A63">twist</div>
+    </div>
+  </div>
+</section>
+
+<footer class="notes">
+  <div><h3>Why it works</h3><p>Every title gets the same wrapper shape, so an unfamiliar book still reads as Arts to Hearts. Colour carries the series, the window carries the art, and the logo never moves.</p></div>
+  <div><h3>What to decide next</h3><p>Pick one or two concepts to take forward. Confirm the window art for each title once the photo shoot files are shared, and whether the sticker copy should change per issue.</p></div>
+  <div><h3>Production notes</h3><p>Foil and print: proof burgundy-500 and red-500 every run. Twist ends can be printed on film or cellophane; the crimp lines are a print effect, not cut. Confirm the final trim with the printer before artwork.</p></div>
+</footer>
+
+</body>
+</html>
