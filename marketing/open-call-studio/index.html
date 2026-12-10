@@ -564,7 +564,7 @@ VIEWS.interviews=(arg)=>{
       <label>Interview link on the website (filled in when you paste a link above)</label><input data-model="iv:${iv.id}:link" value="${esc(iv.link)}">
       <div class="note small" style="margin-bottom:10px"><b>How to build the template:</b><br>1. Paste the interview link below, or open it in another tab.<br>2. Select the whole article text on the website and copy it (Ctrl+C / Cmd+C).<br>3. Paste it into the box below. The template builds itself within a second.<br><span class="muted">The studio cannot open web pages itself, so the text has to be pasted.</span></div>
       <label>Paste the complete interview (or paste the link first)</label>
-      <textarea data-model="iv:${iv.id}:text" rows="16" style="min-height:300px" placeholder="Paste the full interview text here.">${esc(iv.text)}</textarea>
+      <textarea data-model="iv:${iv.id}:text" data-paste-iv="${iv.id}" rows="16" style="min-height:300px" placeholder="Paste the full interview text here.">${esc(iv.text)}</textarea>
       <div class="row" style="margin-top:10px"><button class="pri" data-act="ivAnalyse" data-id="${iv.id}">Analyse interview</button><span class="hint">${(iv.text||'').split(/\s+/).filter(Boolean).length} words</span></div>
       <div id="ivStatus" class="note" style="margin-top:10px">${iv.projectId?'Template ready. Open the carousel to check and edit it.':'Paste the full interview and the template builds automatically.'}</div>
     </div>
@@ -609,6 +609,36 @@ function scheduleInterviewAuto(id){
   },700);
 }
 function setIvStatus(msg){const el=document.getElementById('ivStatus');if(el)el.textContent=msg;}
+
+/* Paste a whole article (text and photos) from the website into the interview box. Photos go to the gallery, the text goes in the box. */
+function blobToDataURL(b){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b);});}
+document.addEventListener('paste',async e=>{
+  const ivId=e.target&&e.target.dataset&&e.target.dataset.pasteIv;if(!ivId)return;
+  const iv=currentIV(ivId);if(!iv)return;
+  const cd=e.clipboardData;if(!cd)return;
+  const html=cd.getData('text/html');const plain=cd.getData('text/plain');
+  const files=[...(cd.files||[])].filter(f=>f.type.startsWith('image/'));
+  const doc=html?new DOMParser().parseFromString(html,'text/html'):null;
+  const srcs=doc?[...doc.querySelectorAll('img')].map(i=>i.getAttribute('src')).filter(u=>u&&/^(https?:|data:image)/.test(u)):[];
+  if(!files.length&&!srcs.length)return;
+  e.preventDefault();
+  const text=html?htmlToText(html):plain;
+  const ta=e.target;
+  for(const f of files)iv.artIds.push(await storeImage(f));
+  let blocked=0;
+  for(const u of srcs){
+    try{
+      const blob=await (await fetch(u)).blob();
+      const data=await blobToDataURL(blob);
+      const id=uid();IMG[id]=data;await idbPut(id,data);iv.artIds.push(id);
+    }catch(err){blocked++;}
+  }
+  iv.text=text;if(ta)ta.value=text;
+  iv.extract=analyseInterview(text);
+  save();render();
+  const got=files.length+srcs.length-blocked;
+  toast(`Pasted the article: ${got} photo(s) added${blocked?`, ${blocked} could not be copied from the website. Copy those photos one at a time (right-click, Copy image) and paste them into the box`:''}.`,blocked?'err':undefined);
+});
 ACT.ivNew=()=>{const iv={id:uid(),artist:'',handle:'',link:'',text:'',photoId:'',artIds:[],extract:null,projectId:'',postId:'',created:Date.now()};S.interviews.push(iv);save();location.hash='#interviews/'+iv.id;};
 ACT.ivDel=b=>{if(!confirm('Delete this interview? Its carousel is kept.'))return;S.interviews=S.interviews.filter(i=>i.id!==b.dataset.id);save();render();};
 ACT.ivPhoto=async b=>{const f=await pickFiles('image/*');if(!f[0])return;const iv=currentIV(b.dataset.id);iv.photoId=await storeImage(f[0]);save();render();};
