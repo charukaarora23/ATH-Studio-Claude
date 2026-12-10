@@ -338,13 +338,6 @@ function weekPanelHTML(){
   const dateLabel=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const openBtn=(x,i)=>x.key==='artists'&&!x.pid?`<button class="pri" data-act="homeArtistsWeek" data-i="${i}">Build this week’s artist carousel</button>`:`<button class="pri" data-act="weekOpen" data-i="${i}">Open</button>`;
   const rowBtn=(x,i)=>x.key==='artists'&&!x.pid?`<button data-act="homeArtistsWeek" data-i="${i}">Build</button>`:`<button data-act="weekOpen" data-i="${i}">Open</button>`;
-  let panel='';
-  if(HOME.open!==null&&plan[HOME.open]){
-    const x=plan[HOME.open];const p=weekProject(HOME.open);
-    if(p){setTimeout(()=>paintIvPackage(p),0);
-      panel=`<div class="row between" style="margin:18px 0 10px"><h2 style="margin:0">${esc(x.name)}: ${esc(p.name)}</h2><button data-act="weekClose">Close</button></div>${ivPackage(p)}`;}
-    else panel=`<div class="card" style="margin-top:18px"><div class="row between"><b>No carousel for “${esc(x.name)}” yet.</b><button data-act="weekClose">Close</button></div><p class="muted small">Create it first. It will open here.</p><div style="margin-top:8px">${weekEmptyAction(HOME.open)}</div></div>`;
-  }
   return `<div class="card" style="margin-bottom:16px;border:2px solid #000">
     <div class="row between" style="flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">Today · ${esc(dateLabel)}</h2>
     <p class="muted small" style="margin:4px 0 0">${todays.length?`Today’s post${todays.length>1?'s':''}: ${todays.map(o=>esc(o.x.name)).join(' and ')}.`:'Nothing is scheduled for today.'}</p></div>
@@ -355,9 +348,9 @@ function weekPanelHTML(){
     ${plan.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td class="small muted">${esc(x.desc)}</td>
       <td><select data-week-day="${i}">${WEEK_DAYS.map((dn,k)=>`<option value="${k+1}" ${x.day===k+1?'selected':''}>${dn}</option>`).join('')}</select></td>
       <td>${rowBtn(x,i)}</td></tr>`).join('')}
-    </tbody></table>${panel}</div>`;
+    </tbody></table></div>`;
 }
-ACT.weekOpen=async b=>{const i=Number(b.dataset.i);HOME.open=i;if(!weekProject(i))await weekEnsure(i);save();render();};
+ACT.weekOpen=async b=>{const i=Number(b.dataset.i);const w=window.open('about:blank','_blank');let p=weekProject(i);if(!p)p=await weekEnsure(i);if(!p){if(w)w.close();return toast('Could not build this carousel. Check the open call data.','err');}save();const url=location.href.split('#')[0]+'#editor/'+p.id;if(w)w.location.href=url;else location.hash='#editor/'+p.id;render();};
 ACT.weekClose=()=>{HOME.open=null;render();};
 ACT.homeArtistsWeek=b=>{
   const now=new Date();const today=iso(now);const d=(now.getDay()+6)%7+1;
@@ -371,8 +364,8 @@ ACT.homeArtistsWeek=b=>{
   p.brief=calls.map(c=>`${c.title} · ${c.org} · ${c.fee} · ${c.link}`).join('\n');
   p.caption={opener:`${calls.length} open calls for artists, ending this week`,body:calls.map(c=>`${c.title} (${c.org}), deadline ${c.deadline}`).join('\n'),cta:'Find all listings at '+WEB_URL,hashtags:hashtagsFor('platform'),alts:[]};
   const i=b&&b.dataset&&b.dataset.i!==undefined?Number(b.dataset.i):weekPlan().findIndex(x=>x.key==='artists');
-  weekPlan()[i].pid=p.id;HOME.open=i;
-  save();render();toast('Built the artist carousel. It is open below.');
+  weekPlan()[i].pid=p.id;
+  save();render();toast('Built the artist carousel. Click Open to edit it.');
 };
 VIEWS.home=()=>{
   const now=new Date(),ym=iso(now).slice(0,7);
@@ -1004,6 +997,7 @@ VIEWS.editor=(arg)=>{
     return `<div class="card"><h2>Open a carousel</h2><div class="grid g3">${S.projects.slice().reverse().map(p=>`<a href="#editor/${p.id}" style="text-decoration:none;color:inherit"><div class="card" style="cursor:pointer"><b>${esc(p.name)}</b><div class="small muted">${catLabel(p.category)} · ${p.slides.length} slides</div></div></a>`).join('')}</div><div style="margin-top:14px"><button class="pri" data-act="newBlank">New blank carousel</button></div></div>`;
   }
   const p=P();
+  setTimeout(()=>paintStoryBox(p),0);
   return `
   <div class="ed">
     <div class="ed-left" id="thumbs"></div>
@@ -1025,11 +1019,37 @@ VIEWS.editor=(arg)=>{
         ${p.interviewId?'<button data-act="rebuildIV">Rebuild template</button>':''}<button data-act="edSaveLayout">Save as layout</button><a href="#captions/${p.id}"><button>Caption →</button></a>
       </div>
       <div class="stage-wrap"><div id="stage"></div></div>
+      ${storyPanelHTML(p)}
       <div class="hint" style="margin-top:8px">Drag to move · drag the corner to resize · double-click text to edit · Delete removes · arrow keys nudge (Shift for 10px) · Ctrl+D duplicates · Ctrl+Z undo. Slides are 1080 × 1350 px (Instagram 4:5).</div>
     </div>
     <div class="ed-right" id="insp"></div>
   </div>`;
 };
+
+function storyPanelHTML(p){
+  const c=p.caption||{};const st=p.story||{};
+  return `<div class="card" style="margin-top:16px">
+    <div class="row between"><h2 style="margin:0">Caption and Instagram story</h2><button class="pri" data-act="storyDownload" data-id="${p.id}">Download story PNG</button></div>
+    <div class="row" style="align-items:flex-start;gap:18px;margin-top:12px">
+      <div id="storyBox" style="min-width:216px"></div>
+      <div style="flex:1;min-width:260px">
+        <h3 style="margin-top:0">Story template</h3>
+        <label>Background</label><select data-model="proj:${p.id}:story.bg" data-rerender="1"><option value="black" ${st.bg==='white'?'':'selected'}>Black</option><option value="white" ${st.bg==='white'?'selected':''}>White</option></select>
+        <label>Story headline (leave empty for none)</label><textarea data-model="proj:${p.id}:story.headline" data-rerender="1" rows="2">${esc(st.headline??(c.opener||''))}</textarea>
+        <label>Line under the slide</label><input data-model="proj:${p.id}:story.swipe" data-rerender="1" value="${esc(st.swipe??'Swipe to read the full carousel')}">
+        <label>Link sticker</label><input data-model="proj:${p.id}:story.sticker" data-rerender="1" value="${esc(st.sticker??('Link in bio · '+WEB_URL))}">
+      </div></div>
+    <h3>Caption</h3>
+    <label>Opening line</label><textarea data-model="proj:${p.id}:caption.opener" rows="2">${esc(c.opener||'')}</textarea>
+    <label>Body</label><textarea data-model="proj:${p.id}:caption.body" rows="4">${esc(c.body||'')}</textarea>
+    <label>Call to action</label><textarea data-model="proj:${p.id}:caption.cta" rows="2">${esc(c.cta||'')}</textarea>
+    <label>Hashtags</label><textarea data-model="proj:${p.id}:caption.hashtags" rows="2">${esc(c.hashtags||'')}</textarea>
+    <div style="margin-top:8px"><button class="pri" data-act="boardCopy" data-id="${p.id}">Copy caption, CTA and hashtags</button></div>
+  </div>`;
+}
+function paintStoryBox(p){
+  composeStory(p).then(cv=>{const box=$('#storyBox');if(!box)return;box.innerHTML='';cv.style.cssText='width:216px;height:384px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.2)';box.append(cv);}).catch(()=>{});
+}
 ACT.newBlank=()=>{const p=createProject({name:'Blank carousel',category:'draft',slides:[makeSlide('blank')]});location.hash='#editor/'+p.id;};
 function snap(){return JSON.stringify(P().slides);}
 function pushHist(before){if(!before)return;if(P())P().edited=true;ed.undo.push(before);if(ed.undo.length>80)ed.undo.shift();ed.redo=[];}
@@ -1079,18 +1099,19 @@ async function composeStory(p){
   await document.fonts.ready;
   await document.fonts.load('72px "Instrument Serif"');await document.fonts.load('40px Inter');
   const sty=p.story||{};
+  const bg=sty.bg==='white'?'#FFFFFF':'#000000', fg=sty.bg==='white'?'#000000':'#FFFFFF';
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const ctx=cv.getContext('2d');
-  ctx.fillStyle='#000';ctx.fillRect(0,0,1080,1920);
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1920);
   const first=await renderSlideCanvas(p.slides[0],1);
   ctx.drawImage(first,90,120,900,1125);
-  ctx.textBaseline='top';ctx.fillStyle='#fff';
+  ctx.textBaseline='top';ctx.fillStyle=fg;
   let y=1275;
   const head=(sty.headline??((p.caption&&p.caption.opener)||'')).trim();
   if(head){ctx.font='72px "Instrument Serif", Georgia, serif';wrapWords(ctx,head,920).slice(0,2).forEach(l=>{ctx.fillText(l,80,y);y+=86;});y+=30;}
   ctx.font='42px Inter, system-ui, sans-serif';ctx.textAlign='center';
   ctx.fillText(sty.swipe??'Swipe to read the full carousel',540,y);
-  ctx.fillStyle='#fff';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(80,1700,920,120,60);else ctx.rect(80,1700,920,120);ctx.fill();
-  ctx.fillStyle='#000';ctx.font='44px Inter, system-ui, sans-serif';ctx.textBaseline='middle';
+  ctx.fillStyle=fg;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(80,1700,920,120,60);else ctx.rect(80,1700,920,120);ctx.fill();
+  ctx.fillStyle=bg;ctx.font='44px Inter, system-ui, sans-serif';ctx.textBaseline='middle';
   ctx.fillText(sty.sticker??('Link in bio · '+WEB_URL),540,1760);ctx.textAlign='left';
   return cv;
 }
