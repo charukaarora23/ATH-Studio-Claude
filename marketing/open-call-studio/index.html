@@ -135,7 +135,6 @@ th{font-size:12px;color:var(--muted);font-weight:600}
     <div class="brand"><div class="mark">OCFA</div><div><b>Open Call For Artists</b><span>Marketing studio</span></div></div>
     <nav id="nav">
       <a href="#home" data-r="home">Home</a>
-      <a href="#board" data-r="board">Board · all carousels</a>
       <a href="#calendar" data-r="calendar">1 · Monthly calendar</a>
       <a href="#exhibition" data-r="exhibition">2 · Virtual exhibition</a>
       <a href="#interviews" data-r="interviews">3 · Artist interviews</a>
@@ -258,7 +257,7 @@ function hashtagsFor(cat){const base=[...BRAND_TAGS];if(cat==='interview')base.p
 function cleanBlock(t){return (t||'').split('\n').map(s=>s.trim()).filter(Boolean).join('\n');}
 
 /* ============ VIEWS / ROUTER ============ */
-const TITLES={home:'Home',board:'Board · all carousels',calendar:'1 · Monthly content calendar',exhibition:'2 · Virtual exhibition marketing',interviews:'3 · Artist interview creator',website:'4 · Website promotional carousels',editor:'5 · Design editor',captions:'6 · Captions & hashtags',library:'7 · Content library & downloads'};
+const TITLES={home:'Home',calendar:'1 · Monthly content calendar',exhibition:'2 · Virtual exhibition marketing',interviews:'3 · Artist interview creator',website:'4 · Website promotional carousels',editor:'5 · Design editor',captions:'6 · Captions & hashtags',library:'7 · Content library & downloads'};
 const VIEWS={};
 const ACT={};
 const CAL={ym:'',view:'month',weekOf:'',cats:{exhibition:true,interview:true,platform:true},status:'all'};
@@ -274,6 +273,53 @@ function render(){
 window.addEventListener('hashchange',()=>{ed.undo=[];ed.redo=[];render();});
 
 /* ---------- HOME ---------- */
+
+/* ============ WEEKLY PLAN (home page): what goes out each week, editable days ============ */
+const WEEK_PLAN_DEFAULT=[
+ {key:'interview',name:'Artist interview',desc:'One full artist interview: cover, about, quotes, artwork and call to action.',day:1,go:'#interviews'},
+ {key:'interview',name:'Artist interview',desc:'One full artist interview: cover, about, quotes, artwork and call to action.',day:3,go:'#interviews'},
+ {key:'interview',name:'Artist interview',desc:'One full artist interview: cover, about, quotes, artwork and call to action.',day:5,go:'#interviews'},
+ {key:'artists',name:'Open calls for artists',desc:'Seven open calls for artists that close this week, one per slide.',day:2,go:'#home'},
+ {key:'artists',name:'Open calls for artists',desc:'Seven open calls for artists that close this week, one per slide.',day:6,go:'#home'},
+ {key:'orgs',name:'Organisations',desc:'Why galleries, curators and residencies should list their open call with us.',day:4,go:'#website'},
+ {key:'orgs',name:'Organisations',desc:'Why galleries, curators and residencies should list their open call with us.',day:7,go:'#website'},
+ {key:'web',name:'Our website: how to list, why list',desc:'Promotes our own platform and open call branding. Once a week, with screenshots.',day:2,go:'#website'},
+ {key:'paid',name:'Paid listings',desc:'Paid open call listings, six calls per carousel.',day:6,go:'#website'},
+ {key:'free',name:'Free listings',desc:'Free open call listings, six calls per carousel.',day:7,go:'#website'}];
+const WEEK_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const WEEK_GROUPS={interview:'Artist interviews',artists:'Open calls for artists',orgs:'Organisations',web:'Website promotion',paid:'Paid listings',free:'Free listings'};
+function weekPlan(){if(!S.weekPlan)S.weekPlan=WEEK_PLAN_DEFAULT.map(x=>Object.assign({},x));return S.weekPlan;}
+function weekPanelHTML(){
+  const plan=weekPlan();const now=new Date();const d=(now.getDay()+6)%7+1;
+  const todays=plan.map((x,i)=>({x,i})).filter(o=>o.x.day===d);
+  const counts=Object.keys(WEEK_GROUPS).map(k=>{const n=plan.filter(x=>x.key===k).length;return n?`${n} ${WEEK_GROUPS[k].toLowerCase()}`:null;}).filter(Boolean).join(' · ');
+  const dateLabel=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const act=x=>x.key==='artists'?'<button class="pri" data-act="homeArtistsWeek">Build this week’s artist carousel</button>':`<a href="${x.go}"><button>Open</button></a>`;
+  return `<div class="card" style="margin-bottom:16px;border:2px solid #000">
+    <div class="row between" style="flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">Today · ${esc(dateLabel)}</h2>
+    <p class="muted small" style="margin:4px 0 0">${todays.length?`Today’s post${todays.length>1?'s':''}: ${todays.map(o=>esc(o.x.name)).join(' and ')}.`:'Nothing is scheduled for today.'}</p></div>
+    <div class="row" style="gap:6px">${todays.map(o=>act(o.x)).join('')}</div></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="row between" style="flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">This week’s posts</h2>
+    <p class="muted small" style="margin:4px 0 0">${plan.length} posts a week: ${esc(counts)}. Change the day with the menu on each row. The monthly calendar below is unchanged.</p></div></div>
+    <table style="margin-top:12px"><thead><tr><th>#</th><th>Post</th><th>What it is</th><th>Day</th><th></th></tr></thead><tbody>
+    ${plan.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b></td><td class="small muted">${esc(x.desc)}</td>
+      <td><select data-week-day="${i}">${WEEK_DAYS.map((dn,k)=>`<option value="${k+1}" ${x.day===k+1?'selected':''}>${dn}</option>`).join('')}</select></td>
+      <td>${x.key==='artists'?'<button data-act="homeArtistsWeek">Build</button>':`<a href="${x.go}"><button>Open</button></a>`}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+ACT.homeArtistsWeek=()=>{
+  const now=new Date();const today=iso(now);const d=(now.getDay()+6)%7+1;
+  const sun=iso(new Date(now.getTime()+(7-d)*864e5));
+  const calls=(window.OCFA_OPEN_CALLS||[]).filter(c=>c.deadline>=today&&c.deadline<=sun).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,7);
+  if(!calls.length)return toast('No open calls for artists close between today and Sunday.','err');
+  const slides=[orgSlide({lay:'bleed',h:`${calls.length} open call${calls.length>1?'s':''} for artists, ending this week`,b:'Find the full details and apply on our website.',art:[0]}),
+    ...calls.map((c,j)=>orgSlide({lay:'item',num:String(j+1).padStart(2,'0'),h:c.title,b:`${c.org} · deadline ${c.deadline}${c.fee?' · '+c.fee:''}`,art:[j+1]})),
+    orgSlide({lay:'cta',h:'See every listing.',b:'',band:'Find every listing at opencallforartists.com'})];
+  const p=createProject({name:`Open calls for artists · ending ${sun}`,category:'platform',slides});
+  p.brief=calls.map(c=>`${c.title} · ${c.org} · ${c.fee} · ${c.link}`).join('\n');
+  p.caption={opener:`${calls.length} open calls for artists, ending this week`,body:calls.map(c=>`${c.title} (${c.org}), deadline ${c.deadline}`).join('\n'),cta:'Find all listings at '+WEB_URL,hashtags:hashtagsFor('platform'),alts:[]};
+  save();location.hash='#editor/'+p.id;
+};
 VIEWS.home=()=>{
   const now=new Date(),ym=iso(now).slice(0,7);
   const monthPosts=S.posts.filter(p=>p.date&&p.date.startsWith(ym));
@@ -282,6 +328,7 @@ VIEWS.home=()=>{
   const upcoming=S.posts.filter(p=>p.date&&p.date>=iso(now)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
   const miss=missingCampaign();
   return `
+  ${weekPanelHTML()}
   <div class="grid g4" style="margin-bottom:16px">
     <div class="card stat"><span class="muted small">Posts this month</span><b>${monthPosts.length}</b></div>
     <div class="card stat"><span class="muted small">Artist interviews in queue</span><b>${S.interviews.filter(i=>!i.projectId).length}</b></div>
@@ -1323,38 +1370,6 @@ document.addEventListener('change',e=>{
 });
 
 
-/* ============ BOARD: every carousel as one row (slides side by side, then its story) ============ */
-let BV={n:12};
-VIEWS.board=()=>{
-  const list=[...S.projects].sort((a,b)=>(b.updated||0)-(a.updated||0));
-  const shown=list.slice(0,BV.n);
-  setTimeout(()=>shown.forEach(paintBoardRow),0);
-  return `<div class="row between" style="margin-bottom:12px"><div><h2 style="margin:0">Board · all carousels</h2><p class="muted small" style="margin:4px 0 0">Each row is one carousel: its slides side by side, then its Instagram story. Scroll sideways inside a row.</p></div><span class="small muted">${list.length} carousels</span></div>
-  ${shown.map(boardRowHTML).join('')||'<div class="empty">No carousels yet.</div>'}
-  ${list.length>BV.n?`<div class="row"><button data-act="bvMore">Show ${Math.min(12,list.length-BV.n)} more</button></div>`:''}`;
-};
-ACT.bvMore=()=>{BV.n+=12;render();};
-function boardRowHTML(p){
-  const c=p.caption||{};
-  return `<div class="card" style="margin-bottom:14px">
-    <div class="row between" style="margin-bottom:10px;flex-wrap:wrap;gap:8px"><div><b>${esc(p.name)}</b> <span class="small muted">${catLabel(p.category)} · ${p.slides.length} slides</span></div>
-      <div class="row" style="gap:6px"><a href="#editor/${p.id}"><button>Edit</button></a><button data-act="ivDlAll" data-id="${p.id}">Download slides</button><button data-act="storyDownload" data-id="${p.id}">Download story</button><button data-act="boardCopy" data-id="${p.id}">Copy caption</button></div></div>
-    <div style="display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding-bottom:6px">
-      ${p.slides.map((s,i)=>`<div style="flex:0 0 auto"><div class="small muted" style="margin-bottom:4px">${i+1}</div><div id="bv-${p.id}-${i}" style="width:194px;height:243px;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);background:#fff"></div></div>`).join('')}
-      <div style="flex:0 0 auto"><div class="small muted" style="margin-bottom:4px">Story</div><div id="bs-${p.id}" style="width:194px;height:345px"></div></div>
-    </div>
-    <div class="grid g2" style="margin-top:10px;gap:10px">
-      <div><label>Opening line</label><textarea data-model="proj:${p.id}:caption.opener" rows="2">${esc(c.opener||'')}</textarea></div>
-      <div><label>Body</label><textarea data-model="proj:${p.id}:caption.body" rows="2">${esc(c.body||'')}</textarea></div>
-      <div><label>Call to action</label><textarea data-model="proj:${p.id}:caption.cta" rows="2">${esc(c.cta||'')}</textarea></div>
-      <div><label>Hashtags</label><textarea data-model="proj:${p.id}:caption.hashtags" rows="2">${esc(c.hashtags||'')}</textarea></div>
-    </div></div>`;
-}
-function paintBoardRow(p){
-  p.slides.forEach((s,i)=>{const b=document.getElementById(`bv-${p.id}-${i}`);if(b)b.append(slideDOM(s,0.18,false));});
-  composeStory(p).then(cv=>{const b=document.getElementById(`bs-${p.id}`);if(!b)return;cv.style.cssText='width:194px;height:345px;border-radius:10px';b.append(cv);}).catch(()=>{});
-}
-
 /* ============ 7 · LIBRARY ============ */
 let LIB={tab:'all',q:''};
 VIEWS.library=()=>{
@@ -1462,6 +1477,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset.weekDay!==undefined){weekPlan()[Number(t.dataset.weekDay)].day=Number(t.value);save();render();return;}
   if(t.dataset.model){setByModel(t.dataset.model,coerce(t));save();if(t.dataset.rerender||t.dataset.model.startsWith('calmonth'))render();return;}
   if(t.dataset.filter){if(t.dataset.filter==='status')CAL.status=t.value;else CAL.cats[t.dataset.filter]=t.checked;render();return;}
   if(t.dataset.actChange==='setStatus'){const p=S.projects.find(x=>x.id===t.dataset.id);p.status=t.value;if(p.postId){const post=S.posts.find(x=>x.id===p.postId);if(post)post.status=t.value;}save();render();return;}
