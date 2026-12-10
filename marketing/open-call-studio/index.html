@@ -570,6 +570,7 @@ VIEWS.interviews=(arg)=>{
     </div>
     <div>
       <div class="card" style="margin-bottom:16px"><h2>2 · Images</h2>
+        ${(iv.pendingPhotos&&iv.pendingPhotos.length)?`<div class="note" style="margin-bottom:10px"><b>Photos still to load (${iv.pendingPhotos.length})</b><div class="small" style="margin:6px 0">The website blocked these. Try again, or copy each photo (right-click, Copy image) and paste it into the box.</div><div class="row"><button class="pri" data-act="ivLoadPending" data-id="${iv.id}">Load photos</button></div><div class="small" style="margin-top:6px;word-break:break-all">${iv.pendingPhotos.map(u=>`<div>${esc(u)}</div>`).join('')}</div></div>`:''}
         <div class="row" style="align-items:flex-start;gap:14px">${photo}<div><button data-act="ivPhoto" data-id="${iv.id}">${iv.photoId?'Replace profile photo':'Upload profile photo'}</button></div></div>
         <label>Artwork images (each becomes an artwork slide)</label>
         <div class="row"><button data-act="ivArt" data-id="${iv.id}">Add artwork images</button></div>
@@ -612,33 +613,53 @@ function setIvStatus(msg){const el=document.getElementById('ivStatus');if(el)el.
 
 /* Paste a whole article (text and photos) from the website into the interview box. Photos go to the gallery, the text goes in the box. */
 function blobToDataURL(b){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b);});}
+function photoLinksFromHTML(html){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const out=[];
+  doc.querySelectorAll('img,source').forEach(el=>{
+    const cands=[el.getAttribute('src'),el.getAttribute('data-src'),el.getAttribute('data-lazy-src'),el.getAttribute('data-original')];
+    const ss=el.getAttribute('srcset')||el.getAttribute('data-srcset');
+    if(ss)ss.split(',').forEach(part=>cands.push(part.trim().split(/\s+/)[0]));
+    cands.forEach(u=>{if(u&&/^(https?:|data:image)/.test(u)&&!out.includes(u))out.push(u);});
+  });
+  return out;
+}
+async function loadPhotoLinks(iv,urls){
+  const failed=[];let ok=0;
+  for(const u of urls){
+    try{
+      const blob=await (await fetch(u)).blob();
+      const data=await blobToDataURL(blob);
+      const id=uid();IMG[id]=data;await idbPut(id,data);iv.artIds.push(id);ok++;
+    }catch(err){failed.push(u);}
+  }
+  return {ok,failed};
+}
 document.addEventListener('paste',async e=>{
   const ivId=e.target&&e.target.dataset&&e.target.dataset.pasteIv;if(!ivId)return;
   const iv=currentIV(ivId);if(!iv)return;
   const cd=e.clipboardData;if(!cd)return;
   const html=cd.getData('text/html');const plain=cd.getData('text/plain');
   const files=[...(cd.files||[])].filter(f=>f.type.startsWith('image/'));
-  const doc=html?new DOMParser().parseFromString(html,'text/html'):null;
-  const srcs=doc?[...doc.querySelectorAll('img')].map(i=>i.getAttribute('src')).filter(u=>u&&/^(https?:|data:image)/.test(u)):[];
-  if(!files.length&&!srcs.length)return;
+  const links=html?photoLinksFromHTML(html):[];
+  if(!files.length&&!links.length)return;
   e.preventDefault();
   const text=html?htmlToText(html):plain;
   const ta=e.target;
   for(const f of files)iv.artIds.push(await storeImage(f));
-  let blocked=0;
-  for(const u of srcs){
-    try{
-      const blob=await (await fetch(u)).blob();
-      const data=await blobToDataURL(blob);
-      const id=uid();IMG[id]=data;await idbPut(id,data);iv.artIds.push(id);
-    }catch(err){blocked++;}
-  }
+  const res=await loadPhotoLinks(iv,links);
+  iv.pendingPhotos=[...(iv.pendingPhotos||[]),...res.failed].filter((u,i,arr)=>arr.indexOf(u)===i);
   iv.text=text;if(ta)ta.value=text;
   iv.extract=analyseInterview(text);
   save();render();
-  const got=files.length+srcs.length-blocked;
-  toast(`Pasted the article: ${got} photo(s) added${blocked?`, ${blocked} could not be copied from the website. Copy those photos one at a time (right-click, Copy image) and paste them into the box`:''}.`,blocked?'err':undefined);
+  toast(`Pasted: text, ${files.length+res.ok} photo(s) added, ${res.failed.length} photo link(s) found but blocked by the website. See "Photos still to load" on this page.`,res.failed.length?'err':undefined);
 });
+ACT.ivLoadPending=async b=>{
+  const iv=currentIV(b.dataset.id);if(!iv||!iv.pendingPhotos)return;
+  const res=await loadPhotoLinks(iv,iv.pendingPhotos);
+  iv.pendingPhotos=res.failed;save();render();
+  toast(`Loaded ${res.ok} photo(s). ${res.failed.length} still blocked.`,res.failed.length?'err':undefined);
+};
 ACT.ivNew=()=>{const iv={id:uid(),artist:'',handle:'',link:'',text:'',photoId:'',artIds:[],extract:null,projectId:'',postId:'',created:Date.now()};S.interviews.push(iv);save();location.hash='#interviews/'+iv.id;};
 ACT.ivDel=b=>{if(!confirm('Delete this interview? Its carousel is kept.'))return;S.interviews=S.interviews.filter(i=>i.id!==b.dataset.id);save();render();};
 ACT.ivPhoto=async b=>{const f=await pickFiles('image/*');if(!f[0])return;const iv=currentIV(b.dataset.id);iv.photoId=await storeImage(f[0]);save();render();};
