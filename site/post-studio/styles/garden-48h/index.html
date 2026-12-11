@@ -2,17 +2,19 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Garden Edition · last 48 hours</title>
 <style>
-@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
-@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+/* the studio's Garden fonts: Inter Tight (headlines, body), Newsreader italic ('ATH Serif', one phrase), Hanken Grotesk (labels), Anton (caps) */
+@font-face{font-family:IS;src:url(../../fonts/ath/InterTight-Medium.woff2)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/ath/Newsreader-Italic.woff2);font-weight:200 800}
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
 @font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
 @font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
 @font-face{font-family:AN;src:url(../../fonts/Anton-Regular.ttf)}
 body{margin:0;background:#777;display:flex;flex-wrap:wrap;font-family:IT,sans-serif}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden}
 .a{position:absolute;margin:0}
-.is{font-family:IS,serif;font-weight:400;letter-spacing:-.01em}
+.is{font-family:IS,serif;font-weight:400;letter-spacing:-.03em}.is i,.is[style*=italic]{letter-spacing:-.01em}
 .an{font-family:AN,sans-serif;text-transform:uppercase;letter-spacing:.005em;font-weight:400}
-.lab{font:500 20px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.lab{font:600 20px/1 GR,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .art{background-size:contain;background-repeat:no-repeat;background-position:center}
 .pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font:500 32px/1 IT,sans-serif;padding:22px 36px;white-space:nowrap}
 .cr{font:400 19px/1.3 IT,sans-serif}.cr i{font-family:IS,serif;font-size:22px}
@@ -23,7 +25,7 @@ p{margin:0}
 // 101 Art Book: Garden Edition, last 48 hours (Dec 11 2026). Facts from the Garden call in the studio. No fee. Keyword GARDEN.
 // Artworks from earlier 101 Art Books (Nature Edition, Nature Edition 2026, Landscape Edition), each credited with title, artist and book.
 const V = +(new URLSearchParams(location.search).get('v') || 1);
-const G = '#0E6B4A', D = '#0B2A1E', K = '#FAD2E1', W = '#FFFFFF';
+const G = '#0E6B4A', D = '#14090C', K = '#F9ECE5', W = '#FFFFFF';   // the studio's Garden colours: call green, cream, ink
 const KW = 'GARDEN', CALL = '101 Art Book: Garden Edition';
 const A = k => `../../art/garden48/${k}.jpg`;
 const CR = {g01:['Midnight Tulips','Anitha Iyer','Nature Edition 2026'], g09:['White Poppy III','Rachel Barber','Nature Edition 2026'], g12:['Breath of Pink Blossoms','Reyhan Osmanova','Nature Edition 2026'],
@@ -31,7 +33,7 @@ const CR = {g01:['Midnight Tulips','Anitha Iyer','Nature Edition 2026'], g09:['W
   g37:['Tulips in Harmony','Rachel J Haungs','Landscape Edition'], g04:['Waterlilies','Ilse Krukle','Nature Edition 2026'], g26:['Deer Garden','Michelle Pang','Nature Edition'],
   g32:['California Poppy Fields','Angelina Iley','Landscape Edition'], g31:['Arrowleaf at Twilight','Alana Evans','Landscape Edition'], g19:['The Roses of San Romano','Benjamin MacGregor','Nature Edition']};
 const credit = (k, col, pos, book = true) => `<p class="a cr" style="${pos};color:${col}"><i>${CR[k][0]}</i> · ${CR[k][1]}${book ? ` · <span style="opacity:.75">101 Art Book: ${CR[k][2]}</span>` : ''}</p>`;
-const T = g => g === K || g === W ? {fg:D, mono:'burgundy', line:'rgba(11,42,30,.2)', pb:G, pf:W} : {fg:W, mono:'white', line:'rgba(255,255,255,.3)', pb:K, pf:D};
+const T = g => g === K || g === W ? {fg:D, mono:'burgundy', line:'rgba(20,9,12,.18)', pb:G, pf:W} : {fg:W, mono:'white', line:'rgba(255,255,255,.3)', pb:K, pf:D};
 // frame: ATH PROJECT mark, OPEN CALL FOR ARTISTS, the comment line
 const frame = (g, photo, cover) => { const t = T(g), c = photo ? W : t.fg, sh = photo ? 'text-shadow:0 1px 10px rgba(0,0,0,.5);' : '';
   return `<img class="a" src="../../brand/monogram-${photo ? 'white' : t.mono}.svg" style="left:60px;top:46px;height:58px;z-index:9">
@@ -48,7 +50,7 @@ const V1 = {
     <div class="a" style="inset:0;background:url(${A('g01')}) center 40%/cover"></div>
     <div class="a" style="inset:0;background:rgba(8,30,21,.5)"></div>
     <p class="a is" style="left:60px;right:60px;top:240px;text-align:center;font-size:68px;font-style:italic;color:${K};text-shadow:0 2px 18px rgba(0,0,0,.6)">Last 48 hours</p>
-    <p class="a is" style="left:40px;right:40px;top:330px;text-align:center;font-size:190px;line-height:.9;letter-spacing:-.02em;color:${W};text-shadow:0 3px 34px rgba(0,0,0,.7)">101 Art Book<br><i>Garden</i><br>Edition</p>
+    <p class="a is" style="left:40px;right:40px;top:340px;text-align:center;font-size:150px;line-height:.98;letter-spacing:-.02em;color:${W};text-shadow:0 3px 34px rgba(0,0,0,.7)">101 Art Book<br><i>Garden</i><br>Edition</p>
     <p class="a" style="left:60px;right:60px;top:880px;text-align:center;font:400 32px/1.35 IT,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.9)">Get published in a juried hardcover book of 101 artists<br>Submissions close Sunday 13 December</p>
     ${cornerBtn()}
     ${credit('g01', W, 'right:60px;bottom:60px;text-shadow:0 1px 8px rgba(0,0,0,.7)', false)}`, true, true),
