@@ -215,8 +215,38 @@ const V7 = {
     </div>
     <p class="a" style="left:0;right:0;top:960px;text-align:center;font:500 32px/1.4 IT,sans-serif;color:${t.fg}">Deadline: 25 January 2027<br><span style="font-weight:400;opacity:.8">Or apply through the link in bio</span></p>`); },
 };
-document.body.innerHTML = V === 7
-  ? [COVER[7](), V7.about(K), IN.booksPhoto(P), IN.inside(K), V7.why(M), IN.curators(P), V7.quote(K), IN.winner(P), IN.artists(K), V7.theme(M), V7.discover(P), V7.prizes(K), V7.every(P), V7.elig(K), V7.apply(P)].join('')
+// Variations 8 and 9: the v7 carousel with other words and other works (same facts, same design)
+const ALT = {
+  8: [['e003.jpg','e009.jpg'], ['<i>La Espera</i> · Alejandra Caicedo','<i>Weightless Trust</i> · Anastasiia Gladkova'],
+      ['>We are looking for<','>Calling artists worldwide<'], ['The fourth book in our series · curated · in print','Get published in our fourth book · Deadline 25 January 2027'],
+      ['A book that records <i>who’s next</i>','One book. 100 artists. <i>Every year.</i>'], ['shoot26_65855','shoot26_65856'],
+      ['Three editions in print.<br><i>The fourth starts now.</i>','Since 2024,<br><i>one book a year.</i>'],
+      ['Inside the <i>2026 book</i>','Your pages, <i>in print</i>'],
+      ['A post lasts a day.<br><i>A book stays.</i>','Beyond the scroll.<br><i>On the shelf.</i>'],
+      ['Our past <i>curators</i>','Selected by <i>respected voices</i>'],
+      ['Open. <i>Bring the work that feels closest to you.</i>','No theme. <i>Just your work.</i>'], ['e020.jpg','e005.jpg'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>Chien à la touche rouge</i> · Alessandra Nunziante'],
+      ['Work that <i>is you</i>','What the selection <i>looks for</i>'],
+      ['First prize: <i>USD 500</i>','Win <i>USD 500</i><br>and four pages'],
+      ['Two pages that are <i>yours</i>','Selected? <i>Here’s what you get.</i>'],
+      ['Every medium. <i>Every country.</i>','Open to <i>every artist</i>'],
+      ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','Your work<br>belongs <i>in this book</i>']],
+  9: [['e003.jpg','e008.jpg'], ['<i>La Espera</i> · Alejandra Caicedo','<i>Fragile Power</i> · Alyona Siergieieva'],
+      ['>We are looking for<','>A new year, a new book<'], ['The fourth book in our series · curated · in print','Open call for artists · Deadline 25 January 2027'],
+      ['A book that records <i>who’s next</i>','A book for <i>the artists of now</i>'], ['shoot26_65855','shoot26_65825'],
+      ['Three editions in print.<br><i>The fourth starts now.</i>','Three books.<br><i>Hundreds of artists.</i>'],
+      ['Inside the <i>2026 book</i>','Two pages. <i>Your story.</i>'],
+      ['A post lasts a day.<br><i>A book stays.</i>','Some work deserves<br><i>more than a feed.</i>'],
+      ['Our past <i>curators</i>','Curated by <i>respected names</i>'],
+      ['Open. <i>Bring the work that feels closest to you.</i>','This year, <i>no theme.</i> Show us what feels most like you.'], ['e020.jpg','e002.jpg'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>January, ruminations, pullas and torttis</i> · Ajita Roy'],
+      ['Work that <i>is you</i>','Send <i>your proudest work</i>'],
+      ['First prize: <i>USD 500</i>','Three artists <i>go further</i>'], ['A custom glass trophy and a 4-page feature in the book','First prize: USD 500, a custom glass trophy and a 4-page feature'],
+      ['Two pages that are <i>yours</i>','What every <i>selected artist</i> receives'],
+      ['Every medium. <i>Every country.</i>','No gallery? <i>No problem.</i>'],
+      ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','See you in<br><i>the fourth book</i>']],
+};
+const altOf = h => (ALT[V] || []).reduce((x, [a, b]) => x.split(a).join(b), h);
+document.body.innerHTML = [7, 8, 9].includes(V)
+  ? altOf([COVER[7](), V7.about(K), IN.booksPhoto(P), IN.inside(K), V7.why(M), IN.curators(P), V7.quote(K), IN.winner(P), IN.artists(K), V7.theme(M), V7.discover(P), V7.prizes(K), V7.every(P), V7.elig(K), V7.apply(P)].join(''))
   : [COVER[V](), IN.books(R[0]), IN.curators(R[1]), IN.winner(R[2]), IN.artists(R[3]), IN.edition(R[4], ED[V]), IN.award(R[5]), IN.who(R[6]), IN.apply(R[7])].join('');
 </script>
 </body></html>
