@@ -24,7 +24,7 @@ body{margin:0;background:#777;display:flex;flex-wrap:wrap;font-family:IT,sans-se
 // Three colours only: dark purple, mauve, light pink (+ white for text). Two fonts: Instrument Serif + Inter Tight.
 const P = '#2A1530', M = '#8E6B94', K = '#FAD2E1', W = '#FFFFFF';
 const V = +(new URLSearchParams(location.search).get('v') || 1);
-const KW = 'EMERGING', CLOSE = 'Deadline: 25 January 2027';
+const KW = V === 18 ? '100' : 'EMERGING', CLOSE = 'Deadline: 25 January 2027';
 const E = n => `../../art/emerging/e${n}.jpg`, H = n => `../../art/emerging/h${n}.jpg`, BK = y => `../../art/emerging/book${y}.png`;
 // credits for every work we show (100 Emerging Artists of 2026)
 const CR = {'009':['Weightless Trust','Anastasiia Gladkova'],'003':['La Espera','Alejandra Caicedo'],'013':['Will and Desire','Augustina Droze'],'008':['Fragile Power','Alyona Siergieieva'],'005':['Chien à la touche rouge','Alessandra Nunziante'],'020':['Voyage in Gold','Catarina Diaz'],'002':['January, ruminations, pullas and torttis','Ajita Roy']};
@@ -407,7 +407,33 @@ const V14 = {
     </div>
     <p class="a" style="left:0;right:0;top:930px;text-align:center;font:500 34px/1.4 IT,sans-serif;color:${W};text-shadow:0 1px 12px rgba(20,8,24,.7)">Deadline: 25 January 2027<br><span style="font-weight:400;opacity:.9">Or apply through the link in bio</span></p>`, true),
 };
-document.body.innerHTML = V === 14
+// ===== Variation 18 (owner Dec 11): V7 base; calmer cover artwork for readability; keyword 100; trigger lower + smaller; no quote slide; a 2025 award winner; 'Eligibility' named =====
+CR['w25a'] = ['This Is My Happy Place', 'Shaina Kasztelan'];
+const V18 = {
+  cover: () => slide(P, `
+    <div class="a" style="inset:0;background:url(${E('006')}) center 30%/cover"></div>
+    <div class="a" style="inset:0;background:rgba(42,21,48,.52)"></div>
+    <p class="a is" style="left:0;right:0;top:250px;text-align:center;font-size:64px;font-style:italic;color:${K};text-shadow:0 2px 18px rgba(42,21,48,.6)">We are looking for</p>
+    <p class="a is" style="left:0;right:0;top:335px;text-align:center;font-size:176px;line-height:.92;letter-spacing:-.02em;color:${W};text-shadow:0 3px 28px rgba(42,21,48,.6)">100 Emerging<br>Artists<br>of 2027</p>
+    <p class="a" style="left:0;right:0;top:850px;text-align:center;font:400 30px/1.3 IT,sans-serif;color:${W};text-shadow:0 1px 12px rgba(42,21,48,.7)">The fourth book in our series · curated · in print</p>
+    <div class="a" style="left:0;right:0;top:1050px;text-align:center"><span class="pill" style="background:${K};color:${P};font-size:27px;padding:16px 30px">Comment ${KW} to apply →</span></div>
+    ${credit('006', W, 'right:60px;bottom:100px;text-shadow:0 1px 8px rgba(0,0,0,.6)')}`, true),
+  winner25: g => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.85">2025 · Award winner</p>
+    <p class="a is" style="left:72px;right:72px;top:210px;font-size:96px;line-height:1;color:${t.fg}">Shaina Kasztelan</p>
+    <div class="a art" style="left:72px;right:72px;top:360px;height:640px;background-image:url(../../art/emerging/w25a.jpg)"></div>
+    <p class="a cr" style="left:72px;top:1018px;color:${t.fg}"><i>This Is My Happy Place</i> · Shaina Kasztelan · mixed media assemblage, 2024</p>
+    <div class="a" style="left:72px;top:1080px;width:100px;height:100px;border-radius:50%;background:url(../../art/emerging/hw25.jpg) center/cover"></div>
+    <p class="a" style="left:196px;right:72px;top:1098px;font:400 24px/1.35 IT,sans-serif;color:${t.fg}">From her interview in the 2025 book:<br><i style="font-family:IS;font-size:30px">“My work is intended to provoke a visceral response.”</i></p>`); },
+  elig: g => { const t = T(g); return slide(g, `
+    ${head(t, 'Who can apply', 'Eligibility')}
+    <p class="a is" style="left:72px;right:72px;top:310px;font-size:52px;font-style:italic;line-height:1;color:${t.fg}">Every medium. Every country.</p>
+    <p class="a" style="left:72px;right:72px;top:420px;font:400 30px/1.5 IT,sans-serif;color:${t.fg}">Painting, sculpture, photography, installation, digital media, mixed media, performance, textile, conceptual work and more.</p>
+    <div class="a" style="left:72px;right:72px;top:620px">${row(t, [['Artists based anywhere in the world', ''], ['All genders, 18 and over', ''], ['No degree, exhibition history or gallery needed', ''], ['Original work only. No AI-generated work', '']])}</div>`); },
+};
+document.body.innerHTML = V === 18
+  ? [V18.cover(), V7.about(K), IN.booksPhoto(P), IN.inside(K), V7.why(M), IN.curators(P), IN.winner(K), V18.winner25(P), IN.artists(K), V7.theme(M), V7.discover(P), V7.prizes(K), V7.every(P), V18.elig(K), V7.apply(P)].join('')
+  : V === 14
   ? [V14.cover(), V7.about(K).split('shoot26_65855').join('shoot25_26147').split('100 Emerging Artists of 2026, third edition').join('100 Emerging Artists of 2025, second edition'), V14.photo('shoot26_65852', '100 Emerging Artists of 2026', 'The third edition, <i>in print</i>'), V14.art(P, '009', 'From the 2026 edition'), V14.editions(K), V7.why(M), V14.photo('shoot26_65860', 'Inside the book', 'Every selected artist receives <i>a two-page feature</i>'), IN.curators(P), V7.quote(K), V14.art(M, '005', 'From the 2026 edition'), IN.winner(P), IN.artists(K), V7.theme(M), V7.discover(P), V14.art(K, '008', 'From the 2026 edition'), V7.prizes(P), V7.every(K), V7.elig(P), V14.apply()].join('')
   : V >= 7
   ? altOf([COVER[[10, 11, 12, 13].includes(V) ? V : 7](), V7.about(g7[0]), IN.booksPhoto(g7[1]), IN.inside(g7[2]), V7.why(g7[3]), IN.curators(g7[4]), V7.quote(g7[5]), IN.winner(g7[6]), IN.artists(g7[7]), V7.theme(g7[8]), V7.discover(g7[9]), V7.prizes(g7[10]), V7.every(g7[11]), V7.elig(g7[12]), V7.apply(g7[13])].join(''))
