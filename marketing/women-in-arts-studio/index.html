@@ -648,7 +648,7 @@ function interviewCarousel(iv,picks){
   if(iv.portraitId){
     push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:50,py:25,name:'Portrait'});
     /* soft fade behind the title and footer only (no solid band) */
-    push(cover,'shape',{kind:'fade',x:0,y:600,w:SLIDE_W,h:SLIDE_H-600,color:B.black,opacity:0.65});
+    push(cover,'shape',{kind:'fade',x:0,y:760,w:SLIDE_W,h:SLIDE_H-760,color:B.black,opacity:0.4});
   }
   ivChrome(cover,{fg:B.white,handle:iv.handle});
   push(cover,'text',{x:90,y:850,w:900,h:40,text:'ARTIST INTERVIEW',size:26,weight:500,ls:2,color:B.white,font:SANS_FONT});
@@ -678,28 +678,30 @@ function interviewCarousel(iv,picks){
     const sl=blankSlide(dark?B.black:B.white);
     const artId=(iv.artIds||[])[i]||'';
     const quoted=pq&&ivNorm(pq)===ivNorm(it.a);   /* whole answer is the quote: show it once, in quote marks */
-    if(artId)push(sl,'image',{x:90,y:150,w:900,h:470,imgId:artId,fit:'cover',name:'Artwork'});
+    push(sl,'image',{x:90,y:150,w:900,h:470,imgId:artId,fit:'cover',name:'Artwork'});
     ivChrome(sl,{fg,handle:iv.handle});
-    const top=artId?660:150;
-    const bodyTop=artId?(hasVal(it.q)?760:700):(hasVal(it.q)?230:150);
+    const top=660;
+    const bodyTop=hasVal(it.q)?760:700;
     if(hasVal(it.q))push(sl,'text',{x:90,y:top,w:900,h:90,text:it.q.toUpperCase(),size:26,weight:500,ls:2,color:B.pink,font:SANS_FONT,lh:1.3});
     const body=quoted?'“'+text+'”':text;
-    push(sl,'text',{x:90,y:bodyTop,w:900,h:1200-bodyTop,text:body,size:artId?ivArtFit(text):ivFit(text,52,30),weight:400,color:fg,font:SERIF_FONT,lh:1.28});
+    push(sl,'text',{x:90,y:bodyTop,w:900,h:1200-bodyTop,text:body,size:ivArtFit(text),weight:400,color:fg,font:SERIF_FONT,lh:1.28});
     slides.push(sl);
     /* pull quote slide, on the opposite colour (not needed when the whole answer is the quote) */
     if(pq&&!quoted){
       const qs=blankSlide(dark?B.white:B.black);const qfg=dark?B.black:B.white;
+      if(artId)push(qs,'image',{x:90,y:150,w:900,h:470,imgId:artId,fit:'cover',name:'Artwork'});
       ivChrome(qs,{fg:qfg,handle:iv.handle});
-      push(qs,'text',{x:90,y:330,w:900,h:840,text:'“'+pq+'”',size:ivFit(pq,82,48),weight:400,color:qfg,font:SERIF_FONT,lh:1.22});
+      const qTop=artId?660:330;
+      push(qs,'text',{x:90,y:qTop,w:900,h:1200-qTop,text:'“'+pq+'”',size:artId?46:ivFit(pq,82,48),weight:400,color:qfg,font:SERIF_FONT,lh:1.22});
       slides.push(qs);
     }
   });
   /* closing */
   const end=blankSlide(B.black);ivChrome(end,{fg:B.white,handle:iv.handle});
-  push(end,'text',{x:90,y:330,w:900,h:420,text:'Continued in the interview →',size:112,weight:400,color:B.white,font:SERIF_FONT,lh:1.12});
-  if(hasVal(iv.websiteUrl))push(end,'text',{x:90,y:820,w:900,h:50,text:iv.websiteUrl.trim(),size:28,weight:400,color:B.white,font:SANS_FONT});
+  push(end,'text',{x:90,y:330,w:900,h:340,text:'Continued in the interview',size:112,weight:400,color:B.white,font:SERIF_FONT,lh:1.12});
+  push(end,'text',{x:90,y:700,w:900,h:150,text:'Visit our website\nwww.womeninartsnetwork.com',size:40,weight:500,color:B.pink,font:SANS_FONT,lh:1.35});
+  push(end,'text',{x:90,y:880,w:900,h:120,text:'or comment “interview” below.',size:36,weight:400,color:B.white,font:SANS_FONT,lh:1.35});
   slides.push(end);
-  if(!hasVal(iv.websiteUrl))verify.push('Add the website interview link before publishing.');
   return {slides,verify};
 }
 function trimAnswer(a,max=1100){
@@ -1629,7 +1631,7 @@ function portfolioProject(title,points,postId,_){
   return newProject({name:title,category:'portfolio',slides:t.slides,verify:t.verify,postId:postId||'',style:'pink'});
 }
 /* version of the interview layout; carousels built with an older version get a rebuild notice */
-const IV_TEMPLATE=2;
+const IV_TEMPLATE=3;
 function ivNotice(){
   let b=document.getElementById('ivNotice');
   const p=route().r==='editor'?curP():null;

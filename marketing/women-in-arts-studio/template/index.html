@@ -44,8 +44,9 @@ main{padding:24px;overflow:auto}
 .ft{position:absolute;left:90px;bottom:70px;font:500 26px Inter,Arial,sans-serif}
 .arrow{position:absolute;right:90px;bottom:60px;width:96px;height:96px;border-radius:50%;background:var(--p);color:var(--k);font:400 44px/96px Inter,Arial,sans-serif;text-align:center}
 .art{position:absolute;left:90px;top:150px;width:900px;height:470px;object-fit:cover;display:block}
+.artph{position:absolute;left:90px;top:150px;width:900px;height:470px;background:#ddd;color:#666;display:flex;align-items:center;justify-content:center;font:500 26px Inter,Arial,sans-serif}
 .ph{position:absolute;inset:0;background:#2a2a2a;color:#aaa;display:flex;align-items:center;justify-content:center;font:500 30px Inter,Arial,sans-serif}
-.band{position:absolute;left:0;right:0;top:800px;bottom:0;background:rgba(0,0,0,.86)}
+.band{position:absolute;left:0;right:0;top:760px;bottom:0;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.4))}
 mark.hl{background:var(--p);color:inherit;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .quoted::before{content:"\201C"}
 .quoted::after{content:"\201D"}
@@ -137,9 +138,9 @@ function slideIntro(){
    quoted=true shows the answer as a quotation (used when the whole answer is the quote). */
 function slideAnswer(a,img,dark,quoted){
   const bg=dark?'k':'w';const fg=dark?'#fff':'#000';
-  const media=img?`<img class="art" src="${img}" alt="">`:'';
-  const top=img?660:150;
-  const bodyTop=img?(hasVal(a.kicker)?760:700):(hasVal(a.kicker)?230:150);
+  const media=img?`<img class="art" src="${img}" alt="">`:'<div class="artph">Artwork</div>';
+  const top=660;
+  const bodyTop=hasVal(a.kicker)?760:700;
   const size=img?fitArt(a.text):fitText(a.text,52,30);
   return `<section class="s ${bg}">${header()}${media}
     ${hasVal(a.kicker)?`<div class="kick" style="top:${top}px">${esc(a.kicker)}</div>`:''}
@@ -158,8 +159,9 @@ function slideQuote(a,img,dark){
 }
 function slideClose(){
   return `<section class="s k">${header()}
-    <div class="serif" style="top:330px;height:420px;font-size:112px;line-height:1.12;color:#fff">Continued in the interview →</div>
-    ${hasVal(D.website)?`<div class="sans" style="top:820px;color:#fff;font-size:28px">${esc(D.website)}</div>`:''}
+    <div class="serif" style="top:330px;height:340px;font-size:112px;line-height:1.12;color:#fff">Continued in the interview</div>
+    <div class="sans" style="top:700px;height:150px;font-size:40px;font-weight:500;line-height:1.35;color:var(--p)">Visit our website<br>www.womeninartsnetwork.com</div>
+    <div class="sans" style="top:880px;height:120px;font-size:36px;line-height:1.35;color:#fff">or comment “interview” below.</div>
     ${footer()}</section>`;
 }
 
@@ -181,7 +183,7 @@ function build(){
       }
     }
   });
-  list.push({html:slideClose(),issue:hasVal(D.website)?null:'Add the interview link.'});
+  list.push({html:slideClose(),issue:null});
   return list;
 }
 function paintSlides(){
