@@ -660,6 +660,7 @@ function interviewCarousel(iv,picks){
   push(cover,'text',{x:90,y:1150,w:900,h:50,text:'An interview with '+name+(hasVal(iv.location)?' · '+iv.location.trim():''),size:30,weight:400,color:B.white,font:SANS_FONT});
   slides.push(cover);
   if(!coverQuote)verify.push('Add the cover quote: an exact sentence from the interview, in the "Cover quote" field.');
+  else if(ivWords(coverQuote)>IV_LIMITS.cover)verify.push(`The cover quote is longer than ${IV_LIMITS.cover} words. Choose a shorter sentence.`);
   /* introduction */
   const intro=blankSlide(B.white);ivChrome(intro,{fg:B.black,handle:iv.handle});
   const introText='{{'+name+'}}'+(hasVal(iv.location)?' is an artist based in '+iv.location.trim()+'.':' is an artist.');
@@ -670,12 +671,13 @@ function interviewCarousel(iv,picks){
   picks.slice(0,5).forEach((id,i)=>{
     const it=items.find(x=>x.id===id);if(!it)return;
     const n=i+1;
-    const t=trimAnswer(it.a);
-    if(t.trimmed)verify.push(`Answer ${n} is too long for one slide and was shortened at a sentence end. Check it against the full interview.`);
-    let text=t.text;const phrase=String((iv.highlights||{})[id]||'').trim();
+    const ex=ivExcerpt(it.a,IV_LIMITS.answer);
+    if(ex.cut)verify.push(`Answer ${n} is shortened to ${IV_LIMITS.answer} words for the slide. Check the excerpt against the full interview.`);
+    let text=ex.text;const phrase=String((iv.highlights||{})[id]||'').trim();
     if(phrase){if(text.includes(phrase))text=text.replace(phrase,'{{'+phrase+'}}');else verify.push(`The highlight phrase for answer ${n} is not in the text shown. Check the wording.`);}
     const pq=hasVal((iv.pullQuotes||{})[id])?String(iv.pullQuotes[id]).trim():'';
     const pqOk=!pq||ivNorm(it.a).includes(ivNorm(pq));
+    if(pq&&ivWords(pq)>IV_LIMITS.pull)verify.push(`The pull quote for answer ${n} is longer than ${IV_LIMITS.pull} words. Choose a shorter sentence.`);
     if(!pqOk)verify.push(`The pull quote for answer ${n} is not an exact sentence in that answer. Check punctuation and apostrophes.`);
     const dark=i%2===1;const fg=dark?B.white:B.black;
     const sl=blankSlide(dark?B.black:B.white);
@@ -683,10 +685,11 @@ function interviewCarousel(iv,picks){
     const quoted=pq&&ivNorm(pq)===ivNorm(it.a);   /* whole answer is the quote: show it once, in quote marks */
     push(sl,'image',{x:90,y:150,w:900,h:470,imgId:artId,fit:'cover',name:'Artwork'});
     ivChrome(sl,{fg,handle:iv.handle});
+    const showQ=hasVal(it.q)&&!!(iv.showQ||{})[id];
     const top=660;
-    const bodyTop=hasVal(it.q)?760:700;
-    if(hasVal(it.q))push(sl,'text',{x:90,y:top,w:900,h:90,text:it.q.toUpperCase(),size:26,weight:500,ls:2,color:B.pink,font:SANS_FONT,lh:1.3});
-    const body=quoted?'“'+text+'”':text;
+    const bodyTop=showQ?760:700;
+    if(showQ)push(sl,'text',{x:90,y:top,w:900,h:90,text:ivExcerpt(it.q,IV_LIMITS.heading).text.toUpperCase(),size:26,weight:500,ls:2,color:B.pink,font:SANS_FONT,lh:1.3});
+    const body=(quoted||!artId)?'“'+text+'”':text;
     push(sl,'text',{x:90,y:bodyTop,w:900,h:1200-bodyTop,text:body,size:ivArtFit(text),weight:400,color:fg,font:SERIF_FONT,lh:1.28});
     slides.push(sl);
     /* pull quote slide, on the opposite colour (not needed when the whole answer is the quote) */
@@ -1131,7 +1134,7 @@ function interviewPage(id){
   const pickRows=items.map((it,i)=>`<div class="pick ${picks.includes(it.id)?'on':''}">
       <input type="checkbox" data-act="togglePick" data-id="${iv.id}" data-item="${it.id}" ${picks.includes(it.id)?'checked':''} aria-label="Use on slide">
       <div><input data-m="interview:${iv.id}:analysis.items.${i}.tag" value="${esc(it.tag)}" style="font-size:12px;padding:4px 6px"><small>Line ${it.line}</small></div>
-      <div><div style="font-weight:600;margin-bottom:4px">${esc(it.q)||'(No question line)'}</div><textarea data-m="interview:${iv.id}:analysis.items.${i}.a" style="min-height:70px">${esc(it.a)}</textarea><input data-m="interview:${iv.id}:highlights.${it.id}" value="${esc((iv.highlights||{})[it.id]||'')}" placeholder="Phrase to highlight in pink (exact words from the answer)" style="margin-top:6px"><input data-m="interview:${iv.id}:pullQuotes.${it.id}" value="${esc((iv.pullQuotes||{})[it.id]||'')}" placeholder="Pull quote on its own slide (exact sentence from this answer, optional)" style="margin-top:6px"></div></div>`).join('');
+      <div><div style="font-weight:600;margin-bottom:4px">${esc(it.q)||'(No question line)'}</div><textarea data-m="interview:${iv.id}:analysis.items.${i}.a" style="min-height:70px">${esc(it.a)}</textarea><input data-m="interview:${iv.id}:highlights.${it.id}" value="${esc((iv.highlights||{})[it.id]||'')}" placeholder="Phrase to highlight in pink (exact words from the answer)" style="margin-top:6px"><input data-m="interview:${iv.id}:pullQuotes.${it.id}" value="${esc((iv.pullQuotes||{})[it.id]||'')}" placeholder="Pull quote on its own slide (exact sentence from this answer, optional)" style="margin-top:6px"><label style="display:block;margin-top:8px"><input type="checkbox" data-m="interview:${iv.id}:showQ.${it.id}" ${(iv.showQ||{})[it.id]?'checked':''} style="width:auto"> Show the question as the slide heading</label><small class="muted">${esc(ivSlideNote(it))}</small></div></div>`).join('');
   const quotes=iv.analysis?iv.analysis.quotes:[];
   return header('04 · Artist interview',esc(iv.artistName||'Untitled interview'),`<button data-act="deleteInterview" data-id="${iv.id}" class="danger">Delete</button>`,
   `Interview text is kept exactly as pasted. Analysis only sorts and selects it. Edits you make here change only this record.`)+
@@ -1666,7 +1669,21 @@ function portfolioProject(title,points,postId,_){
   return newProject({name:title,category:'portfolio',slides:t.slides,verify:t.verify,postId:postId||'',style:'pink'});
 }
 /* version of the interview layout; carousels built with an older version get a rebuild notice */
-const IV_TEMPLATE=3;
+const IV_TEMPLATE=4;
+/* word limits taken from the approved template: short excerpts, short pull quotes, short headings */
+const IV_LIMITS={answer:35,pull:20,heading:10,cover:12};
+function ivWords(t){return String(t||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).length;}
+/* excerpt of an answer within a word limit: whole sentences when they fit, otherwise cut with an ellipsis */
+function ivExcerpt(text,max){
+  const t=String(text||'').replace(/\s+/g,' ').trim();
+  if(ivWords(t)<=max)return {text:t,cut:false};
+  const sents=t.match(/[^.!?]+[.!?]+["”’]?/g)||[];
+  let acc='',n=0;
+  for(const x of sents){const w=ivWords(x);if(n+w>max)break;acc+=(acc?' ':'')+x.trim();n+=w;}
+  if(acc&&n>=Math.ceil(max*0.6))return {text:acc,cut:true};
+  return {text:t.split(' ').slice(0,max).join(' ').replace(/[,;:\-]$/,'')+'…',cut:true};
+}
+function ivSlideNote(it){const e=ivExcerpt(it.a,IV_LIMITS.answer);return `Slide text: ${ivWords(e.text)} of ${IV_LIMITS.answer} words${e.cut?' (shortened with …)':''}`;}
 function ivNotice(){
   let b=document.getElementById('ivNotice');
   const p=route().r==='editor'?curP():null;
@@ -1742,7 +1759,7 @@ const ACT={
   ideaCarousel(d){const i=IDEAS.find(x=>x.id===d.id);const c=campaignOf(d.c);if(!i||!c)return;const t=campaignCarousel(c,i);const p=newProject({name:fillTpl(i.title,{name:c.name,theme:c.theme}),category:c.kind,slides:t.slides,campaignId:c.id,verify:t.verify,style:c.kind==='magazine'?'white':'black'});gotoProject(p);},
 
   /* interviews */
-  newInterview(){const iv={id:uid(),artistName:'',handle:'',location:'',websiteUrl:'',text:'',portraitId:'',artIds:[],analysis:null,picks:[],highlights:{},pullQuotes:{},projectId:'',captionQuote:''};S.interviews.push(iv);save();location.hash='#interview/'+iv.id;},
+  newInterview(){const iv={id:uid(),artistName:'',handle:'',location:'',websiteUrl:'',text:'',portraitId:'',artIds:[],analysis:null,picks:[],highlights:{},pullQuotes:{},showQ:{},projectId:'',captionQuote:''};S.interviews.push(iv);save();location.hash='#interview/'+iv.id;},
   deleteInterview(d){askConfirm('Delete this interview record? Its carousel stays in the library.',()=>{S.interviews=S.interviews.filter(x=>x.id!==d.id);save();location.hash='#interviews';})},
   analyseInterview(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;if(!hasVal(iv.text)){toast('Paste the interview text first.',true);return;}iv.analysis=analyseInterview(iv.text);iv.picks=iv.analysis.items.slice(0,5).map(i=>i.id);save();render();toast(`Found ${iv.analysis.items.length} question and answer pairs.`);},
   togglePick(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.picks=iv.picks||[];const i=iv.picks.indexOf(d.item);if(i>=0)iv.picks.splice(i,1);else{if(iv.picks.length>=5){toast('Five answers fit on the carousel. Untick one first.',true);render();return;}iv.picks.push(d.item);}save();render();},
