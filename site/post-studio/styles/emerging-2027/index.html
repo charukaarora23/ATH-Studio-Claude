@@ -40,59 +40,76 @@ const foot = col => `<p class="a mono" style="left:72px;bottom:58px;font-size:20
 const photo = (n, x, y, w, h, rot, cap, capCol) => `<div class="photo" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><img src="${A(n)}"><span class="tape"></span></div>${cap ? `<p class="a cap" style="left:${x - 20}px;top:${y + h + 26}px;width:${w + 40}px;text-align:center;color:${capCol}">${cap}</p>` : ''}`;
 const S = [];
 
-// 1 · COVER: the keywords, a selection box on the name, two works taped on, the action
+const BK = y => `../../art/emerging/book${y}.png`;
+const H = n => `../../art/emerging/h${n}.jpg`;
+const book = (y, x, yy, h, rot, z) => `<img class="a" src="${BK(y)}" style="left:${x}px;top:${yy}px;height:${h}px;transform:rotate(${rot}deg);z-index:${z || 1};filter:drop-shadow(0 24px 36px rgba(20,8,24,.35))">`;
+
+// 1 · COVER: the keywords, the name in a selection box, the three books behind it, the action
 S.push(`<div class="s" style="background:${C.g1}">${hdr(C.ink, mono)}
-  <p class="a mono" style="left:0;right:0;top:190px;text-align:center;font-size:26px;color:${C.acc}">Open call for artists</p>
-  <p class="a ser" style="left:0;right:0;top:250px;text-align:center;font-size:74px;line-height:1;color:${C.ink}"><i>We are looking for</i></p>
-  <p class="a ser" style="left:0;right:0;top:340px;text-align:center;font-size:178px;line-height:.9;color:${C.ink}"><span style="position:relative;display:inline-block;padding:0 18px;background:${C.box}">100 Emerging<span class="dot" style="left:-10px;top:-10px;background:var(--mauve)"></span><span class="dot" style="right:-10px;bottom:-10px;background:var(--mauve)"></span></span><br>Artists of 2027</p>
-  <p class="a mono" style="left:0;right:0;top:680px;text-align:center;font-size:22px;color:${C.ink};opacity:.8">Edition 04 · Curated · Published in print</p>
-  ${photo('009', 150, 770, 300, 340, -3)}
-  ${photo('003', 630, 760, 300, 340, 3)}
-  <div class="a" style="left:0;right:0;top:1160px;text-align:center"><span class="pill" style="background:var(--pink);color:var(--maroon);box-shadow:0 10px 30px rgba(42,21,48,.18)">Comment <b style="letter-spacing:.04em">${KW}</b> for the link →</span></div>
+  <p class="a mono" style="left:0;right:0;top:170px;text-align:center;font-size:26px;color:${C.acc}">Open call for artists</p>
+  <p class="a ser" style="left:0;right:0;top:225px;text-align:center;font-size:74px;line-height:1;color:${C.ink}"><i>We are looking for</i></p>
+  <p class="a ser" style="left:0;right:0;top:315px;text-align:center;font-size:178px;line-height:.9;color:${C.ink}"><span style="position:relative;display:inline-block;padding:0 18px;background:${C.box}">100 Emerging<span class="dot" style="left:-10px;top:-10px;background:var(--mauve)"></span><span class="dot" style="right:-10px;bottom:-10px;background:var(--mauve)"></span></span><br>Artists of 2027</p>
+  <p class="a mono" style="left:0;right:0;top:655px;text-align:center;font-size:22px;color:${C.ink};opacity:.8">The fourth book in the series · Published in print</p>
+  ${book(2024, 150, 760, 330, -7)}${book(2025, 690, 760, 330, 7)}${book(2026, 405, 720, 380, 0, 3)}
+  <div class="a" style="left:0;right:0;top:1160px;text-align:center;z-index:4"><span class="pill" style="background:var(--pink);color:var(--maroon);box-shadow:0 10px 30px rgba(42,21,48,.18)">Comment <b style="letter-spacing:.04em">${KW}</b> for the link →</span></div>
   <p class="a mono" style="right:72px;bottom:40px;font-size:18px;color:${C.ink};opacity:.7">${CLOSE}</p></div>`);
 
-// 2 · THE PROJECT: artwork whole in a colour band on top, the statement below (ref: Ways to love the earth)
-S.push(`<div class="s" style="background:var(--plum)">
-  <div class="a" style="left:0;right:0;top:0;height:640px;background:var(--mauve)"></div>
-  <div class="a art" style="left:80px;right:80px;top:120px;height:470px;background-image:url(${A('013')})"></div>
-  <p class="a brand" style="color:#F7EEF3">Arts to Hearts Project</p>
-  <p class="a cap" style="right:80px;top:600px;color:#F7EEF3;font-size:18px;opacity:.9">Will and Desire · Augustina Droze · 2026 edition</p>
-  <div class="a mono" style="left:72px;right:72px;top:690px;display:flex;justify-content:space-between;font-size:20px;color:var(--lilac)"><span>100 Emerging Artists</span><span>Since 2024</span><span>Edition 04</span></div>
-  <p class="a" style="left:68px;right:60px;top:760px;font:500 112px/.95 IT,sans-serif;letter-spacing:-.04em;text-transform:uppercase;color:var(--paper)">A book of<br>who’s next</p>
-  <p class="a" style="left:72px;right:140px;top:1010px;font:400 32px/1.35 IT,sans-serif;color:var(--paper);opacity:.85">A long-term curatorial and publishing project that finds, documents and supports emerging artists from around the world.</p>
+// 2 · THE BOOKS: three editions in print, the fourth open
+S.push(`<div class="s" style="background:var(--plum)">${hdr('#F7EEF3')}
+  <p class="a mono" style="left:0;right:0;top:170px;text-align:center;font-size:22px;color:var(--pink)">100 Emerging Artists · since 2024</p>
+  <p class="a ser" style="left:60px;right:60px;top:215px;text-align:center;font-size:118px;line-height:.95;color:#F7EEF3">Three books.<br><i>Hundreds of artists.</i></p>
+  ${book(2024, 70, 560, 400, 0)}${book(2025, 385, 560, 400, 0)}${book(2026, 705, 580, 380, 0)}
+  <div class="a mono" style="left:70px;right:70px;top:1000px;display:flex;justify-content:space-between;font-size:22px;color:var(--lilac)"><span>2024 · First edition</span><span>2025 · Second</span><span>2026 · Third</span></div>
+  <div class="a" style="left:0;right:0;top:1090px;text-align:center"><span class="pill" style="background:var(--pink);color:var(--maroon);font-size:38px">2027 · the fourth book is open</span></div>
   ${foot('#F7EEF3')}</div>`);
 
-// 3 · A CURATED JOURNEY: one guest curator per edition, as a flow of pills (ref: client system)
-const step = (x, y, bg, col, t) => `<div class="a" style="left:${x}px;top:${y}px"><span class="pill" style="background:${bg};color:${col};font-size:32px;padding:20px 30px">${t}</span></div>`;
-const arrow = (x, y, w, dir) => `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;border-top:2px solid ${C.ink};opacity:.7"></div><div class="a" style="left:${dir > 0 ? x + w - 12 : x}px;top:${y - 7}px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;${dir > 0 ? `border-left:12px solid ${C.ink}` : `border-right:12px solid ${C.ink}`};opacity:.7"></div>`;
+// 3 · PAST CURATORS: the names, big (editorial list)
+const cur = (y, name, role) => `<div style="border-top:2px solid ${C.line};padding:30px 0 34px"><p class="mono" style="margin:0 0 12px;font-size:20px;color:${C.acc}">${y} edition · curated by</p><p class="ser" style="margin:0;font-size:96px;line-height:.95;color:${C.ink}">${name}</p><p style="margin:12px 0 0;font:400 26px/1.3 IT,sans-serif;color:${C.ink};opacity:.75">${role}</p></div>`;
 S.push(`<div class="s" style="background:${C.g2}">${hdr(C.ink)}
-  <p class="a ser" style="left:80px;right:80px;top:220px;text-align:center;font-size:96px;line-height:1;color:${C.ink}">Every edition has<br>its own <i>guest curator</i></p>
-  <p class="a" style="left:120px;right:120px;top:470px;text-align:center;font:400 30px/1.35 IT,sans-serif;color:${C.ink};opacity:.8">Each one shapes the selection, so every book has curatorial integrity and a global outlook.</p>
-  ${step(90, 640, 'var(--lilac)', 'var(--plum)', '2024 · Kristin Hjellegjerde')}
-  ${arrow(600, 676, 90, 1)}
-  ${step(700, 640, 'var(--mauve)', '#fff', '2025 · Eliza Ali')}
-  ${step(90, 800, TH === 'plum' ? 'var(--lilac)' : 'var(--plum2)', TH === 'plum' ? 'var(--plum)' : '#F7EEF3', '2026 · Sonia Borrell')}
-  ${arrow(470, 836, 90, 1)}
-  ${step(570, 800, 'var(--pink)', 'var(--maroon)', '2027 · <i style="font-family:IS;font-size:38px">your edition</i>')}
-  <p class="a cap" style="left:90px;right:90px;top:960px;color:${C.ink};font-size:24px;line-height:1.5">Kristin Hjellegjerde Gallery, London · Berlin · West Palm Beach<br>Eliza Ali, founder of ART SHE SAYS<br>Sonia Borrell, founder of the Tryson Collection</p>
+  <p class="a ser" style="left:80px;right:80px;top:150px;font-size:84px;line-height:1;color:${C.ink}">Our past <i>curators</i></p>
+  <div class="a" style="left:80px;right:80px;top:290px">
+    ${cur(2024, 'Kristin Hjellegjerde', 'Founder, Kristin Hjellegjerde Gallery · London, Berlin, West Palm Beach')}
+    ${cur(2025, 'Eliza Ali', 'Founder and Editor in Chief, ART SHE SAYS')}
+    ${cur(2026, 'Sonia Borrell', 'Art collector and curator, founder of the Tryson Collection')}
+  </div>
   ${foot(C.ink)}</div>`);
+
+// 4 · PAST AWARD WINNER: the work whole, the artist, her interview in the book
+S.push(`<div class="s" style="background:${C.g1}">${hdr(C.ink)}
+  <p class="a mono" style="left:80px;top:150px;font-size:22px;color:${C.acc}">USD 1,000 award winner · 2026</p>
+  <p class="a ser" style="left:76px;right:80px;top:190px;font-size:104px;line-height:.95;color:${C.ink}">Augustina Droze</p>
+  <div class="a art" style="left:80px;right:80px;top:330px;height:660px;background-image:url(${A('013')})"></div>
+  <p class="a" style="left:80px;top:1010px;font:italic 400 26px/1.3 IS,serif;color:${C.ink};opacity:.75">Will and Desire, oil on canvas, 2025</p>
+  <div class="a" style="left:80px;top:1080px;width:120px;height:120px;border-radius:50%;background:url(${H('013')}) center/cover;border:4px solid var(--pink)"></div>
+  <p class="a mono" style="left:230px;top:1090px;font-size:18px;color:${C.ink};opacity:.7">Her interview in the book</p>
+  <p class="a ser" style="left:230px;right:80px;top:1120px;font-size:44px;line-height:1.05;color:${C.ink}"><i>I Am the Lion and the Rabbit in My Own Story</i></p>
+  </div>`);
+
+// 5 · SELECTED ARTISTS: faces of the 2026 edition
+const faces = [['002','Ajita Roy'],['003','Alejandra Caicedo'],['004','Aleksandra Dziadzio'],['006','Alessandra Russo'],['009','Anastasiia Gladkova'],['011','Anna Sobkowiak'],['014','Ava Reynolds'],['017','Bijal Ghelani'],['022','Cheyenne Davis'],['023','Christina Bruce'],['027','D.J. Horton'],['028','Dan McGarrah']];
+S.push(`<div class="s" style="background:var(--plum)">${hdr('#F7EEF3')}
+  <p class="a ser" style="left:80px;right:80px;top:140px;font-size:88px;line-height:1;color:#F7EEF3">Meet some of our <i>2026 artists</i></p>
+  <div class="a" style="left:80px;right:80px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px">
+    ${faces.map(([n, nm]) => `<div><div style="aspect-ratio:1;border-radius:18px;background:url(${H(n)}) center 25%/cover"></div><p style="margin:10px 0 0;font:500 20px/1.2 IT,sans-serif;color:#F7EEF3">${nm}</p></div>`).join('')}
+  </div>
+  ${foot('#F7EEF3')}</div>`);
 
 // 4 · WHY ARTISTS APPLY: taped works joined by maroon lines (ref: digital garden)
 S.push(`<div class="s" style="background:${C.g1}">${hdr(C.ink)}
   <p class="a mono" style="left:0;right:0;top:150px;text-align:center;font-size:22px;color:${C.acc}">Why artists apply</p>
   <p class="a ser" style="left:60px;right:60px;top:195px;text-align:center;font-size:104px;line-height:.98;color:${C.ink}">More than a post.<br><i>A page in print.</i></p>
   <svg class="a" style="left:0;top:0" width="1080" height="1350"><path d="M352 620 L722 720 M722 840 L532 960" stroke="${TH === 'plum' ? '#FAD2E1' : '#6A0620'}" stroke-width="2.5" fill="none"/></svg>
-  ${photo('008', 120, 470, 230, 290, -3, 'A lasting record of your work, in a printed volume', C.ink)}
-  ${photo('002', 720, 600, 230, 260, 3, 'Selected by an independent guest curator', C.ink)}
+  ${photo('008', 120, 470, 230, 290, -3, 'Your work, credited, on its own page', C.ink)}
+  ${photo('002', 720, 600, 230, 260, 3, 'Printed in a book made to last', C.ink)}
   ${photo('038', 300, 880, 230, 200, -2, 'Next to artists from around the world', C.ink)}
   ${foot(C.ink)}</div>`);
 
 // 5 · THE AWARDS: stacked pills (ref: startup kit)
 S.push(`<div class="s" style="background:var(--plum)">${hdr('#F7EEF3')}
-  <p class="a mono" style="left:80px;top:200px;font-size:22px;color:var(--pink)">For the edition’s standout artist</p>
-  <p class="a ser" style="left:76px;right:80px;top:250px;font-size:120px;line-height:.95;color:#F7EEF3">The award</p>
+  <p class="a mono" style="left:80px;top:200px;font-size:22px;color:var(--pink)">This year’s award</p>
+  <p class="a ser" style="left:76px;right:80px;top:250px;font-size:120px;line-height:.95;color:#F7EEF3">Win USD 1,000</p>
   <div class="a" style="left:80px;right:80px;top:470px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
-    <span class="pill" style="background:var(--pink);color:var(--maroon);font-size:56px;padding:28px 44px">USD 1,000 cash award</span>
+    <span class="pill" style="background:var(--pink);color:var(--maroon);font-size:56px;padding:28px 44px">A USD 1,000 cash award</span>
     <span class="pill" style="border:2px solid var(--lilac);color:#F7EEF3;font:italic 400 56px/1 IS,serif;padding:24px 42px">A 4-page book spread</span>
     <span class="pill" style="background:var(--mauve);color:#fff;font-size:48px;padding:26px 40px">A custom glass trophy</span>
     <span class="pill" style="border:2px solid var(--lilac);color:#F7EEF3;font:italic 400 56px/1 IS,serif;padding:24px 42px">A custom interview</span>
@@ -116,15 +133,6 @@ S.push(`<div class="s" style="background:${C.g2}">${hdr(C.ink)}
   <p class="a" style="left:120px;top:1150px;font:500 26px/1.3 IT,sans-serif;color:${C.ink}">Alessandra Nunziante</p>
   <p class="a" style="left:120px;top:1186px;font:italic 400 26px/1.3 IS,serif;color:${C.ink};opacity:.7">Chien à la touche rouge, oil on cotton fabric, 2026</p>
   ${foot(C.ink)}</div>`);
-
-// 8 · WHAT WE LOOK FOR: in-conversation layout, vertical titles (ref: Laila Gohar)
-S.push(`<div class="s" style="background:${TH === 'plum' ? 'var(--plum2)' : 'var(--lilac)'}">
-  <p class="a ser" style="left:70px;top:90px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:64px;color:${TH === 'plum' ? '#F7EEF3' : 'var(--plum)'}">100 Emerging Artists</p>
-  <p class="a" style="left:80px;bottom:90px;writing-mode:vertical-rl;transform:rotate(180deg);font:300 46px/1 IT,sans-serif;color:${TH === 'plum' ? '#F7EEF3' : 'var(--plum)'};opacity:.85">What we look for…</p>
-  <p class="a mono" style="right:70px;top:90px;writing-mode:vertical-rl;font-size:20px;line-height:1.5;color:${TH === 'plum' ? '#F7EEF3' : 'var(--plum)'};opacity:.7">Edition 04 · 2027<br>Arts to Hearts Project</p>
-  <p class="a ser" style="left:230px;right:110px;top:640px;font-size:64px;line-height:1.05;color:${TH === 'plum' ? '#F7EEF3' : 'var(--plum)'}"><i>What makes an artist right for this book?</i></p>
-  <p class="a ser" style="left:230px;right:100px;top:860px;font-size:84px;line-height:1;color:${TH === 'plum' ? 'var(--pink)' : 'var(--maroon)'}">Artistic depth, clarity of practice, and long-term relevance.</p>
-  </div>`);
 
 // 9 · APPLY: the keyword, three steps, the date
 S.push(`<div class="s" style="background:var(--pink)">${hdr('var(--maroon)', '../../brand/monogram-ath-burgundy.svg')}
