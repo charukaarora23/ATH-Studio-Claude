@@ -424,7 +424,7 @@ function drawText(ctx,el){
     const top=el.y+i*lh;
     const x0=el.align==='center'?el.x+(el.w-ln.w)/2:el.align==='right'?el.x+el.w-ln.w:el.x;
     let x=x0;ctx.fillStyle=hl;
-    ln.tokens.forEach(t=>{if(t.hl&&t.s!==' ')ctx.fillRect(x-pad,top+el.size*0.12,t.w+pad*2,el.size*1.02);x+=t.w;});
+    ln.tokens.forEach(t=>{if(t.hl)ctx.fillRect(x-pad,top+el.size*0.12,t.w+pad*2,el.size*1.02);x+=t.w;});
     x=x0;ctx.fillStyle=el.color||'#000';
     ln.tokens.forEach(t=>{ctx.fillText(t.s,x,top);x+=t.w;});
   });
@@ -628,33 +628,39 @@ function ivChrome(sl,o){
   const B=S.brand;
   push(sl,'text',{x:90,y:84,w:900,h:36,text:'WOMEN IN ARTS NETWORK',size:22,weight:500,ls:5,color:o.fg,font:SANS_FONT});
   if(hasVal(o.handle))push(sl,'text',{x:90,y:1258,w:700,h:40,text:handleLine(o.handle),size:26,weight:500,color:o.fg,font:SANS_FONT});
-  push(sl,'shape',{kind:'circle',x:912,y:1214,w:96,h:96,color:B.pink});
-  push(sl,'text',{x:912,y:1234,w:96,h:56,text:'→',size:44,weight:400,align:'center',color:B.black,font:SANS_FONT});
+  push(sl,'shape',{kind:'circle',x:912,y:1194,w:96,h:96,color:B.pink});
+  push(sl,'text',{x:912,y:1214,w:96,h:56,text:'→',size:44,weight:400,align:'center',color:B.black,font:SANS_FONT});
 }
 const ivNorm=s=>String(s||'').replace(/\s+/g,' ').trim();
-/* Layout follows the artist interview template: cover with quote, introduction,
-   one slide per answer (heading, artwork, text), optional pull-quote slide after an
-   answer, then the closing slide. Text is verbatim from the interview. */
+/* sizes exactly as in the artist interview template */
+function ivFit(text,max,min){const n=String(text||'').replace(/\{\{|\}\}/g,'').length;return n>420?min:n>300?Math.round((max+min)/2):max;}
+function ivArtFit(text){const n=String(text||'').replace(/\{\{|\}\}/g,'').length;return n>260?34:n>160?40:44;}
+/* Layout follows the artist interview template: cover, introduction, answer slides
+   (heading, artwork, text), an optional pull-quote slide, and a closing slide.
+   Text is verbatim from the interview. */
 function interviewCarousel(iv,picks){
   const B=S.brand;const verify=[];const slides=[];
   const items=(iv.analysis&&iv.analysis.items)||[];
   const name=iv.artistName||'Artist name';
   const coverQuote=hasVal(iv.captionQuote)?iv.captionQuote.trim():'';
-  /* cover: portrait, black band, cover quote, interview line */
+  /* cover */
   const cover=blankSlide(B.black);
-  if(iv.portraitId)push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:50,py:25,name:'Portrait'});
-  /* soft gradient only behind the title and footer, so the text reads on the portrait */
-  /* soft fade behind the title and footer only, so the text reads on the portrait */
-  if(iv.portraitId)push(cover,'shape',{kind:'fade',x:0,y:600,w:SLIDE_W,h:SLIDE_H-600,color:B.black,opacity:0.65});
+  if(iv.portraitId){
+    push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:50,py:25,name:'Portrait'});
+    /* soft fade behind the title and footer only (no solid band) */
+    push(cover,'shape',{kind:'fade',x:0,y:600,w:SLIDE_W,h:SLIDE_H-600,color:B.black,opacity:0.65});
+  }
   ivChrome(cover,{fg:B.white,handle:iv.handle});
-  push(cover,'text',{x:90,y:850,w:900,h:40,text:'ARTIST INTERVIEW',size:24,weight:500,ls:5,color:B.pink,font:SANS_FONT});
-  tx(cover,{x:90,y:905,w:900,h:240,text:coverQuote||name,max:72,min:44,weight:400,font:SERIF_FONT,color:B.white,lh:1.1});
-  push(cover,'text',{x:90,y:1160,w:900,h:50,text:'An interview with '+name+(hasVal(iv.location)?' · '+iv.location.trim():''),size:30,weight:400,color:B.white,font:SANS_FONT});
+  push(cover,'text',{x:90,y:850,w:900,h:40,text:'ARTIST INTERVIEW',size:26,weight:500,ls:2,color:B.white,font:SANS_FONT});
+  const qText=coverQuote||name;
+  push(cover,'text',{x:90,y:905,w:900,h:240,text:qText,size:qText.length>60?60:72,weight:400,color:B.white,font:SERIF_FONT,lh:1.1});
+  push(cover,'text',{x:90,y:1150,w:900,h:50,text:'An interview with '+name+(hasVal(iv.location)?' · '+iv.location.trim():''),size:30,weight:400,color:B.white,font:SANS_FONT});
   slides.push(cover);
   if(!coverQuote)verify.push('Add the cover quote: an exact sentence from the interview, in the "Cover quote" field.');
-  /* introduction: white, name highlighted in pink */
+  /* introduction */
   const intro=blankSlide(B.white);ivChrome(intro,{fg:B.black,handle:iv.handle});
-  tx(intro,{x:90,y:300,w:900,h:640,text:'{{'+name+'}}'+(hasVal(iv.location)?' is an artist based in '+iv.location.trim()+'.':' is an artist.'),max:84,min:40,weight:400,font:SERIF_FONT,color:B.black,lh:1.2});
+  const introText='{{'+name+'}}'+(hasVal(iv.location)?' is an artist based in '+iv.location.trim()+'.':' is an artist.');
+  push(intro,'text',{x:90,y:300,w:900,h:640,text:introText,size:ivFit(introText,84,56),weight:400,color:B.black,font:SERIF_FONT,lh:1.2});
   push(intro,'text',{x:90,y:1000,w:900,h:50,text:name+(hasVal(iv.handle)?'  '+handleLine(iv.handle):''),size:30,weight:400,color:B.black,font:SANS_FONT});
   slides.push(intro);
   /* answers, in the order picked (up to five) */
@@ -665,35 +671,38 @@ function interviewCarousel(iv,picks){
     if(t.trimmed)verify.push(`Answer ${n} is too long for one slide and was shortened at a sentence end. Check it against the full interview.`);
     let text=t.text;const phrase=String((iv.highlights||{})[id]||'').trim();
     if(phrase){if(text.includes(phrase))text=text.replace(phrase,'{{'+phrase+'}}');else verify.push(`The highlight phrase for answer ${n} is not in the text shown. Check the wording.`);}
+    const pq=hasVal((iv.pullQuotes||{})[id])?String(iv.pullQuotes[id]).trim():'';
+    const pqOk=!pq||ivNorm(it.a).includes(ivNorm(pq));
+    if(!pqOk)verify.push(`The pull quote for answer ${n} is not an exact sentence in that answer. Check punctuation and apostrophes.`);
     const dark=i%2===1;const fg=dark?B.white:B.black;
     const sl=blankSlide(dark?B.black:B.white);
     const artId=(iv.artIds||[])[i]||'';
-    let y=150;
-    if(artId){push(sl,'image',{x:90,y:150,w:900,h:470,imgId:artId,fit:'cover',name:'Artwork'});y=660;}
+    const quoted=pq&&ivNorm(pq)===ivNorm(it.a);   /* whole answer is the quote: show it once, in quote marks */
+    if(artId)push(sl,'image',{x:90,y:150,w:900,h:470,imgId:artId,fit:'cover',name:'Artwork'});
     ivChrome(sl,{fg,handle:iv.handle});
-    let ay=y;
-    if(hasVal(it.q)){tx(sl,{x:90,y,w:900,h:96,text:it.q.toUpperCase(),max:28,min:20,weight:500,font:SANS_FONT,color:B.pink,lh:1.3});ay=y+110;}
-    tx(sl,{x:90,y:ay,w:900,h:1180-ay,text,max:artId?44:52,min:artId?28:30,weight:400,font:SERIF_FONT,color:fg,lh:1.28});
+    const top=artId?660:150;
+    const bodyTop=artId?(hasVal(it.q)?760:700):(hasVal(it.q)?230:150);
+    if(hasVal(it.q))push(sl,'text',{x:90,y:top,w:900,h:90,text:it.q.toUpperCase(),size:26,weight:500,ls:2,color:B.pink,font:SANS_FONT,lh:1.3});
+    const body=quoted?'“'+text+'”':text;
+    push(sl,'text',{x:90,y:bodyTop,w:900,h:1200-bodyTop,text:body,size:artId?ivArtFit(text):ivFit(text,52,30),weight:400,color:fg,font:SERIF_FONT,lh:1.28});
     slides.push(sl);
-    /* optional pull quote: one exact sentence from the full answer, on the opposite colour */
-    const pq=hasVal((iv.pullQuotes||{})[id])?String(iv.pullQuotes[id]).trim():'';
-    if(pq){
-      if(!ivNorm(it.a).includes(ivNorm(pq)))verify.push(`The pull quote for answer ${n} is not an exact sentence in that answer. Check punctuation and apostrophes.`);
+    /* pull quote slide, on the opposite colour (not needed when the whole answer is the quote) */
+    if(pq&&!quoted){
       const qs=blankSlide(dark?B.white:B.black);const qfg=dark?B.black:B.white;
       ivChrome(qs,{fg:qfg,handle:iv.handle});
-      tx(qs,{x:90,y:300,w:900,h:880,text:pq,max:80,min:44,weight:400,font:SERIF_FONT,color:qfg,lh:1.22});
+      push(qs,'text',{x:90,y:330,w:900,h:840,text:'“'+pq+'”',size:ivFit(pq,82,48),weight:400,color:qfg,font:SERIF_FONT,lh:1.22});
       slides.push(qs);
     }
   });
-  /* closing: black, regular serif, interview link */
+  /* closing */
   const end=blankSlide(B.black);ivChrome(end,{fg:B.white,handle:iv.handle});
-  tx(end,{x:90,y:330,w:900,h:420,text:'Continued in the interview →',max:112,min:52,weight:400,font:SERIF_FONT,color:B.white,lh:1.12});
+  push(end,'text',{x:90,y:330,w:900,h:420,text:'Continued in the interview →',size:112,weight:400,color:B.white,font:SERIF_FONT,lh:1.12});
   if(hasVal(iv.websiteUrl))push(end,'text',{x:90,y:820,w:900,h:50,text:iv.websiteUrl.trim(),size:28,weight:400,color:B.white,font:SANS_FONT});
   slides.push(end);
   if(!hasVal(iv.websiteUrl))verify.push('Add the website interview link before publishing.');
   return {slides,verify};
 }
-function trimAnswer(a,max=450){
+function trimAnswer(a,max=1100){
   const t=String(a||'').trim();if(t.length<=max)return {text:t,trimmed:false};
   const cut=t.slice(0,max);const m=cut.match(/^[\s\S]*[.!?…](?=\s|$)/);
   if(m&&m[0].length>120)return {text:m[0],trimmed:true};
