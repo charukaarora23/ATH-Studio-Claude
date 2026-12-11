@@ -324,7 +324,49 @@ Object.assign(ALT, {
 const G7 = {7:[K,P,K,M,P,K,P,K,M,P,K,P,K,P], 8:[K,P,K,M,P,K,P,K,M,P,K,P,K,P], 9:[K,P,K,M,P,K,P,K,M,P,K,P,K,P],
   10:[P,K,P,K,M,P,K,P,K,M,P,K,P,K], 11:[K,P,M,K,P,M,K,P,K,P,M,K,P,P], 12:[K,M,K,P,K,P,M,K,P,K,P,M,K,P], 13:[P,K,P,M,K,P,K,M,P,K,P,K,M,P]};
 const g7 = G7[V] || G7[7];
-document.body.innerHTML = V >= 7
+// ===== Variation 14 (owner Dec 11): v7 cover, more artworks between the words, photoshoots used in new ways =====
+const V14 = {
+  cover: () => slide(P, `
+    <div class="a" style="inset:0;background:url(${E('003')}) center 30%/cover"></div>
+    <div class="a" style="inset:0;background:rgba(42,21,48,.55)"></div>
+    <p class="a is" style="left:0;right:0;top:250px;text-align:center;font-size:64px;font-style:italic;color:${K};text-shadow:0 2px 18px rgba(20,8,24,.7)">We are looking for</p>
+    <p class="a is" style="left:0;right:0;top:335px;text-align:center;font-size:176px;line-height:.92;letter-spacing:-.02em;color:${W};text-shadow:0 3px 30px rgba(20,8,24,.7)">100 Emerging<br>Artists<br>of 2027</p>
+    <p class="a" style="left:0;right:0;top:850px;text-align:center;font:500 30px/1.3 IT,sans-serif;color:${W};text-shadow:0 1px 14px rgba(20,8,24,.8)">The fourth book in our series · Deadline 25 January 2027</p>
+    <div class="a" style="left:0;right:0;top:940px;text-align:center"><span class="pill" style="background:${K};color:${P};font-size:36px;padding:24px 42px">Comment ${KW} to apply →</span></div>
+    ${credit('003', W, 'right:60px;bottom:100px;text-shadow:0 1px 8px rgba(0,0,0,.6)')}`, true),
+  // a book photo full bleed with a quiet caption panel
+  photo: (img, kick, line, pos = 'center') => slide(P, `
+    <div class="a" style="inset:0;background:url(${SH(img)}) ${pos}/cover"></div>
+    <div class="a" style="left:0;right:0;bottom:0;height:330px;background:rgba(42,21,48,.88)"></div>
+    <div class="a" style="left:0;right:0;top:0;height:150px;background:rgba(42,21,48,.6)"></div>
+    <p class="a lab" style="left:72px;bottom:250px;color:${K}">${kick}</p>
+    <p class="a is" style="left:72px;right:72px;bottom:120px;font-size:66px;line-height:1.02;color:${W}">${line}</p>`, true),
+  // one artwork, whole, big, with its credit
+  art: (g, n, label) => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.8">${label}</p>
+    <div class="a art" style="left:72px;right:72px;top:220px;height:900px;background-image:url(${E(n)})"></div>
+    ${credit(n, t.fg, 'left:72px;top:1140px')}`); },
+  // the three editions as a strip of tall photos
+  editions: g => { const t = T(g); const ph = [['shoot24_dsc-0051', '2024', 'First edition'], ['shoot25_26153', '2025', 'Second edition'], ['shoot26_65852', '2026', 'Third edition']];
+    return slide(g, `
+    <p class="a is" style="left:72px;right:72px;top:170px;font-size:84px;line-height:1;color:${t.fg}">Three editions <i>in print</i></p>
+    <div class="a" style="left:72px;right:72px;top:320px;height:780px;display:flex;gap:16px">${ph.map(([f, y, e]) => `<div style="flex:1;position:relative;border-radius:14px;overflow:hidden;background:url(${SH(f)}) center/cover"><div style="position:absolute;left:0;right:0;bottom:0;padding:20px 18px;background:rgba(42,21,48,.85)"><p style="margin:0;font:500 30px/1.1 IT,sans-serif;color:${W}">${y}</p><p style="margin:4px 0 0;font:400 20px/1.2 IT,sans-serif;color:${K}">${e}</p></div></div>`).join('')}</div>
+    <div class="a" style="left:72px;top:1130px"><span class="pill" style="background:${t.pb};color:${t.pf};font-size:30px;padding:18px 32px">2027 · the fourth book is open</span></div>`); },
+  // the call again, over the book in someone's hands
+  apply: () => slide(P, `
+    <div class="a" style="inset:0;background:url(${SH('shoot24_dsc-0051')}) center/cover"></div>
+    <div class="a" style="inset:0;background:rgba(42,21,48,.7)"></div>
+    <p class="a is" style="left:60px;right:60px;top:240px;text-align:center;font-size:104px;line-height:.98;color:${W};text-shadow:0 2px 24px rgba(20,8,24,.6)">Your work,<br><i>in the fourth book</i></p>
+    <div class="a" style="left:0;right:0;top:560px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <span class="pill" style="background:${K};color:${P};font-size:40px;padding:26px 44px">Comment ${KW} below</span>
+      <span class="pill" style="border:2px solid ${W};color:${W}">We send you the link by DM</span>
+      <span class="pill" style="border:2px solid ${W};color:${W}">Submit your work</span>
+    </div>
+    <p class="a" style="left:0;right:0;top:930px;text-align:center;font:500 34px/1.4 IT,sans-serif;color:${W};text-shadow:0 1px 12px rgba(20,8,24,.7)">Deadline: 25 January 2027<br><span style="font-weight:400;opacity:.9">Or apply through the link in bio</span></p>`, true),
+};
+document.body.innerHTML = V === 14
+  ? [V14.cover(), V7.about(K).split('shoot26_65855').join('shoot25_26147').split('100 Emerging Artists of 2026, third edition').join('100 Emerging Artists of 2025, second edition'), V14.photo('shoot26_65852', '100 Emerging Artists of 2026', 'The third edition, <i>in print</i>'), V14.art(P, '009', 'From the 2026 edition'), V14.editions(K), V7.why(M), V14.photo('shoot26_65860', 'Inside the book', 'Every selected artist receives <i>a two-page feature</i>'), IN.curators(P), V7.quote(K), V14.art(M, '005', 'From the 2026 edition'), IN.winner(P), IN.artists(K), V7.theme(M), V7.discover(P), V14.art(K, '008', 'From the 2026 edition'), V7.prizes(P), V7.every(K), V7.elig(P), V14.apply()].join('')
+  : V >= 7
   ? altOf([COVER[V >= 10 ? V : 7](), V7.about(g7[0]), IN.booksPhoto(g7[1]), IN.inside(g7[2]), V7.why(g7[3]), IN.curators(g7[4]), V7.quote(g7[5]), IN.winner(g7[6]), IN.artists(g7[7]), V7.theme(g7[8]), V7.discover(g7[9]), V7.prizes(g7[10]), V7.every(g7[11]), V7.elig(g7[12]), V7.apply(g7[13])].join(''))
   : [COVER[V](), IN.books(R[0]), IN.curators(R[1]), IN.winner(R[2]), IN.artists(R[3]), IN.edition(R[4], ED[V]), IN.award(R[5]), IN.who(R[6]), IN.apply(R[7])].join('');
 </script>
