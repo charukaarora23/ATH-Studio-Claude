@@ -171,7 +171,8 @@ S.push(`<div class="s grain lite" style="background:var(--berry)">${field('002',
 // the frame on every slide (owner, Dec 11): ATH logo top-left, OPEN CALL FOR ARTISTS top-right, the comment line bottom-left
 const TONE = {A:[0,1,0,0,0], B:[1,1,0,1,1], C:[1,0,1,0,1]}[DIR];
 const frame = dark => { const c = dark ? '#FBF4F6' : 'var(--plum)';
-  return `<img class="a" src="../../brand/logo-project-${dark ? 'white' : 'burgundy'}.svg" style="left:58px;top:46px;height:66px;z-index:9">
+  return `<img class="a" src="../../brand/monogram-${dark ? 'white' : 'burgundy'}.svg" style="left:60px;top:44px;height:62px;z-index:9">
+  <p class="a caps" style="right:60px;top:62px;font-size:20px;letter-spacing:.24em;color:${c};z-index:9">Open call for artists</p>
   <p class="a" style="left:60px;bottom:50px;font:400 23px/1 IT,sans-serif;color:${c};z-index:9">Comment <b style="font-weight:600;letter-spacing:.03em">“${KW}”</b> below to apply and find out more</p>
   <p class="a" style="right:60px;bottom:46px;font:400 30px/1 IT,sans-serif;color:${c};z-index:9">→</p>`; };
 S.forEach((h, i) => { S[i] = h.replace(/<\/div>\s*$/, frame(TONE[i]) + '</div>'); });
