@@ -1463,6 +1463,7 @@ function paintInsp(){
 }
 function paintEditor(){
   if(!curP())return;
+  ivNotice();
   $('#bUndo').disabled=!ED.undo.length;$('#bRedo').disabled=!ED.redo.length;
   paintStage();paintStrip();paintLayers();paintInsp();
 }
@@ -1627,14 +1628,26 @@ function portfolioProject(title,points,postId,_){
   const t=portfolioCarousel(title,points,'Create your portfolio');
   return newProject({name:title,category:'portfolio',slides:t.slides,verify:t.verify,postId:postId||'',style:'pink'});
 }
+/* version of the interview layout; carousels built with an older version get a rebuild notice */
+const IV_TEMPLATE=2;
+function ivNotice(){
+  let b=document.getElementById('ivNotice');
+  const p=route().r==='editor'?curP():null;
+  const need=p&&p.category==='interview'&&p.interviewId&&p.templateVersion!==IV_TEMPLATE;
+  if(!need){if(b)b.remove();return;}
+  if(!b){b=document.createElement('div');b.id='ivNotice';
+    b.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 16px;z-index:50;display:flex;gap:14px;align-items:center;font:14px Inter,Arial,sans-serif;border:2px solid #FF2D95';
+    document.body.appendChild(b);}
+  b.innerHTML=`<span>This carousel was built with the older interview layout.</span><button class="pink" data-act="ivRebuild" data-id="${p.id}">Rebuild from template</button>`;
+}
 function buildInterview(iv,postId){
   if(!iv.analysis)return toastNull('Analyse the interview first.');
   const picks=(iv.picks&&iv.picks.length?iv.picks:iv.analysis.items.slice(0,5).map(i=>i.id));
   const t=interviewCarousel(iv,picks);
   const existing=iv.projectId?projectOf(iv.projectId):null;
-  if(existing){existing.slides=t.slides;existing.verify=t.verify.map(x=>({t:x,done:false}));existing.updated=Date.now();save();return existing;}
+  if(existing){existing.slides=t.slides;existing.verify=t.verify.map(x=>({t:x,done:false}));existing.templateVersion=IV_TEMPLATE;existing.updated=Date.now();save();return existing;}
   const p=newProject({name:'Interview: '+(iv.artistName||'Untitled'),category:'interview',slides:t.slides,verify:t.verify,interviewId:iv.id,postId:postId||'',style:'white'});
-  iv.projectId=p.id;save();return p;
+  p.templateVersion=IV_TEMPLATE;iv.projectId=p.id;save();return p;
 }
 function buildSpot(sp,postId){
   const t=spotlightCarousel(sp);
@@ -1700,6 +1713,8 @@ const ACT={
   ivPortrait(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;iv.portraitId=id;save();render();});},
   ivArtAdd(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImages().then(ids=>{if(!ids.length)return;iv.artIds.push(...ids);save();render();});},
   ivArtRemove(d){const iv=S.interviews.find(x=>x.id===d.id);iv.artIds.splice(Number(d.i),1);save();render();},
+  ivRebuild(d){const p=projectOf(d.id);const iv=p&&S.interviews.find(x=>x.id===p.interviewId);if(!iv||!iv.analysis)return;
+    askConfirm('Rebuild this carousel from the current template? Changes you made to its slides will be replaced.',()=>{const picks=iv.picks&&iv.picks.length?iv.picks:iv.analysis.items.slice(0,5).map(i=>i.id);const t=interviewCarousel(iv,picks);p.slides=t.slides;p.verify=t.verify.map(x=>({t:x,done:false}));p.templateVersion=IV_TEMPLATE;p.updated=Date.now();save();ED.si=0;render();toast('Carousel rebuilt from the template.');});},
   ivBuild(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;const p=buildInterview(iv);if(p){save();gotoProject(p);}},
 
   /* spotlights */
@@ -1856,6 +1871,7 @@ function bindModel(t,commit){
   await openDB();
   await idbLoadAll();
   if(!location.hash)location.hash='#overview';
+window.addEventListener('hashchange',()=>setTimeout(ivNotice,0));
   render();
   save();
 })();
