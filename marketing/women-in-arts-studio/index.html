@@ -656,18 +656,24 @@ function interviewCarousel(iv,picks){
   const items=(iv.analysis&&iv.analysis.items)||[];
   const name=iv.artistName||'Artist name';
   const coverQuote=hasVal(iv.captionQuote)?iv.captionQuote.trim():'';
-  /* cover: portrait, a light shade behind the text only, pink rule, serif quote, sans credit line */
+  /* cover: a photo with a dark fade behind the text when there is one; without a photo, a typographic cover
+     with a large pink quote mark. Hierarchy: label (sans caps), quote (serif italic), name (sans bold), location (sans). */
   const cover=blankSlide(B.black);
   if(iv.portraitId){
     push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:50,py:30,name:'Portrait'});
-    push(cover,'shape',{kind:'fade',x:0,y:700,w:SLIDE_W,h:SLIDE_H-700,color:B.black,opacity:0.6});
+    push(cover,'shape',{kind:'fade',x:0,y:380,w:SLIDE_W,h:300,color:B.black,opacity:0.94});
+    push(cover,'shape',{kind:'rect',x:0,y:680,w:SLIDE_W,h:SLIDE_H-680,color:B.black,opacity:0.94});
+  }else{
+    push(cover,'shape',{kind:'rect',x:0,y:0,w:SLIDE_W,h:14,color:B.pink});
+    push(cover,'text',{x:86,y:120,w:500,h:340,text:'“',size:320,weight:400,color:B.pink,font:SERIF_FONT,lh:1});
   }
   ivChrome(cover,{fg:B.white,handle:iv.handle});
-  push(cover,'shape',{kind:'rect',x:90,y:820,w:120,h:10,color:B.pink});
-  push(cover,'text',{x:90,y:852,w:900,h:40,text:'ARTIST INTERVIEW',size:26,weight:700,ls:4,color:B.white,font:SANS_FONT});
+  push(cover,'text',{x:90,y:520,w:900,h:40,text:'ARTIST INTERVIEW',size:26,weight:700,ls:5,color:B.pink,font:SANS_FONT});
   const qText=coverQuote||name;
-  push(cover,'text',{x:90,y:906,w:900,h:270,text:qText,size:qText.length>60?66:84,weight:400,color:B.white,font:SERIF_FONT,lh:1.1});
-  push(cover,'text',{x:90,y:1190,w:900,h:44,text:'An interview with '+name+(hasVal(iv.location)?' · '+iv.location.trim():''),size:30,weight:500,color:B.white,font:SANS_FONT});
+  tx(cover,{x:90,y:580,w:900,h:420,text:'“'+qText+'”',max:84,min:44,weight:400,italic:true,font:SERIF_FONT,color:B.white,lh:1.15});
+  push(cover,'shape',{kind:'rect',x:90,y:1032,w:120,h:8,color:B.pink});
+  push(cover,'text',{x:90,y:1056,w:900,h:70,text:name,size:name.length>20?46:58,weight:700,color:B.white,font:SANS_FONT,lh:1.1});
+  if(hasVal(iv.location))push(cover,'text',{x:90,y:1130,w:900,h:44,text:iv.location.trim(),size:32,weight:500,color:B.white,font:SANS_FONT});
   slides.push(cover);
   if(!coverQuote)verify.push('Add the cover quote: an exact sentence from the interview, in the "Cover quote" field.');
   else if(ivWords(coverQuote)>IV_LIMITS.cover)verify.push(`The cover quote is longer than ${IV_LIMITS.cover} words. Choose a shorter sentence.`);
@@ -1197,6 +1203,7 @@ function interviewPage(id){
 /* ---------- Paste the whole interview: text, photos and details in one go ---------- */
 const IV_META=/^\s*(artist(?:\s*name)?|name|title|location|based in|instagram|ig|handle|website|interview link|link|cover quote|quote)\s*[:\-–]\s*(.+)$/i;
 const IV_URL=/(https?:\/\/|www\.)[^\s<>"]+/i;
+const IV_GENERIC=/^(artist interviews?|interviews?|artist interview creator|women in arts.*|magazine.*|women in arts magazine.*|sample.*template.*|table of contents|contents)$/i;
 function ivHandleOf(v){const ig=String(v).match(/instagram\.com\/([A-Za-z0-9._]+)/i);if(ig)return '@'+ig[1];const h=String(v).match(/@?([A-Za-z0-9._]{2,30})/);return h?'@'+h[1]:'';}
 /* finds name, handle, location, website, title and cover quote in the pasted lines, and marks the lines they came from */
 function ivMeta(lines){
@@ -1228,7 +1235,7 @@ function ivMeta(lines){
     if(!m.location&&i<end){const b=l.match(/\bbased in ([A-Z][^.,;:\n]+)/);if(b)m.location=b[1].trim();}
   });
   if(!m.name){
-    const k=lines.findIndex((l,i)=>i<end&&!drop.has(i)&&!/\?$/.test(l)&&ivWordsCount(l)<=6&&!IV_URL.test(l));
+    const k=lines.findIndex((l,i)=>i<end&&!drop.has(i)&&!/\?$/.test(l)&&ivWordsCount(l)<=6&&!IV_URL.test(l)&&!IV_GENERIC.test(l));
     if(k>=0){m.name=lines[k];drop.add(k);nameIdx=k;}
   }
   if(!m.title){
@@ -1286,8 +1293,9 @@ function ingestInterview(iv,seq){
 }
 /* reads the clipboard in order: text blocks and photos, from the HTML when there is any */
 async function imgFromSrc(src){
-  if(!src)return '';
-  try{const b=await (await fetch(src)).blob();if(!/^image\//.test(b.type))return '';return await storeFile(b);}catch(e){return '';}
+  if(!src)return {id:'',linked:false};
+  try{const b=await (await fetch(src)).blob();if(/^image\//.test(b.type))return {id:await storeFile(b),linked:false};}catch(e){}
+  return {id:'',linked:false};
 }
 async function clipboardSeq(dt){
   const seq=[];
@@ -1300,7 +1308,7 @@ async function clipboardSeq(dt){
     const walk=async n=>{
       if(n.nodeType===3){buf+=n.nodeValue.replace(/\s+/g,' ');return;}
       if(n.nodeType!==1||/^(SCRIPT|STYLE|META|TITLE|HEAD)$/.test(n.tagName))return;
-      if(n.tagName==='IMG'){flush();const id=await imgFromSrc(n.getAttribute('src'));seq.push(id?{t:'img',id}:{t:'missing'});return;}
+      if(n.tagName==='IMG'){flush();const r=await imgFromSrc(n.getAttribute('src'));seq.push(r.id?{t:'img',id:r.id,linked:r.linked}:{t:'missing'});return;}
       if(n.tagName==='BR'){buf+='\n';return;}
       const block=BLOCK.test(n.tagName);
       if(block)flush();
@@ -1325,15 +1333,23 @@ document.addEventListener('paste',async e=>{
   const box=e.target&&e.target.closest&&e.target.closest('#ivPaste');
   if(!box)return;
   e.preventDefault();
-  const seq=await clipboardSeq(e.clipboardData);
-  if(!seq.some(s=>s.t==='img'||(s.t==='text'&&hasVal(s.v)))){toast('Nothing to paste.',true);return;}
-  let iv=S.interviews.find(x=>x.id===box.dataset.id);
-  if(!iv){iv=newInterviewRecord();S.interviews.push(iv);}
-  const res=ingestInterview(iv,seq);
-  const p=buildInterview(iv);
-  save();
-  toast(`Carousel ready: ${res.answers} answers, ${res.photos} photo${res.photos===1?'':'s'}.`+(res.missing?` ${res.missing} photo(s) could not be read. Upload them on the interview page.`:''),!!res.missing);
-  gotoProject(p);
+  try{
+    const seq=await clipboardSeq(e.clipboardData);
+    if(!seq.some(s=>s.t==='img'||(s.t==='text'&&hasVal(s.v)))){toast('Nothing to paste.',true);return;}
+    let iv=S.interviews.find(x=>x.id===box.dataset.id);
+    if(!iv){iv=newInterviewRecord();S.interviews.push(iv);}
+    const res=ingestInterview(iv,seq);
+    const p=buildInterview(iv);
+    save();
+    const linked=seq.filter(s=>s.t==='img'&&s.linked).length;
+    let msg=`Carousel ready: ${res.answers} answers, ${res.photos} photo${res.photos===1?'':'s'}.`;
+    if(res.missing)msg+=` ${res.missing} photo(s) could not be copied from the web page. Right-click each one, choose Copy image, and paste it, or upload it on the interview page.`;
+    toast(msg,!!(res.missing||linked));
+    gotoProject(p);
+  }catch(err){
+    console.error(err);
+    toast('The paste could not be read: '+(err&&err.message?err.message:String(err))+'. Try pasting again, or paste the text and upload the photos on the interview page.',true);
+  }
 });
 /* dummy sample, for showing the template: dummy name, text and photos */
 const IV_SAMPLE_HEAD=['Sample Artist','Title: Colour as a way of listening','Location: Sample City','Instagram: @sampleartist','Website: https://www.womeninartsnetwork.com'].join('\n');
