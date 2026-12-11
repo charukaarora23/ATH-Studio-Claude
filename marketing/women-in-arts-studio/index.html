@@ -442,7 +442,8 @@ async function drawImage(ctx,el){
 }
 function drawShape(ctx,el){
   const c=el.color||'#000';ctx.fillStyle=c;ctx.strokeStyle=c;const sw=el.strokeW||8;ctx.lineWidth=sw;
-  if(el.kind==='rect'){roundPath(ctx,el.x,el.y,el.w,el.h,el.radius);ctx.fill();}
+  if(el.kind==='fade'){const g=ctx.createLinearGradient(0,el.y,0,el.y+el.h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,c);ctx.fillStyle=g;ctx.fillRect(el.x,el.y,el.w,el.h);}
+  else if(el.kind==='rect'){roundPath(ctx,el.x,el.y,el.w,el.h,el.radius);ctx.fill();}
   else if(el.kind==='circle'){ctx.beginPath();ctx.ellipse(el.x+el.w/2,el.y+el.h/2,el.w/2,el.h/2,0,0,Math.PI*2);ctx.fill();}
   else if(el.kind==='frame'){ctx.strokeRect(el.x+sw/2,el.y+sw/2,el.w-sw,el.h-sw);}
   else if(el.kind==='line'||el.kind==='arrow'){
@@ -626,58 +627,75 @@ function campaignFieldText(c,f){
 function ivChrome(sl,o){
   const B=S.brand;
   push(sl,'text',{x:90,y:84,w:900,h:36,text:'WOMEN IN ARTS NETWORK',size:22,weight:500,ls:5,color:o.fg,font:SANS_FONT});
-  push(sl,'text',{x:90,y:1258,w:700,h:40,text:'@womeninartsnetwork',size:26,weight:500,color:o.fg,font:SANS_FONT});
+  if(hasVal(o.handle))push(sl,'text',{x:90,y:1258,w:700,h:40,text:handleLine(o.handle),size:26,weight:500,color:o.fg,font:SANS_FONT});
   push(sl,'shape',{kind:'circle',x:912,y:1214,w:96,h:96,color:B.pink});
   push(sl,'text',{x:912,y:1234,w:96,h:56,text:'→',size:44,weight:400,align:'center',color:B.black,font:SANS_FONT});
 }
+const ivNorm=s=>String(s||'').replace(/\s+/g,' ').trim();
+/* Layout follows the artist interview template: cover with quote, introduction,
+   one slide per answer (heading, artwork, text), optional pull-quote slide after an
+   answer, then the closing slide. Text is verbatim from the interview. */
 function interviewCarousel(iv,picks){
   const B=S.brand;const verify=[];const slides=[];
   const items=(iv.analysis&&iv.analysis.items)||[];
   const name=iv.artistName||'Artist name';
-  /* cover: portrait, black band, regular serif name */
+  const coverQuote=hasVal(iv.captionQuote)?iv.captionQuote.trim():'';
+  /* cover: portrait, black band, cover quote, interview line */
   const cover=blankSlide(B.black);
   if(iv.portraitId)push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:50,py:25,name:'Portrait'});
-  push(cover,'shape',{kind:'rect',x:0,y:800,w:SLIDE_W,h:550,color:B.black,opacity:iv.portraitId?0.85:1});
-  ivChrome(cover,{fg:B.white});
+  /* soft gradient only behind the title and footer, so the text reads on the portrait */
+  /* soft fade behind the title and footer only, so the text reads on the portrait */
+  if(iv.portraitId)push(cover,'shape',{kind:'fade',x:0,y:600,w:SLIDE_W,h:SLIDE_H-600,color:B.black,opacity:0.65});
+  ivChrome(cover,{fg:B.white,handle:iv.handle});
   push(cover,'text',{x:90,y:850,w:900,h:40,text:'ARTIST INTERVIEW',size:24,weight:500,ls:5,color:B.pink,font:SANS_FONT});
-  tx(cover,{x:90,y:905,w:900,h:230,text:name,max:96,min:44,weight:400,font:SERIF_FONT,color:B.white,lh:1.1});
-  if(hasVal(iv.location))push(cover,'text',{x:90,y:1140,w:900,h:50,text:iv.location.trim(),size:30,weight:400,color:B.white,font:SANS_FONT});
+  tx(cover,{x:90,y:905,w:900,h:240,text:coverQuote||name,max:72,min:44,weight:400,font:SERIF_FONT,color:B.white,lh:1.1});
+  push(cover,'text',{x:90,y:1160,w:900,h:50,text:'An interview with '+name+(hasVal(iv.location)?' · '+iv.location.trim():''),size:30,weight:400,color:B.white,font:SANS_FONT});
   slides.push(cover);
+  if(!coverQuote)verify.push('Add the cover quote: an exact sentence from the interview, in the "Cover quote" field.');
   /* introduction: white, name highlighted in pink */
-  const intro=blankSlide(B.white);ivChrome(intro,{fg:B.black});
+  const intro=blankSlide(B.white);ivChrome(intro,{fg:B.black,handle:iv.handle});
   tx(intro,{x:90,y:300,w:900,h:640,text:'{{'+name+'}}'+(hasVal(iv.location)?' is an artist based in '+iv.location.trim()+'.':' is an artist.'),max:84,min:40,weight:400,font:SERIF_FONT,color:B.black,lh:1.2});
   push(intro,'text',{x:90,y:1000,w:900,h:50,text:name+(hasVal(iv.handle)?'  '+handleLine(iv.handle):''),size:30,weight:400,color:B.black,font:SANS_FONT});
   slides.push(intro);
-  /* answers: white with artwork on top, then black text slides, alternating */
-  picks.slice(0,4).forEach((id,i)=>{
+  /* answers, in the order picked (up to five) */
+  picks.slice(0,5).forEach((id,i)=>{
     const it=items.find(x=>x.id===id);if(!it)return;
+    const n=i+1;
     const t=trimAnswer(it.a);
-    if(t.trimmed)verify.push(`Answer on slide ${i+3} was shortened at a sentence end. Check it against the full interview.`);
+    if(t.trimmed)verify.push(`Answer ${n} is too long for one slide and was shortened at a sentence end. Check it against the full interview.`);
     let text=t.text;const phrase=String((iv.highlights||{})[id]||'').trim();
-    if(phrase){if(text.includes(phrase))text=text.replace(phrase,'{{'+phrase+'}}');else verify.push(`The highlight phrase for slide ${i+3} is not in the shortened answer. Check the wording.`);}
+    if(phrase){if(text.includes(phrase))text=text.replace(phrase,'{{'+phrase+'}}');else verify.push(`The highlight phrase for answer ${n} is not in the text shown. Check the wording.`);}
     const dark=i%2===1;const fg=dark?B.white:B.black;
     const sl=blankSlide(dark?B.black:B.white);
-    const artId=iv.artIds[i%Math.max(1,iv.artIds.length)]||'';
+    const artId=(iv.artIds||[])[i]||'';
     let y=150;
-    if(artId&&!dark){push(sl,'image',{x:90,y:150,w:900,h:470,imgId:artId,fit:'cover',name:'Artwork'});y=660;}
-    ivChrome(sl,{fg});
+    if(artId){push(sl,'image',{x:90,y:150,w:900,h:470,imgId:artId,fit:'cover',name:'Artwork'});y=660;}
+    ivChrome(sl,{fg,handle:iv.handle});
     let ay=y;
     if(hasVal(it.q)){tx(sl,{x:90,y,w:900,h:96,text:it.q.toUpperCase(),max:28,min:20,weight:500,font:SANS_FONT,color:B.pink,lh:1.3});ay=y+110;}
-    tx(sl,{x:90,y:ay,w:900,h:1180-ay,text,max:58,min:28,weight:400,font:SERIF_FONT,color:fg,lh:1.28});
+    tx(sl,{x:90,y:ay,w:900,h:1180-ay,text,max:artId?44:52,min:artId?28:30,weight:400,font:SERIF_FONT,color:fg,lh:1.28});
     slides.push(sl);
+    /* optional pull quote: one exact sentence from the full answer, on the opposite colour */
+    const pq=hasVal((iv.pullQuotes||{})[id])?String(iv.pullQuotes[id]).trim():'';
+    if(pq){
+      if(!ivNorm(it.a).includes(ivNorm(pq)))verify.push(`The pull quote for answer ${n} is not an exact sentence in that answer. Check punctuation and apostrophes.`);
+      const qs=blankSlide(dark?B.white:B.black);const qfg=dark?B.black:B.white;
+      ivChrome(qs,{fg:qfg,handle:iv.handle});
+      tx(qs,{x:90,y:300,w:900,h:880,text:pq,max:80,min:44,weight:400,font:SERIF_FONT,color:qfg,lh:1.22});
+      slides.push(qs);
+    }
   });
-  /* closing: black, regular serif, pink link */
-  const end=blankSlide(B.black);ivChrome(end,{fg:B.white});
-  tx(end,{x:90,y:330,w:900,h:420,text:'Continued in the interview',max:110,min:52,weight:400,font:SERIF_FONT,color:B.white,lh:1.12});
-  push(end,'text',{x:90,y:800,w:900,h:50,text:'Read the full interview →',size:34,weight:500,color:B.pink,font:SANS_FONT});
-  push(end,'text',{x:90,y:870,w:900,h:50,text:hasVal(iv.websiteUrl)?iv.websiteUrl.trim():'[add the interview link]',size:28,weight:400,color:B.white,font:SANS_FONT});
+  /* closing: black, regular serif, interview link */
+  const end=blankSlide(B.black);ivChrome(end,{fg:B.white,handle:iv.handle});
+  tx(end,{x:90,y:330,w:900,h:420,text:'Continued in the interview →',max:112,min:52,weight:400,font:SERIF_FONT,color:B.white,lh:1.12});
+  if(hasVal(iv.websiteUrl))push(end,'text',{x:90,y:820,w:900,h:50,text:iv.websiteUrl.trim(),size:28,weight:400,color:B.white,font:SANS_FONT});
   slides.push(end);
   if(!hasVal(iv.websiteUrl))verify.push('Add the website interview link before publishing.');
   return {slides,verify};
 }
-function trimAnswer(a){
-  const t=String(a||'').trim();if(t.length<=300)return {text:t,trimmed:false};
-  const cut=t.slice(0,300);const m=cut.match(/^[\s\S]*[.!?](?=\s|$)/);
+function trimAnswer(a,max=450){
+  const t=String(a||'').trim();if(t.length<=max)return {text:t,trimmed:false};
+  const cut=t.slice(0,max);const m=cut.match(/^[\s\S]*[.!?…](?=\s|$)/);
   if(m&&m[0].length>120)return {text:m[0],trimmed:true};
   return {text:cut.trimEnd()+'…',trimmed:true};
 }
@@ -1080,7 +1098,7 @@ function interviewPage(id){
   const pickRows=items.map((it,i)=>`<div class="pick ${picks.includes(it.id)?'on':''}">
       <input type="checkbox" data-act="togglePick" data-id="${iv.id}" data-item="${it.id}" ${picks.includes(it.id)?'checked':''} aria-label="Use on slide">
       <div><input data-m="interview:${iv.id}:analysis.items.${i}.tag" value="${esc(it.tag)}" style="font-size:12px;padding:4px 6px"><small>Line ${it.line}</small></div>
-      <div><div style="font-weight:600;margin-bottom:4px">${esc(it.q)||'(No question line)'}</div><textarea data-m="interview:${iv.id}:analysis.items.${i}.a" style="min-height:70px">${esc(it.a)}</textarea><input data-m="interview:${iv.id}:highlights.${it.id}" value="${esc((iv.highlights||{})[it.id]||'')}" placeholder="Phrase to highlight in pink (exact words from the answer)" style="margin-top:6px"></div></div>`).join('');
+      <div><div style="font-weight:600;margin-bottom:4px">${esc(it.q)||'(No question line)'}</div><textarea data-m="interview:${iv.id}:analysis.items.${i}.a" style="min-height:70px">${esc(it.a)}</textarea><input data-m="interview:${iv.id}:highlights.${it.id}" value="${esc((iv.highlights||{})[it.id]||'')}" placeholder="Phrase to highlight in pink (exact words from the answer)" style="margin-top:6px"><input data-m="interview:${iv.id}:pullQuotes.${it.id}" value="${esc((iv.pullQuotes||{})[it.id]||'')}" placeholder="Pull quote on its own slide (exact sentence from this answer, optional)" style="margin-top:6px"></div></div>`).join('');
   const quotes=iv.analysis?iv.analysis.quotes:[];
   return header('04 · Artist interview',esc(iv.artistName||'Untitled interview'),`<button data-act="deleteInterview" data-id="${iv.id}" class="danger">Delete</button>`,
   `Interview text is kept exactly as pasted. Analysis only sorts and selects it. Edits you make here change only this record.`)+
@@ -1090,10 +1108,11 @@ function interviewPage(id){
       <label>Instagram handle<input data-m="interview:${iv.id}:handle" value="${esc(iv.handle)}" placeholder="@handle"></label></div>
       <label>Location (if provided)<input data-m="interview:${iv.id}:location" value="${esc(iv.location)}"></label>
       <label>Website interview link<input type="url" data-m="interview:${iv.id}:websiteUrl" value="${esc(iv.websiteUrl)}" placeholder="https://"></label>
+      <label>Cover quote (exact sentence from the interview; also used in the caption)<input data-m="interview:${iv.id}:captionQuote" value="${esc(iv.captionQuote)}"></label>
       <label>Complete interview text<textarea data-m="interview:${iv.id}:text" style="min-height:260px">${esc(iv.text)}</textarea></label>
       <div class="row"><button class="pink" data-act="analyseInterview" data-id="${iv.id}">Analyse interview</button><small class="muted">${iv.analysis?'Analysed '+new Date(iv.analysis.created).toLocaleString('en-GB'):'Analyse after pasting the text.'}</small></div>
     </div>
-    <div class="card" style="margin-top:14px"><h3>Answers found <small>(tick up to four for the carousel, in order)</small></h3>
+    <div class="card" style="margin-top:14px"><h3>Answers found <small>(tick up to five for the carousel, in order)</small></h3>
       ${items.length?pickRows:'<p class="muted">Nothing analysed yet. Questions are lines ending with a question mark. The answer is the text under each question.</p>'}
     </div>
     <div class="card" style="margin-top:14px"><h3>Quotes found</h3>
@@ -1103,12 +1122,12 @@ function interviewPage(id){
     <div class="card"><h3>Images</h3>
       <label>Artist portrait</label>
       <div class="row" style="margin-bottom:12px">${iv.portraitId?`<div class="tile"><img src="${IMG[iv.portraitId]||''}" alt=""></div>`:'<small class="muted">No portrait yet.</small>'}<button class="sm" data-act="ivPortrait" data-id="${iv.id}">${iv.portraitId?'Replace':'Upload'}</button></div>
-      <label>Artwork images (the first is used on slide 2)</label>
+      <label>Artwork images (first for answer 1, second for answer 2, and so on)</label>
       <div class="thumbs" style="margin-bottom:10px">${iv.artIds.map((a,i)=>`<div class="tile"><img src="${IMG[a]||''}" alt=""><button class="sm xb" data-act="ivArtRemove" data-id="${iv.id}" data-i="${i}">✕</button></div>`).join('')||'<small class="muted">No artwork yet.</small>'}</div>
       <button data-act="ivArtAdd" data-id="${iv.id}">Add artwork</button>
     </div>
     <div class="card" style="margin-top:14px"><h3>Carousel</h3>
-      <p class="muted">Template: cover, up to four answer slides, closing slide with the link. Captions are generated from the selected text.</p>
+      <p class="muted">Cover, introduction, up to five answer slides (heading, artwork, text), optional pull-quote slides, and a closing slide with the link. Captions are generated from the selected text.</p>
       <button class="pink" data-act="ivBuild" data-id="${iv.id}" ${picks.length?'':'disabled'}>Build carousel</button>
       ${iv.projectId?`<p style="margin-top:10px"><a href="#editor/${iv.projectId}">Open the carousel</a></p>`:''}
     </div>
@@ -1345,6 +1364,7 @@ function elHTML(el,s,interactive){
   }
   let st=pos;
   if(el.kind==='frame')st+=`;border:${(el.strokeW||8)*s}px solid ${c};box-sizing:border-box`;
+  else if(el.kind==='fade')st+=`;background:linear-gradient(to bottom,rgba(0,0,0,0),${c})`;
   else st+=`;background:${c};border-radius:${el.kind==='circle'?'50%':(el.radius||0)*s+'px'}`;
   return `<div class="${cls}"${attr} style="${st}"></div>`;
 }
@@ -1581,7 +1601,7 @@ function portfolioProject(title,points,postId,_){
 }
 function buildInterview(iv,postId){
   if(!iv.analysis)return toastNull('Analyse the interview first.');
-  const picks=(iv.picks&&iv.picks.length?iv.picks:iv.analysis.items.slice(0,4).map(i=>i.id));
+  const picks=(iv.picks&&iv.picks.length?iv.picks:iv.analysis.items.slice(0,5).map(i=>i.id));
   const t=interviewCarousel(iv,picks);
   const existing=iv.projectId?projectOf(iv.projectId):null;
   if(existing){existing.slides=t.slides;existing.verify=t.verify.map(x=>({t:x,done:false}));existing.updated=Date.now();save();return existing;}
@@ -1644,10 +1664,10 @@ const ACT={
   ideaCarousel(d){const i=IDEAS.find(x=>x.id===d.id);const c=campaignOf(d.c);if(!i||!c)return;const t=campaignCarousel(c,i);const p=newProject({name:fillTpl(i.title,{name:c.name,theme:c.theme}),category:c.kind,slides:t.slides,campaignId:c.id,verify:t.verify,style:c.kind==='magazine'?'white':'black'});gotoProject(p);},
 
   /* interviews */
-  newInterview(){const iv={id:uid(),artistName:'',handle:'',location:'',websiteUrl:'',text:'',portraitId:'',artIds:[],analysis:null,picks:[],highlights:{},projectId:'',captionQuote:''};S.interviews.push(iv);save();location.hash='#interview/'+iv.id;},
+  newInterview(){const iv={id:uid(),artistName:'',handle:'',location:'',websiteUrl:'',text:'',portraitId:'',artIds:[],analysis:null,picks:[],highlights:{},pullQuotes:{},projectId:'',captionQuote:''};S.interviews.push(iv);save();location.hash='#interview/'+iv.id;},
   deleteInterview(d){askConfirm('Delete this interview record? Its carousel stays in the library.',()=>{S.interviews=S.interviews.filter(x=>x.id!==d.id);save();location.hash='#interviews';})},
-  analyseInterview(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;if(!hasVal(iv.text)){toast('Paste the interview text first.',true);return;}iv.analysis=analyseInterview(iv.text);iv.picks=iv.analysis.items.slice(0,4).map(i=>i.id);save();render();toast(`Found ${iv.analysis.items.length} question and answer pairs.`);},
-  togglePick(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.picks=iv.picks||[];const i=iv.picks.indexOf(d.item);if(i>=0)iv.picks.splice(i,1);else{if(iv.picks.length>=4){toast('Four answers fit on the carousel. Untick one first.',true);render();return;}iv.picks.push(d.item);}save();render();},
+  analyseInterview(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;if(!hasVal(iv.text)){toast('Paste the interview text first.',true);return;}iv.analysis=analyseInterview(iv.text);iv.picks=iv.analysis.items.slice(0,5).map(i=>i.id);save();render();toast(`Found ${iv.analysis.items.length} question and answer pairs.`);},
+  togglePick(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.picks=iv.picks||[];const i=iv.picks.indexOf(d.item);if(i>=0)iv.picks.splice(i,1);else{if(iv.picks.length>=5){toast('Five answers fit on the carousel. Untick one first.',true);render();return;}iv.picks.push(d.item);}save();render();},
   useQuote(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.captionQuote=d.q;save();toast('Quote set for the caption.');},
   ivPortrait(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;iv.portraitId=id;save();render();});},
   ivArtAdd(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImages().then(ids=>{if(!ids.length)return;iv.artIds.push(...ids);save();render();});},
