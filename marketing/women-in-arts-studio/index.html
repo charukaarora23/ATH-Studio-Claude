@@ -56,6 +56,9 @@ main.main{padding:30px 36px 60px;min-width:0}
 .card{background:var(--w);border:1px solid var(--k);padding:18px}
 .card.flat{border-color:var(--g2)}
 .card h3{margin-bottom:10px}
+.boardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
+.bcard{display:grid;grid-template-columns:170px 1fr;gap:14px;border:1px solid var(--k);padding:12px;background:var(--w)}
+.bmeta label{display:block}
 .stat{background:var(--w);border:1px solid var(--k);padding:16px}
 .stat b{display:block;font-family:Georgia,serif;font-size:38px;line-height:1}
 .stat span{font-size:12px;color:var(--g4);text-transform:uppercase;letter-spacing:.08em}
@@ -921,7 +924,7 @@ const NAV=[
  ['interviews','04','Artist interviews'],['portfolio','05','Portfolio promotion'],['artist','06','Meet our artist of the week'],['design','07','Design studio'],
  ['captions','08','Captions and hashtags'],['library','09','Content library'],['brand','','Brand settings']
 ];
-function route(){const h=(location.hash||'#overview').slice(1);const[r,arg]=h.split('/');return {r:NAV.some(n=>n[0]===r)||r==='exhibition'||r==='interview'||r==='spotlight'||r==='editor'||r==='captions'?r:'overview',arg:arg||''};}
+function route(){const h=(location.hash||'#overview').slice(1);const[r,arg]=h.split('/');return {r:NAV.some(n=>n[0]===r)||r==='exhibition'||r==='interview'||r==='spotlight'||r==='editor'||r==='captions'||r==='board'?r:'overview',arg:arg||''};}
 function renderNav(r){
   $('#nav').innerHTML=NAV.map(([k,n,l])=>{const on=(r===k)||(k==='exhibitions'&&r==='exhibition')||(k==='interviews'&&r==='interview')||(k==='artist'&&r==='spotlight')||(k==='design'&&r==='editor')||(k==='captions'&&r==='captions');return `<a href="#${k}" class="${on?'on':''}"><span class="n">${n}</span>${l}</a>${k==='design'||k==='library'?'<hr>':''}`;}).join('');
 }
@@ -930,7 +933,7 @@ function render(){
   if(r==='editor'){ED.pid=arg;const p=projectOf(arg);if(!p){location.hash='#design';return;}
     $('#main').innerHTML=editorShell(p);$('#main').style.padding='0';ED.si=Math.min(ED.si,p.slides.length-1);paintEditor();return;}
   $('#main').style.padding='';
-  const pages={overview:overviewPage,calendar:calendarPage,exhibitions:exhibitionsPage,exhibition:()=>campaignPage(arg,'exhibition'),magazine:magazinePage,interviews:interviewsPage,interview:()=>interviewPage(arg),portfolio:portfolioPage,artist:artistPage,spotlight:()=>spotlightPage(arg),design:designPage,captions:()=>captionsPage(arg),library:libraryPage,brand:brandPage};
+  const pages={overview:overviewPage,calendar:calendarPage,exhibitions:exhibitionsPage,exhibition:()=>campaignPage(arg,'exhibition'),magazine:magazinePage,interviews:interviewsPage,interview:()=>interviewPage(arg),portfolio:portfolioPage,artist:artistPage,spotlight:()=>spotlightPage(arg),design:designPage,captions:()=>captionsPage(arg),board:()=>boardPage(arg),library:libraryPage,brand:brandPage};
   $('#main').innerHTML=(pages[r]||overviewPage)();
 }
 function header(kick,title,actions,sub){
@@ -1235,6 +1238,37 @@ function designPage(){
 }
 
 /* 08 captions */
+/* Board: one card per slide, with its thumbnail, its caption and its Instagram Story text */
+function boardPage(id){
+  const p=projectOf(id);
+  if(!p)return '<div class="empty">Carousel not found. <a href="#design">Back to the design studio</a></div>';
+  const c=p.caption||{};
+  const carouselCaption=[c.opener,c.body,c.cta,(c.hashtags||[]).join(' ')].filter(hasVal).join('\n\n');
+  const cards=p.slides.map((sl,i)=>`<div class="bcard">
+      <div class="bthumb"><img data-thumb="${sl.id}" alt="Slide ${i+1}" style="width:100%;display:block;background:#eee"></div>
+      <div class="bmeta"><b>Slide ${i+1}</b>
+        <label>Caption for this slide<textarea data-m="project:${p.id}:slides.${i}.caption" style="min-height:90px">${esc(sl.caption||'')}</textarea></label>
+        <label>Instagram Story text for this slide<textarea data-m="project:${p.id}:slides.${i}.story" style="min-height:70px">${esc(sl.story||'')}</textarea></label>
+        <div class="row"><button class="sm" data-act="boardFill" data-id="${p.id}" data-i="${i}">Use this slide's text as caption</button></div>
+      </div></div>`).join('');
+  setTimeout(boardThumbs,0);
+  return header('Board · '+p.name,'Board: '+p.name,`<a href="#editor/${p.id}"><button>Open the editor</button></a><a href="#captions/${p.id}"><button>Captions</button></a>`,
+    'Each slide with its caption and Story text. Captions and Story text are saved with the carousel.')+
+  `<div class="card"><h3>Carousel caption</h3><p class="muted" style="white-space:pre-line">${esc(carouselCaption)||'No carousel caption yet. Write one on the Captions page.'}</p></div>
+  <div class="boardgrid" style="margin-top:14px">${cards||'<div class="empty">This carousel has no slides.</div>'}</div>`;
+}
+function boardPlainText(sl){
+  return sl.els.filter(e=>e.type==='text').map(e=>String(e.text||'').replace(/\{\{|\}\}/g,'')).filter(t=>t&&!/^WOMEN IN ARTS NETWORK$/i.test(t)&&!/^@/.test(t)&&t!=='→').join('\n');
+}
+async function boardThumbs(){
+  const imgs=[...document.querySelectorAll('img[data-thumb]')];
+  for(const img of imgs){
+    const p=curP()||S.projects.find(x=>x.slides.some(sl=>sl.id===img.dataset.thumb));
+    const sl=p&&p.slides.find(x=>x.id===img.dataset.thumb);
+    if(!sl)continue;
+    const cv=await renderSlide(sl);img.src=cv.toDataURL('image/jpeg',0.85);
+  }
+}
 function captionsPage(id){
   const p=projectOf(id);
   if(!p){
@@ -1321,6 +1355,7 @@ function editorShell(p){
     <button class="pink" data-act="dlAll" data-fmt="png">All PNG (ZIP)</button>
     <button data-act="dlAll" data-fmt="jpeg">All JPEG (ZIP)</button>
     <a href="#captions/${p.id}"><button>Captions</button></a>
+    <a href="#board/${p.id}"><button>Board</button></a>
     <button data-act="projJson" data-id="${p.id}">Save JSON</button>
   </header>
   <aside class="etools">
@@ -1715,6 +1750,7 @@ const ACT={
   ivPortrait(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;iv.portraitId=id;save();render();});},
   ivArtAdd(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImages().then(ids=>{if(!ids.length)return;iv.artIds.push(...ids);save();render();});},
   ivArtRemove(d){const iv=S.interviews.find(x=>x.id===d.id);iv.artIds.splice(Number(d.i),1);save();render();},
+  boardFill(d){const p=projectOf(d.id);const sl=p&&p.slides[Number(d.i)];if(!sl)return;sl.caption=boardPlainText(sl);save();render();toast('Caption set from the slide text.');},
   ivRebuild(d){const p=projectOf(d.id);const iv=p&&S.interviews.find(x=>x.id===p.interviewId);if(!iv||!iv.analysis)return;
     askConfirm('Rebuild this carousel from the current template? Changes you made to its slides will be replaced.',()=>{const picks=iv.picks&&iv.picks.length?iv.picks:iv.analysis.items.slice(0,5).map(i=>i.id);const t=interviewCarousel(iv,picks);p.slides=t.slides;p.verify=t.verify.map(x=>({t:x,done:false}));p.templateVersion=IV_TEMPLATE;p.updated=Date.now();save();ED.si=0;render();toast('Carousel rebuilt from the template.');});},
   ivBuild(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;const p=buildInterview(iv);if(p){save();gotoProject(p);}},
