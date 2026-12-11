@@ -375,7 +375,7 @@ function bkCountries(text){ const t = String(text || ''); const out = new Set();
 const bkPronoun = bio => { const t = ' ' + String(bio || '').toLowerCase() + ' '; const she = (t.match(/\b(she|her|hers|herself)\b/g) || []).length, he = (t.match(/\b(he|his|him|himself)\b/g) || []).length; return she > he ? 'she' : he > she ? 'he' : ''; };
 const bkRound = n => n >= 50 ? Math.floor(n / 10) * 10 + '+' : n >= 10 ? Math.floor(n / 5) * 5 + '+' : String(n);
 function bkSelection(D){
-  const W = D.works; const all = W.map(w => w.line + ' ' + (w.medium || '')); const C = new Set(); W.forEach(w => { const c = bkCountries(w.line + ' ' + (w.bio || '')); (c.length ? c : [bkPlaceOf(w)].filter(Boolean)).forEach(x => C.add(x)); });
+  const W = D.works; const all = W.map(w => w.line + ' ' + (w.medium || '')); const C = new Set(); W.forEach(w => { const p = bkPlaceOf(w); if (p) C.add(p); });
   const count = re => all.filter(t => re.test(t)).length; const she = W.filter(w => bkPronoun(w.bio) === 'she').length, known = W.filter(w => bkPronoun(w.bio)).length;
   const rows = [];
   const painters = count(/paint|oil|acrylic|watercolou?r|gouache/i); if (painters >= 5) rows.push([bkRound(painters), 'painters, in oil, acrylic and watercolour']);
@@ -508,7 +508,7 @@ Object.assign(BKT, {
       <p style="${BASK};font-size:${sz}px;line-height:1.14;color:${HL.white}">&ldquo;${bkWhole(esc(q))}&rdquo;</p>
       <p style="${T_MED};font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:${HL.white}">${esc(o.name)}</p></div>`}; },
 });
-const bkPlaceOf = w => { const c = bkCountries(w.line + ' ' + (w.bio || '')); return c.length ? c[0] : bkCountries(w.place || '')[0] || String(w.place || '').trim(); };   /* the sheet's own Country column when the bio does not say */
+const bkPlaceOf = w => { const own = String(w.place || '').trim(); if (own) return bkCountries(own)[0] || own; const c = bkCountries(w.line + ' ' + (w.bio || '')); return c.length ? c[0] : ''; };   /* where they live = the sheet's Country column; the bio only when there is none */   /* the sheet's own Country column when the bio does not say */
 const bkSay = w => { const s = String(w.line || ''); const m = s.match(/^\s*I(?:'m| am)\b[^.!?]{20,150}[.!?]?/); if (m) return m[0].trim().replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ');
   // the artist's own written words from the submission (their answer / statement): whole sentences, first person, never cut mid-sentence
   const ss = (String(w.words || '').replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()); const k = ss.findIndex(x => /^(I|My|I['’]m|I['’]ve)\b/.test(x) && x.length >= 40 && x.length <= 230);
@@ -550,7 +550,7 @@ function bkSelectedPost(b, D, coverKind){
   titles.forEach(t => add(F.find(x => x.title === t)));
   for (let i = 0; picks.length < 6 && i < F.length; i += Math.max(1, Math.floor(F.length / 7))) add(F[i]);
   const feat = (k) => picks[k] && BKT.feature({w: {...picks[k].w, img: bkPic('bkf' + k, picks[k].w.img)}, slot: 'bkf' + k, line: ''});
-  const bioLine = w => (bkKeep(w.bio).match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()).filter((x, i) => i > 0 && x.length > 60 && x.length < 200 && /work|practice|explor|paint|memor|light|colou?r|feel|story|stories|nature|home/i.test(x))[0] || '';
+  const bioLine = w => (bkKeep(w.bio).match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()).filter((x, i) => i > 0 && x.length > 60 && x.length < 200 && bkStandalone(x) && /work|practice|explor|paint|memor|light|colou?r|feel|story|stories|nature|home/i.test(x))[0] || '';   /* never a line that says "his/her" about someone the reader has not met */
   const said = (k) => { const x = picks[k]; if (!x) return null; const q = x.q || bkSay(x.w) || bioLine(x.w); return q && BKT.say({slot: 'bks' + k, face: x.w.face, q, name: x.w.artist, handle: x.w.handle, plain: !x.q && !bkSay(x.w)}); };   /* quote marks only for their own words */
   const people = D.works.map(w => ({name: w.artist, place: bkPlaceOf(w)})); const pages = Math.ceil(people.length / 26), per = Math.ceil(people.length / Math.max(1, pages));
   const brief = ((th.text || '').match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()).filter(x => x.split(' ').length > 4).slice(0, 2).join(' ');
