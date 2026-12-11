@@ -2,17 +2,16 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Garden Edition · last 48 hours</title>
 <style>
-/* the studio's Garden fonts: Inter Tight (headlines, body), Newsreader italic ('ATH Serif', one phrase), Hanken Grotesk (labels), Anton (caps) */
-@font-face{font-family:IS;src:url(../../fonts/ath/InterTight-Medium.woff2)}
+/* the Garden Edition launch fonts: Hanken Grotesk (headlines, body, labels), Newsreader italic ('ATH Serif', one phrase), Hanken Grotesk (labels), Anton (caps) */
+@font-face{font-family:IS;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
 @font-face{font-family:IS;font-style:italic;src:url(../../fonts/ath/Newsreader-Italic.woff2);font-weight:200 800}
 @font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
-@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
-@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
+@font-face{font-family:IT;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
 @font-face{font-family:AN;src:url(../../fonts/Anton-Regular.ttf)}
 body{margin:0;background:#777;display:flex;flex-wrap:wrap;font-family:IT,sans-serif}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden}
 .a{position:absolute;margin:0}
-.is{font-family:IS,serif;font-weight:400;letter-spacing:-.03em}.is i,.is[style*=italic]{letter-spacing:-.01em}
+.is{font-family:IS,serif;font-weight:500;letter-spacing:-.025em}.is i,.is[style*=italic]{letter-spacing:-.01em}
 .an{font-family:AN,sans-serif;text-transform:uppercase;letter-spacing:.005em;font-weight:400}
 .lab{font:600 20px/1 GR,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .art{background-size:contain;background-repeat:no-repeat;background-position:center}
@@ -49,9 +48,9 @@ const V1 = {
   cover: () => slide(D, `
     <div class="a" style="inset:0;background:url(${A('g01')}) center 40%/cover"></div>
     <div class="a" style="inset:0;background:rgba(8,30,21,.5)"></div>
-    <p class="a is" style="left:60px;right:60px;top:240px;text-align:center;font-size:68px;font-style:italic;color:${K};text-shadow:0 2px 18px rgba(0,0,0,.6)">Last 48 hours</p>
-    <p class="a is" style="left:40px;right:40px;top:340px;text-align:center;font-size:150px;line-height:.98;letter-spacing:-.02em;color:${W};text-shadow:0 3px 34px rgba(0,0,0,.7)">101 Art Book<br><i>Garden</i><br>Edition</p>
-    <p class="a" style="left:60px;right:60px;top:880px;text-align:center;font:400 32px/1.35 IT,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.9)">Get published in a juried hardcover book of 101 artists<br>Submissions close Sunday 13 December</p>
+    <p class="a is" style="left:60px;right:60px;top:270px;text-align:center;font-size:60px;font-style:italic;color:${K};text-shadow:0 2px 18px rgba(0,0,0,.6)">Last 48 hours</p>
+    <p class="a is" style="left:40px;right:40px;top:360px;text-align:center;font-size:118px;line-height:1;letter-spacing:-.02em;color:${W};text-shadow:0 3px 34px rgba(0,0,0,.7)">101 Art Book<br><i>Garden</i><br>Edition</p>
+    <p class="a" style="left:60px;right:60px;top:780px;text-align:center;font:400 32px/1.35 IT,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.9)">Get published in a juried hardcover book of 101 artists<br>Submissions close Sunday 13 December</p>
     ${cornerBtn()}
     ${credit('g01', W, 'right:60px;bottom:60px;text-shadow:0 1px 8px rgba(0,0,0,.7)', false)}`, true, true),
   get: g => { const t = T(g); return slide(g, `
