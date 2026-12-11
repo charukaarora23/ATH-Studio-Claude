@@ -244,6 +244,49 @@ const ALT = {
       ['Every medium. <i>Every country.</i>','No gallery? <i>No problem.</i>'],
       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','See you in<br><i>the fourth book</i>']],
 };
+
+// Variations 15–17 (owner Dec 11): exactly the v7 template; only the artworks and the words change
+Object.assign(ALT, {
+  15: [['e020.jpg)','e009.jpg)'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>Weightless Trust</i> · Anastasiia Gladkova'], ['e003.jpg','e020.jpg'], ['<i>La Espera</i> · Alejandra Caicedo','<i>Voyage in Gold</i> · Catarina Diaz'],
+       ['>We are looking for<','>Open call for artists<'], ['The fourth book in our series · curated · in print','A juried book of 100 artists · Deadline 25 January 2027'],
+       ['A book that records <i>who’s next</i>','The book that finds <i>new voices</i>'],
+       ['Three editions in print.<br><i>The fourth starts now.</i>','Every year,<br><i>a new edition.</i>'],
+       ['Inside the <i>2026 book</i>','Inside, <i>artists in print</i>'],
+       ['A post lasts a day.<br><i>A book stays.</i>','Scrolled past in seconds.<br><i>Kept on a shelf for years.</i>'],
+       ['Our past <i>curators</i>','Past editions <i>curated by</i>'],
+       ['Open. <i>Bring the work that feels closest to you.</i>','Open theme. <i>Your work, as it is.</i>'],
+       ['Work that <i>is you</i>','What we <i>hope to see</i>'],
+       ['First prize: <i>USD 500</i>','Three awards, <i>three winners</i>'], ['A custom glass trophy and a 4-page feature in the book','First prize: USD 500, a custom glass trophy and a 4-page feature'],
+       ['Two pages that are <i>yours</i>','Your two pages, <i>your certificate</i>'],
+       ['Every medium. <i>Every country.</i>','Made by you. <i>From anywhere.</i>'],
+       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','Be in<br><i>the 2027 book</i>']],
+  16: [['e020.jpg)','e005.jpg)'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>Chien à la touche rouge</i> · Alessandra Nunziante'], ['e003.jpg','e024.jpg'], ['<i>La Espera</i> · Alejandra Caicedo','<i>Moth Girl | Reflection</i> · Christine Deschenes'],
+       ['>We are looking for<','>Now open for artists<'], ['The fourth book in our series · curated · in print','100 artists. One book. Deadline 25 January 2027'],
+       ['A book that records <i>who’s next</i>','Where emerging artists <i>are documented</i>'],
+       ['Three editions in print.<br><i>The fourth starts now.</i>','Three books on the shelf.<br><i>One more to make.</i>'],
+       ['Inside the <i>2026 book</i>','Your art, <i>your name, your story</i>'],
+       ['A post lasts a day.<br><i>A book stays.</i>','Recognition<br><i>you can keep.</i>'],
+       ['Our past <i>curators</i>','Our curators <i>so far</i>'],
+       ['Open. <i>Bring the work that feels closest to you.</i>','No set theme. <i>Bring what matters to you.</i>'],
+       ['Work that <i>is you</i>','Work with <i>a point of view</i>'],
+       ['First prize: <i>USD 500</i>','The top three <i>go further</i>'], ['A custom glass trophy and a 4-page feature in the book','First prize: USD 500, a custom glass trophy and a 4-page feature'],
+       ['Two pages that are <i>yours</i>','Every selected artist <i>receives</i>'],
+       ['Every medium. <i>Every country.</i>','Open to all <i>emerging artists</i>'],
+       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','Your 2027<br><i>starts in print</i>']],
+  17: [['e020.jpg)','e002.jpg)'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>January, ruminations, pullas and torttis</i> · Ajita Roy'], ['e003.jpg','e012.jpg'], ['<i>La Espera</i> · Alejandra Caicedo','<i>Guided</i> · Annalena Ouwens'],
+       ['>We are looking for<','>Calling emerging artists<'], ['The fourth book in our series · curated · in print','Apply for the fourth edition · Deadline 25 January 2027'],
+       ['A book that records <i>who’s next</i>','A home for <i>new work</i>'],
+       ['Three editions in print.<br><i>The fourth starts now.</i>','Edition four<br><i>is open.</i>'],
+       ['Inside the <i>2026 book</i>','Two pages <i>for every artist</i>'],
+       ['A post lasts a day.<br><i>A book stays.</i>','Feeds move on.<br><i>Books stay.</i>'],
+       ['Our past <i>curators</i>','Curated in <i>past editions</i> by'],
+       ['Open. <i>Bring the work that feels closest to you.</i>','Theme: open. <i>Show us your practice.</i>'],
+       ['Work that <i>is you</i>','Send work <i>that feels like you</i>'],
+       ['First prize: <i>USD 500</i>','Win <i>USD 500</i> and a trophy'],
+       ['Two pages that are <i>yours</i>','Selected? <i>This is yours.</i>'],
+       ['Every medium. <i>Every country.</i>','Every medium <i>is welcome</i>'],
+       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','Apply now.<br><i>Be in the fourth book.</i>']],
+});
 const altOf = h => (ALT[V] || []).reduce((x, [a, b]) => x.split(a).join(b), h);
 // ===== Variations 10–13 (owner Dec 11): v7 base, other words, other works, covers built for readability =====
 CR['012'] = ['Guided', 'Annalena Ouwens']; CR['006'] = ['Sea Muse', 'Alessandra Russo']; CR['024'] = ['Moth Girl | Reflection', 'Christine Deschenes'];
@@ -367,7 +410,7 @@ const V14 = {
 document.body.innerHTML = V === 14
   ? [V14.cover(), V7.about(K).split('shoot26_65855').join('shoot25_26147').split('100 Emerging Artists of 2026, third edition').join('100 Emerging Artists of 2025, second edition'), V14.photo('shoot26_65852', '100 Emerging Artists of 2026', 'The third edition, <i>in print</i>'), V14.art(P, '009', 'From the 2026 edition'), V14.editions(K), V7.why(M), V14.photo('shoot26_65860', 'Inside the book', 'Every selected artist receives <i>a two-page feature</i>'), IN.curators(P), V7.quote(K), V14.art(M, '005', 'From the 2026 edition'), IN.winner(P), IN.artists(K), V7.theme(M), V7.discover(P), V14.art(K, '008', 'From the 2026 edition'), V7.prizes(P), V7.every(K), V7.elig(P), V14.apply()].join('')
   : V >= 7
-  ? altOf([COVER[V >= 10 ? V : 7](), V7.about(g7[0]), IN.booksPhoto(g7[1]), IN.inside(g7[2]), V7.why(g7[3]), IN.curators(g7[4]), V7.quote(g7[5]), IN.winner(g7[6]), IN.artists(g7[7]), V7.theme(g7[8]), V7.discover(g7[9]), V7.prizes(g7[10]), V7.every(g7[11]), V7.elig(g7[12]), V7.apply(g7[13])].join(''))
+  ? altOf([COVER[[10, 11, 12, 13].includes(V) ? V : 7](), V7.about(g7[0]), IN.booksPhoto(g7[1]), IN.inside(g7[2]), V7.why(g7[3]), IN.curators(g7[4]), V7.quote(g7[5]), IN.winner(g7[6]), IN.artists(g7[7]), V7.theme(g7[8]), V7.discover(g7[9]), V7.prizes(g7[10]), V7.every(g7[11]), V7.elig(g7[12]), V7.apply(g7[13])].join(''))
   : [COVER[V](), IN.books(R[0]), IN.curators(R[1]), IN.winner(R[2]), IN.artists(R[3]), IN.edition(R[4], ED[V]), IN.award(R[5]), IN.who(R[6]), IN.apply(R[7])].join('');
 </script>
 </body></html>
