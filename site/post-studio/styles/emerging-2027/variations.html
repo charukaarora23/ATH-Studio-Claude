@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>100 Emerging Artists of 2027 · five variations</title>
+<style>
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;font-family:IT,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute;margin:0}
+.is{font-family:IS,serif;font-weight:400;letter-spacing:-.01em}
+.lab{font:500 20px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.art{background-size:contain;background-repeat:no-repeat;background-position:center}
+.taped{position:absolute;box-shadow:0 16px 34px rgba(42,21,48,.28)}
+.taped img{display:block;width:100%;height:100%;object-fit:contain}
+.taped::before{content:"";position:absolute;width:110px;height:34px;left:50%;top:-14px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.6)}
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font:500 32px/1 IT,sans-serif;padding:22px 36px;white-space:nowrap}
+.cr{font:400 19px/1.3 IT,sans-serif}
+.cr i{font-family:IS,serif;font-size:22px}
+</style></head>
+<body>
+<script>
+// Three colours only: dark purple, mauve, light pink (+ white for text). Two fonts: Instrument Serif + Inter Tight.
+const P = '#2A1530', M = '#8E6B94', K = '#FAD2E1', W = '#FFFFFF';
+const V = +(new URLSearchParams(location.search).get('v') || 1);
+const KW = 'EMERGING', CLOSE = 'Closes 15 March 2027';
+const E = n => `../../art/emerging/e${n}.jpg`, H = n => `../../art/emerging/h${n}.jpg`, BK = y => `../../art/emerging/book${y}.png`;
+// credits for every work we show (100 Emerging Artists of 2026)
+const CR = {'009':['Weightless Trust','Anastasiia Gladkova'],'003':['La Espera','Alejandra Caicedo'],'013':['Will and Desire','Augustina Droze'],'008':['Fragile Power','Alyona Siergieieva'],'005':['Chien à la touche rouge','Alessandra Nunziante'],'020':['Voyage in Gold','Catarina Diaz'],'002':['January, ruminations, pullas and torttis','Ajita Roy']};
+const credit = (n, col, style = '') => `<p class="a cr" style="${style};color:${col}"><i>${CR[n][0]}</i> · ${CR[n][1]}</p>`;
+// colours on each ground
+const T = g => g === K ? {fg:P, sub:P, acc:M, logo:'plum', pb:P, pf:K, line:'rgba(42,21,48,.2)'}
+             : g === M ? {fg:W, sub:W, acc:P, logo:'white', pb:P, pf:K, line:'rgba(255,255,255,.35)'}
+             :           {fg:K, sub:W, acc:M, logo:'pink', pb:K, pf:P, line:'rgba(250,210,225,.25)'};
+// the frame on every slide: ATH PROJECT mark, OPEN CALL FOR ARTISTS, the comment trigger
+const frame = (g, onPhoto) => { const t = T(g), c = onPhoto ? W : t.fg, sh = onPhoto ? 'text-shadow:0 1px 10px rgba(0,0,0,.45);' : '';
+  return `<img class="a" src="../../brand/monogram-${onPhoto ? 'white' : t.logo}.svg" style="left:60px;top:46px;height:58px;z-index:9">
+  <p class="a lab" style="right:60px;top:66px;color:${c};${sh}z-index:9">Open call for artists</p>
+  <p class="a" style="left:60px;bottom:52px;font:400 23px/1 IT,sans-serif;color:${t.fg};z-index:9">Comment <b style="font-weight:600;letter-spacing:.04em">${KW}</b> below to apply and find out more</p>
+  <p class="a" style="right:60px;bottom:48px;font:400 30px/1 IT,sans-serif;color:${t.fg};z-index:9">→</p>`; };
+const slide = (g, inner, onPhoto) => `<div class="s" style="background:${g}">${inner}${frame(g, onPhoto)}</div>`;
+const book = (y, x, top, h, rot = 0, z = 1) => `<img class="a" src="${BK(y)}" style="left:${x}px;top:${top}px;height:${h}px;transform:rotate(${rot}deg);z-index:${z};filter:drop-shadow(0 20px 30px rgba(42,21,48,.35))">`;
+const taped = (n, x, y, w, h, rot) => `<div class="taped" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><img src="${E(n)}"></div>`;
+const box = (txt, col) => `<span style="display:inline-block;padding:0 14px;background:${col}">${txt}</span>`;
+
+// ---------- covers ----------
+const COVER = {
+  // 1 · title in the light, two works taped under it (the first carousel, refined)
+  1: () => slide(K, `
+    <p class="a is" style="left:0;right:0;top:190px;text-align:center;font-size:54px;font-style:italic;color:${P}">We are looking for</p>
+    <p class="a is" style="left:0;right:0;top:262px;text-align:center;font-size:118px;line-height:.98;color:${P}">${box('100 Emerging', 'rgba(142,107,148,.28)')}<br>Artists of 2027</p>
+    ${taped('009', 150, 560, 340, 430, -3)}${taped('003', 590, 545, 340, 410, 3)}
+    ${credit('009', P, 'left:130px;top:1010px;width:380px;text-align:center')}${credit('003', P, 'left:570px;top:990px;width:380px;text-align:center')}
+    <div class="a" style="left:0;right:0;top:1100px;text-align:center"><span class="pill" style="background:${P};color:${K}">Comment ${KW} to apply →</span></div>`),
+  // 2 · dark, the three books under the title
+  2: () => slide(P, `
+    <p class="a is" style="left:0;right:0;top:190px;text-align:center;font-size:54px;font-style:italic;color:${K}">We are looking for</p>
+    <p class="a is" style="left:0;right:0;top:262px;text-align:center;font-size:118px;line-height:.98;color:${K}">100 Emerging<br>Artists of 2027</p>
+    <p class="a" style="left:0;right:0;top:520px;text-align:center;font:400 28px/1.3 IT,sans-serif;color:${W};opacity:.8">The fourth book in our series</p>
+    ${book(2024, 150, 640, 340, -6)}${book(2025, 640, 640, 340, 6)}${book(2026, 400, 610, 380, 0, 3)}
+    <div class="a" style="left:0;right:0;top:1100px;text-align:center"><span class="pill" style="background:${K};color:${P}">Comment ${KW} to apply →</span></div>`),
+  // 3 · a work full bleed on top, the title on a dark band
+  3: () => slide(P, `
+    <div class="a" style="left:0;right:0;top:0;height:800px;background:url(${E('009')}) center 35%/cover"></div>
+    ${credit('009', W, 'right:60px;top:760px;text-shadow:0 1px 8px rgba(0,0,0,.6)')}
+    <p class="a is" style="left:60px;top:850px;font-size:46px;font-style:italic;color:${K}">We are looking for</p>
+    <p class="a is" style="left:60px;right:60px;top:905px;font-size:96px;line-height:.98;color:${K}">100 Emerging<br>Artists of 2027</p>
+    <div class="a" style="left:60px;top:1150px"><span class="pill" style="background:${K};color:${P};font-size:28px;padding:18px 30px">Comment ${KW} to apply →</span></div>`, true),
+  // 4 · mauve, one strong work whole, the title under it
+  4: () => slide(M, `
+    <div class="a art" style="left:90px;right:90px;top:150px;height:640px;background-image:url(${E('020')});filter:drop-shadow(0 22px 34px rgba(42,21,48,.35))"></div>
+    ${credit('020', W, 'left:0;right:0;top:808px;text-align:center')}
+    <p class="a is" style="left:0;right:0;top:880px;text-align:center;font-size:46px;font-style:italic;color:${K}">We are looking for</p>
+    <p class="a is" style="left:0;right:0;top:940px;text-align:center;font-size:100px;line-height:.98;color:${W}">100 Emerging Artists of 2027</p>
+    <div class="a" style="left:0;right:0;top:1150px;text-align:center"><span class="pill" style="background:${P};color:${K};font-size:28px;padding:18px 30px">Comment ${KW} to apply →</span></div>`),
+  // 5 · gallery wall: the title set left, a work hung whole with its wall label
+  5: () => slide(K, `
+    <p class="a is" style="left:72px;top:170px;font-size:46px;font-style:italic;color:${P}">We are looking for</p>
+    <p class="a is" style="left:72px;right:200px;top:226px;font-size:108px;line-height:.96;color:${P}">${box('100 Emerging', 'rgba(142,107,148,.28)')}<br>Artists of 2027</p>
+    <div class="a" style="left:72px;top:500px;width:560px;height:620px;background:${W};box-shadow:0 18px 38px rgba(42,21,48,.25)"><div class="a art" style="inset:26px;background-image:url(${E('008')})"></div></div>
+    <div class="a" style="left:680px;top:900px;width:330px;border-top:2px solid ${P};padding-top:16px;color:${P}"><p style="margin:0;font:500 22px/1.3 IT,sans-serif">Alyona Siergieieva</p><p style="margin:4px 0 0;font:italic 400 26px/1.2 IS,serif">Fragile Power</p><p style="margin:4px 0 0;font:400 18px/1.3 IT,sans-serif;opacity:.75">100 Emerging Artists of 2026</p></div>
+    <div class="a" style="left:680px;top:560px;width:330px"><span class="pill" style="background:${P};color:${K};font-size:28px;padding:18px 28px">Comment ${KW}</span><p style="margin:18px 0 0;font:400 24px/1.35 IT,sans-serif;color:${P}">to apply. The fourth book in our series.</p></div>`),
+};
+
+// ---------- inside slides (same content in every variation, colours change) ----------
+const IN = {
+  books: g => { const t = T(g); return slide(g, `
+    <p class="a is" style="left:60px;right:60px;top:170px;text-align:center;font-size:92px;line-height:1;color:${t.fg}">Three books.<br><i>Hundreds of artists.</i></p>
+    ${book(2024, 80, 470, 400)}${book(2025, 392, 470, 400)}${book(2026, 712, 488, 370)}
+    <div class="a" style="left:80px;right:80px;top:900px;display:flex;justify-content:space-between;font:400 26px/1.35 IT,sans-serif;color:${t.fg}"><span>2024<br><span style="opacity:.7">First edition</span></span><span>2025<br><span style="opacity:.7">Second edition</span></span><span style="text-align:right">2026<br><span style="opacity:.7">Third edition</span></span></div>
+    <div class="a" style="left:0;right:0;top:1060px;text-align:center"><span class="pill" style="background:${t.pb};color:${t.pf}">2027 · the fourth book is open</span></div>`); },
+  curators: g => { const t = T(g); return slide(g, `
+    <p class="a is" style="left:72px;right:72px;top:170px;font-size:88px;line-height:1;color:${t.fg}">Our past <i>curators</i></p>
+    <div class="a" style="left:72px;right:72px;top:330px">
+      ${[['2024','Kristin Hjellegjerde','Founder, Kristin Hjellegjerde Gallery · London, Berlin, West Palm Beach'],['2025','Eliza Ali','Founder and Editor in Chief, ART SHE SAYS'],['2026','Sonia Borrell','Art collector and curator, founder of the Tryson Collection']].map(([y, n, r]) => `<div style="border-top:2px solid ${t.line};padding:30px 0 36px"><p class="lab" style="margin:0 0 14px;color:${t.acc === P ? P : t.fg};opacity:.85">${y} edition</p><p class="is" style="margin:0;font-size:80px;line-height:1;color:${t.fg}">${n}</p><p style="margin:12px 0 0;font:400 24px/1.35 IT,sans-serif;color:${t.fg};opacity:.75">${r}</p></div>`).join('')}
+    </div>`); },
+  winner: g => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.85">2026 · USD 1,000 award winner</p>
+    <p class="a is" style="left:72px;right:72px;top:210px;font-size:96px;line-height:1;color:${t.fg}">Augustina Droze</p>
+    <div class="a art" style="left:72px;right:72px;top:360px;height:640px;background-image:url(${E('013')})"></div>
+    ${credit('013', t.fg, 'left:72px;top:1018px')}
+    <div class="a" style="left:72px;top:1080px;width:100px;height:100px;border-radius:50%;background:url(${H('013')}) center/cover"></div>
+    <p class="a" style="left:196px;top:1098px;font:400 24px/1.35 IT,sans-serif;color:${t.fg}">Read her interview in the 2026 book:<br><i style="font-family:IS;font-size:30px">I Am the Lion and the Rabbit in My Own Story</i></p>`); },
+  artists: g => { const t = T(g); const f = [['002','Ajita Roy'],['003','Alejandra Caicedo'],['004','Aleksandra Dziadzio'],['006','Alessandra Russo'],['009','Anastasiia Gladkova'],['011','Anna Sobkowiak'],['014','Ava Reynolds'],['017','Bijal Ghelani'],['022','Cheyenne Davis'],['023','Christina Bruce'],['027','D.J. Horton'],['028','Dan McGarrah']];
+    return slide(g, `
+    <p class="a is" style="left:72px;right:72px;top:170px;font-size:84px;line-height:1;color:${t.fg}">Meet some of our <i>2026 artists</i></p>
+    <div class="a" style="left:72px;right:72px;top:340px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px 22px">${f.map(([n, nm]) => `<div><div style="aspect-ratio:1;border-radius:16px;background:url(${H(n)}) center 25%/cover"></div><p style="margin:10px 0 0;font:400 19px/1.2 IT,sans-serif;color:${t.fg}">${nm}</p></div>`).join('')}</div>`); },
+  edition: (g, n) => { const t = T(g); return slide(g, `
+    <p class="a is" style="left:72px;right:72px;top:170px;font-size:76px;line-height:1;color:${t.fg}">From the <i>2026 edition</i></p>
+    <div class="a art" style="left:110px;right:110px;top:290px;height:820px;background-image:url(${E(n)})"></div>
+    ${credit(n, t.fg, 'left:110px;top:1130px')}`); },
+  award: g => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:190px;color:${t.fg};opacity:.85">This year’s award</p>
+    <p class="a is" style="left:72px;right:72px;top:230px;font-size:110px;line-height:1;color:${t.fg}">Win USD 1,000</p>
+    <div class="a" style="left:72px;top:440px;display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+      ${['A USD 1,000 cash award','A 4-page book spread','A custom glass trophy','A custom interview'].map((x, i) => `<span class="pill" style="${i ? `border:2px solid ${t.fg};color:${t.fg}` : `background:${t.pb};color:${t.pf}`};font-size:40px;padding:24px 40px">${x}</span>`).join('')}
+    </div>
+    <p class="a" style="left:72px;right:72px;top:960px;font:400 28px/1.4 IT,sans-serif;color:${t.fg};opacity:.85">Every selected artist is published in the book.</p>`); },
+  who: g => { const t = T(g); return slide(g, `
+    <p class="a is" style="left:60px;right:60px;top:380px;text-align:center;font-size:110px;line-height:1;color:${t.fg}">Any medium.<br>Any background.<br><i>Anywhere.</i></p>
+    <p class="a" style="left:150px;right:150px;top:800px;text-align:center;font:400 30px/1.4 IT,sans-serif;color:${t.fg};opacity:.85">Open to emerging artists of all mediums and backgrounds, worldwide. The theme is open.</p>`); },
+  apply: g => { const t = T(g); return slide(g, `
+    <p class="a is" style="left:60px;right:60px;top:220px;text-align:center;font-size:96px;line-height:1;color:${t.fg}">Be one of the<br><i>100 Emerging Artists</i><br>of 2027</p>
+    <div class="a" style="left:0;right:0;top:600px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <span class="pill" style="background:${t.pb};color:${t.pf};font-size:40px;padding:26px 44px">Comment ${KW} below</span>
+      <span class="pill" style="border:2px solid ${t.fg};color:${t.fg}">We send you the link by DM</span>
+      <span class="pill" style="border:2px solid ${t.fg};color:${t.fg}">Submit your work</span>
+    </div>
+    <p class="a" style="left:0;right:0;top:960px;text-align:center;font:500 30px/1.4 IT,sans-serif;color:${t.fg}">${CLOSE}<br><span style="font-weight:400;opacity:.8">Or apply through the link in bio</span></p>`); },
+};
+
+// the colour rhythm of each variation (books, curators, winner, artists, edition, award, who, apply)
+const RHYTHM = {1:[P,K,K,P,K,M,P,K], 2:[P,P,K,P,P,M,P,K], 3:[K,P,K,P,K,M,P,K], 4:[M,P,K,M,K,P,M,K], 5:[K,K,K,P,K,M,P,P]};
+const ED = {1:'005', 2:'020', 3:'005', 4:'002', 5:'005'};
+const R = RHYTHM[V];
+document.body.innerHTML = [COVER[V](), IN.books(R[0]), IN.curators(R[1]), IN.winner(R[2]), IN.artists(R[3]), IN.edition(R[4], ED[V]), IN.award(R[5]), IN.who(R[6]), IN.apply(R[7])].join('');
+</script>
+</body></html>
