@@ -152,6 +152,21 @@ const IN = {
 const RHYTHM = {1:[P,K,K,P,K,M,P,K], 2:[P,P,K,P,P,M,P,K], 3:[K,P,K,P,K,M,P,K], 4:[M,P,K,M,K,P,M,K], 5:[K,K,K,P,K,M,P,P], 6:[P,K,P,K,M,P,K,P], 7:[P,K,P,K,M,P,K,P]};
 const ED = {1:'005', 2:'020', 3:'005', 4:'002', 5:'005', 6:'020', 7:'020'};
 const R = RHYTHM[V];
-document.body.innerHTML = [COVER[V](), IN.books(R[0]), IN.curators(R[1]), IN.winner(R[2]), IN.artists(R[3]), IN.edition(R[4], ED[V]), IN.award(R[5]), IN.who(R[6]), IN.apply(R[7])].join('');
+// real photoshoot pictures of the books (no mockups, owner Dec 11)
+const SH = f => `../../art/emerging/${f}.jpg`;
+const SHOOT = {2024: window.SHOOT24 || '', 2025: 'shoot25_26147', 2026: 'shoot26_65852'};
+IN.booksPhoto = g => { const t = T(g); return slide(g, `
+    <p class="a is" style="left:60px;right:60px;top:170px;text-align:center;font-size:92px;line-height:1;color:${t.fg}">Three books.<br><i>Hundreds of artists.</i></p>
+    <div class="a" style="left:72px;right:72px;top:450px;display:flex;gap:24px">${[2024, 2025, 2026].map(y => `<div style="flex:1"><div style="height:420px;border-radius:14px;background:${SHOOT[y] ? `url(${SH(SHOOT[y])}) center/cover` : 'rgba(250,210,225,.12)'}"></div><p style="margin:16px 0 0;font:400 26px/1.3 IT,sans-serif;color:${t.fg}">${y}<br><span style="opacity:.7">${{2024:'First edition',2025:'Second edition',2026:'Third edition'}[y]}</span></p></div>`).join('')}</div>
+    <div class="a" style="left:0;right:0;top:1060px;text-align:center"><span class="pill" style="background:${t.pb};color:${t.pf}">2027 · the fourth book is open</span></div>`); };
+IN.inside = g => { const t = T(g); return slide(g, `
+    <p class="a is" style="left:72px;right:72px;top:170px;font-size:84px;line-height:1;color:${t.fg}">Inside the <i>2026 book</i></p>
+    <p class="a" style="left:72px;right:72px;top:270px;font:400 28px/1.4 IT,sans-serif;color:${t.fg};opacity:.85">Every selected artist gets their own pages: their work, their name and their story.</p>
+    <div class="a" style="left:72px;top:380px;width:455px;height:690px;border-radius:14px;background:url(${SH('shoot26_65859')}) center/cover"></div>
+    <div class="a" style="left:553px;top:380px;width:455px;height:690px;border-radius:14px;background:url(${SH('shoot26_65860')}) center/cover"></div>
+    <p class="a cr" style="left:72px;top:1090px;color:${t.fg}">Eleonora Cianfermi and Jo Crane in <i>100 Emerging Artists of 2026</i></p>`); };
+document.body.innerHTML = V === 7
+  ? [COVER[7](), IN.booksPhoto(P), IN.inside(K), IN.curators(P), IN.winner(K), IN.artists(P), IN.edition(M, '020'), IN.award(P), IN.who(K), IN.apply(P)].join('')
+  : [COVER[V](), IN.books(R[0]), IN.curators(R[1]), IN.winner(R[2]), IN.artists(R[3]), IN.edition(R[4], ED[V]), IN.award(R[5]), IN.who(R[6]), IN.apply(R[7])].join('');
 </script>
 </body></html>
