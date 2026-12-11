@@ -726,13 +726,32 @@ function spotlightCarousel(sp){
   if(!sp.portfolioUrl)verify.push('Add the portfolio link.');
   return {slides,verify};
 }
+/* Portfolio promotion carousel, in the same design as the artist interview template:
+   black cover, one white or black slide per point, black closing slide with the call to action. */
 function portfolioCarousel(title,points,ctaText){
-  const style='pink';const slides=[];const verify=[];
-  slides.push(coverSlide({style,kicker:'Women in Arts Network',title}));
-  if(points&&points.length)points.forEach(pt=>slides.push(textSlide({style,body:pt})));
-  else{slides.push(textSlide({style,title:'[Write the first point]',body:''}));verify.push('Write the points for this carousel. The slides are empty drafts.');}
-  slides.push(ctaSlide({style,headline:ctaText||'Create your portfolio',url:WEBSITE,cta:'',handle:'@womeninartsnetwork'}));
-  verify.push('Check any website feature against the live site before publishing.');
+  const B=S.brand;const verify=[];const slides=[];const handle='@womeninartsnetwork';
+  const cover=blankSlide(B.black);ivChrome(cover,{fg:B.white,handle});
+  push(cover,'text',{x:90,y:300,w:900,h:40,text:'PORTFOLIO PROMOTION',size:26,weight:500,ls:2,color:B.pink,font:SANS_FONT});
+  tx(cover,{x:90,y:360,w:900,h:780,text:title||'Create your portfolio',max:96,min:40,weight:400,font:SERIF_FONT,color:B.white,lh:1.1});
+  slides.push(cover);
+  if(points&&points.length){
+    points.forEach((pt,i)=>{
+      const dark=i%2===1;const fg=dark?B.white:B.black;
+      const sl=blankSlide(dark?B.black:B.white);ivChrome(sl,{fg,handle});
+      push(sl,'text',{x:90,y:230,w:900,h:50,text:String(i+1).padStart(2,'0'),size:26,weight:500,ls:2,color:B.pink,font:SANS_FONT});
+      tx(sl,{x:90,y:300,w:900,h:700,text:pt,max:76,min:36,weight:400,font:SERIF_FONT,color:fg,lh:1.2});
+      slides.push(sl);
+    });
+  }else{
+    const sl=blankSlide(B.white);ivChrome(sl,{fg:B.black,handle});
+    tx(sl,{x:90,y:300,w:900,h:700,text:'[Write the first point]',max:76,min:36,weight:400,font:SERIF_FONT,color:B.black,lh:1.2});
+    slides.push(sl);verify.push('Write the points for this carousel. The slides are empty drafts.');
+  }
+  const end=blankSlide(B.black);ivChrome(end,{fg:B.white,handle});
+  tx(end,{x:90,y:330,w:900,h:420,text:ctaText||'Create your portfolio',max:112,min:52,weight:400,font:SERIF_FONT,color:B.white,lh:1.12});
+  push(end,'text',{x:90,y:820,w:900,h:50,text:WEBSITE.replace(/\/$/,''),size:28,weight:400,color:B.white,font:SANS_FONT});
+  slides.push(end);
+  verify.push('Check the website link and every step against the live site before publishing. The website could not be read from the studio.');
   return {slides,verify};
 }
 function tutorialCarousel(){
