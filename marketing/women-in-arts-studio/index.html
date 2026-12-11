@@ -6,7 +6,7 @@
 <title>Women in Arts Network · Marketing and Creative Studio</title>
 <meta name="claude:search" content="A marketing and creative studio for Women in Arts Network. Plan a monthly Instagram calendar, manage virtual exhibition and magazine campaigns, build interview and artist-of-the-week carousels, edit slides in a layered design editor, write captions, and export PNG or JPEG.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--k:#000;--w:#fff;--p:#FF2D95;--g1:#f4f4f4;--g2:#e2e2e2;--g3:#8a8a8a;--g4:#4a4a4a}
 *{box-sizing:border-box}
@@ -59,6 +59,13 @@ main.main{padding:30px 36px 60px;min-width:0}
 .boardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
 .bcard{display:grid;grid-template-columns:170px 1fr;gap:14px;border:1px solid var(--k);padding:12px;background:var(--w)}
 .bmeta label{display:block}
+.bcard{grid-template-columns:150px 110px 1fr}
+.bfeed img,.bstory img{width:100%;display:block;background:#eee}
+.bfeed img{aspect-ratio:4/5;object-fit:cover}
+.bstory img{aspect-ratio:9/16;object-fit:contain;background:#000}
+.bfr{display:flex;flex-direction:column;gap:6px}
+.bgrid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boardgrid{grid-template-columns:repeat(auto-fill,minmax(640px,1fr))}
 .stat{background:var(--w);border:1px solid var(--k);padding:16px}
 .stat b{display:block;font-family:Georgia,serif;font-size:38px;line-height:1}
 .stat span{font-size:12px;color:var(--g4);text-transform:uppercase;letter-spacing:.08em}
@@ -462,7 +469,7 @@ async function drawEl(ctx,el){
   else drawShape(ctx,el);
   ctx.restore();
 }
-async function loadFonts(){try{await Promise.all([document.fonts.load('400 40px "Libre Baskerville"'),document.fonts.load('400 40px Inter'),document.fonts.load('500 24px Inter')]);}catch(e){}}
+async function loadFonts(){try{await Promise.all([document.fonts.load('400 40px "Libre Baskerville"'),document.fonts.load('700 40px "Libre Baskerville"'),document.fonts.load('400 40px Inter'),document.fonts.load('500 24px Inter'),document.fonts.load('700 24px Inter')]);}catch(e){}}
 async function renderSlide(slide){
   await loadFonts();
   const c=document.createElement('canvas');c.width=SLIDE_W;c.height=SLIDE_H;
@@ -646,18 +653,18 @@ function interviewCarousel(iv,picks){
   const items=(iv.analysis&&iv.analysis.items)||[];
   const name=iv.artistName||'Artist name';
   const coverQuote=hasVal(iv.captionQuote)?iv.captionQuote.trim():'';
-  /* cover */
+  /* cover: portrait, a light shade behind the text only, pink rule, serif quote, sans credit line */
   const cover=blankSlide(B.black);
   if(iv.portraitId){
-    push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:50,py:25,name:'Portrait'});
-    /* soft fade behind the title and footer only (no solid band) */
-    push(cover,'shape',{kind:'fade',x:0,y:760,w:SLIDE_W,h:SLIDE_H-760,color:B.black,opacity:0.4});
+    push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:50,py:30,name:'Portrait'});
+    push(cover,'shape',{kind:'fade',x:0,y:700,w:SLIDE_W,h:SLIDE_H-700,color:B.black,opacity:0.6});
   }
   ivChrome(cover,{fg:B.white,handle:iv.handle});
-  push(cover,'text',{x:90,y:850,w:900,h:40,text:'ARTIST INTERVIEW',size:26,weight:500,ls:2,color:B.white,font:SANS_FONT});
+  push(cover,'shape',{kind:'rect',x:90,y:820,w:120,h:10,color:B.pink});
+  push(cover,'text',{x:90,y:852,w:900,h:40,text:'ARTIST INTERVIEW',size:26,weight:700,ls:4,color:B.white,font:SANS_FONT});
   const qText=coverQuote||name;
-  push(cover,'text',{x:90,y:905,w:900,h:240,text:qText,size:qText.length>60?60:72,weight:400,color:B.white,font:SERIF_FONT,lh:1.1});
-  push(cover,'text',{x:90,y:1150,w:900,h:50,text:'An interview with '+name+(hasVal(iv.location)?' · '+iv.location.trim():''),size:30,weight:400,color:B.white,font:SANS_FONT});
+  push(cover,'text',{x:90,y:906,w:900,h:270,text:qText,size:qText.length>60?66:84,weight:400,color:B.white,font:SERIF_FONT,lh:1.1});
+  push(cover,'text',{x:90,y:1190,w:900,h:44,text:'An interview with '+name+(hasVal(iv.location)?' · '+iv.location.trim():''),size:30,weight:500,color:B.white,font:SANS_FONT});
   slides.push(cover);
   if(!coverQuote)verify.push('Add the cover quote: an exact sentence from the interview, in the "Cover quote" field.');
   else if(ivWords(coverQuote)>IV_LIMITS.cover)verify.push(`The cover quote is longer than ${IV_LIMITS.cover} words. Choose a shorter sentence.`);
@@ -1241,35 +1248,48 @@ function designPage(){
 }
 
 /* 08 captions */
-/* Board: one card per slide, with its thumbnail, its caption and its Instagram Story text */
+/* Board: everything for one carousel on one page: the carousel caption and hashtags,
+   then for each slide its feed image, its Instagram Story image, its caption, Story text and hashtags */
 function boardPage(id){
   const p=projectOf(id);
   if(!p)return '<div class="empty">Carousel not found. <a href="#design">Back to the design studio</a></div>';
   const c=p.caption||{};
-  const carouselCaption=[c.opener,c.body,c.cta,(c.hashtags||[]).join(' ')].filter(hasVal).join('\n\n');
   const cards=p.slides.map((sl,i)=>`<div class="bcard">
-      <div class="bthumb"><img data-thumb="${sl.id}" alt="Slide ${i+1}" style="width:100%;display:block;background:#eee"></div>
+      <div class="bfr"><div class="bfeed"><img data-thumb="feed:${sl.id}" alt="Slide ${i+1} feed"></div><small>Feed 4:5</small></div>
+      <div class="bfr"><div class="bstory"><img data-thumb="story:${sl.id}" alt="Slide ${i+1} story"></div><small>Story 9:16</small></div>
       <div class="bmeta"><b>Slide ${i+1}</b>
-        <label>Caption for this slide<textarea data-m="project:${p.id}:slides.${i}.caption" style="min-height:90px">${esc(sl.caption||'')}</textarea></label>
-        <label>Instagram Story text for this slide<textarea data-m="project:${p.id}:slides.${i}.story" style="min-height:70px">${esc(sl.story||'')}</textarea></label>
+        <label>Caption for this slide<textarea data-m="project:${p.id}:slides.${i}.caption" style="min-height:70px">${esc(sl.caption||'')}</textarea></label>
+        <label>Instagram Story text<textarea data-m="project:${p.id}:slides.${i}.story" style="min-height:56px">${esc(sl.story||'')}</textarea></label>
+        <label>Hashtags for this slide<input data-m="project:${p.id}:slides.${i}.hashtags" value="${esc(sl.hashtags||'')}" placeholder="#ArtistInterview #ContemporaryArt"></label>
         <div class="row"><button class="sm" data-act="boardFill" data-id="${p.id}" data-i="${i}">Use this slide's text as caption</button></div>
       </div></div>`).join('');
   setTimeout(boardThumbs,0);
-  return header('Board · '+p.name,'Board: '+p.name,`<a href="#editor/${p.id}"><button>Open the editor</button></a><a href="#captions/${p.id}"><button>Captions</button></a>`,
-    'Each slide with its caption and Story text. Captions and Story text are saved with the carousel.')+
-  `<div class="card"><h3>Carousel caption</h3><p class="muted" style="white-space:pre-line">${esc(carouselCaption)||'No carousel caption yet. Write one on the Captions page.'}</p></div>
+  return header('Board · '+p.name,'Board: '+p.name,`<a href="#editor/${p.id}"><button>Open the editor</button></a><a href="#captions/${p.id}"><button>Captions page</button></a>`,
+    'One page for this carousel: captions, hashtags, feed slides and Story slides. Edit text here; move photos in the editor (Move the photo buttons).')+
+  `<div class="card"><h3>Carousel caption and hashtags</h3>
+     <div class="bgrid2">
+       <label>Opening line<textarea data-m="project:${p.id}:caption.opener" style="min-height:50px">${esc(c.opener||'')}</textarea></label>
+       <label>Caption<textarea data-m="project:${p.id}:caption.body" style="min-height:110px">${esc(c.body||'')}</textarea></label>
+       <label>Call to action<textarea data-m="project:${p.id}:caption.cta" style="min-height:50px">${esc(c.cta||'')}</textarea></label>
+       <label>Hashtags for the carousel<textarea data-m="project:${p.id}:boardTags" style="min-height:110px" placeholder="#ArtistInterview #ContemporaryArt">${esc(p.boardTags!==undefined?p.boardTags:(c.hashtags||[]).join(' '))}</textarea></label>
+     </div></div>
   <div class="boardgrid" style="margin-top:14px">${cards||'<div class="empty">This carousel has no slides.</div>'}</div>`;
 }
 function boardPlainText(sl){
   return sl.els.filter(e=>e.type==='text').map(e=>String(e.text||'').replace(/\{\{|\}\}/g,'')).filter(t=>t&&!/^WOMEN IN ARTS NETWORK$/i.test(t)&&!/^@/.test(t)&&t!=='→').join('\n');
 }
 async function boardThumbs(){
-  const imgs=[...document.querySelectorAll('img[data-thumb]')];
-  for(const img of imgs){
-    const p=curP()||S.projects.find(x=>x.slides.some(sl=>sl.id===img.dataset.thumb));
-    const sl=p&&p.slides.find(x=>x.id===img.dataset.thumb);
-    if(!sl)continue;
-    const cv=await renderSlide(sl);img.src=cv.toDataURL('image/jpeg',0.85);
+  const p=projectOf(route().arg);if(!p)return;
+  for(const img of document.querySelectorAll('img[data-thumb]')){
+    const [kind,sid]=img.dataset.thumb.split(':');
+    const sl=p.slides.find(x=>x.id===sid);if(!sl)continue;
+    const cv=await renderSlide(sl);
+    if(kind==='feed'){img.src=cv.toDataURL('image/jpeg',0.85);continue;}
+    /* story: the same slide centred on a 1080 x 1920 frame */
+    const st=document.createElement('canvas');st.width=1080;st.height=1920;
+    const sx=st.getContext('2d');sx.fillStyle='#000';sx.fillRect(0,0,1080,1920);
+    sx.drawImage(cv,0,(1920-SLIDE_H)/2);
+    img.src=st.toDataURL('image/jpeg',0.85);
   }
 }
 function captionsPage(id){
@@ -1483,7 +1503,9 @@ function paintInsp(){
     <div class="row" style="margin-bottom:10px"><button data-act="replaceImage" data-id="${el.id}">${el.imgId?'Replace image':'Upload image'}</button>${el.imgId?`<button class="danger" data-act="clearImage" data-id="${el.id}">Remove image</button>`:''}</div>
     <div class="g2"><label>Fit<select data-k="fit" data-t="str">${['cover','contain'].map(f=>`<option ${el.fit===f?'selected':''}>${f}</option>`).join('')}</select></label><label>Corner radius<input type="number" data-k="radius" data-t="num" value="${el.radius||0}"></label></div>
     <div class="g2"><label>Focus X %<input type="range" min="0" max="100" data-k="px" data-t="num" value="${el.px??50}"></label><label>Focus Y %<input type="range" min="0" max="100" data-k="py" data-t="num" value="${el.py??50}"></label></div>
-    <small class="muted">Focus moves the crop inside the frame.</small>`;
+    <div class="row" style="margin-bottom:8px"><span class="muted" style="font-size:12px">Move the photo inside its frame:</span></div>
+    <div class="row" style="margin-bottom:12px"><button class="sm" data-act="nudgePhoto" data-id="${el.id}" data-d="up">↑ Up</button><button class="sm" data-act="nudgePhoto" data-id="${el.id}" data-d="down">↓ Down</button><button class="sm" data-act="nudgePhoto" data-id="${el.id}" data-d="left">← Left</button><button class="sm" data-act="nudgePhoto" data-id="${el.id}" data-d="right">→ Right</button><button class="sm" data-act="nudgePhoto" data-id="${el.id}" data-d="reset">Centre</button></div>
+    <small class="muted">The sliders above do the same. Focus moves the crop inside the frame.</small>`;
   }else{
     h=`<div class="kick">${el.kind} layer</div>`;
     if(el.kind==='rect'||el.kind==='circle'||el.kind==='frame'||el.kind==='line'||el.kind==='arrow'){
@@ -1669,7 +1691,7 @@ function portfolioProject(title,points,postId,_){
   return newProject({name:title,category:'portfolio',slides:t.slides,verify:t.verify,postId:postId||'',style:'pink'});
 }
 /* version of the interview layout; carousels built with an older version get a rebuild notice */
-const IV_TEMPLATE=4;
+const IV_TEMPLATE=5;
 /* word limits taken from the approved template: short excerpts, short pull quotes, short headings */
 const IV_LIMITS={answer:35,pull:20,heading:10,cover:12};
 function ivWords(t){return String(t||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).length;}
@@ -1768,6 +1790,12 @@ const ACT={
   ivArtAdd(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImages().then(ids=>{if(!ids.length)return;iv.artIds.push(...ids);save();render();});},
   ivArtRemove(d){const iv=S.interviews.find(x=>x.id===d.id);iv.artIds.splice(Number(d.i),1);save();render();},
   boardFill(d){const p=projectOf(d.id);const sl=p&&p.slides[Number(d.i)];if(!sl)return;sl.caption=boardPlainText(sl);save();render();toast('Caption set from the slide text.');},
+  nudgePhoto(d){const el=findEl(d.id);if(!el||el.type!=='image')return;const clamp=v=>Math.max(0,Math.min(100,v));mutate(()=>{
+      if(d.d==='reset'){el.px=50;el.py=50;return;}
+      if(d.d==='up')el.py=clamp((el.py??50)+5);
+      if(d.d==='down')el.py=clamp((el.py??50)-5);
+      if(d.d==='left')el.px=clamp((el.px??50)+5);
+      if(d.d==='right')el.px=clamp((el.px??50)-5);});},
   ivRebuild(d){const p=projectOf(d.id);const iv=p&&S.interviews.find(x=>x.id===p.interviewId);if(!iv||!iv.analysis)return;
     askConfirm('Rebuild this carousel from the current template? Changes you made to its slides will be replaced.',()=>{const picks=iv.picks&&iv.picks.length?iv.picks:iv.analysis.items.slice(0,5).map(i=>i.id);const t=interviewCarousel(iv,picks);p.slides=t.slides;p.verify=t.verify.map(x=>({t:x,done:false}));p.templateVersion=IV_TEMPLATE;p.updated=Date.now();save();ED.si=0;render();toast('Carousel rebuilt from the template.');});},
   ivBuild(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;const p=buildInterview(iv);if(p){save();gotoProject(p);}},
