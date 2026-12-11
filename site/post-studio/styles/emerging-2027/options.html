@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>100 Emerging Artists of 2027 · directions</title>
+<style>
+@font-face{font-family:GL;src:url(../../fonts/Gloock.woff2)}
+@font-face{font-family:BM;src:url(../../fonts/BodoniModa.woff2);font-weight:400 900}
+@font-face{font-family:BM;font-style:italic;src:url(../../fonts/BodoniModa-Italic.woff2);font-weight:400 900}
+@font-face{font-family:NR;src:url(../../fonts/Newsreader.woff2)}
+@font-face{font-family:NR;font-style:italic;src:url(../../fonts/ath/Newsreader-Italic.woff2)}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 900}
+@font-face{font-family:HG;src:url(../../fonts/ath/HankenGrotesk.woff2)}
+@font-face{font-family:DM;src:url(../../fonts/ath/DMMono.woff2)}
+/* dark purple, dark pink, light pink + ATH maroon */
+:root{--plum:#2B1433;--plum2:#3E2148;--berry:#9C2C5C;--pink:#FAD2E1;--rose:#F3B6CC;--lilac:#DCCBE1;--paper:#F2EDF0;--maroon:#6A0620;--cream:#FBF4F6}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute;margin:0}
+/* film grain, like the references */
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.grain.lite::after{mix-blend-mode:screen;opacity:.12;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.dots{background-image:radial-gradient(rgba(43,20,51,.28) 1.4px,transparent 1.6px);background-size:34px 34px}
+.gl{font-family:GL,serif;font-weight:400;letter-spacing:-.035em}
+.bm{font-family:BM,serif}
+.nr{font-family:NR,serif}
+.mono{font-family:DM,monospace;text-transform:uppercase;letter-spacing:.08em}
+.caps{font-family:HG,sans-serif;text-transform:uppercase;letter-spacing:.32em}
+.art{background-size:contain;background-repeat:no-repeat;background-position:center}
+.taped{position:absolute;background:#fff;padding:0;box-shadow:0 14px 28px rgba(20,8,24,.25)}
+.taped img{display:block;width:100%;height:100%;object-fit:contain}
+.taped::before{content:"";position:absolute;width:110px;height:34px;left:50%;top:-14px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pill{display:inline-flex;align-items:center;gap:16px;border-radius:999px;font:500 34px/1 IT,sans-serif;padding:22px 36px;white-space:nowrap}
+.hd{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--berry)}
+.card{position:absolute;border-radius:44px;overflow:hidden}
+.arrowpill{display:inline-flex;width:104px;height:56px;border-radius:999px;border:3px solid currentColor;align-items:center;justify-content:center;font:400 34px/1 IT}
+</style></head>
+<body>
+<script>
+const DIR = new URLSearchParams(location.search).get('dir') || 'A';
+const KW = 'EMERGING', CLOSE = 'Closes 15 March 2027';
+const E = n => `../../art/emerging/e${n}.jpg`, H = n => `../../art/emerging/h${n}.jpg`, BK = y => `../../art/emerging/book${y}.png`;
+const MB = '../../brand/monogram-ath-burgundy.svg', MW = '../../brand/monogram-white.svg';
+const book = (y, x, t, h, rot = 0, z = 1) => `<img class="a" src="${BK(y)}" style="left:${x}px;top:${t}px;height:${h}px;transform:rotate(${rot}deg);z-index:${z};filter:drop-shadow(0 26px 34px rgba(20,8,24,.4))">`;
+const taped = (src, x, y, w, h, rot) => `<div class="taped" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><img src="${src}"></div>`;
+const S = [];
+
+if (DIR === 'A') {
+// A · EDITORIAL: dotted paper, a huge tight serif, the name in a selection box (refs: "Who are we trying to reach", "Digital garden", "In conversation")
+S.push(`<div class="s grain dots" style="background-color:var(--paper)">
+  <p class="a nr" style="left:0;right:0;top:92px;text-align:center;font:italic 400 40px/1 NR,serif;color:var(--berry)">@artstoheartsproject</p>
+  <div class="a" style="left:490px;top:235px;width:100px;height:100px;border:2.5px solid var(--plum);border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 44px/1 GL,serif;color:var(--plum)">04.</div>
+  <div class="a" style="left:0;right:0;top:400px;text-align:center;color:var(--plum)">
+    <p class="gl" style="margin:0 0 28px;font-size:88px;line-height:1">We’re looking for</p>
+    <p class="gl" style="margin:0;font-size:146px;line-height:.9"><span style="position:relative;display:inline-block;padding:0 20px 12px;background:rgba(156,44,92,.16);border-left:3px solid var(--berry);border-right:3px solid var(--berry)">100 Emerging<span class="hd" style="left:-12px;top:-14px"></span><span class="hd" style="right:-12px;bottom:-14px"></span></span></p>
+    <p class="gl" style="margin:22px 0 0;font-size:146px;line-height:.9">Artists <span style="color:var(--berry)">of 2027</span></p>
+  </div>
+  <p class="a mono" style="left:0;right:0;top:930px;text-align:center;font-size:27px;line-height:1.7;color:var(--plum)">An open call for artists.<br>The fourth book in the series.<br><b style="color:var(--berry)">Comment ${KW} for the link</b></p>
+  <img class="a" src="${MB}" style="left:500px;bottom:56px;height:46px">
+  </div>`);
+S.push(`<div class="s grain" style="background:var(--plum)">
+  <p class="a caps" style="left:0;right:0;top:110px;text-align:center;font-size:22px;color:var(--rose)">Three books in print</p>
+  <p class="a gl" style="left:60px;right:60px;top:160px;text-align:center;font-size:150px;line-height:.9;color:var(--cream)">Our books,<br><span style="color:var(--rose)">our artists</span></p>
+  <svg class="a" style="left:0;top:0" width="1080" height="1350"><path d="M300 760 L540 840 M560 900 L790 760" stroke="#F3B6CC" stroke-width="2" fill="none"/></svg>
+  ${book(2024, 110, 560, 380, -5)}${book(2026, 395, 720, 400, 2, 2)}${book(2025, 700, 540, 380, 5)}
+  <p class="a nr" style="left:90px;top:960px;width:300px;text-align:center;font-size:34px;color:var(--cream)">2024<br><i style="opacity:.75">first edition</i></p>
+  <p class="a nr" style="left:690px;top:940px;width:300px;text-align:center;font-size:34px;color:var(--cream)">2025<br><i style="opacity:.75">second edition</i></p>
+  <p class="a nr" style="left:390px;top:1150px;width:300px;text-align:center;font-size:34px;color:var(--cream)">2026<br><i style="opacity:.75">third edition</i></p>
+  </div>`);
+S.push(`<div class="s grain" style="background:var(--lilac)">
+  <p class="a gl" style="left:62px;top:80px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:76px;color:var(--plum)">100 Emerging Artists</p>
+  <p class="a nr" style="left:80px;bottom:80px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:54px;font-weight:300;color:var(--plum)">Curated by…</p>
+  <p class="a" style="right:64px;top:80px;writing-mode:vertical-rl;font:400 20px/1.5 IT,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--plum);opacity:.75">Our past curators<br>Editions 2024 · 2025 · 2026</p>
+  <div class="a" style="left:230px;right:110px;top:470px;color:var(--plum)">
+    <p class="nr" style="margin:0;font:italic 400 34px/1.1 NR,serif;opacity:.8">2024 · founder, Kristin Hjellegjerde Gallery</p>
+    <p class="gl" style="margin:6px 0 46px;font-size:88px;line-height:.92">Kristin Hjellegjerde</p>
+    <p class="nr" style="margin:0;font:italic 400 34px/1.1 NR,serif;opacity:.8">2025 · founder and editor in chief, ART SHE SAYS</p>
+    <p class="gl" style="margin:6px 0 46px;font-size:88px;line-height:.92">Eliza Ali</p>
+    <p class="nr" style="margin:0;font:italic 400 34px/1.1 NR,serif;opacity:.8">2026 · founder, the Tryson Collection</p>
+    <p class="gl" style="margin:6px 0 0;font-size:88px;line-height:.92">Sonia Borrell</p>
+  </div></div>`);
+S.push(`<div class="s grain" style="background:var(--paper)">
+  <p class="a caps" style="left:0;right:0;top:100px;text-align:center;font-size:22px;color:var(--berry)">USD 1,000 award winner · 2026</p>
+  <p class="a gl" style="left:40px;right:40px;top:148px;text-align:center;font-size:132px;line-height:.9;color:var(--plum)">Augustina Droze</p>
+  ${taped(E('013'), 140, 380, 800, 640, -1.5)}
+  <p class="a nr" style="left:120px;right:120px;top:1090px;text-align:center;font:italic 400 52px/1.1 NR,serif;color:var(--plum)">Her interview in the book: <i>I Am the Lion and the Rabbit in My Own Story</i></p>
+  <p class="a mono" style="left:0;right:0;top:1230px;text-align:center;font-size:20px;color:var(--plum);opacity:.7">Will and Desire · oil on canvas · from her interview in the book</p>
+  </div>`);
+S.push(`<div class="s grain dots" style="background-color:var(--pink)">
+  <p class="a caps" style="left:0;right:0;top:150px;text-align:center;font-size:24px;color:var(--maroon)">Open call for artists</p>
+  <p class="a gl" style="left:40px;right:40px;top:220px;text-align:center;font-size:120px;line-height:.92;color:var(--plum)">Be one of the<br>100 Emerging<br>Artists of 2027</p>
+  <p class="a gl" style="left:0;right:0;top:640px;text-align:center;font-size:190px;line-height:1;color:var(--berry)"><span style="position:relative;display:inline-block;padding:0 26px 10px;background:rgba(43,20,51,.08);border-left:3px solid var(--berry);border-right:3px solid var(--berry)">${KW}<span class="hd" style="left:-12px;top:-14px"></span><span class="hd" style="right:-12px;bottom:-14px"></span></span></p>
+  <p class="a mono" style="left:0;right:0;top:900px;text-align:center;font-size:28px;line-height:1.8;color:var(--plum)">Comment the word below.<br>We send you the link by DM.<br>${CLOSE}.</p>
+  <img class="a" src="${MB}" style="left:500px;bottom:60px;height:50px">
+  </div>`);
+}
+
+if (DIR === 'B') {
+// B · PHOTO BAND: a work full bleed on top, the name huge in caps below; inner slides as rounded cards (refs: "Ways to love the earth", startup kit)
+const meta = (col) => `<div class="a" style="left:60px;right:60px;top:660px;display:flex;justify-content:space-between;font:400 19px/1.35 IT,sans-serif;color:${col};opacity:.85"><span>OPEN CALL FOR ARTISTS<br>Arts to Hearts Project</span><span>The fourth book in the series<br>Curated, published in print</span><span style="text-align:right">2027<br>04</span></div>`;
+S.push(`<div class="s grain" style="background:var(--plum)">
+  <div class="a" style="left:0;right:0;top:0;height:620px;background:url(${E('009')}) center 38%/cover"></div>
+  <img class="a" src="${MW}" style="right:60px;top:50px;height:52px">
+  ${meta('var(--lilac)')}
+  <p class="a" style="left:60px;top:770px;font:400 40px/1 IT,sans-serif;color:var(--rose)">We are looking for</p>
+  <p class="a" style="left:52px;right:40px;top:830px;font:500 118px/.92 IT,sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:var(--cream)">100 Emerging<br>Artists of 2027</p>
+  <div class="a" style="left:60px;top:1172px"><span class="pill" style="background:var(--pink);color:var(--maroon)">Comment <b>&nbsp;${KW}&nbsp;</b> for the link</span></div>
+  <p class="a" style="right:60px;top:1196px;font:400 22px/1 IT,sans-serif;color:var(--lilac)">${CLOSE}</p>
+  </div>`);
+S.push(`<div class="s" style="background:var(--lilac)">
+  <div class="card grain" style="left:50px;right:50px;top:50px;bottom:50px;background:var(--plum)">
+    <p class="a" style="left:60px;top:56px;font:400 20px/1.2 IT,sans-serif;color:var(--lilac)">[ 100 EMERGING<br>&nbsp;&nbsp;ARTISTS ]</p>
+    <span class="a arrowpill" style="right:56px;top:56px;color:var(--rose)">→</span>
+    <p class="a" style="left:56px;right:56px;top:190px;font:500 110px/.92 IT,sans-serif;letter-spacing:-.045em;color:var(--cream)">Three books.<br><span class="bm" style="font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--rose)">In print.</span></p>
+    ${book(2024, 50, 560, 360)}${book(2025, 360, 560, 360)}${book(2026, 680, 575, 345)}
+    <div class="a" style="left:60px;right:60px;top:980px;display:flex;justify-content:space-between;font:400 26px/1.3 IT,sans-serif;color:var(--cream)"><span>2024<br><span style="opacity:.6">First edition</span></span><span>2025<br><span style="opacity:.6">Second edition</span></span><span>2026<br><span style="opacity:.6">Third edition</span></span></div>
+    <div class="a" style="left:60px;top:1110px"><span class="pill" style="background:var(--pink);color:var(--maroon)">2027 · the fourth book is open</span></div>
+  </div></div>`);
+S.push(`<div class="s" style="background:var(--plum)">
+  <div class="card" style="left:50px;right:50px;top:50px;bottom:50px;background:var(--paper)">
+    <p class="a" style="left:60px;top:56px;font:400 20px/1.2 IT,sans-serif;color:var(--plum)">[ PAST<br>&nbsp;&nbsp;CURATORS ]</p>
+    <p class="a" style="left:56px;right:56px;top:180px;font:500 96px/.92 IT,sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:var(--plum)">Curated by<br><span class="bm" style="text-transform:none;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--berry)">names you know</span></p>
+    ${[['2024','Kristin Hjellegjerde','Kristin Hjellegjerde Gallery'],['2025','Eliza Ali','ART SHE SAYS'],['2026','Sonia Borrell','The Tryson Collection']].map(([y,n,r],i)=>`<div class="a" style="left:56px;right:56px;top:${520+i*190}px;border-top:2px solid rgba(43,20,51,.2);padding-top:26px;display:flex;align-items:baseline;gap:28px;color:var(--plum)"><span style="font:400 26px/1 DM,monospace;color:var(--berry)">${y}</span><span style="font:500 66px/1 IT,sans-serif;letter-spacing:-.035em">${n}</span></div><p class="a" style="left:160px;top:${612+i*190}px;font:italic 400 28px/1 NR,serif;color:var(--plum);opacity:.7">${r}</p>`).join('')}
+  </div></div>`);
+S.push(`<div class="s grain" style="background:var(--berry)">
+  <div class="a art" style="left:60px;right:60px;top:60px;height:620px;background-image:url(${E('013')})"></div>
+  <div class="a" style="left:60px;right:60px;top:720px;display:flex;justify-content:space-between;font:400 19px/1.35 IT,sans-serif;color:var(--pink)"><span>AWARD WINNER · 2026<br>USD 1,000 cash award</span><span>Will and Desire<br>Oil on canvas, 2025</span></div>
+  <p class="a" style="left:52px;right:40px;top:830px;font:500 132px/.9 IT,sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:var(--cream)">Augustina<br>Droze</p>
+  <p class="a nr" style="left:60px;right:60px;top:1120px;font:italic 400 40px/1.15 NR,serif;color:var(--pink)">Her interview in the book: <i>I Am the Lion and the Rabbit in My Own Story</i></p>
+  </div>`);
+S.push(`<div class="s" style="background:var(--lilac)">
+  <div class="card" style="left:50px;right:50px;top:50px;bottom:50px;background:var(--plum)">
+    <img class="a" src="${MW}" style="left:50%;transform:translateX(-50%);top:60px;height:50px">
+    <p class="a" style="left:56px;right:56px;top:200px;text-align:center;font:500 96px/.92 IT,sans-serif;letter-spacing:-.045em;text-transform:uppercase;color:var(--cream)">Your book<br><span class="bm" style="text-transform:none;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--rose)">is the fourth</span></p>
+    <div class="a" style="left:80px;right:80px;top:540px;display:flex;flex-direction:column;gap:24px;align-items:stretch">
+      <span class="pill" style="justify-content:center;background:var(--pink);color:var(--maroon);font-size:44px;padding:30px">Comment&nbsp;<b>${KW}</b></span>
+      <span class="pill" style="justify-content:center;border:2.5px solid var(--lilac);color:var(--cream);font:italic 400 46px/1 BM,serif;padding:26px">we send you the link</span>
+      <span class="pill" style="justify-content:center;background:var(--berry);color:var(--cream);font-size:44px;padding:30px">Submit your work</span>
+    </div>
+    <p class="a" style="left:0;right:0;top:1020px;text-align:center;font:400 28px/1.4 IT,sans-serif;color:var(--lilac)">${CLOSE}<br>Or apply through the link in bio</p>
+  </div></div>`);
+}
+
+if (DIR === 'C') {
+// C · QUIET COLOUR: a work blurred into a colour field, one centred serif line, a flow of pills (refs: "Beyond the noise", "client system")
+const field = (n, tint) => `<div class="a" style="inset:-80px;background:url(${E(n)}) center/cover;filter:blur(60px) saturate(1.15)"></div><div class="a" style="inset:0;background:${tint}"></div>`;
+S.push(`<div class="s grain lite" style="background:var(--plum)">${field('003', 'rgba(43,20,51,.45)')}
+  <p class="a caps" style="left:0;right:0;top:250px;text-align:center;font-size:24px;color:var(--pink)">Open call for artists</p>
+  <p class="a bm" style="left:40px;right:40px;top:330px;text-align:center;font-size:84px;font-style:italic;line-height:1;color:var(--cream)">We are looking for</p>
+  <p class="a bm" style="left:30px;right:30px;top:450px;text-align:center;font-size:132px;font-weight:500;line-height:.9;letter-spacing:-.035em;color:var(--cream)">100 Emerging<br>Artists <span style="font-style:italic;font-weight:400;color:var(--pink)">of 2027</span></p>
+  <div class="a" style="left:0;right:0;top:1000px;text-align:center"><span class="pill" style="background:var(--cream);color:var(--plum)">Comment <b style="color:var(--berry)">&nbsp;${KW}&nbsp;</b> for the link</span></div>
+  <p class="a caps" style="left:0;right:0;bottom:90px;text-align:center;font-size:26px;letter-spacing:.42em;color:var(--cream)">Arts to Hearts Project</p>
+  </div>`);
+const pill = (bg, col, t) => `<span class="pill" style="background:${bg};color:${col};font-size:36px">${t}</span>`;
+S.push(`<div class="s" style="background:var(--paper)">
+  <p class="a" style="left:90px;right:90px;top:170px;text-align:center;font:500 82px/1.04 IT,sans-serif;letter-spacing:-.035em;color:var(--plum)">A book series that keeps growing, edition by edition:</p>
+  <div class="a" style="left:0;right:0;top:500px;display:flex;justify-content:center;gap:40px">${[2024,2025,2026].map(y=>`<img src="${BK(y)}" style="height:250px;filter:drop-shadow(0 16px 22px rgba(20,8,24,.3))">`).join('')}</div>
+  <div class="a" style="left:90px;top:840px">${pill('var(--lilac)','var(--plum)','2024 · First edition')}</div>
+  <div class="a" style="left:560px;top:850px;font:400 40px/1 IT;color:var(--plum)">⟶</div>
+  <div class="a" style="right:90px;top:840px">${pill('var(--rose)','var(--plum)','2025 · Second')}</div>
+  <div class="a" style="right:90px;top:960px">${pill('var(--plum)','var(--cream)','2026 · Third')}</div>
+  <div class="a" style="left:430px;top:970px;font:400 40px/1 IT;color:var(--plum)">⟵</div>
+  <div class="a" style="left:0;right:0;top:1090px;text-align:center">${pill('var(--berry)','var(--cream)','2027 · Yours')}</div>
+  </div>`);
+S.push(`<div class="s grain lite" style="background:var(--plum)">${field('008', 'rgba(43,20,51,.55)')}
+  <p class="a caps" style="left:0;right:0;top:180px;text-align:center;font-size:24px;color:var(--pink)">Our past curators</p>
+  ${[['Kristin Hjellegjerde','2024 · Kristin Hjellegjerde Gallery'],['Eliza Ali','2025 · ART SHE SAYS'],['Sonia Borrell','2026 · the Tryson Collection']].map(([n,r],i)=>`<p class="a bm" style="left:40px;right:40px;top:${320+i*270}px;text-align:center;font-size:104px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--cream)">${n}</p><p class="a" style="left:0;right:0;top:${440+i*270}px;text-align:center;font:400 28px/1 IT,sans-serif;color:var(--pink)">${r}</p>`).join('')}
+  </div>`);
+S.push(`<div class="s" style="background:var(--paper)">
+  <p class="a caps" style="left:0;right:0;top:110px;text-align:center;font-size:22px;color:var(--berry)">2026 · USD 1,000 award winner</p>
+  <div class="a art" style="left:110px;right:110px;top:180px;height:720px;background-image:url(${E('013')})"></div>
+  <p class="a bm" style="left:40px;right:40px;top:950px;text-align:center;font-size:110px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--plum)">Augustina Droze</p>
+  <p class="a bm" style="left:120px;right:120px;top:1090px;text-align:center;font-size:44px;font-style:italic;line-height:1.15;color:var(--berry)">Her interview in the book: <i>I Am the Lion and the Rabbit in My Own Story</i></p>
+  </div>`);
+S.push(`<div class="s grain lite" style="background:var(--berry)">${field('002', 'rgba(156,44,92,.5)')}
+  <img class="a" src="${MW}" style="left:500px;top:90px;height:52px">
+  <p class="a bm" style="left:40px;right:40px;top:300px;text-align:center;font-size:104px;font-weight:500;line-height:.98;letter-spacing:-.03em;color:var(--cream)">There is a page<br><i style="font-weight:400">with your name on it</i></p>
+  <div class="a" style="left:0;right:0;top:700px;text-align:center"><span class="pill" style="background:var(--cream);color:var(--plum);font-size:44px;padding:30px 48px">Comment <b style="color:var(--berry)">&nbsp;${KW}&nbsp;</b></span></div>
+  <p class="a" style="left:0;right:0;top:850px;text-align:center;font:400 30px/1.5 IT,sans-serif;color:var(--cream)">We send you the link to apply.<br>${CLOSE}.</p>
+  <p class="a caps" style="left:0;right:0;bottom:90px;text-align:center;font-size:26px;letter-spacing:.42em;color:var(--cream)">Arts to Hearts Project</p>
+  </div>`);
+}
+document.body.innerHTML = S.join('');
+</script>
+</body></html>
