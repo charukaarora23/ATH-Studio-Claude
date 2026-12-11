@@ -198,9 +198,31 @@ CV5.askArt = () => NF(D, `<div class="a" style="inset:0;background:url(${A('g01'
     <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:110px;line-height:1;color:${W};text-shadow:0 2px 30px rgba(0,0,0,.5)">We need<br>your art in<br>our next book</p>
     <p class="a" style="left:72px;right:200px;top:720px;font:600 40px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.8)">Get published in the 101 Art Book: Garden Edition.</p>
     ${box(1080)}`);
+// ===== v=7 · the owner's 4-slide carousel (Dec 11): ask cover on a full-bleed artwork, the identity question, the deadline, apply now =====
+const BG = (k, pos, ov = .5) => `<div class="a" style="inset:0;background:url(${A(k)}) ${pos}/cover"></div><div class="a" style="inset:0;background:rgba(6,22,15,${ov})"></div>`;
+const WM = `<img class="a" src="../../brand/monogram-white.svg" style="right:72px;top:136px;height:62px">`;
+const sh = 'text-shadow:0 2px 26px rgba(0,0,0,.55)';
+const V7 = {
+  cover: () => NF(D, `${BG('g12', 'center')}${tag('Last 48 Hours!')}${WM}
+    <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:110px;line-height:1;color:${W};${sh}">We need<br>your art in<br>our next book</p>
+    <p class="a" style="left:72px;right:200px;top:720px;font:600 40px/1.3 GR,sans-serif;color:${W};${sh}">Get published in the 101 Art Book: Garden Edition.</p>
+    ${box(1080)}${credit('g12', W, 'right:72px;bottom:64px;text-shadow:0 1px 8px rgba(0,0,0,.7)', false)}`),
+  who: () => NF(D, `${BG('g01', 'center 40%')}${tag('Last 48 Hours!')}${WM}
+    <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:104px;line-height:1;color:${W};${sh}">Do you paint<br>flowers, plants<br>or landscapes?</p>
+    <p class="a" style="left:72px;right:200px;top:720px;font:600 40px/1.3 GR,sans-serif;color:${W};${sh}">This book is for you. A juried hardcover book of 101 artists, sold worldwide.</p>
+    ${credit('g01', W, 'right:72px;bottom:64px;text-shadow:0 1px 8px rgba(0,0,0,.7)', false)}`),
+  close: () => NF(G, `${tag('Last 48 Hours!')}${mini(G)}
+    <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:120px;line-height:.98;text-transform:uppercase;color:${W}">Submissions<br>closing in<br>48 hours</p>
+    <p class="a" style="left:72px;right:120px;top:760px;font:500 38px/1.35 GR,sans-serif;color:${W}">101 Art Book: Garden Edition.<br>Submissions close Sunday 13 December.</p>`),
+  apply: () => NF(K, `${mini(K)}
+    <p class="a" style="left:72px;right:60px;top:360px;${HG};font-size:150px;line-height:.95;color:${D}">Apply now.</p>
+    <p class="a" style="left:72px;right:120px;top:560px;font:500 38px/1.35 GR,sans-serif;color:${D}">Get published in the 101 Art Book: Garden Edition. Submissions close Sunday 13 December.</p>
+    ${box(780, true)}`),
+};
 const CAP = {1: 'Editorial', 2: 'Bold', 3: 'We need your garden art', 4: 'Calling all garden artists'};
 document.title = `Garden Edition · last 48 hours · ${CAP[V] || ''}`;
-document.body.innerHTML = V === 6 ? [CV5.who(), ...NXIN('g26'), CV5.askArt()].join('')
+document.body.innerHTML = V === 7 ? [V7.cover(), V7.who(), V7.close(), V7.apply()].join('')
+  : V === 6 ? [CV5.who(), ...NXIN('g26'), CV5.askArt()].join('')
   : V === 5 ? [CV5.ask(), CV5.who(), CV5.open(), CV5.call()].join('')
   : V === 3 ? [NX.coverFlat(), ...NXIN('g26')].join('')
   : V === 4 ? [NX.coverArt(), ...NXIN('g26')].join('')
