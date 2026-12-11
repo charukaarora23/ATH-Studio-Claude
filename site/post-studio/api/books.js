@@ -153,7 +153,7 @@ async function readArtistSheets(token, books){
     const tabs = Object.fromEntries((meta.sheets || []).map(s => [s.properties.sheetId, s.properties.title]));
     const want = list.map(b => ({b, title: b.sheet.gid !== null && tabs[b.sheet.gid] !== undefined ? tabs[b.sheet.gid] : Object.values(tabs)[0]}));
     const ranges = [...new Set(want.map(w => w.title))];
-    const j = await gget(token, `${id}/values:batchGet?${ranges.map(t => 'ranges=' + encodeURIComponent(`'${t.replace(/'/g, "''")}'!A1:AF1500`)).join('&')}`);
+    const j = await gget(token, `${id}/values:batchGet?${ranges.map(t => 'ranges=' + encodeURIComponent(`'${t.replace(/'/g, "''")}'!A1:FZ1500`)).join('&')}`);
     const byTitle = {}; (j.valueRanges || []).forEach((vr, i) => { byTitle[ranges[i]] = vr.values || []; });
     want.forEach(({b, title}) => { b.tab = title; b.artists = parseArtists(byTitle[title] || []); });
   });
