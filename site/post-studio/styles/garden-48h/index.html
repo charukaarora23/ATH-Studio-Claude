@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Garden Edition · last 48 hours</title>
+<style>
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
+@font-face{font-family:AN;src:url(../../fonts/Anton-Regular.ttf)}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;font-family:IT,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute;margin:0}
+.is{font-family:IS,serif;font-weight:400;letter-spacing:-.01em}
+.an{font-family:AN,sans-serif;text-transform:uppercase;letter-spacing:.005em;font-weight:400}
+.lab{font:500 20px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.art{background-size:contain;background-repeat:no-repeat;background-position:center}
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font:500 32px/1 IT,sans-serif;padding:22px 36px;white-space:nowrap}
+.cr{font:400 19px/1.3 IT,sans-serif}.cr i{font-family:IS,serif;font-size:22px}
+p{margin:0}
+</style></head>
+<body>
+<script>
+// 101 Art Book: Garden Edition, last 48 hours (Dec 11 2026). Facts from the Garden call in the studio. No fee. Keyword GARDEN.
+// Artworks from earlier 101 Art Books (Nature Edition, Nature Edition 2026, Landscape Edition), each credited with title, artist and book.
+const V = +(new URLSearchParams(location.search).get('v') || 1);
+const G = '#0E6B4A', D = '#0B2A1E', K = '#FAD2E1', W = '#FFFFFF';
+const KW = 'GARDEN', CALL = '101 Art Book: Garden Edition';
+const A = k => `../../art/garden48/${k}.jpg`;
+const CR = {g01:['Midnight Tulips','Anitha Iyer','Nature Edition 2026'], g09:['White Poppy III','Rachel Barber','Nature Edition 2026'], g12:['Breath of Pink Blossoms','Reyhan Osmanova','Nature Edition 2026'],
+  g28:['Flowerbell','Nisha Boehm','Nature Edition'], g08:['Brooklyn Botanical Garden','Nicole Basilone','Nature Edition 2026'], g20:['The Garden','Celia Luck-Leonard','Nature Edition'],
+  g37:['Tulips in Harmony','Rachel J Haungs','Landscape Edition'], g04:['Waterlilies','Ilse Krukle','Nature Edition 2026'], g26:['Deer Garden','Michelle Pang','Nature Edition'],
+  g32:['California Poppy Fields','Angelina Iley','Landscape Edition'], g31:['Arrowleaf at Twilight','Alana Evans','Landscape Edition'], g19:['The Roses of San Romano','Benjamin MacGregor','Nature Edition']};
+const credit = (k, col, pos, book = true) => `<p class="a cr" style="${pos};color:${col}"><i>${CR[k][0]}</i> · ${CR[k][1]}${book ? ` · <span style="opacity:.75">101 Art Book: ${CR[k][2]}</span>` : ''}</p>`;
+const T = g => g === K || g === W ? {fg:D, mono:'burgundy', line:'rgba(11,42,30,.2)', pb:G, pf:W} : {fg:W, mono:'white', line:'rgba(255,255,255,.3)', pb:K, pf:D};
+// frame: ATH PROJECT mark, OPEN CALL FOR ARTISTS, the comment line
+const frame = (g, photo, cover) => { const t = T(g), c = photo ? W : t.fg, sh = photo ? 'text-shadow:0 1px 10px rgba(0,0,0,.5);' : '';
+  return `<img class="a" src="../../brand/monogram-${photo ? 'white' : t.mono}.svg" style="left:60px;top:46px;height:58px;z-index:9">
+  <p class="a lab" style="right:60px;top:66px;color:${c};${sh}z-index:9">Open call for artists</p>
+  ${cover ? '' : `<p class="a" style="left:60px;bottom:52px;font:400 23px/1 IT,sans-serif;color:${t.fg};z-index:9">Comment <b style="font-weight:600;letter-spacing:.04em">${KW}</b> below to apply · closes Sunday 13 December</p>
+  <p class="a" style="right:60px;bottom:48px;font:400 30px/1 IT,sans-serif;color:${t.fg};z-index:9">→</p>`}`; };
+const slide = (g, inner, photo, cover) => `<div class="s" style="background:${g}">${inner}${frame(g, photo, cover)}</div>`;
+const row = (t, items) => items.map(([h, d]) => `<div style="border-top:2px solid ${t.line};padding:22px 0 24px"><p style="font:500 34px/1.2 IT,sans-serif;color:${t.fg}">${h}</p>${d ? `<p style="margin-top:8px;font:400 25px/1.4 IT,sans-serif;color:${t.fg};opacity:.8">${d}</p>` : ''}</div>`).join('');
+const cornerBtn = (txt = `Comment ${KW} to apply →`) => `<div class="a" style="left:60px;bottom:44px;z-index:9"><span class="pill" style="background:${K};color:${D};font-size:26px;padding:15px 28px">${txt}</span></div>`;
+
+// ===== Variation 1 · Editorial (Instrument Serif, garden green + pink + white) =====
+const V1 = {
+  cover: () => slide(D, `
+    <div class="a" style="inset:0;background:url(${A('g01')}) center 40%/cover"></div>
+    <div class="a" style="inset:0;background:rgba(8,30,21,.5)"></div>
+    <p class="a is" style="left:60px;right:60px;top:240px;text-align:center;font-size:68px;font-style:italic;color:${K};text-shadow:0 2px 18px rgba(0,0,0,.6)">Last 48 hours</p>
+    <p class="a is" style="left:40px;right:40px;top:330px;text-align:center;font-size:190px;line-height:.9;letter-spacing:-.02em;color:${W};text-shadow:0 3px 34px rgba(0,0,0,.7)">101 Art Book<br><i>Garden</i><br>Edition</p>
+    <p class="a" style="left:60px;right:60px;top:880px;text-align:center;font:400 32px/1.35 IT,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.9)">Get published in a juried hardcover book of 101 artists<br>Submissions close Sunday 13 December</p>
+    ${cornerBtn()}
+    ${credit('g01', W, 'right:60px;bottom:60px;text-shadow:0 1px 8px rgba(0,0,0,.7)', false)}`, true, true),
+  get: g => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.8">If you are selected</p>
+    <p class="a is" style="left:72px;right:72px;top:212px;font-size:88px;line-height:1;color:${t.fg}">Your work, <i>in print</i></p>
+    <div class="a" style="left:72px;right:72px;top:400px">${row(t, [['Published in the book', 'Your name, artwork title, medium and country, in print.'], ['A Certificate of Recognition', 'For your CV and grant applications.'], ['Sold worldwide', 'Amazon, Barnes & Noble and the ATH Shop.'], ['The book’s campaign', '190K+ followers and 100K+ email subscribers.'], ['Introductions', 'To collectors, galleries and curators.']])}</div>`); },
+  award: g => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:0;right:0;top:250px;text-align:center;color:${t.fg};opacity:.85">The award</p>
+    <p class="a is" style="left:60px;right:60px;top:300px;text-align:center;font-size:300px;line-height:1;color:${t.fg}">$500</p>
+    <p class="a is" style="left:100px;right:100px;top:640px;text-align:center;font-size:64px;line-height:1.05;color:${t.fg}">plus a 4-page feature,<br><i>a trophy and an Artsy listing</i></p>
+    <p class="a" style="left:140px;right:140px;top:880px;text-align:center;font:400 30px/1.45 IT,sans-serif;color:${t.fg};opacity:.85">Runners-up receive a 2-page feature and a trophy.</p>`); },
+  theme: g => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.8">The theme</p>
+    <p class="a is" style="left:72px;right:72px;top:212px;font-size:88px;line-height:1;color:${t.fg}">What fits <i>the garden</i></p>
+    <p class="a" style="left:72px;right:470px;top:440px;font:400 31px/1.5 IT,sans-serif;color:${t.fg}">Flowers, butterflies, trees, leaves, landscapes or imagined nature.</p>
+    <p class="a" style="left:72px;right:470px;top:660px;font:400 31px/1.5 IT,sans-serif;color:${t.fg}">Any medium. Original work only, no AI.</p>
+    <div class="a art" style="left:650px;right:72px;top:420px;height:600px;background-image:url(${A('g37')})"></div>
+    ${credit('g37', t.fg, 'left:650px;right:60px;top:1036px')}`); },
+  plate: (g, k, kick, line) => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.85">${kick}</p>
+    <p class="a is" style="left:72px;right:72px;top:212px;font-size:64px;line-height:1.02;color:${t.fg}">${line}</p>
+    <div class="a art" style="left:72px;right:72px;top:340px;bottom:210px;background-image:url(${A(k)})"></div>
+    ${credit(k, t.fg, 'left:72px;right:72px;bottom:150px;text-align:center')}`); },
+  who: g => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.8">Who can apply</p>
+    <p class="a is" style="left:72px;right:72px;top:212px;font-size:88px;line-height:1;color:${t.fg}">Eligibility</p>
+    <div class="a" style="left:72px;right:72px;top:400px">${row(t, [['Individual artists, 18 and over', ''], ['Anywhere in the world', ''], ['Emerging, mid-career or established', ''], ['No degree, gallery or exhibition history needed', ''], ['Any medium. Original work only, no AI', '']])}</div>`); },
+  apply: g => { const t = T(g); return slide(g, `
+    <p class="a is" style="left:60px;right:60px;top:220px;text-align:center;font-size:110px;line-height:1;color:${t.fg}">48 hours left<br><i>to apply</i></p>
+    <div class="a" style="left:0;right:0;top:560px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <span class="pill" style="background:${t.pb};color:${t.pf};font-size:40px;padding:26px 44px">Comment ${KW} below</span>
+      <span class="pill" style="border:2px solid ${t.fg};color:${t.fg}">We send you the link by DM</span>
+      <span class="pill" style="border:2px solid ${t.fg};color:${t.fg}">Submit your work</span>
+    </div>
+    <p class="a" style="left:0;right:0;top:920px;text-align:center;font:500 32px/1.4 IT,sans-serif;color:${t.fg}">Submissions close Sunday 13 December<br><span style="font-weight:400;opacity:.8">Or apply through the link in bio</span></p>`); },
+};
+
+// ===== Variation 2 · Bold (Anton caps over paintings, the proven 'Last 48 Hours' look) =====
+const V2 = {
+  cover: () => slide(D, `
+    <div class="a" style="inset:0;background:url(${A('g12')}) center/cover"></div>
+    <div class="a" style="inset:0;background:rgba(6,24,17,.55)"></div>
+    <div class="a" style="left:72px;top:190px"><span class="pill" style="background:${K};color:${D};font-size:30px;padding:16px 28px">Last 48 hours</span></div>
+    <p class="a an" style="left:72px;right:60px;top:300px;font-size:178px;line-height:.92;color:${W};text-shadow:0 3px 30px rgba(0,0,0,.6)">Calling all<br>garden<br>artists</p>
+    <p class="a" style="left:72px;right:60px;top:860px;font:500 40px/1.25 IT,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.85)">Get published in the<br>101 Art Book: Garden Edition</p>
+    <p class="a" style="left:72px;right:60px;top:990px;font:400 30px/1.3 IT,sans-serif;color:${W};opacity:.92;text-shadow:0 1px 14px rgba(0,0,0,.85)">Submissions close Sunday 13 December</p>
+    ${cornerBtn(`Comment ‘${KW}’ below`)}
+    ${credit('g12', W, 'right:60px;bottom:60px;text-shadow:0 1px 8px rgba(0,0,0,.7)', false)}`, true, true),
+  big: (g, kick, line, sub) => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:240px;color:${t.fg};opacity:.85">${kick}</p>
+    <p class="a an" style="left:72px;right:72px;top:290px;font-size:150px;line-height:.95;color:${t.fg}">${line}</p>
+    ${sub ? `<p class="a" style="left:72px;right:120px;top:${sub[1] || 820}px;font:400 34px/1.45 IT,sans-serif;color:${t.fg};opacity:.9">${sub[0]}</p>` : ''}`); },
+  list: (g, kick, line, rows) => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.85">${kick}</p>
+    <p class="a an" style="left:72px;right:72px;top:210px;font-size:110px;line-height:.95;color:${t.fg}">${line}</p>
+    <div class="a" style="left:72px;right:72px;top:${/<br>/.test(line) ? 490 : 420}px">${row(t, rows)}</div>`); },
+  art: (g, k, kick) => { const t = T(g); return slide(g, `
+    <p class="a lab" style="left:72px;top:170px;color:${t.fg};opacity:.85">${kick}</p>
+    <div class="a art" style="left:72px;right:72px;top:230px;bottom:210px;background-image:url(${A(k)})"></div>
+    ${credit(k, t.fg, 'left:72px;right:72px;bottom:150px;text-align:center')}`); },
+  apply: () => slide(G, `
+    <p class="a an" style="left:72px;right:72px;top:220px;font-size:200px;line-height:.92;color:${W}">48 hours<br>left</p>
+    <p class="a" style="left:72px;right:120px;top:640px;font:500 40px/1.3 IT,sans-serif;color:${W}">101 Art Book: Garden Edition<br><span style="font-weight:400;opacity:.85">Submissions close Sunday 13 December</span></p>
+    <div class="a" style="left:72px;top:860px;display:flex;flex-direction:column;align-items:flex-start;gap:20px">
+      <span class="pill" style="background:${K};color:${D};font-size:40px;padding:26px 44px">Comment ${KW} below</span>
+      <span class="pill" style="border:2px solid ${W};color:${W}">We send you the link by DM</span>
+    </div>`),
+};
+
+const CAP = {1: 'Editorial', 2: 'Bold'};
+document.title = `Garden Edition · last 48 hours · ${CAP[V] || ''}`;
+document.body.innerHTML = V === 2
+  ? [V2.cover(),
+     V2.big(K, 'Last 48 hours', 'Your garden<br>in print', ['Every selected artist is published in a juried hardcover book of 101 artists, with their name, artwork title, medium and country.', 650]),
+     V2.art(W, 'g28', 'Published in the 101 Art Book: Nature Edition'),
+     V2.list(D, 'If you are selected', 'What you get', [['Published in the book', ''], ['A Certificate of Recognition', 'For your CV and grant applications.'], ['Sold worldwide', 'Amazon, Barnes & Noble and the ATH Shop.'], ['Seen by 190K+ followers', 'And 100K+ email subscribers.']]),
+     V2.art(K, 'g08', 'Published in the 101 Art Book: Nature Edition 2026'),
+     V2.big(G, 'The award', 'Win<br>$500', ['Plus a 4-page feature, a trophy and an Artsy listing.<br><br>Runners-up receive a 2-page feature and a trophy.', 640]),
+     V2.art(W, 'g04', 'Published in the 101 Art Book: Nature Edition 2026'),
+     V2.list(K, 'What fits', 'Flowers, leaves<br>and landscapes', [['Flowers and butterflies', ''], ['Trees and leaves', ''], ['Landscapes', ''], ['Imagined nature', ''], ['Any medium. Original work only, no AI', '']]),
+     V2.apply()].join('')
+  : [V1.cover(), V1.get(K), V1.plate(W, 'g20', 'From our past books', 'Garden work, <i>published</i>'), V1.award(G), V1.theme(K),
+     V1.plate(W, 'g09', 'From our past books', 'Close looking <i>counts</i>'), V1.who(D), V1.plate(K, 'g26', 'From our past books', 'Imagined gardens <i>too</i>'), V1.apply(G)].join('');
+</script>
+</body></html>
