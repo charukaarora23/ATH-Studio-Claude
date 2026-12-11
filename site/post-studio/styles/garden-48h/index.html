@@ -126,7 +126,7 @@ const V2 = {
 // flat colour or a calm painting, an exact time tag top-left, the keyword as a clear white box. One idea per slide inside.
 const HG = "font-family:GR,sans-serif;font-weight:800;letter-spacing:-.035em";
 const tag = (txt, col = W) => `<p class="a" style="left:72px;top:150px;font:600 40px/1 GR,sans-serif;letter-spacing:-.01em;color:${col}">${txt}</p>`;
-const box = (top, dark) => `<div class="a" style="left:72px;top:${top}px;z-index:9"><span style="display:inline-block;background:${dark ? D : W};color:${dark ? W : D};font:600 44px/1.15 GR,sans-serif;padding:10px 20px 12px">Comment ‘<b style="font-weight:800">${KW}</b>’ below</span><p style="font:500 26px/1 GR,sans-serif;color:${dark ? D : W};margin:14px 0 0 2px;opacity:.9">Or find the link in bio</p></div>`;
+const box = (top, dark) => `<div class="a" style="left:72px;top:${top}px;z-index:9"><span style="display:inline-block;background:${dark ? D : W};color:${dark ? W : D};font:600 38px/1.15 GR,sans-serif;padding:10px 18px 12px">Comment ‘<b style="font-weight:800">${KW}</b>’ below</span><p style="font:500 26px/1 GR,sans-serif;color:${dark ? D : W};margin:14px 0 0 2px;opacity:.9">Or find the link in bio</p></div>`;
 const mini = g => { const t = T(g); return `<img class="a" src="../../brand/monogram-${t.mono}.svg" style="right:72px;top:136px;height:62px">`; };
 const NF = (g, inner) => `<div class="s" style="background:${g}">${inner}</div>`;   // no shared frame: these slides carry their own corners
 const foot = (g, txt = `Comment ${KW} · closes Sunday 13 December`) => { const t = T(g); return `<p class="a" style="left:72px;right:72px;bottom:64px;font:600 24px/1 GR,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:${t.fg};opacity:.8">${txt}</p>`; };
@@ -143,26 +143,26 @@ const NX = {
     <p class="a" style="left:72px;right:300px;top:830px;font:500 40px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.8)">Your work could be in the 101 Art Book: Garden Edition.</p>
     ${box(1050)}`),
   // one big line on a flat colour
-  say: (g, line, sub, size = 132) => { const t = T(g); return NF(g, `${tag('Last 48 Hours!', t.fg)}${mini(g)}
+  say: (g, line, sub, size = 100) => { const t = T(g); return NF(g, `${tag('Last 48 Hours!', t.fg)}${mini(g)}
     <p class="a" style="left:72px;right:72px;top:330px;${HG};font-size:${size}px;line-height:.98;color:${t.fg}">${line}</p>
-    ${sub ? `<p class="a" style="left:72px;right:110px;top:${sub[1]}px;font:500 38px/1.35 GR,sans-serif;color:${t.fg};opacity:.9">${sub[0]}</p>` : ''}${foot(g)}`); },
+    ${sub ? `<p class="a" style="left:72px;right:110px;top:${sub[1]}px;font:500 34px/1.4 GR,sans-serif;color:${t.fg};opacity:.9">${sub[0]}</p>` : ''}${foot(g)}`); },
   // a published artwork, big and whole, with a short line
   art: (g, k, line) => { const t = T(g); return NF(g, `
-    <p class="a" style="left:72px;right:72px;top:120px;${HG};font-size:68px;line-height:1;color:${t.fg}">${line}</p>
+    <p class="a" style="left:72px;right:72px;top:130px;${HG};font-size:54px;line-height:1;color:${t.fg}">${line}</p>
     <div class="a art" style="left:72px;right:72px;top:240px;bottom:240px;background-image:url(${A(k)})"></div>
     <p class="a cr" style="left:72px;right:72px;bottom:180px;text-align:center;font-size:22px;color:${t.fg}"><i style="font-size:25px">${CR[k][0]}</i> · ${CR[k][1]} · published in the 101 Art Book: ${CR[k][2]}</p>${foot(g)}`); },
   end: g => { const t = T(g); return NF(g, `${mini(g)}
-    <p class="a" style="left:72px;right:60px;top:240px;${HG};font-size:170px;line-height:.92;color:${t.fg}">48 hours<br>left.</p>
-    <p class="a" style="left:72px;right:90px;top:620px;font:500 42px/1.3 GR,sans-serif;color:${t.fg}">101 Art Book: Garden Edition.<br>Submissions close Sunday 13 December.</p>
-    ${box(860, g === K)}`); },
+    <p class="a" style="left:72px;right:60px;top:260px;${HG};font-size:130px;line-height:.95;color:${t.fg}">48 hours<br>left.</p>
+    <p class="a" style="left:72px;right:90px;top:560px;font:500 38px/1.35 GR,sans-serif;color:${t.fg}">101 Art Book: Garden Edition.<br>Submissions close Sunday 13 December.</p>
+    ${box(780, g === K)}`); },
 };
 const NXIN = (first) => [
   NX.art(K, 'g20', 'Work like this was published.'),
-  NX.say(G, 'Your art.<br>In a hardcover<br>book.', ['Every selected artist is published with their name, artwork title, medium and country.', 760]),
-  NX.say(K, 'Sold on Amazon<br>and Barnes<br>&amp; Noble.', ['And the ATH Shop. Seen by our 190K+ followers and 100K+ email subscribers.', 760]),
+  NX.say(G, 'Your art.<br>In a hardcover<br>book.', ['Every selected artist is published with their name, artwork title, medium and country.', 680]),
+  NX.say(K, 'Sold on Amazon<br>and Barnes<br>&amp; Noble.', ['And the ATH Shop. Seen by our 190K+ followers and 100K+ email subscribers.', 680]),
   NX.art(W, 'g37', 'Flowers. Leaves. Landscapes.'),
-  NX.say(G, 'Win $500.', ['Plus a 4-page feature, a trophy and an Artsy listing.<br><br>Runners-up: a 2-page feature and a trophy.', 620], 220),
-  NX.say(K, 'No degree.<br>No gallery.<br>Just your work.', ['Individual artists, 18+, anywhere in the world. Any medium. Original work only, no AI.', 760]),
+  NX.say(G, 'Win $500.', ['Plus a 4-page feature, a trophy and an Artsy listing.<br><br>Runners-up: a 2-page feature and a trophy.', 540], 170),
+  NX.say(K, 'No degree.<br>No gallery.<br>Just your work.', ['Individual artists, 18+, anywhere in the world. Any medium. Original work only, no AI.', 680]),
   NX.art(W, first, 'Imagined gardens count too.'),
   NX.end(K)];
 
@@ -176,8 +176,8 @@ const CV5 = {
   // 2 · identity question: the artist recognises themselves
   who: () => NF(D, `<div class="a" style="inset:0;background:url(${A('g01')}) center 40%/cover"></div><div class="a" style="inset:0;background:rgba(6,22,15,.5)"></div>
     ${tag('Last 48 Hours!')}<img class="a" src="../../brand/monogram-white.svg" style="right:72px;top:136px;height:62px">
-    <p class="a" style="left:72px;right:60px;top:320px;${HG};font-size:132px;line-height:.98;color:${W};text-shadow:0 2px 30px rgba(0,0,0,.5)">Do you paint<br>flowers, plants<br>or landscapes?</p>
-    <p class="a" style="left:72px;right:200px;top:790px;font:600 48px/1.25 GR,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.8)">Get published in the 101 Art Book: Garden Edition.</p>
+    <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:104px;line-height:1;color:${W};text-shadow:0 2px 30px rgba(0,0,0,.5)">Do you paint<br>flowers, plants<br>or landscapes?</p>
+    <p class="a" style="left:72px;right:200px;top:720px;font:600 40px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.8)">Get published in the 101 Art Book: Garden Edition.</p>
     ${box(1080)}`),
   // 3 · 'Submissions are open' + exact time (67K views, 1,075 sends)
   open: () => NF(G, `${tag('Last 48 Hours!')}${mini(G)}
@@ -193,9 +193,15 @@ const CV5 = {
     ${box(1110)}`),
 };
 
+CV5.askArt = () => NF(D, `<div class="a" style="inset:0;background:url(${A('g01')}) center 40%/cover"></div><div class="a" style="inset:0;background:rgba(6,22,15,.5)"></div>
+    ${tag('Last 48 Hours!')}<img class="a" src="../../brand/monogram-white.svg" style="right:72px;top:136px;height:62px">
+    <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:110px;line-height:1;color:${W};text-shadow:0 2px 30px rgba(0,0,0,.5)">We need<br>your art in<br>our next book</p>
+    <p class="a" style="left:72px;right:200px;top:720px;font:600 40px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 16px rgba(0,0,0,.8)">Get published in the 101 Art Book: Garden Edition.</p>
+    ${box(1080)}`);
 const CAP = {1: 'Editorial', 2: 'Bold', 3: 'We need your garden art', 4: 'Calling all garden artists'};
 document.title = `Garden Edition · last 48 hours · ${CAP[V] || ''}`;
-document.body.innerHTML = V === 5 ? [CV5.ask(), CV5.who(), CV5.open(), CV5.call()].join('')
+document.body.innerHTML = V === 6 ? [CV5.who(), ...NXIN('g26'), CV5.askArt()].join('')
+  : V === 5 ? [CV5.ask(), CV5.who(), CV5.open(), CV5.call()].join('')
   : V === 3 ? [NX.coverFlat(), ...NXIN('g26')].join('')
   : V === 4 ? [NX.coverArt(), ...NXIN('g26')].join('')
   : V === 2
