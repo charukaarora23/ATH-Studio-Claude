@@ -227,7 +227,7 @@ body[data-seg=growth] .app{display:none}body:not([data-seg=growth]) #growth{disp
       <div class="f"><label for="editionLabel">Edition label (cover tag)</label><input id="editionLabel"></div>
       <div class="f"><label for="seriesNoun">Count noun (“editions”, “books”)</label><input id="seriesNoun"></div>
     </div>
-    <div class="f"><label for="style">Visual style (so calls never look alike)</label><select id="style"><option value="gallery">Gallery: full-bleed artwork</option><option value="award">Award: gold certificate frame, medallion countdowns</option><option value="editorial">Editorial: magazine split layouts, plum and peony</option><option value="magazine">Magazine: artwork above a colour band, Arts to Hearts Magazine</option></select></div>
+    <div class="f"><label for="style">Visual style (so calls never look alike)</label><select id="style"><option value="gallery">Gallery: full-bleed artwork</option><option value="award">Award: gold certificate frame, medallion countdowns</option><option value="editorial">Editorial: magazine split layouts, plum and peony</option><option value="magazine">Magazine: artwork above a colour band, Arts to Hearts Magazine</option><option value="emerging">Emerging: plum, mauve and pink, full-bleed artwork covers (100 Emerging Artists)</option></select></div>
     <div class="f"><label for="name">Edition name</label><input id="name"></div>
     <div class="row2">
       <div class="f"><label for="keyword">DM keyword</label><input id="keyword"></div>
@@ -445,6 +445,19 @@ const PRESETS = {
   },
   // the same call on the standard (Gallery) template, as a second version to compare
   'Arts to Hearts Magazine Issue 16 · Gallery': null,
+  '100 Emerging Artists of 2027': {
+    style:'emerging', series:'100 Emerging Artists', edition:'2027', editionLabel:'Fourth edition', name:'100 Emerging Artists of 2027', keyword:'100', deadline:'2027-01-25', opens:'2026-12-12', selected:'100',
+    headline:'We are looking for', coverLine:'The fourth book in our series. 100 artists, three awards.', colour:'#2A1530',
+    editions:'3', seriesNoun:'books', theme:'Open', themeWork:'best work', themeLine:'Open. Bring the work that feels closest to you.',
+    submit:'A personal experience, a subject you have explored for years, or a new direction you have just found. Existing work welcome. Original work only, no AI.',
+    juryLooks:'Your own voice, your current practice, a personal perspective, originality and intention.',
+    who:'emerging artists', levels:'Emerging artists of all genders, anywhere in the world.', elig:'All mediums, worldwide, all genders, 18 and over. No degree, exhibition history or gallery needed. No AI-generated work.',
+    bookName:'100 Emerging Artists', jury:'', bookText:'Every selected artist receives a two-page feature in 100 Emerging Artists of 2027.',
+    benefits:'A two-page feature | in 100 Emerging Artists of 2027\nCertificate of Selection | for every selected artist\nParticipation Certificate | for every applicant\nPromotion to 200,000+ | followers, for the award winners',
+    prize:'USD 500', prizeExtra:'a custom glass trophy, a 4-page feature, a website interview, an Artsy listing and a newsletter feature', runners:'Second and third: all of the above, without the cash award.',
+    hashtags:'#100EmergingArtists #CallForArtists #OpenCall #EmergingArtists #ArtBook #CallForArtists2027 #ArtsToHeartsProject',
+    images:{imgCover:'art/emerging/e003.jpg'},
+  },
   'New call (blank)': { series:'', edition:'', editionLabel:'', name:'', keyword:'', selected:'', coverLine:'', quote:'', submit:'', theme:'', themeWork:'work', themeLine:'', juryLooks:'', kinds:'', pastEds:'', jury:'', images:{} },
 };
 PRESETS['Arts to Hearts Magazine Issue 16 · Gallery'] = {...PRESETS['Arts to Hearts Magazine Issue 16'], colour:'#E8432B', pvColour:'#1E4FA3', headline:'Call for artists', images:{...PRESETS['Arts to Hearts Magazine Issue 16'].images, imgCover:'art/issue16/art-howis.jpg'}, style:'gallery', coverStyle:'anniv', noCredits:true, galTheme:1, headline:'Open call for artists',
@@ -1847,6 +1860,7 @@ $('ptype').onchange = () => { try { localStorage.setItem('athLastPtype', $('ptyp
 <script src="calls.js"></script>
 <script src="campaign.js"></script>
 <script src="proven.js"></script>
+<script src="emerging.js"></script>
 <script src="daily.js"></script>
 <script src="books.js"></script>
 <script src="fund.js"></script>
