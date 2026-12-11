@@ -112,6 +112,7 @@ Goal: sell the books and promote the ~100 artists per book without one post per 
 The store was suspended on Hobby for **Advanced Operations** (list/put/copy; 2k/month) — caused by `list()` on every page load and the calendar polling every 30 s. Now: all shared JSON goes through `api/_store.js` — one fixed path per file (`books/library.json`, `daily/posts.json`, `calendar/status.json`, `books/media/<slug>.json`, `books/inside/<key>.json`), read by fetching the public URL (no operation), saved with `put(..., allowOverwrite)` (one operation) + one dated backup per day for posts/status. **Never call `list()` or `head()` on a read path.** **Dec 2 2026:** the public CDN copy lagged *minutes* after a save, so approvals "came back"; `readJSON` now reads with `get(path,{access:'public',useCache:false})` (origin, always latest), keeps a per-instance copy stamped `_w`, and the Review rules / Plan week also accept the browser's newer copy (`base`) — newest wins. Keep this for any read-modify-write. Media skips pictures already taken (pages by number, mockups/photoshoot by file name). Calendar refresh is every 2 min. Plan is Pro now.
 
 ## Working style with this user
+- **Reply in English only** (owner, Dec 11 2026: she does not read Hindi script; she may write in Hindi/Urdu, always answer in English).
 - Be concise; show a render; deploy; give the live link. Batch fixes. Don't over-explain.
 - Fix root causes and check every slide/style, not just the one in the screenshot.
 - Keep sessions focused to save usage; start a new session per feature.
