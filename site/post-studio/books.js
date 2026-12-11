@@ -150,9 +150,12 @@ function bkFacts(W){ const cnt = {}; const key = m => { m = m.toLowerCase(); ret
   return rows.slice(0, 4); }
 const BK_FEAT = 10;   // artists per feature carousel
 const bkRoleOf = r => { r = String(r || '').toLowerCase(); return /curat|juror/.test(r) ? 'curator' : /cover/.test(r) ? 'cover' : /invited/.test(r) ? 'invited' : /award/.test(r) ? 'award' : /writer|article/.test(r) ? 'writer' : 'interview'; };
+// artists the team has asked us to leave out of a book's posts (book name test, artist name, country): never listed, featured or counted
+const BK_HIDE = [{book: /artist of the year award 2026/i, name: 'ayush kumar', place: 'afghanistan'}];
+const bkHidden = (b, a) => BK_HIDE.some(h => h.book.test(b.name || '') && bkName(a.name).toLowerCase() === h.name && String(a.place || '').trim().toLowerCase() === h.place);
 function bkData(b){
   if (b._d && b._d.n === (b.artists || []).length) return b._d;
-  const seenA = new Set(); const all = (b.artists || []).filter(a => a.name).map(a => ({...a, name: bkName(a.name), handle: /^@?(www\.)?instagram\.com$/i.test(String(a.handle || '').trim()) ? '' : bkHandle(a.handle)})).filter(a => { const k = a.name.toLowerCase(); if (seenA.has(k)) return false; seenA.add(k); return true; });   /* one entry per artist; a bare instagram.com is not a handle */
+  const seenA = new Set(); const all = (b.artists || []).filter(a => a.name && !bkHidden(b, a)).map(a => ({...a, name: bkName(a.name), handle: /^@?(www\.)?instagram\.com$/i.test(String(a.handle || '').trim()) ? '' : bkHandle(a.handle)})).filter(a => { const k = a.name.toLowerCase(); if (seenA.has(k)) return false; seenA.add(k); return true; });   /* one entry per artist; a bare instagram.com is not a handle */
   const checked = !!b.verify; const inPrint = checked ? all.filter(a => a.print && a.print.page) : all;
   inPrint.sort((x, y) => ((x.print || {}).page || 9999) - ((y.print || {}).page || 9999));
   const missing = checked ? all.filter(a => !(a.print && a.print.page)) : [];
