@@ -245,8 +245,87 @@ const ALT = {
       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','See you in<br><i>the fourth book</i>']],
 };
 const altOf = h => (ALT[V] || []).reduce((x, [a, b]) => x.split(a).join(b), h);
-document.body.innerHTML = [7, 8, 9].includes(V)
-  ? altOf([COVER[7](), V7.about(K), IN.booksPhoto(P), IN.inside(K), V7.why(M), IN.curators(P), V7.quote(K), IN.winner(P), IN.artists(K), V7.theme(M), V7.discover(P), V7.prizes(K), V7.every(P), V7.elig(K), V7.apply(P)].join(''))
+// ===== Variations 10–13 (owner Dec 11): v7 base, other words, other works, covers built for readability =====
+CR['012'] = ['Guided', 'Annalena Ouwens']; CR['006'] = ['Sea Muse', 'Alessandra Russo']; CR['024'] = ['Moth Girl | Reflection', 'Christine Deschenes'];
+const coverTxt = (kick, sub, col = W, kc = K) => `
+    <p class="is" style="margin:0;font-size:58px;font-style:italic;color:${kc}">${kick}</p>
+    <p class="is" style="margin:14px 0 0;font-size:150px;line-height:.92;letter-spacing:-.02em;color:${col}">100 Emerging<br>Artists of 2027</p>
+    <p style="margin:26px 0 0;font:400 30px/1.35 IT,sans-serif;color:${col}">${sub}</p>`;
+const pillC = (bg, fg) => `<span class="pill" style="background:${bg};color:${fg};font-size:34px;padding:24px 40px">Comment ${KW} to apply →</span>`;
+COVER[10] = () => slide(P, `
+    <div class="a" style="inset:0;background:url(${E('024')}) center 30%/cover"></div>
+    <div class="a" style="inset:0;background:rgba(42,21,48,.62)"></div>
+    <div class="a" style="left:60px;right:60px;top:300px;text-align:center;text-shadow:0 2px 20px rgba(20,8,24,.55)">${coverTxt('Open call for artists', 'Get published in our fourth book · Deadline 25 January 2027')}</div>
+    <div class="a" style="left:0;right:0;top:960px;text-align:center">${pillC(K, P)}</div>
+    ${credit('024', W, 'right:60px;bottom:100px')}`, true);
+COVER[11] = () => slide(P, `
+    <div class="a" style="left:0;right:0;top:0;height:640px;background:url(${E('012')}) center 30%/cover"></div>
+    ${credit('012', W, 'right:60px;top:600px;text-shadow:0 1px 8px rgba(0,0,0,.6)')}
+    <div class="a" style="left:72px;right:72px;top:690px">${coverTxt('We are looking for', 'The fourth book in our series · Deadline 25 January 2027', K, '#E8D3EC')}</div>
+    <div class="a" style="left:72px;top:1150px">${pillC(K, P)}</div>`, true);
+COVER[12] = () => slide(P, `
+    <div class="a" style="inset:0;background:url(${E('006')}) center 35%/cover"></div>
+    <div class="a" style="inset:0;background:rgba(42,21,48,.25)"></div>
+    <div class="a" style="left:90px;right:90px;top:250px;padding:60px 40px 56px;border-radius:24px;background:rgba(42,21,48,.86);text-align:center">${coverTxt('Calling artists worldwide', 'Open call · Deadline 25 January 2027')}<div style="margin-top:40px">${pillC(K, P)}</div></div>
+    ${credit('006', W, 'right:60px;bottom:100px;text-shadow:0 1px 8px rgba(0,0,0,.6)')}`, true);
+COVER[13] = () => slide(K, `
+    <div class="a" style="left:0;right:0;top:0;height:700px;background:url(${E('002')}) center 30%/cover"></div>
+    <div class="a" style="left:0;right:0;top:0;height:150px;background:rgba(42,21,48,.35)"></div>
+    ${credit('002', W, 'right:60px;top:660px;text-shadow:0 1px 8px rgba(0,0,0,.6)')}
+    <div class="a" style="left:72px;right:72px;top:740px">${coverTxt('A new year, a new book', 'Open call for artists · Deadline 25 January 2027', P, M)}</div>
+    <div class="a" style="right:72px;top:1175px">${pillC(P, K)}</div>`, true);
+Object.assign(ALT, {
+  10: [['A book that records <i>who’s next</i>','The book <i>for what comes next</i>'], ['shoot26_65855','shoot26_65856'],
+       ['Three editions in print.<br><i>The fourth starts now.</i>','2024. 2025. 2026.<br><i>Now, 2027.</i>'],
+       ['Inside the <i>2026 book</i>','A page <i>with your name</i>'],
+       ['A post lasts a day.<br><i>A book stays.</i>','Seen once online.<br><i>Kept for years in print.</i>'],
+       ['Our past <i>curators</i>','Past editions, <i>curated by</i>'],
+       ['Open. <i>Bring the work that feels closest to you.</i>','The theme is <i>open</i>. The work is yours.'], ['e020.jpg','e008.jpg'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>Fragile Power</i> · Alyona Siergieieva'],
+       ['Work that <i>is you</i>','Show us <i>how you see</i>'],
+       ['First prize: <i>USD 500</i>','USD 500 for <i>the first prize</i>'],
+       ['Two pages that are <i>yours</i>','Every artist <i>is recognised</i>'],
+       ['Every medium. <i>Every country.</i>','Wherever you are, <i>apply</i>'],
+       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','Make 2027<br><i>the year you’re published</i>']],
+  11: [['A book that records <i>who’s next</i>','Meet the book <i>behind the call</i>'], ['shoot26_65855','shoot26_65852'],
+       ['Three editions in print.<br><i>The fourth starts now.</i>','A series <i>in its fourth year</i>'],
+       ['Inside the <i>2026 book</i>','This is <i>how you appear</i>'],
+       ['A post lasts a day.<br><i>A book stays.</i>','Your work deserves<br><i>a permanent place.</i>'],
+       ['Our past <i>curators</i>','The curators <i>so far</i>'],
+       ['Open. <i>Bring the work that feels closest to you.</i>','No brief to follow. <i>Just your practice.</i>'], ['e020.jpg','e009.jpg'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>Weightless Trust</i> · Anastasiia Gladkova'],
+       ['Work that <i>is you</i>','Five things <i>we look for</i>'],
+       ['First prize: <i>USD 500</i>','The awards: <i>three winners</i>'], ['A custom glass trophy and a 4-page feature in the book','First prize: USD 500, a custom glass trophy and a 4-page feature'],
+       ['Two pages that are <i>yours</i>','Selected <i>and recognised</i>'],
+       ['Every medium. <i>Every country.</i>','Who <i>can apply</i>'],
+       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','Your place<br><i>in the fourth book</i>']],
+  12: [['A book that records <i>who’s next</i>','What is <i>100 Emerging Artists?</i>'], ['shoot26_65855','shoot26_65825'],
+       ['Three editions in print.<br><i>The fourth starts now.</i>','The collection<br><i>so far</i>'],
+       ['Inside the <i>2026 book</i>','Artists, <i>on the page</i>'],
+       ['A post lasts a day.<br><i>A book stays.</i>','Not another post.<br><i>A publication.</i>'],
+       ['Our past <i>curators</i>','Who has <i>curated it</i>'],
+       ['Open. <i>Bring the work that feels closest to you.</i>','Your work, <i>your way</i>. No set theme.'], ['e020.jpg','e003.jpg'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>La Espera</i> · Alejandra Caicedo'],
+       ['Work that <i>is you</i>','What makes <i>a strong entry</i>'],
+       ['First prize: <i>USD 500</i>','Prizes for <i>three artists</i>'], ['A custom glass trophy and a 4-page feature in the book','First prize: USD 500, a custom glass trophy and a 4-page feature'],
+       ['Two pages that are <i>yours</i>','For all <i>100 artists</i>'],
+       ['Every medium. <i>Every country.</i>','Any medium. <i>Anywhere.</i>'],
+       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','Apply to<br><i>100 Emerging Artists</i><br>of 2027']],
+  13: [['A book that records <i>who’s next</i>','One book. <i>Many voices.</i>'], ['shoot26_65855','shoot26_65856'],
+       ['Three editions in print.<br><i>The fourth starts now.</i>','Three years.<br><i>Three books.</i>'],
+       ['Inside the <i>2026 book</i>','Inside, <i>your two pages</i>'],
+       ['A post lasts a day.<br><i>A book stays.</i>','Something you<br><i>can hold.</i>'],
+       ['Our past <i>curators</i>','Earlier editions <i>were curated by</i>'],
+       ['Open. <i>Bring the work that feels closest to you.</i>','Share what <i>feels most like you.</i>'], ['e020.jpg','e024.jpg'], ['<i>Voyage in Gold</i> · Catarina Diaz','<i>Moth Girl | Reflection</i> · Christine Deschenes'],
+       ['Work that <i>is you</i>','The work <i>we hope to see</i>'],
+       ['First prize: <i>USD 500</i>','Win <i>USD 500</i>'],
+       ['Two pages that are <i>yours</i>','What <i>selection</i> means'],
+       ['Every medium. <i>Every country.</i>','All mediums. <i>All of you.</i>'],
+       ['Be one of the<br><i>100 Emerging Artists</i><br>of 2027','Your page<br><i>is waiting</i>']],
+});
+// colour rhythm of the inside slides (about, books, inside, why, curators, quote, winner, artists, theme, discover, prizes, every, who, apply)
+const G7 = {7:[K,P,K,M,P,K,P,K,M,P,K,P,K,P], 8:[K,P,K,M,P,K,P,K,M,P,K,P,K,P], 9:[K,P,K,M,P,K,P,K,M,P,K,P,K,P],
+  10:[P,K,P,K,M,P,K,P,K,M,P,K,P,K], 11:[K,P,M,K,P,M,K,P,K,P,M,K,P,P], 12:[K,M,K,P,K,P,M,K,P,K,P,M,K,P], 13:[P,K,P,M,K,P,K,M,P,K,P,K,M,P]};
+const g7 = G7[V] || G7[7];
+document.body.innerHTML = V >= 7
+  ? altOf([COVER[V >= 10 ? V : 7](), V7.about(g7[0]), IN.booksPhoto(g7[1]), IN.inside(g7[2]), V7.why(g7[3]), IN.curators(g7[4]), V7.quote(g7[5]), IN.winner(g7[6]), IN.artists(g7[7]), V7.theme(g7[8]), V7.discover(g7[9]), V7.prizes(g7[10]), V7.every(g7[11]), V7.elig(g7[12]), V7.apply(g7[13])].join(''))
   : [COVER[V](), IN.books(R[0]), IN.curators(R[1]), IN.winner(R[2]), IN.artists(R[3]), IN.edition(R[4], ED[V]), IN.award(R[5]), IN.who(R[6]), IN.apply(R[7])].join('');
 </script>
 </body></html>
