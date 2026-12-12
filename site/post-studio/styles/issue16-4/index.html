@@ -20,7 +20,7 @@ p{margin:0}
 const C = '#1E4FA3', D = '#14090C', K = '#FAD2E1', W = '#FFFFFF';
 const KW = 'ISSUE16';
 const A = k => `../../art/issue16/${k}.jpg`;
-const CR = {th2:['Canoe Pass','Shawna Koontz'], 'art-howis':['Fiercely Fragile','Margarita Howis'], m04:['Summer Memories: Childhood Nostalgia I','Vera Saiko'], m12:['Hand in Hand','Cher Pruys'], m17:['She Was Almost Made of Light','Nayirie Keuteklian'], m19:['Me and Geoff at Remington Hot Springs','Marshall Sharpe'], m07:['The Price of Being Seen','Volha Naruta-Johnson'], m10:['Inner Horizon','Mirela Leu']};
+const CR = {'x-bineider':['Clémence','Katharina Bineider'], 'x-frey':['Burgundy Bouquet','Megan Frey'], th2:['Canoe Pass','Shawna Koontz'], 'art-howis':['Fiercely Fragile','Margarita Howis'], m04:['Summer Memories: Childhood Nostalgia I','Vera Saiko'], m12:['Hand in Hand','Cher Pruys'], m17:['She Was Almost Made of Light','Nayirie Keuteklian'], m19:['Me and Geoff at Remington Hot Springs','Marshall Sharpe'], m07:['The Price of Being Seen','Volha Naruta-Johnson'], m10:['Inner Horizon','Mirela Leu']};
 const HG = "font-family:GR,sans-serif;font-weight:800;letter-spacing:-.035em";
 const sh = 'text-shadow:0 2px 26px rgba(0,0,0,.55)';
 const tag = (txt, col = W) => `<p class="a" style="left:72px;top:150px;font:600 40px/1 GR,sans-serif;letter-spacing:-.01em;color:${col}">${txt}</p>`;
@@ -44,12 +44,12 @@ const COV = {
     <p class="a" style="left:72px;right:60px;top:1030px;font:500 34px/1.3 GR,sans-serif;color:${W};opacity:.92">Arts to Hearts Magazine, Issue 16</p>
     <div class="a" style="left:72px;top:1140px"><span style="display:inline-block;background:${W};color:${D};font:600 34px/1.15 GR,sans-serif;padding:10px 18px 12px">DM us ‘<b style="font-weight:800">${KW}</b>’</span></div>`),
   // B · centred caps over a full-bleed painting
-  centre: () => S(D, `${BG('th2', 'center', .36)}${mono('white')}
+  centre: () => S(D, `${BG('x-bineider', 'center 30%', .34)}${mono('white')}
     <div class="a" style="left:0;right:0;top:250px;text-align:center">${pill('Only 15 days left!')}</div>
     <p class="a" style="left:40px;right:40px;top:390px;text-align:center;${HG};font-size:118px;line-height:.98;text-transform:uppercase;color:${W};${sh}">Call for<br>submissions</p>
     <p class="a" style="left:100px;right:100px;top:660px;text-align:center;font:600 42px/1.3 GR,sans-serif;color:${W};${sh}">Get published in Arts to Hearts Magazine, Issue 16</p>
     <div class="a" style="left:0;right:0;top:1060px;text-align:center"><span style="display:inline-block;background:${W};color:${D};font:600 38px/1.15 GR,sans-serif;padding:10px 18px 12px">DM us ‘<b style="font-weight:800">${KW}</b>’</span><p style="font:500 26px/1 GR,sans-serif;color:${W};margin-top:14px;${sh}">Or find the link in bio</p></div>
-    ${crAt('th2', 'left:0;right:0;bottom:64px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.7)')}`),
+    ${crAt('x-bineider', 'left:0;right:0;bottom:64px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.7)')}`),
   // C · cobalt page, headline on top, the artwork framed whole below
   frame: () => S(C, `${tag(TAG)}${mono('white')}
     <p class="a" style="left:72px;right:60px;top:240px;${HG};font-size:84px;line-height:1;color:${W}">We need your art in<br>our next magazine</p>
@@ -76,11 +76,11 @@ document.body.innerHTML = V === 2 ? [COV.band(), COV.centre(), COV.frame(), COV.
     <p class="a" style="left:72px;right:200px;top:820px;font:600 40px/1.3 GR,sans-serif;color:${W};${sh}">Get featured in Arts to Hearts Magazine, Issue 16.</p>
     ${box(1080)}${credit('m07')}`),
   // 2 · 'Get published' (owner Dec 12: keywords over questions)
-  S(D, `${BG('art-howis', 'center 30%', .45)}${tag(TAG)}${mono('white')}
+  S(D, `${BG('x-frey', 'center', .42)}${tag(TAG)}${mono('white')}
     <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:110px;line-height:1;color:${W};${sh}">Get published<br>in our next<br>magazine</p>
     <p class="a" style="left:72px;right:200px;top:740px;font:600 40px/1.3 GR,sans-serif;color:${W};${sh}">Arts to Hearts Magazine, Issue 16: The Art of Starting Again. A new chapter, a place, a memory, a change in perspective.</p>
     <p class="a" style="left:72px;right:200px;top:990px;font:500 34px/1.3 GR,sans-serif;color:${W};opacity:.95;${sh}">Work you already made is welcome.</p>
-    ${credit('art-howis')}`),
+    ${credit('x-frey')}`),
   // 3 · the deadline, flat colour, plus the value
   S(C, `${tag(TAG)}${mono('white')}
     <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:120px;line-height:.98;text-transform:uppercase;color:${W}">Submissions<br>close<br>27 December</p>
