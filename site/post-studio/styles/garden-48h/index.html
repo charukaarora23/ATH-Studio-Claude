@@ -247,9 +247,26 @@ const V8 = {
       </div>
     </div>`),
 };
+// ===== v=9 · the exact structure of the posts that worked (owner's screenshots: 144K / 67K / 63K views) =====
+// small tag top-left + ATH top-right · one centred condensed-caps headline · call name bottom-left, big and light · one value line · plain white "Comment" box
+const WIN = (bg, img, pos, ov, tagTxt, head, name, line) => NF(bg, `${img ? `<div class="a" style="inset:0;background:url(${A(img)}) ${pos}/cover"></div><div class="a" style="inset:0;background:rgba(0,0,0,${ov})"></div>` : ''}
+  <p class="a" style="left:80px;top:110px;font:400 36px/1 GR,sans-serif;color:${W}">${tagTxt}</p>
+  <img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:92px;height:58px">
+  <p class="a" style="left:60px;right:60px;top:300px;text-align:center;font-family:AN,sans-serif;font-size:128px;line-height:1.02;color:${W};${img ? 'text-shadow:0 2px 24px rgba(0,0,0,.35)' : ''}">${head}</p>
+  <p class="a" style="left:80px;right:80px;top:950px;font:300 76px/1.05 GR,sans-serif;letter-spacing:-.01em;color:${W};${img ? 'text-shadow:0 2px 18px rgba(0,0,0,.45)' : ''}">${name}</p>
+  <p class="a" style="left:80px;right:200px;top:1050px;font:400 30px/1.3 GR,sans-serif;color:${W};${img ? 'text-shadow:0 1px 12px rgba(0,0,0,.6)' : ''}">${line}</p>
+  <div class="a" style="left:80px;top:1170px"><span style="display:inline-block;background:${W};color:${D};font:400 34px/1 GR,sans-serif;padding:8px 14px 10px">Comment ‘<b style="font-weight:700">${KW}</b>’ below</span></div>
+  ${img ? `<p class="a cr" style="right:80px;top:1182px;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.7)"><i>${CR[img][0]}</i> · ${CR[img][1]}</p>` : ''}`);
+const V9 = [
+  () => WIN(G, null, '', 0, 'Last 24 Hours!', 'We need<br>your art in<br>our next book', 'The Garden Edition', 'Get published in a juried hardcover book of 101 artists. One of them wins $500.'),
+  () => WIN(D, 'g01', 'center 40%', .22, 'Last 24 Hours!', 'Calling<br>All Artists', 'The Garden Edition', 'Flowers, plants, landscapes or imagined nature, in any medium.'),
+  () => WIN('#6A0620', null, '', 0, 'Last 24 Hours!', 'Submissions<br>close<br>tomorrow', 'The Garden Edition', 'Sunday 13 December. Sold on Amazon, Barnes &amp; Noble and the ATH Shop.'),
+  () => WIN(D, 'g04', 'center', .4, 'Last Chance!', 'Get published<br>in print', 'The Garden Edition', 'Win $500 plus a 4-page feature, a trophy and an Artsy listing.'),
+];
 const CAP = {1: 'Editorial', 2: 'Bold', 3: 'We need your garden art', 4: 'Calling all garden artists'};
 document.title = `Garden Edition · last 48 hours · ${CAP[V] || ''}`;
-document.body.innerHTML = V === 8 ? [V8.cover(), V8.who(), V8.close(), V8.apply()].join('')
+document.body.innerHTML = V === 9 ? V9.map(f => f()).join('')
+  : V === 8 ? [V8.cover(), V8.who(), V8.close(), V8.apply()].join('')
   : V === 7 ? [V7.cover(), V7.who(), V7.close(), V7.apply()].join('')
   : V === 6 ? [CV5.who(), ...NXIN('g26'), CV5.askArt()].join('')
   : V === 5 ? [CV5.ask(), CV5.who(), CV5.open(), CV5.call()].join('')
