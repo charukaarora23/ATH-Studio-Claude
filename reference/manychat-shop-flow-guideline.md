@@ -146,9 +146,10 @@ The flow does nothing if the post does not ask.
 - **Do not gate on "follow first".** It cuts completions and these people
   already found the post.
 - **One question, one email ask.** Every extra step loses people.
-- **Check stock before promoting.** All 34 Christmas-collectible products
-  (tree skirts, stockings, frames) are active in the store with **0 inventory**
-  today. Do not point `GIFT` or any holiday post at them until that is fixed.
+- **Check stock before promoting.** All 24 Christmas-collectible products
+  (tree skirts, stockings, frames) are active in the store and show
+  **0 inventory** today. Confirm they can actually be ordered before pointing
+  `GIFT` or any holiday post at them.
 
 ## Test before it goes live
 
