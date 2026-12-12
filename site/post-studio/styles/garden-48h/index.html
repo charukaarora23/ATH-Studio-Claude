@@ -219,9 +219,28 @@ const V7 = {
     <p class="a" style="left:72px;right:120px;top:560px;font:500 38px/1.35 GR,sans-serif;color:${D}">Get published in the 101 Art Book: Garden Edition. Submissions close Sunday 13 December.</p>
     ${box(780, true)}`),
 };
+// ===== v=8 · the same 4 slides for the last 24 hours (Dec 12), other paintings so it doesn't repeat =====
+const V8 = {
+  cover: () => NF(D, `${BG('g04', 'center', .5)}${tag('Last 24 Hours!')}${WM}
+    <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:110px;line-height:1;color:${W};${sh}">We need<br>your art in<br>our next book</p>
+    <p class="a" style="left:72px;right:200px;top:720px;font:600 40px/1.3 GR,sans-serif;color:${W};${sh}">Last chance to get published in the 101 Art Book: Garden Edition.</p>
+    ${box(1080)}${credit('g04', W, 'right:72px;bottom:64px;text-shadow:0 1px 8px rgba(0,0,0,.7)', false)}`),
+  who: () => NF(D, `${BG('g08', 'center 40%', .52)}${tag('Last 24 Hours!')}${WM}
+    <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:104px;line-height:1;color:${W};${sh}">Do you paint<br>flowers, plants<br>or landscapes?</p>
+    <p class="a" style="left:72px;right:200px;top:720px;font:600 40px/1.3 GR,sans-serif;color:${W};${sh}">This book is for you. A juried hardcover book of 101 artists, sold worldwide.</p>
+    ${credit('g08', W, 'right:72px;bottom:64px;text-shadow:0 1px 8px rgba(0,0,0,.7)', false)}`),
+  close: () => NF(G, `${tag('Last 24 Hours!')}${mini(G)}
+    <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:120px;line-height:.98;text-transform:uppercase;color:${W}">Submissions<br>closing in<br>24 hours</p>
+    <p class="a" style="left:72px;right:120px;top:760px;font:500 38px/1.35 GR,sans-serif;color:${W}">101 Art Book: Garden Edition.<br>Submissions close Sunday 13 December.</p>`),
+  apply: () => NF(K, `${mini(K)}
+    <p class="a" style="left:72px;right:60px;top:360px;${HG};font-size:150px;line-height:.95;color:${D}">Apply now.</p>
+    <p class="a" style="left:72px;right:120px;top:560px;font:500 38px/1.35 GR,sans-serif;color:${D}">Last 24 hours to get published in the 101 Art Book: Garden Edition. Submissions close Sunday 13 December.</p>
+    ${box(860, true)}`),
+};
 const CAP = {1: 'Editorial', 2: 'Bold', 3: 'We need your garden art', 4: 'Calling all garden artists'};
 document.title = `Garden Edition · last 48 hours · ${CAP[V] || ''}`;
-document.body.innerHTML = V === 7 ? [V7.cover(), V7.who(), V7.close(), V7.apply()].join('')
+document.body.innerHTML = V === 8 ? [V8.cover(), V8.who(), V8.close(), V8.apply()].join('')
+  : V === 7 ? [V7.cover(), V7.who(), V7.close(), V7.apply()].join('')
   : V === 6 ? [CV5.who(), ...NXIN('g26'), CV5.askArt()].join('')
   : V === 5 ? [CV5.ask(), CV5.who(), CV5.open(), CV5.call()].join('')
   : V === 3 ? [NX.coverFlat(), ...NXIN('g26')].join('')
