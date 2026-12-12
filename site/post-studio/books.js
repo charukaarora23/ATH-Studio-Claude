@@ -22,7 +22,7 @@ const bkShort = n => String(n || '').replace(/^101 ArtBook\s*-\s*/i, '101 Art Bo
 const bkTitle = d => { const t = String(d || '').split(/,\s*/)[0].trim(); return BK_MED.test(t) ? '' : t; };   /* a medium ("acrylic on canvas") is never a title */          // "I SEE You, 50x70 cm, oil…" → "I SEE You"
 const bkName = n => { const t = String(n || '').replace(/\s+/g, ' ').trim(); const low = t === t.toLowerCase(); return t.split(' ').map(w => (low && w.length > 1) || (w.length > 2 && w === w.toUpperCase() && /\p{Lu}{2}/u.test(w)) ? w.toLowerCase().replace(/(^|['’-])(\p{L})/gu, (m, a, c) => a + c.toUpperCase()) : w).join(' '); };   /* "SAMANTHA LEE" and "samantha lee" both read Samantha Lee */
 const bkHandle = h => /^@(https?|www|instagram)$/i.test(h || '') ? '' : (h || '');
-const bkWork = a => { const w = (a.works || [])[0] || {}; return {artist: bkName(a.name), handle: bkHandle(a.handle), title: bkTitle(w.details), img: bkImg(w.img), line: bkLine(a.line || a.place)}; };
+const bkWork = a => { const w = (a.works || [])[0] || {}; return {artist: bkName(a.name), handle: bkHandle(a.handle), title: w.title ? String(w.title).trim() : bkTitle(w.details),   /* the sheet's own title column when it has one (titles may hold commas) */ img: bkImg(w.img), line: bkLine(a.line || a.place)}; };
 const bkLine = t => (String(t || '').replace(/\s+/g, ' ').replace(/(https?:\/\/)?\S+\.(com|net|org|art|co|io|shop|studio|uk|de|fr|es|it|me|info|gallery)(\/\S*)?/gi, '').match(/[^.!?]+[.!?]*/g) || []).map(x => x.trim()).filter(x => x.split(' ').length > 2 && !/instagram|website|www|https?|myshopify|@\w|find (his|her|their) work|can be found|discover more|follow (him|her|them)/i.test(x)).join(' ').replace(/\s+([.,])/g, '$1').trim();
 function bkSale(b){ const s = b.shop || {}; return s.preorder ? {verb: 'Pre-order', line: `Pre-order ${bkShort(b.name)}. Link in bio.`, open: true}
   : s.available ? {verb: 'Order', line: `Order ${bkShort(b.name)}. Link in bio.`, open: true}
@@ -150,14 +150,17 @@ function bkFacts(W){ const cnt = {}; const key = m => { m = m.toLowerCase(); ret
   return rows.slice(0, 4); }
 const BK_FEAT = 10;   // artists per feature carousel
 const bkRoleOf = r => { r = String(r || '').toLowerCase(); return /curat|juror/.test(r) ? 'curator' : /cover/.test(r) ? 'cover' : /invited/.test(r) ? 'invited' : /award/.test(r) ? 'award' : /writer|article/.test(r) ? 'writer' : 'interview'; };
+// artists the team has asked us to leave out of a book's posts (book name test, artist name, country): never listed, featured or counted
+const BK_HIDE = [{book: /artist of the year award 2026/i, name: 'ayush kumar', place: 'afghanistan'}];
+const bkHidden = (b, a) => BK_HIDE.some(h => h.book.test(b.name || '') && bkName(a.name).toLowerCase() === h.name && String(a.place || '').trim().toLowerCase() === h.place);
 function bkData(b){
   if (b._d && b._d.n === (b.artists || []).length) return b._d;
-  const seenA = new Set(); const all = (b.artists || []).filter(a => a.name).map(a => ({...a, name: bkName(a.name), handle: /^@?(www\.)?instagram\.com$/i.test(String(a.handle || '').trim()) ? '' : bkHandle(a.handle)})).filter(a => { const k = a.name.toLowerCase(); if (seenA.has(k)) return false; seenA.add(k); return true; });   /* one entry per artist; a bare instagram.com is not a handle */
+  const seenA = new Set(); const all = (b.artists || []).filter(a => a.name && !bkHidden(b, a)).map(a => ({...a, name: bkName(a.name), handle: /^@?(www\.)?instagram\.com$/i.test(String(a.handle || '').trim()) ? '' : bkHandle(a.handle)})).filter(a => { const k = a.name.toLowerCase(); if (seenA.has(k)) return false; seenA.add(k); return true; });   /* one entry per artist; a bare instagram.com is not a handle */
   const checked = !!b.verify; const inPrint = checked ? all.filter(a => a.print && a.print.page) : all;
   inPrint.sort((x, y) => ((x.print || {}).page || 9999) - ((y.print || {}).page || 9999));
   const missing = checked ? all.filter(a => !(a.print && a.print.page)) : [];
-  const works = inPrint.map(a => { const det = ((a.works || [])[0] || {}).details || ''; const med = det.split(/\s*,\s*/).find(x => BK_MED.test(x)) || ''; const yr = (det.match(/\b(19[5-9]\d|20[0-3]\d)\b/) || [])[0];
-    const bw = bkWork(a); return {...bw, details: det, bio: a.bio || '', line: a.line || '', img: bkSize(bw.img, 1600), face: bkSize(bkImg(a.headshot), 600), medium: med.replace(/\s+/g, ' ').trim(), year: yr ? +yr : null, place: a.place || '', page: a.print && a.print.page, titleOk: !(a.print && a.print.title === false)}; });
+  const works = inPrint.map(a => { const det = ((a.works || [])[0] || {}).details || ''; const med = det.split(/\s*,\s*/).find(x => BK_MED.test(x)) || ''; const yr = (a.works && a.works[0] && /^\d{4}$/.test(String(a.works[0].year || '').trim()) ? String(a.works[0].year).trim() : (det.replace((a.works && a.works[0] && a.works[0].title) || '', '').match(/\b(19[5-9]\d|20[0-3]\d)\b/) || [])[0]);
+    const bw = bkWork(a); return {...bw, details: det, bio: a.bio || '', line: a.line || '', words: a.words || '', img: bkSize(bw.img, 1600), face: bkSize(bkImg(a.headshot), 600), medium: med.replace(/\s+/g, ' ').trim(), year: yr ? +yr : null, place: a.place || '', page: a.print && a.print.page, titleOk: !(a.print && a.print.title === false)}; });
   const ins = b.inside || {}; const people = (ins.interviews || []).filter(p => p.name).map(p => ({...p, kind: bkRoleOf(p.role), handle: bkHandle(p.handle || ''), quotes: (p.quotes || []).filter(Boolean)}));
   const find = n => works.find(w => n && w.artist.toLowerCase() === String(n).toLowerCase());
   const cover = ins.cover || (b.coverArtist ? {artist: b.coverArtist.name} : null);
@@ -375,7 +378,7 @@ function bkCountries(text){ const t = String(text || ''); const out = new Set();
 const bkPronoun = bio => { const t = ' ' + String(bio || '').toLowerCase() + ' '; const she = (t.match(/\b(she|her|hers|herself)\b/g) || []).length, he = (t.match(/\b(he|his|him|himself)\b/g) || []).length; return she > he ? 'she' : he > she ? 'he' : ''; };
 const bkRound = n => n >= 50 ? Math.floor(n / 10) * 10 + '+' : n >= 10 ? Math.floor(n / 5) * 5 + '+' : String(n);
 function bkSelection(D){
-  const W = D.works; const all = W.map(w => w.line + ' ' + (w.medium || '')); const C = new Set(); W.forEach(w => { const c = bkCountries(w.line + ' ' + (w.bio || '')); (c.length ? c : [bkPlaceOf(w)].filter(Boolean)).forEach(x => C.add(x)); });
+  const W = D.works; const all = W.map(w => w.line + ' ' + (w.medium || '')); const C = new Set(); W.forEach(w => { const p = bkPlaceOf(w); if (p) C.add(p); });
   const count = re => all.filter(t => re.test(t)).length; const she = W.filter(w => bkPronoun(w.bio) === 'she').length, known = W.filter(w => bkPronoun(w.bio)).length;
   const rows = [];
   const painters = count(/paint|oil|acrylic|watercolou?r|gouache/i); if (painters >= 5) rows.push([bkRound(painters), 'painters, in oil, acrylic and watercolour']);
@@ -508,8 +511,11 @@ Object.assign(BKT, {
       <p style="${BASK};font-size:${sz}px;line-height:1.14;color:${HL.white}">&ldquo;${bkWhole(esc(q))}&rdquo;</p>
       <p style="${T_MED};font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:${HL.white}">${esc(o.name)}</p></div>`}; },
 });
-const bkPlaceOf = w => { const c = bkCountries(w.line + ' ' + (w.bio || '')); return c.length ? c[0] : bkCountries(w.place || '')[0] || String(w.place || '').trim(); };   /* the sheet's own Country column when the bio does not say */
-const bkSay = w => { const s = String(w.line || ''); const m = s.match(/^\s*I(?:'m| am)\b[^.!?]{20,150}[.!?]?/); return m ? m[0].trim().replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ') : ''; };   // their own first-person words
+const bkPlaceOf = w => { const own = String(w.place || '').trim(); if (own) return bkCountries(own)[0] || own; const c = bkCountries(w.line + ' ' + (w.bio || '')); return c.length ? c[0] : ''; };   /* where they live = the sheet's Country column; the bio only when there is none */   /* the sheet's own Country column when the bio does not say */
+const bkSay = w => { const s = String(w.line || ''); const m = s.match(/^\s*I(?:'m| am)\b[^.!?]{20,150}[.!?]?/); if (m) return m[0].trim().replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ');
+  // the artist's own written words from the submission (their answer / statement): whole sentences, first person, never cut mid-sentence
+  const ss = (String(w.words || '').replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()); const k = ss.findIndex(x => /^(I|My|I['’]m|I['’]ve)\b/.test(x) && x.length >= 40 && x.length <= 230);
+  if (k < 0) return ''; let t = ss[k]; if (ss[k + 1] && /^(I|My|I['’]m|I['’]ve)\b/.test(ss[k + 1]) && (t + ' ' + ss[k + 1]).length <= 230) t += ' ' + ss[k + 1]; return t; };   // their own first-person words
 
 // a few of the artists' own titles that carry the book's theme (memory, summer, home, light ...), read from the work itself
 function bkThemeTitles(D, themeText, k = 7){
@@ -547,7 +553,7 @@ function bkSelectedPost(b, D, coverKind){
   titles.forEach(t => add(F.find(x => x.title === t)));
   for (let i = 0; picks.length < 6 && i < F.length; i += Math.max(1, Math.floor(F.length / 7))) add(F[i]);
   const feat = (k) => picks[k] && BKT.feature({w: {...picks[k].w, img: bkPic('bkf' + k, picks[k].w.img)}, slot: 'bkf' + k, line: ''});
-  const bioLine = w => (bkKeep(w.bio).match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()).filter((x, i) => i > 0 && x.length > 60 && x.length < 200 && /work|practice|explor|paint|memor|light|colou?r|feel|story|stories|nature|home/i.test(x))[0] || '';
+  const bioLine = w => (bkKeep(w.bio).match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()).filter((x, i) => i > 0 && x.length > 60 && x.length < 200 && bkStandalone(x) && /work|practice|explor|paint|memor|light|colou?r|feel|story|stories|nature|home/i.test(x))[0] || '';   /* never a line that says "his/her" about someone the reader has not met */
   const said = (k) => { const x = picks[k]; if (!x) return null; const q = x.q || bkSay(x.w) || bioLine(x.w); return q && BKT.say({slot: 'bks' + k, face: x.w.face, q, name: x.w.artist, handle: x.w.handle, plain: !x.q && !bkSay(x.w)}); };   /* quote marks only for their own words */
   const people = D.works.map(w => ({name: w.artist, place: bkPlaceOf(w)})); const pages = Math.ceil(people.length / 26), per = Math.ceil(people.length / Math.max(1, pages));
   const brief = ((th.text || '').match(/[^.!?]+[.!?]+/g) || []).map(x => x.trim()).filter(x => x.split(' ').length > 4).slice(0, 2).join(' ');

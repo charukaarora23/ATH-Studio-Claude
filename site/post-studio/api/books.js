@@ -48,14 +48,14 @@ async function readMaster(token){
   const rows = ((j.sheets || [])[0] || {}).data[0].rowData || [];
   if (!rows.length) throw new Error('Books Data sheet looks empty'); const head = (rows[0].values || []).map(c => norm(cellText(c)));
   const col = (...names) => { for (const n of names) { const i = head.findIndex(h => h === n || h.startsWith(n)); if (i >= 0) return i; } return -1; };
-  const C = {mockups: col('mockups'), pagegfx: col('page by page graphics'), shoot: col('photoshoot link'), keyword: col('keyword'), name: col('book name'), cat: col('category'), year: col('year'), sheet: col('artists data for graphics'), cover: col('cover artist'), coverIg: col('cover artist instagram'), landing: col('landing page'), shopify: col('shopify link'), amazon: col('amazon link'), bn: col('barnes'), designer: col('book designer'), published: col('no of published artists'), pages: col('no of pages'), status: col('status'), isbn: col('isbn'), discount: col('artist disc'), opens: col('call opens'), closes: col('call closes'), juror: col('juror'), selected: col('selected announced'), preorder: col('pre order opens'), print: col('to print'), ships: col('ships'), ff: col('friends and family'), live: col('codes live'), pdf: col('final review pdf'), pdffile: col('pdf file')};
+  const C = {mockups: col('mockups'), pagegfx: col('page by page graphics'), shoot: col('photoshoot link'), keyword: col('keyword'), name: col('book name'), cat: col('category'), year: col('year'), sheet: col('artists data for graphics'), ann: col('announcement sheet'), cover: col('cover artist'), coverIg: col('cover artist instagram'), landing: col('landing page'), shopify: col('shopify link'), amazon: col('amazon link'), bn: col('barnes'), designer: col('book designer'), published: col('no of published artists'), pages: col('no of pages'), status: col('status'), isbn: col('isbn'), discount: col('artist disc'), opens: col('call opens'), closes: col('call closes'), juror: col('juror'), selected: col('selected announced'), preorder: col('pre order opens'), print: col('to print'), ships: col('ships'), ff: col('friends and family'), live: col('codes live'), pdf: col('final review pdf'), pdffile: col('pdf file')};
   readMaster.cols = C;
   return rows.slice(1).map((r, ri) => { const v = r.values || []; const t = k => C[k] >= 0 ? cellText(v[C[k]]) : ''; const l = k => C[k] >= 0 ? (cellLink(v[C[k]]) || url(cellText(v[C[k]]))) : '';
     const name = t('name'); if (!name) return null;
     return {name, row: ri + 2, codesLive: /^true$/i.test(t('live')), category: t('cat'), year: t('year'), status: t('status'), pages: t('pages'), published: t('published'), designer: t('designer'), isbn: t('isbn'), juror: t('juror'), codes: {artist: t('discount'), friends: t('ff')},
       dates: {callOpens: t('opens'), callCloses: t('closes'), selected: t('selected'), preorder: t('preorder'), print: t('print'), ships: t('ships')},
       coverArtist: t('cover') ? {name: t('cover'), handle: handleOf(t('coverIg'))} : null,
-      links: {landing: l('landing'), shopify: l('shopify'), amazon: l('amazon'), bn: l('bn'), pdf: l('pdf') || l('pdffile'), mockups: l('mockups'), pages: l('pagegfx'), shoot: l('shoot')}, keyword: t('keyword'), sheet: idGid(l('sheet'))};
+      links: {landing: l('landing'), shopify: l('shopify'), amazon: l('amazon'), bn: l('bn'), pdf: l('pdf') || l('pdffile'), mockups: l('mockups'), pages: l('pagegfx'), shoot: l('shoot')}, keyword: t('keyword'), sheet: idGid(l('sheet')) || idGid(l('ann'))};   /* "Artists Data for Graphics", else the "Announcement Sheet" the team now fills in */
   }).filter(Boolean);
 }
 
@@ -131,12 +131,17 @@ function parseArtists(values){
   const hi = values.findIndex(r => r.some(c => /^(full ?name|name)$/.test(norm(c))) && r.some(c => /instagram/i.test(c)));   /* "Name" or "FullName" layouts */
   if (hi < 0) return [];
   const head = values[hi].map(norm); const find = re => head.findIndex(h => re.test(h));
-  const C = {name: find(/^(full ?name|name)$/), web: find(/^website/), ig: find(/^instagram/), line: find(/^1 liner|^one liner|^issue$/), bio: find(/bio|statement/), place: find(/country/), head: find(/^artist image|headshot/)};
+  const C = {q: find(/^artist question$/), stm: find(/^artist statement$/), name: find(/^(full ?name|name)$/), web: find(/^website/), ig: find(/^instagram/), line: find(/^1 liner|^one liner|^issue$/), bio: find(/bio|statement/), place: find(/country/), head: find(/^artist image|headshot/)};
   const works = head.map((h, i) => /^(artwork|image url) \d+$/.test(h) ? i : -1).filter(i => i >= 0);   /* "Artwork 1" or "image_url_1" */
+  const nOf = h => (String(h).match(/(\d+)$/) || [])[1]; const colN = (re, n) => head.findIndex(x => re.test(x) && nOf(x) === n);   /* the title / size / material / year columns of the same artwork number */
   return values.slice(hi + 1).map(r => { const g = i => i >= 0 ? String(r[i] || '').trim() : '';
     const name = g(C.name); if (!name || /^total /i.test(name)) return null;
     return {name, handle: handleOf(g(C.ig)), website: url(g(C.web)), line: g(C.line), place: g(C.place), bio: g(C.bio), headshot: url(g(C.head)),
-      works: works.map(i => ({img: url(g(i)), details: head[i + 1] && /details|material/.test(head[i + 1]) ? g(i + 1) : ''})).filter(w => w.img)};
+      words: g(C.q) || g(C.stm),
+      works: works.map(i => { const n = nOf(head[i]); let details = head[i + 1] && /details|material/.test(head[i + 1]) ? g(i + 1) : '';
+        if (n && /image url/.test(head[i])) { const t = g(colN(/^image title /, n)), z = g(colN(/^image dimensions /, n)), m = g(colN(/^material used /, n)), y = g(colN(/^year created /, n)); details = [t, z && z.replace(/\s+/g, ' ').trim(), m, y].filter(Boolean).join(', '); }
+        const t = n && /image url/.test(head[i]) ? g(colN(/^image title /, n)) : '', y = n && /image url/.test(head[i]) ? g(colN(/^year created /, n)) : '';
+        return {img: url(g(i)), details, title: t, year: y}; }).filter(w => w.img)};
   }).filter(Boolean);
 }
 async function readArtistSheets(token, books){
@@ -148,7 +153,7 @@ async function readArtistSheets(token, books){
     const tabs = Object.fromEntries((meta.sheets || []).map(s => [s.properties.sheetId, s.properties.title]));
     const want = list.map(b => ({b, title: b.sheet.gid !== null && tabs[b.sheet.gid] !== undefined ? tabs[b.sheet.gid] : Object.values(tabs)[0]}));
     const ranges = [...new Set(want.map(w => w.title))];
-    const j = await gget(token, `${id}/values:batchGet?${ranges.map(t => 'ranges=' + encodeURIComponent(`'${t.replace(/'/g, "''")}'!A1:AF1500`)).join('&')}`);
+    const j = await gget(token, `${id}/values:batchGet?${ranges.map(t => 'ranges=' + encodeURIComponent(`'${t.replace(/'/g, "''")}'!A1:FZ1500`)).join('&')}`);
     const byTitle = {}; (j.valueRanges || []).forEach((vr, i) => { byTitle[ranges[i]] = vr.values || []; });
     want.forEach(({b, title}) => { b.tab = title; b.artists = parseArtists(byTitle[title] || []); });
   });
