@@ -4,6 +4,8 @@
 <style>
 /* the Garden 48-hour template that worked (Dec 11 2026), in Issue 16's colours */
 @font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
 @font-face{font-family:NR;font-style:italic;src:url(../../fonts/ath/Newsreader-Italic.woff2);font-weight:200 800}
 body{margin:0;background:#777;display:flex;flex-wrap:wrap}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden}
@@ -18,7 +20,7 @@ p{margin:0}
 const C = '#1E4FA3', D = '#14090C', K = '#FAD2E1', W = '#FFFFFF';
 const KW = 'ISSUE16';
 const A = k => `../../art/issue16/${k}.jpg`;
-const CR = {m07:['The Price of Being Seen','Volha Naruta-Johnson'], m10:['Inner Horizon','Mirela Leu']};
+const CR = {m04:['Summer Memories: Childhood Nostalgia I','Vera Saiko'], m12:['Hand in Hand','Cher Pruys'], m17:['She Was Almost Made of Light','Nayirie Keuteklian'], m19:['Me and Geoff at Remington Hot Springs','Marshall Sharpe'], m07:['The Price of Being Seen','Volha Naruta-Johnson'], m10:['Inner Horizon','Mirela Leu']};
 const HG = "font-family:GR,sans-serif;font-weight:800;letter-spacing:-.035em";
 const sh = 'text-shadow:0 2px 26px rgba(0,0,0,.55)';
 const tag = (txt, col = W) => `<p class="a" style="left:72px;top:150px;font:600 40px/1 GR,sans-serif;letter-spacing:-.01em;color:${col}">${txt}</p>`;
@@ -29,7 +31,45 @@ const credit = k => `<p class="a cr" style="right:72px;bottom:64px;color:${W};te
 const S = (bg, inner) => `<div class="s" style="background:${bg}">${inner}</div>`;
 const TAG = 'Only 15 Days Left!';
 
-document.body.innerHTML = [
+const V = +(new URLSearchParams(location.search).get('v') || 1);
+const crAt = (k, pos, col = W) => `<p class="a cr" style="${pos};color:${col}"><i>${CR[k][0]}</i> · ${CR[k][1]}</p>`;
+const pill = (txt, bg = K, fg = D) => `<span style="display:inline-block;background:${bg};color:${fg};font:700 30px/1 GR,sans-serif;padding:16px 26px;border-radius:999px">${txt}</span>`;
+// four cover layouts (owner Dec 12: keywords that worked + covers that don't look like the Garden one)
+const COV = {
+  // A · artwork above a cobalt band (Issue 16's own approved launch look), the ask in the band
+  band: () => S(C, `<div class="a" style="left:0;right:0;top:0;height:760px;background:url(${A('m19')}) center/cover"></div>
+    ${mono('white')}<div class="a" style="left:72px;top:150px">${pill('Only 15 days left!')}</div>
+    ${crAt('m19', 'right:72px;top:715px;text-shadow:0 1px 8px rgba(0,0,0,.7)')}
+    <p class="a" style="left:72px;right:60px;top:810px;${HG};font-size:92px;line-height:1;color:${W}">We need your art<br>in our <span style="font-family:IS,serif;font-style:italic;font-weight:400;letter-spacing:-.01em">magazine</span></p>
+    <p class="a" style="left:72px;right:60px;top:1030px;font:500 34px/1.3 GR,sans-serif;color:${W};opacity:.92">Arts to Hearts Magazine, Issue 16</p>
+    <div class="a" style="left:72px;top:1140px"><span style="display:inline-block;background:${W};color:${D};font:600 34px/1.15 GR,sans-serif;padding:10px 18px 12px">Comment ‘<b style="font-weight:800">${KW}</b>’ below</span></div>`),
+  // B · centred caps over a full-bleed painting
+  centre: () => S(D, `${BG('m04', 'center', .5)}${mono('white')}
+    <div class="a" style="left:0;right:0;top:250px;text-align:center">${pill('Only 15 days left!')}</div>
+    <p class="a" style="left:40px;right:40px;top:370px;text-align:center;${HG};font-size:150px;line-height:.95;text-transform:uppercase;color:${W};${sh}">Call for<br>submissions</p>
+    <p class="a" style="left:100px;right:100px;top:700px;text-align:center;font:600 44px/1.3 GR,sans-serif;color:${W};${sh}">Get published in Arts to Hearts Magazine, Issue 16</p>
+    <div class="a" style="left:0;right:0;top:930px;text-align:center"><span style="display:inline-block;background:${W};color:${D};font:600 38px/1.15 GR,sans-serif;padding:10px 18px 12px">Comment ‘<b style="font-weight:800">${KW}</b>’ below</span><p style="font:500 26px/1 GR,sans-serif;color:${W};margin-top:14px;${sh}">Or find the link in bio</p></div>
+    ${crAt('m04', 'left:0;right:0;bottom:64px;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.7)')}`),
+  // C · cobalt page, headline on top, the artwork framed whole below
+  frame: () => S(C, `${tag(TAG)}${mono('white')}
+    <p class="a" style="left:72px;right:60px;top:240px;${HG};font-size:84px;line-height:1;color:${W}">We need your art in<br>our next magazine</p>
+    <div class="a" style="left:310px;width:460px;top:450px;height:640px;border-radius:18px;background:${K};box-shadow:0 18px 40px rgba(0,0,0,.25)"><div style="position:absolute;inset:16px;background:url(${A('m12')}) center/contain no-repeat"></div></div>
+    ${crAt('m12', 'left:0;right:0;top:1108px;text-align:center')}
+    <div class="a" style="left:72px;top:1190px"><span style="display:inline-block;background:${W};color:${D};font:600 34px/1.15 GR,sans-serif;padding:10px 18px 12px">Comment ‘<b style="font-weight:800">${KW}</b>’ below</span></div>
+    <p class="a" style="right:72px;top:1202px;font:500 28px/1 GR,sans-serif;color:${W}">Arts to Hearts Magazine · Issue 16</p>`),
+  // D · a magazine cover: masthead, issue line, cover lines, the art full bleed
+  mag: () => S(D, `${BG('m17', 'center 25%', .18)}
+    <div class="a" style="left:0;right:0;top:0;height:250px;background:rgba(14,22,52,.55)"></div>
+    <p class="a" style="left:60px;right:60px;top:56px;text-align:center;font-family:IS,serif;font-size:118px;line-height:1;letter-spacing:-.01em;color:${W}">Arts to Hearts</p>
+    <p class="a" style="left:60px;right:60px;top:184px;text-align:center;font:600 24px/1 GR,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:${W}">Magazine · Issue 16 · Open call</p>
+    <div class="a" style="left:60px;right:60px;top:770px;padding:34px 36px;background:${C}">
+      <p style="${HG};font-size:84px;line-height:1;color:${W}">We need<br>your art</p>
+      <p style="margin-top:18px;font:500 34px/1.3 GR,sans-serif;color:${W}">Get published in Issue 16. Only 15 days left.</p>
+    </div>
+    <div class="a" style="left:60px;top:1150px"><span style="display:inline-block;background:${W};color:${D};font:600 34px/1.15 GR,sans-serif;padding:10px 18px 12px">Comment ‘<b style="font-weight:800">${KW}</b>’ below</span></div>
+    ${crAt('m17', 'right:60px;top:1166px;text-shadow:0 1px 8px rgba(0,0,0,.7)')}`),
+};
+document.body.innerHTML = V === 2 ? [COV.band(), COV.centre(), COV.frame(), COV.mag()].join('') : [
   // 1 · the ask that worked, now for the magazine (our best post ever was "We need your art in magazine")
   S(D, `${BG('m07', 'center 40%', .45)}${tag(TAG)}${mono('white')}
     <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:110px;line-height:1;color:${W};${sh}">We need<br>your art in<br>our next<br>magazine</p>
