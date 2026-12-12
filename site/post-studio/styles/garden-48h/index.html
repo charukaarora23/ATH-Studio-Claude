@@ -263,9 +263,17 @@ const V9 = [
   () => WIN('#6A0620', null, '', 0, 'Last 24 Hours!', 'Submissions<br>close<br>tomorrow', 'The Garden Edition', 'Sunday 13 December. Sold on Amazon, Barnes &amp; Noble and the ATH Shop.'),
   () => WIN(D, 'g04', 'center', .4, 'Last Chance!', 'Get published<br>in print', 'The Garden Edition', 'Win $500 plus a 4-page feature, a trophy and an Artsy listing.'),
 ];
+// v=10 · 'Calling All Artists' as the cover, new paintings (owner Dec 12)
+const V10 = [
+  () => WIN(D, 'g28', 'center', .28, 'Last 24 Hours!', 'Calling<br>All Artists', 'The Garden Edition', 'Get published in a juried hardcover book of 101 artists. One of them wins $500.'),
+  () => WIN(G, null, '', 0, 'Last 24 Hours!', 'We need<br>your art in<br>our next book', 'The Garden Edition', 'Flowers, plants, landscapes or imagined nature, in any medium.'),
+  () => WIN('#6A0620', null, '', 0, 'Last 24 Hours!', 'Submissions<br>close<br>tomorrow', 'The Garden Edition', 'Sunday 13 December. Sold on Amazon, Barnes &amp; Noble and the ATH Shop.'),
+  () => WIN(D, 'g31', 'center 30%', .35, 'Last Chance!', 'Get published<br>in print', 'The Garden Edition', 'Win $500 plus a 4-page feature, a trophy and an Artsy listing.'),
+];
 const CAP = {1: 'Editorial', 2: 'Bold', 3: 'We need your garden art', 4: 'Calling all garden artists'};
 document.title = `Garden Edition · last 48 hours · ${CAP[V] || ''}`;
-document.body.innerHTML = V === 9 ? V9.map(f => f()).join('')
+document.body.innerHTML = V === 10 ? V10.map(f => f()).join('')
+  : V === 9 ? V9.map(f => f()).join('')
   : V === 8 ? [V8.cover(), V8.who(), V8.close(), V8.apply()].join('')
   : V === 7 ? [V7.cover(), V7.who(), V7.close(), V7.apply()].join('')
   : V === 6 ? [CV5.who(), ...NXIN('g26'), CV5.askArt()].join('')
