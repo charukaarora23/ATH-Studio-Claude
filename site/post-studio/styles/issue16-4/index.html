@@ -21,7 +21,7 @@ p{margin:0}
 const C = '#1E4FA3', D = '#14090C', K = '#FAD2E1', W = '#FFFFFF';
 const KW = 'ISSUE16';
 const A = k => `../../art/issue16/${k}.jpg`;
-const CR = {'x-moreno':['Share your dreams','Tatyana Moreno'], 'x-johncox':['Ecclectic Symphony','Alison Johncox'], 'x-bineider':['Clémence','Katharina Bineider'], 'x-frey':['Burgundy Bouquet','Megan Frey'], th2:['Canoe Pass','Shawna Koontz'], 'art-howis':['Fiercely Fragile','Margarita Howis'], m04:['Summer Memories: Childhood Nostalgia I','Vera Saiko'], m12:['Hand in Hand','Cher Pruys'], m17:['She Was Almost Made of Light','Nayirie Keuteklian'], m19:['Me and Geoff at Remington Hot Springs','Marshall Sharpe'], m07:['The Price of Being Seen','Volha Naruta-Johnson'], m10:['Inner Horizon','Mirela Leu']};
+const CR = {'x-keuteklian':['Unspoken','Nayirie Keuteklian'], 'x-moreno':['Share your dreams','Tatyana Moreno'], 'x-johncox':['Ecclectic Symphony','Alison Johncox'], 'x-bineider':['Clémence','Katharina Bineider'], 'x-frey':['Burgundy Bouquet','Megan Frey'], th2:['Canoe Pass','Shawna Koontz'], 'art-howis':['Fiercely Fragile','Margarita Howis'], m04:['Summer Memories: Childhood Nostalgia I','Vera Saiko'], m12:['Hand in Hand','Cher Pruys'], m17:['She Was Almost Made of Light','Nayirie Keuteklian'], m19:['Me and Geoff at Remington Hot Springs','Marshall Sharpe'], m07:['The Price of Being Seen','Volha Naruta-Johnson'], m10:['Inner Horizon','Mirela Leu']};
 const HG = "font-family:GR,sans-serif;font-weight:800;letter-spacing:-.035em";
 const sh = 'text-shadow:0 2px 26px rgba(0,0,0,.55)';
 const tag = (txt, col = W) => `<p class="a" style="left:72px;top:150px;font:600 40px/1 GR,sans-serif;letter-spacing:-.01em;color:${col}">${txt}</p>`;
@@ -130,7 +130,11 @@ const MA = [M.wall,
     <p class="a" style="left:80px;right:80px;top:930px;font:300 60px/1.08 GR,sans-serif;color:${W}">Arts to Hearts Magazine<br>Issue 16</p>
     <p class="a" style="left:80px;right:200px;top:1068px;font:400 30px/1.3 GR,sans-serif;color:${W}">Submissions close 27 December. Or find the link in bio.</p>${BOX}`),
 ];
-document.body.innerHTML = V === 4 ? [M.wall(), M.one(), M.count()].join('') : V === 5 ? MA.map(f => f()).join('') : V === 3 ? I16.map(f => f()).join('') : V === 2 ? [COV.band(), COV.centre(), COV.frame(), COV.mag()].join('') : [
+// v=6 · 'Open Call for Artists' over a full-bleed artwork (owner Dec 12), three artworks to choose from; v=7 = carousel behind it
+const OC = (img, pos, ov) => WIN(D, img, pos, ov, 'Only 15 Days Left!', 'Open Call<br>for Artists', 'Arts to Hearts Magazine<br>Issue 16', 'Get published in our next magazine. One artist wins $500.');
+document.body.innerHTML = V === 6 ? [OC('x-keuteklian', 'center 30%', .25), OC('x-bineider', 'center 30%', .28), OC('x-moreno', 'center 30%', .3)].join('')
+  : V === 7 ? [OC('x-keuteklian', 'center 30%', .25), ...MA.slice(1).map(f => f())].join('')
+  : V === 4 ? [M.wall(), M.one(), M.count()].join('') : V === 5 ? MA.map(f => f()).join('') : V === 3 ? I16.map(f => f()).join('') : V === 2 ? [COV.band(), COV.centre(), COV.frame(), COV.mag()].join('') : [
   // 1 · the ask that worked, now for the magazine (our best post ever was "We need your art in magazine")
   S(D, `${BG('m07', 'center 40%', .45)}${tag(TAG)}${mono('white')}
     <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:110px;line-height:1;color:${W};${sh}">We need<br>your art in<br>our next<br>magazine</p>
