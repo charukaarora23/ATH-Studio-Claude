@@ -288,9 +288,26 @@ const V12 = [V11[0],
   V11[4],
   () => WIN(G, null, '', 0, 'Last 24 Hours!', 'Submissions<br>close<br>tomorrow', 'The Garden Edition', 'Sunday 13 December. No degree or gallery needed. Individual artists, 18+, worldwide.'),
   V11[6]];
+// v=13 · owner-approved copy (Dec 12): name + comment box only on the cover and the last slide; inside slides = headline + one line
+const INNER = (bg, img, pos, ov, tagTxt, head, line) => NF(bg, `${img ? `<div class="a" style="inset:0;background:url(${A(img)}) ${pos}/cover"></div><div class="a" style="inset:0;background:rgba(0,0,0,${ov})"></div>` : ''}
+  <p class="a" style="left:80px;top:110px;font:400 36px/1 GR,sans-serif;color:${W}">${tagTxt}</p>
+  <img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:92px;height:58px">
+  <p class="a" style="left:60px;right:60px;top:330px;text-align:center;font-family:AN,sans-serif;font-size:124px;line-height:1.02;color:${W};${img ? 'text-shadow:0 2px 24px rgba(0,0,0,.35)' : ''}">${head}</p>
+  <p class="a" style="left:120px;right:120px;top:${330 + head.split('<br>').length * 127 + 70}px;text-align:center;font:400 42px/1.3 GR,sans-serif;color:${W};${img ? 'text-shadow:0 1px 14px rgba(0,0,0,.7)' : ''}">${line}</p>
+  ${img ? `<p class="a cr" style="left:0;right:0;bottom:70px;text-align:center;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.7)"><i>${CR[img][0]}</i> · ${CR[img][1]}</p>` : ''}`);
+const V13 = [
+  () => WIN(D, 'g28', 'center', .28, 'Last 24 Hours!', 'Calling<br>All Artists', 'The Garden Edition', 'Get published in a juried hardcover book of 101 artists.'),
+  () => INNER(G, null, '', 0, 'Last 24 Hours!', 'Do you paint<br>flowers, plants<br>or landscapes?', 'This book is for you.<br>Any medium.'),
+  () => INNER(D, 'g08', 'center 40%', .4, 'If you are selected', 'Your art<br>in a hardcover<br>book', 'Printed with your name, artwork title, medium and country.'),
+  () => INNER(G, null, '', 0, 'If you are selected', 'Sold on Amazon<br>and Barnes<br>&amp; Noble', 'A real book you can share with family, collectors and galleries.'),
+  () => INNER(D, 'g12', 'center', .38, 'The award', 'One artist<br>wins $500', 'Plus a 4-page feature, a trophy and an Artsy listing.'),
+  () => INNER(G, null, '', 0, 'Who can apply', 'No degree.<br>No gallery.<br>Just your work.', 'Individual artists, 18+, anywhere in the world.'),
+  () => WIN(D, 'g31', 'center 30%', .35, 'Last Chance!', 'Submissions<br>close<br>tomorrow', 'The Garden Edition', 'Sunday 13 December. Apply today.'),
+];
 const CAP = {1: 'Editorial', 2: 'Bold', 3: 'We need your garden art', 4: 'Calling all garden artists'};
 document.title = `Garden Edition · last 48 hours · ${CAP[V] || ''}`;
-document.body.innerHTML = V === 12 ? V12.map(f => f()).join('')
+document.body.innerHTML = V === 13 ? V13.map(f => f()).join('')
+  : V === 12 ? V12.map(f => f()).join('')
   : V === 11 ? V11.map(f => f()).join('')
   : V === 10 ? V10.map(f => f()).join('')
   : V === 9 ? V9.map(f => f()).join('')
