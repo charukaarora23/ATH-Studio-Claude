@@ -280,9 +280,18 @@ const V11 = [
   () => WIN(D, 'g04', 'center', .4, 'Last 24 Hours!', 'Submissions<br>close<br>tomorrow', 'The Garden Edition', 'Sunday 13 December. No degree or gallery needed. Individual artists, 18+, worldwide.'),
   () => WIN(D, 'g31', 'center 30%', .35, 'Last Chance!', 'Apply now', 'The Garden Edition', 'Comment GARDEN and we’ll send you the link, or find it in our bio.'),
 ];
+// v=12 · paintings and plain Garden green, alternating (owner Dec 12)
+const V12 = [V11[0],
+  () => WIN(G, null, '', 0, 'Last 24 Hours!', 'We need<br>your art in<br>our next book', 'The Garden Edition', 'Flowers, plants, landscapes or imagined nature, in any medium.'),
+  V11[2],
+  () => WIN(G, null, '', 0, 'If you are selected', 'Sold<br>worldwide', 'The Garden Edition', 'On Amazon, Barnes &amp; Noble and the ATH Shop. Plus a Certificate of Recognition for your CV.'),
+  V11[4],
+  () => WIN(G, null, '', 0, 'Last 24 Hours!', 'Submissions<br>close<br>tomorrow', 'The Garden Edition', 'Sunday 13 December. No degree or gallery needed. Individual artists, 18+, worldwide.'),
+  V11[6]];
 const CAP = {1: 'Editorial', 2: 'Bold', 3: 'We need your garden art', 4: 'Calling all garden artists'};
 document.title = `Garden Edition · last 48 hours · ${CAP[V] || ''}`;
-document.body.innerHTML = V === 11 ? V11.map(f => f()).join('')
+document.body.innerHTML = V === 12 ? V12.map(f => f()).join('')
+  : V === 11 ? V11.map(f => f()).join('')
   : V === 10 ? V10.map(f => f()).join('')
   : V === 9 ? V9.map(f => f()).join('')
   : V === 8 ? [V8.cover(), V8.who(), V8.close(), V8.apply()].join('')
