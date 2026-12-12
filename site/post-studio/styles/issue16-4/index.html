@@ -92,7 +92,45 @@ const I16 = [
   () => INNER(C, null, '', 0, 'Who can apply', 'No gallery needed.<br>Just your work.', 'Emerging and established artists. Work you already made is welcome.'),
   () => WIN(D, 'x-johncox', 'center', .45, 'Last Chance!', 'Submissions<br>close<br>27 December', 'Arts to Hearts Magazine<br>Issue 16', 'Apply today. Or find the link in bio.'),
 ];
-document.body.innerHTML = V === 3 ? I16.map(f => f()).join('') : V === 2 ? [COV.band(), COV.centre(), COV.frame(), COV.mag()].join('') : [
+// v=4 · the magazine itself as the hero (Dec 12, after the painting-led carousels underperformed): real past covers, Issues 11–14
+const CVS = [['issue11','11','Rachel Deacon'],['issue12','12','Celia Gallego'],['issue13','13','Troy Brooks'],['issue14','14','John Sloane']];
+const mag = (k, x, y, w, rot = 0, z = 1) => `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${Math.round(w * 1.33)}px;background:url(${A(k)}) center/cover;transform:rotate(${rot}deg);box-shadow:0 22px 50px rgba(0,0,0,.35);z-index:${z}"></div>`;
+const BOX = `<div class="a" style="left:80px;top:1170px;z-index:9">${DMBOX}</div>`;
+const M = {
+  // A · the four real covers, the ask above them
+  wall: () => S(C, `${TOP('Only 15 Days Left!')}
+    ${HEAD('Your art in<br>our next issue', false, 200, 116)}
+    ${CVS.map(([k], i) => mag(k, 80 + i * 236, 520 + (i % 2) * 40, 214, [-4, 2, -2, 4][i], i + 1)).join('')}
+    <p class="a" style="left:80px;right:80px;top:950px;font:300 60px/1.08 GR,sans-serif;color:${W}">Arts to Hearts Magazine<br>Issue 16</p>
+    <p class="a" style="left:80px;right:200px;top:1088px;font:400 30px/1.3 GR,sans-serif;color:${W}">Our last four issues. Issue 16 is open now.</p>${BOX}`),
+  // B · one real cover, big, on pink
+  one: () => S(K, `<p class="a" style="left:80px;top:110px;font:400 36px/1 GR,sans-serif;color:${D}">Only 15 Days Left!</p><img class="a" src="../../brand/monogram-burgundy.svg" style="right:80px;top:92px;height:58px">
+    <p class="a" style="left:60px;right:60px;top:190px;text-align:center;font-family:AN,sans-serif;font-size:112px;line-height:1.02;color:${D}">Get published<br>in Issue 16</p>
+    ${mag('issue14', 330, 450, 420, -3)}
+    <p class="a" style="left:0;right:0;top:1035px;text-align:center;font:400 26px/1.3 GR,sans-serif;color:${D}">Arts to Hearts Magazine, Issue 14 · cover artist John Sloane</p>
+    <div class="a" style="left:0;right:0;top:1150px;text-align:center"><span style="display:inline-block;background:${D};color:${W};font:400 34px/1 GR,sans-serif;padding:8px 14px 10px">DM us ‘<b style="font-weight:700">${KW}</b>’</span></div>`),
+  // C · the countdown number
+  count: () => S(C, `${TOP('Call for artists')}
+    <p class="a" style="left:0;right:0;top:170px;text-align:center;font-family:AN,sans-serif;font-size:560px;line-height:1;color:${W}">15</p>
+    <p class="a" style="left:60px;right:60px;top:740px;text-align:center;font-family:AN,sans-serif;font-size:96px;line-height:1.02;color:${W}">days left to get<br>published in Issue 16</p>
+    <p class="a" style="left:80px;right:80px;top:1050px;font:400 30px/1.3 GR,sans-serif;color:${W}">Arts to Hearts Magazine. 100 artists, a two-page feature each, one $500 award.</p>${BOX}`),
+};
+// carousel behind cover A
+const MA = [M.wall,
+  () => S(K, `<p class="a" style="left:80px;top:110px;font:400 36px/1 GR,sans-serif;color:${D}">This is the magazine</p><img class="a" src="../../brand/monogram-burgundy.svg" style="right:80px;top:92px;height:58px">
+    ${mag('issue14', 290, 230, 500, -2)}
+    <p class="a" style="left:80px;right:80px;top:960px;text-align:center;font-family:AN,sans-serif;font-size:84px;line-height:1.02;color:${D}">Printed. Sold worldwide.</p>
+    <p class="a" style="left:120px;right:120px;top:1070px;text-align:center;font:400 34px/1.35 GR,sans-serif;color:${D}">Issue 14, cover artist John Sloane. On Amazon and Barnes &amp; Noble.</p>`),
+  () => INNER(C, null, '', 0, 'If you are selected', 'Two pages<br>that are yours', 'Your artwork, your interview and your biography, in Issue 16.'),
+  () => S(K, `<p class="a" style="left:80px;top:110px;font:400 36px/1 GR,sans-serif;color:${D}">The theme</p><img class="a" src="../../brand/monogram-burgundy.svg" style="right:80px;top:92px;height:58px">
+    <p class="a" style="left:60px;right:60px;top:300px;text-align:center;font-family:AN,sans-serif;font-size:124px;line-height:1.02;color:${D}">The Art of<br>Starting Again</p>
+    <p class="a" style="left:120px;right:120px;top:600px;text-align:center;font:400 42px/1.3 GR,sans-serif;color:${D}">A new chapter, a place, a memory, a change in perspective. Work you already made is welcome.</p>`),
+  () => INNER(C, null, '', 0, 'The award', 'One artist<br>wins $500', 'Plus an official certificate for every selected artist. No gallery needed.'),
+  () => S(C, `${TOP('Only 15 Days Left!')}${HEAD('Apply now', false, 330, 150)}
+    <p class="a" style="left:80px;right:80px;top:930px;font:300 60px/1.08 GR,sans-serif;color:${W}">Arts to Hearts Magazine<br>Issue 16</p>
+    <p class="a" style="left:80px;right:200px;top:1068px;font:400 30px/1.3 GR,sans-serif;color:${W}">Submissions close 27 December. Or find the link in bio.</p>${BOX}`),
+];
+document.body.innerHTML = V === 4 ? [M.wall(), M.one(), M.count()].join('') : V === 5 ? MA.map(f => f()).join('') : V === 3 ? I16.map(f => f()).join('') : V === 2 ? [COV.band(), COV.centre(), COV.frame(), COV.mag()].join('') : [
   // 1 · the ask that worked, now for the magazine (our best post ever was "We need your art in magazine")
   S(D, `${BG('m07', 'center 40%', .45)}${tag(TAG)}${mono('white')}
     <p class="a" style="left:72px;right:60px;top:340px;${HG};font-size:110px;line-height:1;color:${W};${sh}">We need<br>your art in<br>our next<br>magazine</p>
