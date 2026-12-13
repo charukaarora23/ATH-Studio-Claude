@@ -666,7 +666,7 @@ function interviewCarousel(iv,picks){
   /* cover */
   const cover=blankSlide(B.black);
   if(iv.portraitId){
-    push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:50,py:30,name:'Portrait'});
+    push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:(iv.portraitPx??50),py:30,name:'Portrait'});
     if(bold){
       push(cover,'shape',{kind:'fade',x:0,y:380,w:SLIDE_W,h:300,color:B.black,opacity:0.94});
       push(cover,'shape',{kind:'rect',x:0,y:680,w:SLIDE_W,h:SLIDE_H-680,color:B.black,opacity:0.94});
@@ -692,10 +692,10 @@ function interviewCarousel(iv,picks){
   if(bold){
     push(about,'shape',{kind:'rect',x:90,y:200,w:380,h:52,color:B.pink});
     push(about,'text',{x:112,y:211,w:350,h:36,text:'ABOUT THE ARTIST',size:22,weight:800,ls:4,color:B.black,font:SAN});
-    if(iv.portraitId)push(about,'image',{x:90,y:280,w:900,h:600,imgId:iv.portraitId,fit:'cover',px:50,py:30,name:'Portrait'});
+    if(iv.portraitId)push(about,'image',{x:90,y:280,w:900,h:600,imgId:iv.portraitId,fit:'cover',px:(iv.portraitPx??50),py:30,name:'Portrait'});
     tx(about,{x:90,y:920,w:900,h:130,text:name.toUpperCase(),max:96,min:56,weight:800,font:SAN,color:B.white,lh:0.95});
   }else{
-    if(iv.portraitId)push(about,'image',{x:90,y:200,w:560,h:680,imgId:iv.portraitId,fit:'cover',px:50,py:30,name:'Portrait'});
+    if(iv.portraitId)push(about,'image',{x:90,y:200,w:560,h:680,imgId:iv.portraitId,fit:'cover',px:(iv.portraitPx??50),py:30,name:'Portrait'});
     push(about,'text',{x:90,y:930,w:900,h:40,text:'ABOUT THE ARTIST',size:22,weight:600,ls:6,color:B.pink,font:SAN});
     tx(about,{x:90,y:980,w:900,h:90,text:name,max:72,min:44,weight:700,font:SER,color:B.black,lh:1.05});
   }
@@ -1174,7 +1174,7 @@ function newCampaign(kind,extra={}){
 function ivPasteBox(id){return `<div id="ivPaste" class="ivpaste" contenteditable="true" data-id="${esc(id)}" data-placeholder="Click here, then paste the whole interview (Ctrl+V or Cmd+V). Text and photos come in together."></div>`;}
 function interviewsPage(){
   const list=S.interviews.slice().reverse();
-  return header('04 · Artist interview creator','Artist interviews',`<button data-act="loadSample">Open sample template</button> <button class="pink" data-act="newInterview">+ New interview</button>`,
+  return header('04 · Artist interview creator','Artist interviews',`<button data-act="loadLaurie">Add Laurie Repetto interview</button> <button data-act="loadSample">Open sample template</button> <button class="pink" data-act="newInterview">+ New interview</button>`,
     'Copy the complete interview from your document, photos included, and paste it below. The studio reads the name, handle, location, website, title, questions, answers and photos from that one paste, then builds the carousel on the fixed template.')+
   `<div class="card">${ivPasteBox('')}</div>`+
   (list.length?`<div class="list" style="margin-top:14px">${list.map(iv=>`<div class="li"><div class="t"><b>${esc(iv.sample?'SAMPLE · ':'')}${esc(iv.artistName||'Untitled')}</b><small>${esc(handleLine(iv.handle)||'No handle')} · ${iv.analysis?iv.analysis.items.length+' answers found':'Not analysed yet'}</small></div><a href="#interview/${iv.id}"><button class="sm">Open</button></a></div>`).join('')}</div>`:'<div class="empty" style="margin-top:14px">No interviews yet. Paste one above.</div>');
@@ -1387,6 +1387,42 @@ document.addEventListener('paste',async e=>{
     toast('The paste could not be read: '+(err&&err.message?err.message:String(err))+'. Try pasting again, or paste the text and upload the photos on the interview page.',true);
   }
 });
+/* The recent article, Laurie Repetto: text as published, photos from the article. */
+const LAURIE_HEAD=['Laurie Repetto','Title: Laurie Repetto Turns Fifty Years of Creativity into Serene, Luminous Still Lifes','Location: Atlanta, Georgia','Instagram: @repettofineart','Website: https://womeninartsnetwork.com/laurie-repetto-luminous-still-life/'].join('\n');
+const LAURIE_QA=[
+ ['What experiences first shaped your creative journey?','As a young girl, my mother fostered my art skills wherever she could (including the walls of our home). I began private art lessons at 15 with Linda Elliot, resident artist for Stone Mountain Park Association and though out high school, I focused my art studies on watercolors and illustration and exhibited my artwork through High School exhibitions at the The High Museum of Art in Atlanta I attended Technical College for Commercial Art and Marketing in 1982 and a brief study in Drafting & Architectural Design and Healthcare through Nursing. Starting my family in my early 20’s, I began working as a free lance artist, painting and firing ceramic tiles for local business clients and builders. I also began painting murals for residential clients as well as businesses like Country Inn and Suites Hotels through the Southeast US and illustrations for Coca-Cola and Plaid Enterprises, here in Atlanta. I have painted many murals for local schools systems by using art to teach history, science, and community support. Teaching art skills foundations and watercolors techniques through local Michael’s Arts and Crafts and private groups was a favorite of mine. After a career of 40+ years of painting and creating new works throughout the eastern US for over 2000 clients, hours of standing on ladders inside and outdoors, I focused my skills toward achieving my registered nursing degree to begin working as a NICU RN, because medicine has always been a fascination. At college, I exhibited artwork and achieved outstanding and award winning recognition through juried art shows located at the college. In 2015, I began my nursing career with Northside Hospital in Atlanta and brought my art skills and talents to the families there. My love for art and teaching brought me to develop a new adventure helping families with their journey through the NICU with their children, The Giggle Network was founded, registered and copyrighted with the Library of Congress. My artwork has been distributed to healthcare facilities throughout the world with the help of nursing and outreach. The Giggle Network has expanded to bring illustrations and the feeling of empowerment and joy to more people through the help of social media and online outlets. After 12 years as a NICU RN, my artwork is now refocusing bringing my personal collection of artwork on a smaller scale to galleries, businesses, and homes through the use of oils and new creative mediums. My artwork is being exhibited online as well as local galleries and recently in New York City. Personally, I have been married for 45 years to John Repetto, retired police officer and distinguished Georgia Medal of Honor Recipient. We have 3 children and our 7 grandchildren. Focusing on my artwork is now my main goal, but there is always an unending need to be creative. My additional skills include graphic design, laser and 3d creation, and authentic pointed pen calligraphy for weddings and events.'],
+ ['How has your relationship with creativity changed across these different projects?','When I began my art career, my sole focus was producing artwork for homes and businesses ( so I could provide a sustainable income for my family). There was a specific need & request, and I had to just match that request. There was no embellishment beyond what the customer spoke of. I could add my opinion with confidence, but being a realist, my clients always expected similar work to what I had produced. I did my own marketing and networking and whether it is a message or decoration, it was pretty clear cut. I still work very much that way, but I now can produce what is appealing to me. There is so much of the artworld that I still have not seen although I’ve been a professional artist for decades. It is exciting to ventures into new ideas- now how I want to. I am still a realist, but I like to dab in the world of impressionism. Abstraction is still a foreign language, but someday, maybe.'],
+ ['What qualities in a subject make you want to bring it to the canvas?','A feeling, a play of light, an emotional all draw my eyes to something paint. If I’m drawn to it, then others may feel the same way. I do not want to provoke with my art. I want to relate and become a part of the experience.'],
+ ['What draws you to oils today?','At the beginning of my career, because I learned early on to work with watercolors, I was drawn to acrylics. They were easier and needed no patience for drying time. I could easily cover a mistake or change things if I wanted to. It’s only paint, it can be fixed. Now that i can work in oils, I find the time to put in extra layers creates a depth of detail and color. The colors hold their intensity and a bit more vibrant. I like the feel of the paints. people say the oils are like butter to paint with and the more I work with them, the more I find out how much I can do with them.'],
+ ['What moments in nature most often capture your attention and find their way into your paintings?','I stop every time the sun is shining my way, especially at dusk and dawn. It is that time when the sun seems to share its energy the best. I love peaceful soft transitions and times that make you stop and be in the present moment. That is what I would like to convey in my artwork.'],
+ ['What inspired the work and its final composition?','Velvet Pollination- the name has gone through a change. The name is Petals and Bees. It felt more appropriate, although the fist name also suit it well. This piece of work started out very differently. It was born from a collage of different scenes: a pathway, a pond, and a fence all with flowers as the unifying focus. It became too active, but I really like the peonies, the starlily, and especially the bee. The entire focus really needed simplification. So from landscaped to a floral spotlight, the bee became the lifeforce of the grouping. They need each other both in life and in the artwork.'],
+ ['What inspired the composition, and how did its meaning come together?','I love the color contrasts and the play of the dark and light. In trying to bring this canvas to light, I started by applying brown’s, greens and beige to a canvas that I decided to reuse, and I am so glad I did. I didn’t know where I was going, but I was drawn to the bright red of the poppy and knew I wanted to bring a subtle background using the colors together. Little did I know the relationship of the poppy to the spiritual aspects. That spiritual meaning brings everything full circle for me. I decided to call this creation “Eternal Spirit” and hope that it sparks the question why.'],
+ ['What have these different forms taught you about communicating with audiences?','My illustration in last 12 years have really been centered around children and creating a sense of wellbeing and enjoyment; something that brings parents and children together. The murals were about bringing the space to life- through subject matter like community or education or even a feeling of belonging to that space -. A warmth or sense of intimacy. Each had their own purpose. I believe that every form of art can convey a message, but everyone has their own style. For me, different mediums work for specific purposes.'],
+ ['What have you learned about the ways people connect with and respond to artwork?','As I stated before, I worked with homeowners, builders, and designers mostly throughout my career. Connecting with art may be varied, like color, subject matter, or maybe just filling a space. I don’t think that has changed much, but for me, I now want to convey a feeling, an emotion- more than just a paycheck. I’m pretty particular and being a professional for so many years, I know many people are similar- especially when they are spending their money. If I like it, then there’s a good chance that I am on the right direction. In addition, now that there are so many new avenues that are open to artists. Whether social media or using new technologies producing artwork, even the ability to create prints has opened up a whole new world to people to connect to art.'],
+ ['What is one lesson about creativity you wish you had learned earlier in your career?','Working on a time clock to produce murals and illustrations was how I created artwork for so many years. I worked with acrylic so they dried faster and were non-toxic to children, so work had a time limit and supplies costs were part of the equation. My one lesson now is to not worry about waste and sometimes it takes time to develop a finished piece. I like that because I can really look at what I am doing and finish like I want it to be completed.'],
+ ['What do you hope they carry with them afterwards?','I would like the viewer to be able to feel a belonging to the subject or the artwork, a sense of peace, or a reason to exhale. I would like to be able to draw the viewer in closer to become a part of the work.']
+];
+function laurieQaText(i){return LAURIE_QA[i][0]+'\n'+LAURIE_QA[i][1];}
+const LAURIE_IMGS={cover:'assets/laurie/cover.jpg',birdsong:'assets/laurie/birdsong.jpg',basket:'assets/laurie/basket.jpg',dressage:'assets/laurie/dressage.jpg',petals:'assets/laurie/petals.jpg'};
+async function storeImageUrl(url){const r=await fetch(url);if(!r.ok)throw new Error('Photo not found: '+url);const b=await r.blob();return storeFile(new File([b],'photo.jpg',{type:'image/jpeg'}));}
+/* adds the recent article as one interview: text and photos as published, five answers on the carousel */
+async function loadLaurieInterview(){
+  let iv=S.interviews.find(x=>x.laurie);
+  if(!iv){
+    iv=newInterviewRecord();iv.laurie=true;iv.design='editorial';
+    const ids={};
+    for(const k of Object.keys(LAURIE_IMGS))ids[k]=await storeImageUrl(LAURIE_IMGS[k]);
+    const q=i=>({t:'text',v:laurieQaText(i)});
+    ingestInterview(iv,[{t:'text',v:LAURIE_HEAD},{t:'img',id:ids.cover},q(0),{t:'img',id:ids.basket},q(1),q(2),q(3),{t:'img',id:ids.dressage},q(4),{t:'img',id:ids.birdsong},q(5),{t:'img',id:ids.petals},q(6),q(7),q(8),q(9),q(10)]);
+    const items=iv.analysis.items;
+    iv.picks=[0,2,3,4,5].map(i=>items[i]&&items[i].id).filter(Boolean);
+    iv.pullQuotes={};if(items[2])iv.pullQuotes[items[2].id]='I want to relate and become a part of the experience.';
+    iv.captionQuote='I want to relate and become a part of the experience.';iv.autoQuote='';
+    iv.portraitPx=12;
+    S.interviews.push(iv);
+  }
+  const p=buildInterview(iv);p.name='Interview: Laurie Repetto';save();gotoProject(p);
+}
 /* dummy sample, for showing the template: dummy name, text and photos */
 const IV_SAMPLE_HEAD=['Sample Artist','Title: Colour as a way of listening','Location: Sample City','Instagram: @sampleartist','Website: https://www.womeninartsnetwork.com'].join('\n');
 const IV_SAMPLE_QA=[
@@ -2038,6 +2074,7 @@ const ACT={
   ivArtItem(d){uploadImage().then(id=>{if(!id)return;const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.artByQ=iv.artByQ||{};iv.artByQ[d.k]=id;save();render();});},
   ivArtItemRemove(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv||!iv.artByQ)return;delete iv.artByQ[d.k];save();render();},
   loadSample(){loadSampleInterview();},
+  loadLaurie(){loadLaurieInterview().catch(e=>toast('The article could not be added: '+e.message,true));},
   boardFill(d){const p=projectOf(d.id);const sl=p&&p.slides[Number(d.i)];if(!sl)return;sl.caption=boardPlainText(sl);save();render();toast('Caption set from the slide text.');},
   nudgePhoto(d){const el=findEl(d.id);if(!el||el.type!=='image')return;const clamp=v=>Math.max(0,Math.min(100,v));mutate(()=>{
       if(d.d==='reset'){el.px=50;el.py=50;return;}
