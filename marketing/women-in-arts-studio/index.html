@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Women in Arts Network · Marketing and Creative Studio</title>
 <meta name="claude:search" content="A marketing and creative studio for Women in Arts Network. Plan a monthly Instagram calendar, manage virtual exhibition and magazine campaigns, build interview and artist-of-the-week carousels, edit slides in a layered design editor, write captions, and export PNG or JPEG.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--k:#000;--w:#fff;--p:#FF2D95;--g1:#f4f4f4;--g2:#e2e2e2;--g3:#8a8a8a;--g4:#4a4a4a}
@@ -474,6 +474,7 @@ async function drawEl(ctx,el){
 }
 async function loadFonts(){try{await Promise.all([document.fonts.load('400 40px "Libre Baskerville"'),document.fonts.load('700 40px "Libre Baskerville"'),document.fonts.load('400 40px Inter'),document.fonts.load('500 24px Inter'),document.fonts.load('700 24px Inter'),document.fonts.load('800 40px Inter')]);}catch(e){}}
 async function renderSlide(slide){
+  if(slide.html)return ivtExport(slide.html);
   await loadFonts();
   const c=document.createElement('canvas');c.width=SLIDE_W;c.height=SLIDE_H;
   const ctx=c.getContext('2d');ctx.fillStyle=slide.bg||'#fff';ctx.fillRect(0,0,SLIDE_W,SLIDE_H);
@@ -648,118 +649,167 @@ const ivNorm=s=>String(s||'').replace(/\s+/g,' ').trim();
 /* sizes exactly as in the artist interview template */
 function ivFit(text,max,min){const n=String(text||'').replace(/\{\{|\}\}/g,'').length;return n>420?min:n>300?Math.round((max+min)/2):max;}
 function ivArtFit(text){const n=String(text||'').replace(/\{\{|\}\}/g,'').length;return n>260?34:n>160?40:44;}
-/* Two designs for the artist interview carousel, both from the approved options:
-   A = editorial (black and white, pink accent), B = bold (black, heavy sans, pink blocks).
-   Same content and rules in both: cover, about the artist, answers with artwork, pull quote, closing call to action. */
 const IV_DESIGNS=[['editorial','Option A: editorial (black and white, pink accent)'],['bold','Option B: bold (black, heavy sans, pink blocks)']];
 function ivDesign(iv){return iv.design==='bold'?'bold':'editorial';}
+/* The approved interview templates (options A and B), copied as they are.
+   Each slide is the template's own HTML and CSS, filled in with the interview. */
+const IV_TPL_CSS=`.ivt{width:1080px;height:1350px;position:relative;overflow:hidden}
+.ivt .slide{margin:0!important}
+.ivt-a *{box-sizing:border-box;margin:0;padding:0}
+.ivt-a .slide{width:1080px;height:1350px;margin:0 auto 40px;position:relative;overflow:hidden}
+.ivt-a .wian{position:absolute;top:84px;right:90px;font:600 20px Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;z-index:3;text-align:right}
+.ivt-a .handle{position:absolute;left:90px;bottom:60px;font:500 26px Inter,Arial,sans-serif;z-index:3}
+.ivt-a .arrow{position:absolute;right:90px;bottom:48px;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;z-index:3}
+.ivt-a .kicker{font:600 22px Inter,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.ivt-a .art,.ivt-a .frame,.ivt-a .portrait{position:absolute}
+.ivt-a .full{inset:0}
+.ivt-a .placeholder-note{font:500 16px Inter;opacity:.7}
+.ivt-a .slide{background:#fff;color:#000;font-family:"Libre Baskerville",Georgia,serif}
+.ivt-a .wian,.ivt-a .handle,.ivt-a .kicker,.ivt-a .caption,.ivt-a .meta,.ivt-a .about-line{font-family:Inter,Arial,sans-serif}
+.ivt-a .arrow{background:#FF2D95;color:#000}
+.ivt-a .cover{color:#fff;background:#000}
+.ivt-a .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0,rgba(0,0,0,.25) 52%,rgba(0,0,0,0) 70%);z-index:1}
+.ivt-a .cv-text{position:absolute;left:90px;right:90px;bottom:170px;z-index:2}
+.ivt-a .kicker{color:#FF2D95;margin-bottom:26px}
+.ivt-a .cv-name{font:700 118px/0.98 "Libre Baskerville",Georgia,serif;margin-bottom:22px}
+.ivt-a .cv-title{font:italic 400 48px/1.2 "Libre Baskerville",Georgia,serif}
+.ivt-a .cover .wian{color:#fff}
+.ivt-a .about{padding:0}
+.ivt-a .portrait{left:90px;top:200px;width:560px;height:680px}
+.ivt-a .about .kicker{position:absolute;left:90px;top:930px}
+.ivt-a .about-name{position:absolute;left:90px;top:980px;font:700 72px/1 "Libre Baskerville",Georgia,serif}
+.ivt-a .about-line{position:absolute;left:90px;top:1080px;font:400 30px/1.3 Inter,Arial,sans-serif}
+.ivt-a .meta{position:absolute;left:90px;top:1140px;font:500 24px Inter,Arial,sans-serif;color:#555}
+.ivt-a .artwork .frame{left:90px;top:200px;width:900px;height:900px}
+.ivt-a .artwork .caption{position:absolute;left:90px;top:1130px;font:500 26px Inter,Arial,sans-serif}
+.ivt-a .qa .frame.small{left:90px;top:170px;width:900px;height:460px}
+.ivt-a .qa .question{position:absolute;left:90px;top:690px;width:900px;font:600 24px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FF2D95}
+.ivt-a .qa .answer{position:absolute;left:90px;top:760px;width:900px;font:400 36px/1.35 "Libre Baskerville",Georgia,serif}
+.ivt-a .qa.text .question{top:200px}
+.ivt-a .qa.text .answer{top:280px;font-size:56px;line-height:1.3}
+.ivt-a .pull{background:#000;color:#fff}
+.ivt-a .pull .wian{color:#fff}
+.ivt-a .pull-text{position:absolute;left:90px;right:90px;top:420px;font:400 84px/1.2 "Libre Baskerville",Georgia,serif}
+.ivt-a .cta{background:#000;color:#fff}
+.ivt-a .cta .wian{color:#fff}
+.ivt-a .cta .kicker{color:#FF2D95;position:absolute;left:90px;top:330px}
+.ivt-a .cta-head{position:absolute;left:90px;right:90px;top:380px;font:400 112px/1.08 "Libre Baskerville",Georgia,serif}
+.ivt-a .cta-line{position:absolute;left:90px;right:90px;font:400 40px/1.4 Inter,Arial,sans-serif}
+.ivt-a .cta-line.l1{top:720px}
+.ivt-a .cta-line.l2{top:880px}
+.ivt-a .cta .kw{color:#FF2D95;font-weight:700}
+.ivt-a .cta .handle{color:#fff}
+.ivt-a .cta .arrow{background:#FF2D95}
+.ivt-a .art img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
+.ivt-a .portrait img{width:100%;height:100%;object-fit:cover;object-position:14% 50%;display:block}
+.ivt-a .slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 20px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px;border:2px dashed #9a9a9a;color:#8a8a8a}
+.ivt-a .dark-slot .slot{border-color:#555;color:#888;background:#111}
+.ivt-a .frame img{width:100%;height:100%;object-fit:contain;display:block}
+.ivt-a .about .meta{top:1200px}
+.ivt-b *{box-sizing:border-box;margin:0;padding:0}
+.ivt-b .slide{width:1080px;height:1350px;margin:0 auto 40px;position:relative;overflow:hidden}
+.ivt-b .wian{position:absolute;top:84px;right:90px;font:600 20px Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;z-index:3;text-align:right}
+.ivt-b .handle{position:absolute;left:90px;bottom:60px;font:500 26px Inter,Arial,sans-serif;z-index:3}
+.ivt-b .arrow{position:absolute;right:90px;bottom:48px;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;z-index:3}
+.ivt-b .kicker{font:600 22px Inter,Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.ivt-b .art,.ivt-b .frame,.ivt-b .portrait{position:absolute}
+.ivt-b .full{inset:0}
+.ivt-b .placeholder-note{font:500 16px Inter;opacity:.7}
+.ivt-b .slide{background:#000;color:#fff;font-family:Inter,Arial,sans-serif}
+.ivt-b .wian,.ivt-b .handle,.ivt-b .kicker,.ivt-b .caption,.ivt-b .question,.ivt-b .meta,.ivt-b .about-line{font-family:Inter,Arial,sans-serif}
+.ivt-b .arrow{background:#FF2D95;color:#000}
+.ivt-b .cover .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.7) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 40%,rgba(0,0,0,.95) 80%);z-index:1}
+.ivt-b .cv-text{position:absolute;left:90px;right:90px;bottom:170px;z-index:2}
+.ivt-b .kicker{color:#fff;background:#FF2D95;display:inline-block;padding:10px 16px;margin-bottom:28px;font-size:20px;color:#000}
+.ivt-b .cv-name{font:800 150px/0.88 Inter,Arial,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin-bottom:26px}
+.ivt-b .cv-title{font:500 40px/1.25 Inter,Arial,sans-serif;color:#FF2D95}
+.ivt-b .about .kicker{position:absolute;left:90px;top:200px}
+.ivt-b .portrait{left:90px;top:270px;width:900px;height:620px}
+.ivt-b .about-name{position:absolute;left:90px;top:930px;font:800 96px/0.95 Inter,Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.ivt-b .about-line{position:absolute;left:90px;top:1080px;font:400 30px/1.3 Inter,Arial,sans-serif}
+.ivt-b .meta{position:absolute;left:90px;top:1140px;font:500 24px Inter,Arial,sans-serif;color:#FF2D95}
+.ivt-b .artwork .frame{left:90px;top:200px;width:900px;height:900px}
+.ivt-b .artwork .caption{position:absolute;left:90px;top:1130px;font:500 26px Inter,Arial,sans-serif;color:#bbb}
+.ivt-b .qa .frame.small{left:90px;top:170px;width:900px;height:460px}
+.ivt-b .qa .question{position:absolute;left:90px;top:690px;width:900px;font:800 44px/1.1 Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.ivt-b .qa .answer{position:absolute;left:90px;top:840px;width:900px;font:400 34px/1.4 "Libre Baskerville",Georgia,serif;color:#e6e6e6}
+.ivt-b .qa.text .question{top:200px}
+.ivt-b .qa.text .answer{top:380px;font-size:60px;line-height:1.25;color:#fff}
+.ivt-b .pull{background:#FF2D95;color:#000}
+.ivt-b .pull .wian{color:#000}
+.ivt-b .pull .arrow{background:#000;color:#FF2D95}
+.ivt-b .pull .handle{color:#000}
+.ivt-b .pull-text{position:absolute;left:90px;right:90px;top:380px;font:800 96px/1.02 Inter,Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.ivt-b .cta .wian{color:#fff}
+.ivt-b .cta .kicker{position:absolute;left:90px;top:300px;background:none;color:#FF2D95;padding:0;font-size:22px}
+.ivt-b .cta-head{position:absolute;left:90px;right:90px;top:360px;font:800 130px/0.9 Inter,Arial,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.ivt-b .cta-line{position:absolute;left:90px;right:90px;font:500 40px/1.35 Inter,Arial,sans-serif;color:#ddd}
+.ivt-b .cta-line.l1{top:760px}
+.ivt-b .cta-line.l2{top:910px}
+.ivt-b .cta b{color:#fff}
+.ivt-b .cta .kw{background:#FF2D95;color:#000;padding:0 10px;font-weight:800}
+.ivt-b .cta .handle{color:#fff}
+.ivt-b .art img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
+.ivt-b .portrait img{width:100%;height:100%;object-fit:cover;object-position:14% 50%;display:block}
+.ivt-b .slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 20px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px;border:2px dashed #9a9a9a;color:#8a8a8a}
+.ivt-b .dark-slot .slot{border-color:#555;color:#888;background:#111}
+.ivt-b .frame img{width:100%;height:100%;object-fit:contain;display:block}
+.ivt-b .about .meta{top:1200px}
+`;
+(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS;document.head.append(st);})();
+function ivtStage(sl,s){return `<div style="position:relative;width:${SLIDE_W*s}px;height:${SLIDE_H*s}px;overflow:hidden"><div style="transform:scale(${s});transform-origin:0 0;width:${SLIDE_W}px;height:${SLIDE_H}px">${sl.html}</div></div>`;}
+/* exports draw a template slide with html2canvas (loaded with the page) */
+async function ivtExport(html){
+  if(!window.html2canvas)throw new Error('The export library did not load. Check the connection and try again.');
+  const w=document.createElement('div');w.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px;overflow:hidden';w.innerHTML=html;document.body.append(w);
+  try{
+    await Promise.all([...w.querySelectorAll('img')].map(im=>im.complete?null:new Promise(r=>{im.onload=im.onerror=r;})));
+    return await window.html2canvas(w.firstElementChild,{width:1080,height:1350,scale:1,backgroundColor:null,useCORS:true,logging:false});
+  }finally{w.remove();}
+}
 function interviewCarousel(iv,picks){
+  const th=ivDesign(iv)==='bold'?'b':'a';
   const B=S.brand;const verify=[];const slides=[];
-  const bold=ivDesign(iv)==='bold';
   const items=(iv.analysis&&iv.analysis.items)||[];
-  const name=iv.artistName||'Artist name';
-  const coverQuote=hasVal(iv.captionQuote)?iv.captionQuote.trim():'';
-  const title=hasVal(iv.title)?iv.title.trim():coverQuote;
+  const name=hasVal(iv.artistName)?iv.artistName.trim():'Artist name';
   const loc=hasVal(iv.location)?iv.location.trim():'';
-  const ink=bold?B.white:B.black;
-  const SER=SERIF_FONT,SAN=SANS_FONT;
-  /* cover */
-  const cover=blankSlide(B.black);
-  if(iv.portraitId){
-    push(cover,'image',{x:0,y:0,w:SLIDE_W,h:SLIDE_H,imgId:iv.portraitId,fit:'cover',px:(iv.portraitPx??50),py:30,name:'Portrait'});
-    if(bold){
-      push(cover,'shape',{kind:'fade',x:0,y:380,w:SLIDE_W,h:300,color:B.black,opacity:0.94});
-      push(cover,'shape',{kind:'rect',x:0,y:680,w:SLIDE_W,h:SLIDE_H-680,color:B.black,opacity:0.94});
-    }else push(cover,'shape',{kind:'fade',x:0,y:520,w:SLIDE_W,h:830,color:B.black,opacity:0.95});
-  }
-  ivChrome(cover,{fg:B.white,handle:iv.handle});
-  if(bold){
-    push(cover,'shape',{kind:'rect',x:90,y:820,w:420,h:56,color:B.pink});
-    push(cover,'text',{x:112,y:831,w:380,h:40,text:'ARTIST INTERVIEW',size:24,weight:800,ls:4,color:B.black,font:SAN});
-    tx(cover,{x:90,y:900,w:900,h:250,text:name.toUpperCase(),max:150,min:72,weight:800,font:SAN,color:B.white,lh:0.9});
-    if(title)tx(cover,{x:90,y:1160,w:900,h:100,text:title,max:40,min:28,weight:500,font:SAN,color:B.pink,lh:1.25});
-  }else{
-    push(cover,'text',{x:90,y:820,w:900,h:40,text:'ARTIST INTERVIEW',size:22,weight:600,ls:6,color:B.pink,font:SAN});
-    tx(cover,{x:90,y:876,w:900,h:250,text:name,max:118,min:72,weight:700,font:SER,color:B.white,lh:1.0});
-    if(title)tx(cover,{x:90,y:1150,w:900,h:120,text:title,max:48,min:30,weight:400,italic:true,font:SER,color:B.white,lh:1.2});
-  }
-  slides.push(cover);
-  if(!title)verify.push('Add the interview title in the "Interview title" field, or a cover quote.');
+  const handle=handleLine(iv.handle);
+  const title=hasVal(iv.title)?iv.title.trim():'';
+  const coverQuote=hasVal(iv.captionQuote)?iv.captionQuote.trim():'';
+  const bg=th==='b'?B.black:B.white;
+  const WIAN='<div class="wian">Women in Arts Network</div>';
+  const H=`<div class="handle">${esc(handle)}</div>`;
+  const ARROW='<div class="arrow">→</div>';
+  const img=(id,label)=>id&&IMG[id]?`<img src="${IMG[id]}" alt="${esc(label)}">`:`<div class="slot">${esc(label)}</div>`;
+  const add=(cls,inner,color)=>{const sl=blankSlide(color);sl.html=`<div class="ivt ivt-${th}"><section class="slide ${cls}">${inner}</section></div>`;slides.push(sl);};
+  if(!title)verify.push('Add the interview title in the "Interview title" field.');
   if(!coverQuote)verify.push('Add the cover quote: an exact sentence from the interview, in the "Cover quote" field.');
-  else if(ivWords(coverQuote)>IV_LIMITS.cover)verify.push(`The cover quote is longer than ${IV_LIMITS.cover} words. Choose a shorter sentence.`);
+  /* cover */
+  add('cover',`<div class="art full">${img(iv.portraitId,'Cover photo')}</div><div class="shade"></div>${WIAN}<div class="cv-text"><p class="kicker">Artist interview</p><h1 class="cv-name">${esc(name)}</h1>${title?`<p class="cv-title">${esc(title)}</p>`:''}</div>${ARROW}`,B.black);
   /* about the artist */
-  const about=blankSlide(bold?B.black:B.white);ivChrome(about,{fg:ink,handle:iv.handle});
-  if(bold){
-    push(about,'shape',{kind:'rect',x:90,y:200,w:380,h:52,color:B.pink});
-    push(about,'text',{x:112,y:211,w:350,h:36,text:'ABOUT THE ARTIST',size:22,weight:800,ls:4,color:B.black,font:SAN});
-    if(iv.portraitId)push(about,'image',{x:90,y:280,w:900,h:600,imgId:iv.portraitId,fit:'cover',px:(iv.portraitPx??50),py:30,name:'Portrait'});
-    tx(about,{x:90,y:920,w:900,h:130,text:name.toUpperCase(),max:96,min:56,weight:800,font:SAN,color:B.white,lh:0.95});
-  }else{
-    if(iv.portraitId)push(about,'image',{x:90,y:200,w:560,h:680,imgId:iv.portraitId,fit:'cover',px:(iv.portraitPx??50),py:30,name:'Portrait'});
-    push(about,'text',{x:90,y:930,w:900,h:40,text:'ABOUT THE ARTIST',size:22,weight:600,ls:6,color:B.pink,font:SAN});
-    tx(about,{x:90,y:980,w:900,h:90,text:name,max:72,min:44,weight:700,font:SER,color:B.black,lh:1.05});
-  }
-  push(about,'text',{x:90,y:bold?1070:1080,w:900,h:60,text:`${name} is an artist${loc?' based in '+loc:''}.`,size:30,weight:400,color:ink,font:SAN,lh:1.3});
-  if(hasVal(iv.handle)||loc)push(about,'text',{x:90,y:1150,w:900,h:40,text:[loc,handleLine(iv.handle)].filter(hasVal).join('  ·  '),size:24,weight:500,color:bold?B.pink:'#555555',font:SAN});
-  slides.push(about);
+  add('about',`${WIAN}<div class="portrait">${img(iv.portraitId,'Artist portrait')}</div><p class="kicker">About the artist</p><h2 class="about-name">${esc(name)}</h2><p class="about-line">${esc(name)} is an artist${loc?' based in '+esc(loc):''}.</p>${(loc||handle)?`<p class="meta">${esc([loc,handle].filter(Boolean).join(' · '))}</p>`:''}${H}${ARROW}`,bg);
   /* answers, in the order picked (up to five) */
   picks.slice(0,5).forEach((id,i)=>{
     const it=items.find(x=>x.id===id);if(!it)return;
     const n=i+1;
     const ex=ivExcerpt(it.a,IV_LIMITS.answer);
     if(ex.cut)verify.push(`Answer ${n} is shortened to ${IV_LIMITS.answer} words for the slide. Check the excerpt against the full interview.`);
-    let text=ex.text;const phrase=String((iv.highlights||{})[id]||'').trim();
-    if(phrase){if(text.includes(phrase))text=text.replace(phrase,'{{'+phrase+'}}');else verify.push(`The highlight phrase for answer ${n} is not in the text shown. Check the wording.`);}
     const pq=hasVal((iv.pullQuotes||{})[id])?String(iv.pullQuotes[id]).trim():'';
-    const pqOk=!pq||ivNorm(it.a).includes(ivNorm(pq));
     if(pq&&ivWords(pq)>IV_LIMITS.pull)verify.push(`The pull quote for answer ${n} is longer than ${IV_LIMITS.pull} words. Choose a shorter sentence.`);
-    if(!pqOk)verify.push(`The pull quote for answer ${n} is not an exact sentence in that answer. Check punctuation and apostrophes.`);
+    if(pq&&!ivNorm(it.a).includes(ivNorm(pq)))verify.push(`The pull quote for answer ${n} is not an exact sentence in that answer. Check punctuation and apostrophes.`);
     const artId=(iv.artByQ||{})[ivKey(it)]||'';
     const showQ=hasVal(it.q)&&!!(iv.showQ||{})[id];
-    const sl=blankSlide(bold?B.black:B.white);
-    ivChrome(sl,{fg:ink,handle:iv.handle});
-    const body='“'+text+'”';
-    if(artId){
-      push(sl,'image',{x:90,y:170,w:900,h:460,imgId:artId,fit:'contain',name:'Artwork'});
-      const bodyTop=showQ?800:720;
-      if(showQ){
-        if(bold)tx(sl,{x:90,y:680,w:900,h:110,text:ivExcerpt(it.q,IV_LIMITS.heading).text.toUpperCase(),max:44,min:30,weight:800,font:SAN,color:B.white,lh:1.1});
-        else push(sl,'text',{x:90,y:680,w:900,h:90,text:ivExcerpt(it.q,IV_LIMITS.heading).text.toUpperCase(),size:24,weight:600,ls:3,color:B.pink,font:SAN,lh:1.3});
-      }
-      tx(sl,{x:90,y:bodyTop,w:900,h:1200-bodyTop,text:body,max:bold?36:40,min:26,weight:400,font:SER,color:bold?'#e6e6e6':B.black,lh:1.35});
-    }else{
-      if(showQ){
-        if(bold)tx(sl,{x:90,y:200,w:900,h:140,text:ivExcerpt(it.q,IV_LIMITS.heading).text.toUpperCase(),max:44,min:30,weight:800,font:SAN,color:B.white,lh:1.1});
-        else push(sl,'text',{x:90,y:200,w:900,h:90,text:ivExcerpt(it.q,IV_LIMITS.heading).text.toUpperCase(),size:24,weight:600,ls:3,color:B.pink,font:SAN,lh:1.3});
-      }
-      tx(sl,{x:90,y:showQ?330:280,w:900,h:1200-(showQ?330:280),text:body,max:60,min:34,weight:400,font:SER,color:bold?B.white:B.black,lh:1.25});
-    }
-    slides.push(sl);
-    /* pull quote slide: black on editorial, black on pink for bold (not needed when the whole answer is the quote) */
-    if(pq&&!(ivNorm(pq)===ivNorm(it.a))){
-      const qs=blankSlide(bold?B.pink:B.black);const qfg=bold?B.black:B.white;
-      ivChrome(qs,{fg:qfg,handle:iv.handle});
-      if(bold)tx(qs,{x:90,y:330,w:900,h:700,text:'“'+pq+'”',max:96,min:52,weight:800,font:SAN,color:qfg,lh:1.02});
-      else tx(qs,{x:90,y:380,w:900,h:620,text:'“'+pq+'”',max:84,min:44,weight:400,font:SER,color:qfg,lh:1.2});
-      slides.push(qs);
-    }
+    const qHtml=showQ?`<p class="question">${esc(ivExcerpt(it.q,IV_LIMITS.heading).text)}</p>`:'';
+    const ans=`“${esc(ex.text)}”`;
+    if(artId)add('qa',`${WIAN}<div class="frame small"><img src="${IMG[artId]}" alt="Artwork"></div>${qHtml}<p class="answer">${ans}</p>${H}${ARROW}`,bg);
+    else add('qa text',`${WIAN}${qHtml}<p class="answer big">${ans}</p>${H}${ARROW}`,bg);
+    if(pq&&ivNorm(pq)!==ivNorm(it.a))add('pull',`${WIAN}<p class="pull-text">“${esc(pq)}”</p>${H}${ARROW}`,th==='b'?B.pink:B.black);
   });
   /* closing call to action */
-  const end=blankSlide(B.black);ivChrome(end,{fg:B.white,handle:iv.handle});
-  if(bold){
-    push(end,'text',{x:90,y:300,w:900,h:40,text:'CONTINUED IN THE INTERVIEW',size:22,weight:800,ls:4,color:B.pink,font:SAN});
-    tx(end,{x:90,y:350,w:900,h:380,text:'READ THE FULL ARTICLE.',max:112,min:70,weight:800,font:SAN,color:B.white,lh:0.92});
-    push(end,'text',{x:90,y:760,w:900,h:120,text:'Visit womeninartsnetwork.com to read the full interview.',size:40,weight:500,color:'#dddddd',font:SAN,lh:1.35});
-    push(end,'text',{x:90,y:910,w:900,h:120,text:'Comment {{INTERVIEW}} below and we’ll send you the link.',size:40,weight:500,color:'#dddddd',font:SAN,lh:1.35});
-  }else{
-    push(end,'text',{x:90,y:330,w:900,h:40,text:'CONTINUED IN THE INTERVIEW',size:22,weight:600,ls:6,color:B.pink,font:SAN});
-    tx(end,{x:90,y:380,w:900,h:300,text:'Read the full article.',max:112,min:70,weight:400,font:SER,color:B.white,lh:1.08});
-    push(end,'text',{x:90,y:720,w:900,h:120,text:'Visit womeninartsnetwork.com to read the full interview.',size:40,weight:400,color:B.white,font:SAN,lh:1.4});
-    push(end,'text',{x:90,y:880,w:900,h:120,text:'Comment {{INTERVIEW}} below and we’ll send you the link.',size:40,weight:400,color:B.white,font:SAN,lh:1.4});
-  }
-  slides.push(end);
+  add('cta',`${WIAN}<p class="kicker">Continued in the interview</p><h2 class="cta-head">Read the full article.</h2><p class="cta-line l1">Visit <b>womeninartsnetwork.com</b> to read the full interview.</p><p class="cta-line l2">Comment <span class="kw">INTERVIEW</span> below and we’ll send you the link.</p>${H}${ARROW}`,B.black);
   return {slides,verify};
 }
+
 function trimAnswer(a,max=1100){
   const t=String(a||'').trim();if(t.length<=max)return {text:t,trimmed:false};
   const cut=t.slice(0,max);const m=cut.match(/^[\s\S]*[.!?…](?=\s|$)/);
@@ -1707,6 +1757,7 @@ function undo(){const p=curP();if(!p||!ED.undo.length)return;ED.redo.push(JSON.s
 function redo(){const p=curP();if(!p||!ED.redo.length)return;ED.undo.push(JSON.stringify(p.slides));p.slides=JSON.parse(ED.redo.pop());afterHistory();}
 function afterHistory(){ED.si=Math.min(ED.si,curP().slides.length-1);if(!selEl())ED.sel=null;save();paintEditor();}
 function slideHTML(sl,s,interactive){
+  if(sl.html)return ivtStage(sl,s);
   const els=sl.els.map(el=>elHTML(el,s,interactive)).join('');
   let handle='';
   if(interactive){const el=selEl();if(el&&!el.locked)handle=`<div class="rz" data-rz="${el.id}" style="left:${(el.x+el.w)*s-7}px;top:${(el.y+el.h)*s-7}px"></div>`;}
@@ -1975,7 +2026,7 @@ function portfolioProject(title,points,postId,_){
   return newProject({name:title,category:'portfolio',slides:t.slides,verify:t.verify,postId:postId||'',style:'pink'});
 }
 /* version of the interview layout; carousels built with an older version get a rebuild notice */
-const IV_TEMPLATE=6;
+const IV_TEMPLATE=7;
 /* word limits taken from the approved template: short excerpts, short pull quotes, short headings */
 const IV_LIMITS={answer:35,pull:20,heading:10,cover:12};
 function ivWords(t){return String(t||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).length;}
