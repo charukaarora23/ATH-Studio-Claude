@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:Inter,Arial,sans-serif;padding:40px 0}
+.slide{width:1080px;height:1350px;margin:0 auto 40px;position:relative;overflow:hidden;background:#fff;color:#000}
+.slide img{display:block}
+.full{position:absolute;inset:0}
+.full img,.full{width:100%;height:100%;object-fit:cover}
+.wian{position:absolute;top:84px;right:90px;font:600 20px/1 Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-align:right;z-index:4}
+.handle{position:absolute;left:90px;bottom:60px;font:500 26px Inter,Arial,sans-serif;z-index:4}
+.arrow{position:absolute;right:90px;bottom:48px;width:96px;height:96px;border-radius:50%;background:#FF2D95;color:#000;display:flex;align-items:center;justify-content:center;font-size:40px;z-index:4}
+.pill{display:inline-block;background:#FF2D95;color:#000;font:800 20px/1 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:14px 20px}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.96) 0,rgba(0,0,0,.6) 34%,rgba(0,0,0,0) 60%);z-index:1}
+.cover .pill{position:absolute;left:90px;top:84px;z-index:3}
+.cover .cv{position:absolute;left:90px;right:90px;bottom:170px;z-index:3;color:#fff}
+.cover .cv-name{font:700 142px/.92 "Libre Baskerville",Georgia,serif;margin-bottom:26px}
+.cover .cv-sub{font:500 30px/1.3 Inter,Arial,sans-serif;color:#FF2D95;text-transform:uppercase;letter-spacing:.12em}
+.cover .wian,.cover .handle{color:#fff}
+.bio .kick{position:absolute;left:90px;top:200px;font:800 22px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF2D95}
+.bio .big{position:absolute;left:90px;top:250px;width:900px;font:700 96px/.98 "Libre Baskerville",Georgia,serif;letter-spacing:-.01em}
+.bio .rule{position:absolute;left:90px;top:580px;width:900px;height:2px;background:#000}
+.bio .body{position:absolute;left:90px;top:620px;width:620px;font:400 32px/1.5 Inter,Arial,sans-serif;color:#111}
+.bio .side{position:absolute;left:760px;top:620px;width:230px;height:300px;border:2px solid #000;overflow:hidden}
+.bio .side img{width:100%;height:100%;object-fit:cover}
+.art-full .cap{position:absolute;left:0;bottom:110px;background:#fff;color:#000;padding:30px 36px;max-width:700px;z-index:3}
+.art-full .cap b{display:block;font:700 34px/1.2 "Libre Baskerville",Georgia,serif;margin-bottom:8px}
+.art-full .cap span{font:500 24px/1.4 Inter,Arial,sans-serif;color:#333}
+.art-full .wian,.art-full .handle{color:#fff;z-index:4}
+.art-full .wian{z-index:4}
+.pair .hd{position:absolute;left:90px;top:120px;font:800 20px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF2D95}
+.pair .tile{position:absolute;top:200px;width:430px;height:720px;border:2px solid #000;overflow:hidden;background:#111}
+.pair .tile.l{left:90px}.pair .tile.r{left:560px}
+.pair .tile img{width:100%;height:100%;object-fit:cover}
+.pair .c{position:absolute;top:950px;width:430px;font:500 24px/1.4 Inter,Arial,sans-serif}
+.pair .c b{display:block;font:700 30px/1.2 "Libre Baskerville",Georgia,serif;color:#000;margin-bottom:6px}
+.quote{background:#FF2D95}
+.quote .q{position:absolute;left:90px;right:90px;top:330px;font:700 96px/1.02 "Libre Baskerville",Georgia,serif;color:#000}
+.quote .who{position:absolute;left:90px;top:1000px;font:800 26px Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#000}
+.quote .wian,.quote .handle{color:#000}
+.quote .arrow{background:#000;color:#FF2D95}
+.facts{background:#000;color:#fff}
+.facts .kick{position:absolute;left:90px;top:200px;font:800 22px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF2D95}
+.facts .title{position:absolute;left:90px;top:250px;font:400 84px/1.05 "Libre Baskerville",Georgia,serif;color:#fff}
+.facts .row{position:absolute;left:90px;right:90px;border-top:2px solid #fff;padding-top:22px}
+.facts .row .k{font:800 22px Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FF2D95}
+.facts .row .v{font:400 40px/1.3 "Libre Baskerville",Georgia,serif;margin-top:8px;color:#fff}
+.art-bleed .wian,.art-bleed .handle{color:#fff;z-index:4}
+.cta{background:#000;color:#fff}
+.cta .kick{position:absolute;left:90px;top:330px;font:800 22px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF2D95}
+.cta .head{position:absolute;left:90px;right:90px;top:380px;font:400 112px/1.04 "Libre Baskerville",Georgia,serif;color:#fff}
+.cta .line{position:absolute;left:90px;right:90px;font:400 40px/1.4 Inter,Arial,sans-serif;color:#ddd}
+.cta .l1{top:760px}.cta .l2{top:900px}
+.cta .kw{background:#FF2D95;color:#000;padding:0 10px;font-weight:800}
+.cta .wian,.cta .handle{color:#fff}
+
+.bio .big{font-size:84px}
+.cv-name.sm{font-size:96px;line-height:.98}
+.frame{position:absolute;left:90px;top:200px;width:900px;height:760px;border:2px solid #000;background:#111;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:contain;display:block}
+.bio .body{width:900px}
+.list{position:absolute;left:90px;top:640px;width:900px;font:400 34px/1.45 Inter,Arial,sans-serif;color:#111}
+.list div{border-top:2px solid #000;padding:22px 0}
+.list b{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;margin-right:14px;color:#FF2D95}
+.cover-sub{position:absolute;left:90px;top:1262px;font:500 26px Inter,Arial,sans-serif;color:#FF2D95;text-transform:uppercase;letter-spacing:.12em}
+.cover-head{position:absolute;left:90px;right:90px;top:990px;font:700 76px/1.02 "Libre Baskerville",Georgia,serif}
+</style></head><body><section class="slide cover"><div class="full"><img src="file:///home/user/ATH-Studio-Claude/marketing/women-in-arts-studio/sync/month/img/laurie-petals.jpg" style="width:100%;height:100%;object-fit:cover"></div><div class="shade"></div><div class="wian">Women in Arts Network</div><span class="pill">Artist interview</span><div class="cv"><h1 class="cv-name sm">Laurie Repetto</h1><p class="cv-sub">Painter · Atlanta, Georgia</p></div><div class="handle">womeninartsnetwork.com</div><div class="arrow">→</div></section>
+<section class="slide bio"><div class="wian">Women in Arts Network</div><p class="kick">About the interview</p><h2 class="big">Luminous florals</h2><div class="rule"></div><p class="body">Laurie Repetto’s luminous florals invite us to slow down, breathe, and find a moment of peace.</p><div class="handle">womeninartsnetwork.com</div><div class="arrow">→</div></section>
+<section class="slide bio"><div class="wian">Women in Arts Network</div><p class="kick">Her path</p><h2 class="big">From the first lessons to oils</h2><div class="list"><div><b>01</b>Art lessons from age 15</div><div><b>02</b>Murals and illustration for more than 2,000 clients</div><div><b>03</b>NICU nurse, and founder of The Giggle Network</div><div><b>04</b>Now focused on oils and her personal collection</div></div><div class="handle">womeninartsnetwork.com</div><div class="arrow">→</div></section>
+<section class="slide quote"><div class="wian">Women in Arts Network</div><p class="q">I want to relate and become a part of the experience.</p><p class="who">— Laurie Repetto</p><div class="handle">womeninartsnetwork.com</div><div class="arrow">→</div></section>
+<section class="slide cta"><div class="wian">Women in Arts Network</div><p class="kick">Explore the portfolio</p><h2 class="head">Read the full interview.</h2><p class="line l1">Visit <b>womeninartsnetwork.com</b> to read the full interview.</p><p class="line l2">Comment <span class="kw">INTERVIEW</span> below and we’ll send you the link.</p><div class="handle">womeninartsnetwork.com</div><div class="arrow">→</div></section></body></html>
