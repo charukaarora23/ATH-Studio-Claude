@@ -1259,7 +1259,7 @@ function newCampaign(kind,extra={}){
 function ivPasteBox(id){return `<div id="ivPaste" class="ivpaste" contenteditable="true" data-id="${esc(id)}" data-placeholder="Click here, then paste the whole interview (Ctrl+V or Cmd+V). Text and photos come in together."></div>`;}
 function interviewsPage(){
   const list=S.interviews.slice().reverse();
-  return header('04 · Artist interview creator','Artist interviews',`<button data-act="loadLaurie">Add Laurie Repetto interview</button> <button data-act="loadSample">Open sample template</button> <button class="pink" data-act="newInterview">+ New interview</button>`,
+  return header('04 · Artist interview creator','Artist interviews',`<button data-act="loadLaurie">Open Laurie Repetto interview</button> <button class="pink" data-act="newInterview">+ New interview</button>`,
     'Copy the complete interview from your document, photos included, and paste it below. The studio reads the name, handle, location, website, title, questions, answers and photos from that one paste, then builds the carousel on the fixed template.')+
   `<div class="card">${ivPasteBox('')}</div>`+
   (list.length?`<div class="list" style="margin-top:14px">${list.map(iv=>`<div class="li"><div class="t"><b>${esc(iv.sample?'SAMPLE · ':'')}${esc(iv.artistName||'Untitled')}</b><small>${esc(handleLine(iv.handle)||'No handle')} · ${iv.analysis?iv.analysis.items.length+' answers found':'Not analysed yet'}</small></div><a href="#interview/${iv.id}"><button class="sm">Open</button></a></div>`).join('')}</div>`:'<div class="empty" style="margin-top:14px">No interviews yet. Paste one above.</div>');
@@ -1560,6 +1560,20 @@ async function loadSampleInterview(){
   const p=buildInterview(iv);p.name='SAMPLE · Artist interview template';save();gotoProject(p);
 }
 /* one-time clean-up: interview records and carousels made with the older layouts are removed (new records carry v:2) */
+/* one-time clean-up: only the Laurie Repetto interview stays; sample and draft interviews, their carousels and calendar entries are removed */
+function keepOnlyLaurieInterview(){
+  if(S.keptLaurieOnly)return;
+  const keep=S.interviews.filter(x=>x.laurie);
+  const keepIds=new Set(keep.map(x=>x.id));
+  const removedIds=new Set(S.interviews.filter(x=>!keepIds.has(x.id)).map(x=>x.id));
+  const isInterviewish=p=>(p.category==='interview'||p.category==='draft')&&(p.category==='interview'||/nterview|SAMPLE/i.test(p.name||''));
+  const removedProjects=new Set(S.projects.filter(p=>isInterviewish(p)&&!keep.some(iv=>iv.projectId===p.id)).map(p=>p.id));
+  S.interviews=keep;
+  S.projects=S.projects.filter(p=>!removedProjects.has(p.id));
+  S.posts=S.posts.filter(x=>!(x.category==='interview'&&(removedIds.has(x.refId)||removedProjects.has(x.projectId))));
+  S.keptLaurieOnly=true;
+  save();
+}
 /* carousels saved with an older layout are rebuilt from their interview when the studio opens */
 function refreshInterviewCarousels(){
   let changed=false;
@@ -2365,6 +2379,7 @@ function bindModel(t,commit){
   await idbLoadAll();
   if(!location.hash)location.hash='#overview';
 purgeOldInterviews();
+keepOnlyLaurieInterview();
 refreshInterviewCarousels();
 window.addEventListener('hashchange',()=>setTimeout(ivNotice,0));
   render();
