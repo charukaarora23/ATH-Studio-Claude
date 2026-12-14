@@ -65,6 +65,13 @@
   .fp-h em { font-style:italic; color:var(--peony); }
   .fp-lede { position:absolute; left:80px; right:80px; top:1160px; text-align:center; font-size:30px; color:var(--muted); z-index:2; }
   #s1 .foot { z-index:2; }
+  /* slide 2: fireplace photo with burgundy fade, same family as the cover */
+  .s2-bg { position:absolute; inset:0; background:url(img/slide2-photo.jpg) center 40%/cover no-repeat; z-index:0; }
+  .s2-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(82,5,26,.4) 0%, rgba(82,5,26,0) 18%, rgba(82,5,26,0) 52%, rgba(82,5,26,.9) 66%, rgba(82,5,26,.97) 74%, #52051A 82%); }
+  .s2-text { position:absolute; left:80px; right:80px; top:860px; text-align:center; z-index:2; }
+  .s2-text h2 { font-size:104px; margin-top:24px; }
+  .s2-lede { margin-top:28px; font-size:28px; color:var(--muted); }
+  #s2 .foot { z-index:2; }
 </style>
 </head>
 <body>
@@ -80,13 +87,14 @@
 </section>
 
 <section class="s" id="s2">
-  <div class="meta"><span>Arts to Hearts Project X Modern Maharani</span><img src="img/logo.svg" alt="ATH Project"></div>
-  <div class="head">
+  <div class="s2-bg"></div>
+  <div class="s2-shade"></div>
+  <div class="fp-meta">Arts to Hearts Project X Modern Maharani</div>
+  <div class="s2-text">
     <div class="kicker">Family stocking set</div>
     <h2>Any 3 stockings, <em>your choice.</em></h2>
-    <p class="lede">Velvet, beaded or classic. Mix them however you like.</p>
+    <p class="s2-lede">Velvet, beaded or classic. Mix them however you like.</p>
   </div>
-  <img class="strip" src="img/row-stockings.jpg" alt="Four stockings: cream beaded, green velvet, red velvet, patchwork">
   <div class="foot"><span>02 / 04</span><span>Swipe →</span></div>
 </section>
 
