@@ -2438,6 +2438,9 @@ function buildSpot(sp,postId){
 function toastNull(m){toast(m,true);return null;}
 function gotoProject(p){if(p)location.hash='#editor/'+p.id;}
 
+/* portfolio profile reader (api/portfolio.js on the Vercel project) */
+const PF_PROFILE_API='https://wian-studio-git-claude-trusting-tesla-wrwldk-ath-fca1.vercel.app/api/portfolio';
+
 const ACT={
   /* calendar */
   calView(d){CAL.view=d.v;render();},
@@ -2527,17 +2530,33 @@ const ACT={
   openCallsDaily(){const n=addDailyOpenCalls();render();toast(n?`${n} open call post(s) added for the next 7 days.`:'The open call posts for the next 7 days are already there.');},
   webSetup(){const n=websiteCalendarSetup();render();toast(n?`${n} item(s) added to the website carousels and calendar.`:'The twelve carousels and the calendar are already set up.');},
   pfOpenRec(d){const r=pfRec(d.id);if(!r)return;let proj=r.projectId&&projectOf(r.projectId);if(!proj){proj=portfolioRecordProject(r);r.projectId=proj.id;save();}gotoProject(proj);},
-  pfNew(){const link=((document.getElementById('pfLink')||{}).value||'').trim();if(!/^https?:\/\//.test(link)){toast('Paste the artist\'s profile link first.',true);return;}
+  async pfNew(){const link=((document.getElementById('pfLink')||{}).value||'').trim();if(!/^https?:\/\//.test(link)){toast('Paste the artist\'s profile link first.',true);return;}
     const slugPart=link.replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop()||'';
+    const known=slugPart.toLowerCase();
     const name=decodeURIComponent(slugPart).replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'New artist';
     S.portfolios=S.portfolios||[];
     let rec=S.portfolios.find(p=>p.link===link);
     if(!rec){rec=Object.assign(newPortfolioRecord(),{name,link});S.portfolios.push(rec);}
-    rec.name=rec.name||name;rec.status='Template ready: add the photos and details in the carousel';
-    const known=slugPart.toLowerCase();
-    const proj=PF_ARTIST_SLIDES[known]?portfolioArtistProject(known,name):portfolioRecordProject(rec);
-    rec.projectId=proj.id;save();
-    toast('Portfolio template created for '+name+'.');
+    rec.name=rec.name||name;
+    let proj;
+    if(PF_ARTIST_SLIDES[known]){
+      rec.status='Template ready';
+      proj=portfolioArtistProject(known,name);
+    }else{
+      toast('Reading the profile. This takes a few seconds…');
+      let d;
+      try{const r=await fetch(PF_PROFILE_API+'?url='+encodeURIComponent(link));d=await r.json();if(!r.ok)throw new Error(d.error||'Could not read the profile.');}
+      catch(e){toast(e.message||'Could not read the profile.',true);return;}
+      const put=async u=>{if(!u)return '';const id=uid();IMG[id]=u;await idbPut(id,u);return id;};
+      rec.name=d.name||name;rec.sub=d.sub||'Artist';rec.handle=d.handle||'';rec.bio=d.bio||'';rec.quote=d.quote||'';rec.website=d.website||'';
+      rec.coverId=await put(d.cover);
+      rec.artworks=[];
+      for(const a of d.artworks||[])rec.artworks.push({id:uid(),imgId:await put(a.image),title:a.title||'',caption:a.caption||''});
+      rec.status=(d.notes&&d.notes.length)?'Template ready. To check: '+d.notes.join(' '):'Template ready';
+      proj=portfolioRecordProject(rec);
+    }
+    rec.projectId=proj.id;save();render();
+    toast('Portfolio template ready for '+rec.name+'.');
     gotoProject(proj);},
   tutorialMake(){const t=tutorialCarousel();const p=newProject({name:'Create your portfolio in 3 simple steps',category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});gotoProject(p);},
   whyMake(){gotoProject(portfolioProject('Why You Need a Professional Artist Portfolio',PF_POINTS['Why You Need a Professional Artist Portfolio'],''));},
