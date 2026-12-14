@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WIAN portfolio promotion template (dummy content)</title>
+<meta name="claude:search" content="Women in Arts Network portfolio promotion carousel template with dummy content: meet our member cover, full-bleed artwork, bio, selected works, a pink quote slide, facts and a closing call to action. Black, white and shocking pink with serif and sans type.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:Inter,Arial,sans-serif;padding:40px 0}
+.slide{width:1080px;height:1350px;margin:0 auto 40px;position:relative;overflow:hidden;background:#fff;color:#000}
+.wian{position:absolute;top:84px;right:90px;font:600 20px/1 Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-align:right;z-index:4}
+.handle{position:absolute;left:90px;bottom:60px;font:500 26px Inter,Arial,sans-serif;z-index:4}
+.arrow{position:absolute;right:90px;bottom:48px;width:96px;height:96px;border-radius:50%;background:#FF2D95;color:#000;display:flex;align-items:center;justify-content:center;font-size:40px;z-index:4}
+.full{position:absolute;inset:0}
+.pill{display:inline-block;background:#FF2D95;color:#000;font:800 20px/1 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:14px 20px}
+.serif{font-family:"Libre Baskerville",Georgia,serif}
+/* cover */
+.cover .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.96) 0,rgba(0,0,0,.6) 34%,rgba(0,0,0,0) 60%);z-index:1}
+.cover .pill{position:absolute;left:90px;top:84px;z-index:3}
+.cover .cv{position:absolute;left:90px;right:90px;bottom:170px;z-index:3;color:#fff}
+.cover .cv-name{font:700 142px/.92 "Libre Baskerville",Georgia,serif;margin-bottom:26px}
+.cover .cv-sub{font:500 30px/1.3 Inter,Arial,sans-serif;color:#FF2D95;text-transform:uppercase;letter-spacing:.12em}
+.cover .wian{color:#fff}
+.cover .handle{color:#fff}
+/* bio */
+.bio{background:#fff}
+.bio .kick{position:absolute;left:90px;top:200px;font:800 22px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF2D95}
+.bio .big{position:absolute;left:90px;top:250px;width:900px;font:700 96px/.98 "Libre Baskerville",Georgia,serif;letter-spacing:-.01em}
+.bio .body{position:absolute;left:90px;top:620px;width:620px;font:400 32px/1.5 Inter,Arial,sans-serif;color:#111}
+.bio .side{position:absolute;left:760px;top:620px;width:230px;height:300px;border:2px solid #000}
+.bio .rule{position:absolute;left:90px;top:580px;width:900px;height:2px;background:#000}
+/* artwork, full bleed with caption */
+.art-full .wian,.art-full .handle{color:#fff}
+.art-full .cap{position:absolute;left:0;bottom:110px;background:#fff;color:#000;padding:30px 36px;max-width:700px;z-index:3}
+.art-full .cap b{display:block;font:700 34px/1.2 "Libre Baskerville",Georgia,serif;margin-bottom:8px}
+.art-full .cap span{font:500 24px/1.4 Inter,Arial,sans-serif;color:#333}
+.art-full .hd{position:absolute;left:90px;top:200px;z-index:3;color:#fff}
+/* two artworks */
+.pair .tile{position:absolute;top:200px;width:430px;height:720px;border:2px solid #000}
+.pair .tile.l{left:90px}.pair .tile.r{left:560px}
+.pair .c{position:absolute;top:950px;width:430px;font:500 24px/1.4 Inter,Arial,sans-serif}
+.pair .c b{display:block;font:700 30px/1.2 "Libre Baskerville",Georgia,serif;color:#000;margin-bottom:6px}
+.pair .hd{position:absolute;left:90px;top:120px;font:800 20px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF2D95}
+/* quote, pink */
+.quote{background:#FF2D95}
+.quote .q{position:absolute;left:90px;right:90px;top:330px;font:700 96px/1.02 "Libre Baskerville",Georgia,serif;color:#000}
+.quote .who{position:absolute;left:90px;top:1000px;font:800 26px Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#000}
+.quote .wian{color:#000}.quote .handle{color:#000}
+.quote .arrow{background:#000;color:#FF2D95}
+/* facts, black */
+.facts{background:#000;color:#fff}
+.facts .kick{position:absolute;left:90px;top:200px;font:800 22px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF2D95}
+.facts .title{position:absolute;left:90px;top:250px;font:400 84px/1.05 "Libre Baskerville",Georgia,serif}
+.facts .row{position:absolute;left:90px;right:90px;border-top:2px solid #fff;padding-top:22px}
+.facts .row .k{font:800 22px Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FF2D95}
+.facts .row .v{font:400 40px/1.3 "Libre Baskerville",Georgia,serif;margin-top:8px;color:#fff}
+/* closing */
+.cta{background:#000;color:#fff}
+.cta .kick{position:absolute;left:90px;top:330px;font:800 22px Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FF2D95}
+.cta .head{position:absolute;left:90px;right:90px;top:380px;font:400 112px/1.04 "Libre Baskerville",Georgia,serif;color:#fff}
+.cta .line{position:absolute;left:90px;right:90px;font:400 40px/1.4 Inter,Arial,sans-serif;color:#ddd}
+.cta .l1{top:760px}.cta .l2{top:900px}
+.cta .kw{background:#FF2D95;color:#000;padding:0 10px;font-weight:800}
+.cta .wian{color:#fff}.cta .handle{color:#fff}
+
+</style>
+</head>
+<body>
+<section class="slide cover"><div class="full" style="background:radial-gradient(circle at 62% 38%,#f2d6b8 0 12%,transparent 13%),radial-gradient(ellipse at 50% 100%,#1b1b1b 0 40%,transparent 41%),linear-gradient(170deg,#7f8fa6,#2c3550 55%,#0d0d12)"></div><div class="shade"></div><div class="wian">Women in Arts Network</div>
+  <span class="pill">Meet our member</span>
+  <div class="cv"><h1 class="cv-name">Sample Artist</h1><p class="cv-sub">Painter · Sample City</p></div><div class="handle">@sampleartist</div><div class="arrow">→</div></section>
+<section class="slide bio"><div class="wian">Women in Arts Network</div><p class="kick">About the member</p>
+  <h2 class="big">Sample Artist</h2><div class="rule"></div>
+  <p class="body">Sample Artist works with paint and layered surfaces to explore light, memory and the places people return to. Trained in design, the artist spent years making commissioned work before turning to a personal practice. Each series begins with a single colour or a fleeting moment, and the work is built slowly until it feels finished.</p>
+  <div class="side" style="background:radial-gradient(circle at 62% 38%,#f2d6b8 0 12%,transparent 13%),radial-gradient(ellipse at 50% 100%,#1b1b1b 0 40%,transparent 41%),linear-gradient(170deg,#7f8fa6,#2c3550 55%,#0d0d12)"></div><div class="handle">@sampleartist</div><div class="arrow">→</div></section>
+<section class="slide art-full"><div class="full" style="background:radial-gradient(circle at 70% 30%,#ff2d95 0 12%,transparent 13%),radial-gradient(circle at 28% 66%,#f2f2f2 0 20%,transparent 21%),linear-gradient(200deg,#2b2b2b,#0d0d0d 60%,#3a3a3a)"></div><div class="wian">Women in Arts Network</div>
+  <div class="cap"><b>Morning Light</b><span>Oil on canvas, 24 × 30 in, 2026</span></div><div class="handle">@sampleartist</div><div class="arrow">→</div></section>
+<section class="slide pair"><div class="wian">Women in Arts Network</div><p class="hd">Selected works</p>
+  <div class="tile l" style="background:radial-gradient(circle at 40% 45%,#e8dfd2 0 20%,transparent 21%),radial-gradient(circle at 64% 72%,#3c5a6e 0 26%,transparent 27%),linear-gradient(135deg,#d9cdbb,#8c7b6b 60%,#2a2623)"></div><div class="tile r" style="background:radial-gradient(circle at 50% 30%,#e9c9a6 0 16%,transparent 17%),radial-gradient(circle at 50% 80%,#7a2e2e 0 26%,transparent 27%),linear-gradient(160deg,#c9a27e,#5b3a2e 55%,#1b1b1b)"></div>
+  <div class="c" style="left:90px"><b>Still Life with Peonies</b>Oil on linen, 2025</div>
+  <div class="c" style="left:560px"><b>Quiet Hour</b>Acrylic on canvas, 2024</div><div class="handle">@sampleartist</div><div class="arrow">→</div></section>
+<section class="slide quote"><div class="wian">Women in Arts Network</div><p class="q">“Every painting begins with a light I cannot stop looking at.”</p>
+  <p class="who">— Sample Artist, on the work</p><div class="handle">@sampleartist</div><div class="arrow">→</div></section>
+<section class="slide facts"><div class="wian">Women in Arts Network</div><p class="kick">At a glance</p><h2 class="title">Sample Artist</h2>
+  <div class="row" style="top:560px"><div class="k">Medium</div><div class="v">Oil, acrylic and mixed media</div></div>
+  <div class="row" style="top:740px"><div class="k">Studio</div><div class="v">Sample City</div></div>
+  <div class="row" style="top:920px"><div class="k">Exhibitions</div><div class="v">Group shows in Sample City and online</div></div><div class="handle">@sampleartist</div><div class="arrow">→</div></section>
+<section class="slide cta"><div class="wian">Women in Arts Network</div><p class="kick">Explore the portfolio</p>
+  <h2 class="head">See the full portfolio.</h2>
+  <p class="line l1">Visit <b>womeninartsnetwork.com</b> to see every work and the full profile.</p>
+  <p class="line l2">Comment <span class="kw">PORTFOLIO</span> below and we’ll send you the link.</p><div class="handle">@sampleartist</div><div class="arrow">→</div></section>
+</body>
+</html>
