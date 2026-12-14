@@ -1469,6 +1469,10 @@ function ingestInterview(iv,seq){
 async function imgFromSrc(src){
   if(!src)return {id:'',linked:false};
   try{const b=await (await fetch(src)).blob();if(/^image\//.test(b.type))return {id:await storeFile(b),linked:false};}catch(e){}
+  /* the site's photos are blocked in the browser: load them through the studio's image helper */
+  if(/^https:\/\/womeninartsnetwork\.com\/wp-content\/uploads\//.test(src)){
+    try{const b=await (await fetch(PF_IMAGE_API+'?url='+encodeURIComponent(src))).blob();if(/^image\//.test(b.type))return {id:await storeFile(b),linked:false};}catch(e){}
+  }
   return {id:'',linked:false};
 }
 async function clipboardSeq(dt){
@@ -2439,6 +2443,7 @@ function gotoProject(p){if(p)location.hash='#editor/'+p.id;}
 
 /* portfolio profile reader (api/portfolio.js on the Vercel project) */
 const PF_PROFILE_API='https://wian-studio-git-claude-trusting-tesla-wrwldk-ath-fca1.vercel.app/api/portfolio';
+const PF_IMAGE_API='https://wian-studio-git-claude-trusting-tesla-wrwldk-ath-fca1.vercel.app/api/image';
 
 const ACT={
   /* calendar */
