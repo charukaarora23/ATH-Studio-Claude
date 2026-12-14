@@ -1307,6 +1307,7 @@ function interviewPage(id){
     </details></div>
   </div><div>
     <div class="card"><h3>Photos</h3>
+      <div class="row" style="margin-bottom:10px"><button class="pink" data-act="ivBulkPhotos" data-id="${iv.id}">Add photos in order</button><small class="muted">Select all the photos at once. The first becomes the portrait, then one photo for each answer, in order.</small></div>
       <label>Artist portrait (the photo before the first question)</label>
       <div class="row" style="margin-bottom:14px">${iv.portraitId?`<div class="tile"><img src="${IMG[iv.portraitId]||''}" alt=""></div>`:'<small class="muted">No portrait yet.</small>'}<button class="sm" data-act="ivPortrait" data-id="${iv.id}">${iv.portraitId?'Replace':'Upload'}</button></div>
       <label>Artwork for each answer (the photo placed under its question in the paste)</label>
@@ -1324,7 +1325,7 @@ function interviewPage(id){
 /* ---------- Paste the whole interview: text, photos and details in one go ---------- */
 const IV_META=/^\s*(artist(?:\s*name)?|name|title|location|based in|instagram|ig|handle|website|interview link|link|cover quote|quote)\s*[:\-–]\s*(.+)$/i;
 const IV_URL=/(https?:\/\/|www\.)[^\s<>"]+/i;
-const IV_GENERIC=/^(artist interviews?|interviews?|artist interview creator|women in arts.*|magazine.*|women in arts magazine.*|sample.*template.*|table of contents|contents)$/i;
+const IV_GENERIC=/^(artist interviews?|interviews?|artist interview creator|women in arts.*|magazine.*|sample.*template.*|table of contents|contents|share( post| this| article)?|read more|comments?|follow( us)?|subscribe|menu|search|home|log ?in|sign ?in|submit|like|reply|print|email|facebook|instagram|pinterest|linkedin|twitter|back to top|skip to content|portfolios.*|create profile.*|what are you looking for\??|dec \d+|\w+ \d+)$/i;
 function ivHandleOf(v){const ig=String(v).match(/instagram\.com\/([A-Za-z0-9._]+)/i);if(ig)return '@'+ig[1];const h=String(v).match(/@?([A-Za-z0-9._]{2,30})/);return h?'@'+h[1]:'';}
 /* finds name, handle, location, website, title and cover quote in the pasted lines, and marks the lines they came from */
 function ivMeta(lines){
@@ -2178,6 +2179,9 @@ const ACT={
   useQuote(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.captionQuote=d.q;save();toast('Quote set for the caption.');},
   ivPortrait(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;iv.portraitId=id;save();render();});},
   ivArtItem(d){uploadImage().then(id=>{if(!id)return;const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.artByQ=iv.artByQ||{};iv.artByQ[d.k]=id;save();render();});},
+  ivBulkPhotos(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;pickFiles('image/*',true).then(async fs=>{if(!fs||!fs.length)return;const items=(iv.analysis&&iv.analysis.items)||[];let k=0;iv.artByQ=iv.artByQ||{};iv.spareIds=iv.spareIds||[];
+    for(const f of fs){try{const id=await storeFile(f);if(!iv.portraitId){iv.portraitId=id;continue;}while(k<items.length&&iv.artByQ[ivKey(items[k])])k++;if(k<items.length){iv.artByQ[ivKey(items[k])]=id;k++;}else iv.spareIds.push(id);}catch(e){toast(e.message,true);}}
+    save();render();toast(`${fs.length} photo(s) added: the first is the portrait, then one for each answer in order.`);});},
   ivArtItemRemove(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv||!iv.artByQ)return;delete iv.artByQ[d.k];save();render();},
   loadSample(){loadSampleInterview();},
   loadLaurie(){loadLaurieInterview().catch(e=>toast('The article could not be added: '+e.message,true));},
