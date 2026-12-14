@@ -84,7 +84,7 @@ DCAT.heartlist.fields = DCAT.heartlist.groups.flatMap(g => g[1]);
 // ---------- read a Heart List article ----------
 // Headings look like "1. Peace Offering by Denis D’Alesio @denisdalesio". Each section ends with a line like "Follow him. His paintings feel like bedtime stories for grown-ups."
 // Headings come as "1. Peace Offering by Denis D’Alesio @denisdalesio" or "01. Summerland — Aaron Nagel @aaronnagel"
-const HL_BY = /^\s*(\d{1,2})\s*[.)]\s*(.+?)\s+by\s+(.+?)(?:\s+(@[\w.]+))?\s*$/i;
+const HL_BY = /^\s*(\d{1,2})\s*[.)]\s*(.+?)\s+by(?:\s+|(?=\p{Lu}))(.+?)(?:\s+(@[\w.]+))?\s*$/iu;   // "byClara" (a missing space in the article) still counts
 const HL_DASH = /^\s*(\d{1,2})\s*[.)]\s*(.+)\s+[—–-]\s+(.+?)(?:\s+(@[\w.]+))?\s*$/;
 const HL_HEAD = {test: l => HL_BY.test(l) || HL_DASH.test(l)};
 const hlHead = l => l.match(HL_BY) || l.match(HL_DASH);
@@ -101,10 +101,12 @@ function parseHeartList(raw, images, title){
     if (m && p.length < 160) { cur = {n: +m[1], title: m[2].replace(/^[“"']|[”"']$/g, '').trim(), artist: m[3].trim(), handle: m[4] || '', body: [], close: ''}; works.push(cur); continue; }
     if (!cur) { intro.push(p); continue; }
     if (cur.close) { outro.push(p); continue; }
-    const isCap = p.length < 160 && cur.handle && p.includes(cur.handle) && / by /.test(p); if (isCap) continue;
+    const isCap = p.length < 160 && cur.handle && p.includes(cur.handle) && /\sby(\s|\p{Lu})/u.test(p); if (isCap) continue;
     if (cur.body.length && (HL_GO.test(p) || /^(His|Her|Their) (page|whole page|work|paintings?)\b/.test(p) || /\bLink below\.?$/i.test(p))) { cur.close = p; continue; }
     cur.body.push(p); }
-  const sent = t => (String(t).match(/[^.!?]+[.!?]+["”’]?/g) || [String(t)]).map(s => s.trim()).filter(Boolean);
+  const ABR = '\u2024';   /* initials and short titles (D.C., U.S., St., Dr.) must not end a sentence */
+  const sent = t => { const m = String(t).replace(/\b([A-Z])\.(?=\s?[A-Z]\.)/g, '$1' + ABR).replace(/\b([A-Z])\.([A-Z])\./g, '$1' + ABR + '$2' + ABR).replace(/\b(St|Dr|Mr|Mrs|Ms|Mt)\./g, '$1' + ABR);
+    return (m.match(/[^.!?]+[.!?]+["”’]?/g) || [m]).map(x => x.replace(new RegExp(ABR, 'g'), '.').trim()).filter(Boolean); };
   works.forEach(w => {
     const rest = sent(w.close).filter(s => !HL_GO.test(s) && !/^Link below\.?$/i.test(s)).join(' ').replace(/\s+go (give|follow|explore|see|find)\b.*$/i, '.').replace(/\.\.$/, '.');
     let line = rest;
@@ -121,7 +123,7 @@ function parseHeartList(raw, images, title){
     w.hook = hook.replace(/\s+/g, ' ').trim();
     // who the artist is: the sentence that starts with their first name
     const first = (w.artist.split(/\s+/)[0] || '').replace(/[^\p{L}’'-]/gu, '');
-    const ab = w.body.flatMap(sent).find(x => first && new RegExp('^' + first + '\\s+(is|was|works|paints|lives|blends)\\b').test(x)) || '';
+    const ss2 = w.body.flatMap(sent); const ab = (first && (ss2.find(x => new RegExp('^' + first + '(\\s+(is|was)\\b|,\\s+who\\b)').test(x)) || ss2.find(x => new RegExp('^' + first + '\\s+(works|paints|lives|blends)\\b').test(x)))) || '';
     w.about = ab.replace(/\s+/g, ' ').trim(); });
   // the open call the article plugs at the end
   const all = paras.join('\n');
