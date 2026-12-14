@@ -65,12 +65,13 @@
   .fp-h em { font-style:italic; color:var(--peony); }
   .fp-lede { position:absolute; left:80px; right:80px; top:1160px; text-align:center; font-size:30px; color:var(--muted); z-index:2; }
   #s1 .foot { z-index:2; }
-  /* slide 2: fireplace photo with burgundy fade, same family as the cover */
-  .s2-bg { position:absolute; inset:0; background:url(img/slide2-photo.jpg) center 40%/cover no-repeat; z-index:0; }
-  .s2-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(82,5,26,.4) 0%, rgba(82,5,26,0) 18%, rgba(82,5,26,0) 52%, rgba(82,5,26,.9) 66%, rgba(82,5,26,.97) 74%, #52051A 82%); }
-  .s2-text { position:absolute; left:80px; right:80px; top:860px; text-align:center; z-index:2; }
-  .s2-text h2 { font-size:104px; margin-top:24px; }
-  .s2-lede { margin-top:28px; font-size:28px; color:var(--muted); }
+  /* slide 2: three transparent stockings on burgundy */
+  .meta2 { position:absolute; left:80px; top:80px; font-size:20px; color:var(--cream); }
+  .s2-head { position:absolute; left:80px; right:80px; top:200px; text-align:center; }
+  .s2-head h2 { font-size:112px; margin-top:24px; }
+  .trio { position:absolute; left:80px; right:80px; top:610px; height:400px; display:flex; justify-content:space-between; align-items:flex-end; }
+  .trio img { height:400px; width:auto; display:block; }
+  .s2-lede { position:absolute; left:80px; right:80px; top:1080px; text-align:center; font-size:28px; color:var(--muted); }
   #s2 .foot { z-index:2; }
 </style>
 </head>
@@ -87,14 +88,17 @@
 </section>
 
 <section class="s" id="s2">
-  <div class="s2-bg"></div>
-  <div class="s2-shade"></div>
-  <div class="fp-meta">Arts to Hearts Project X Modern Maharani</div>
-  <div class="s2-text">
+  <div class="meta2">Arts to Hearts Project X Modern Maharani</div>
+  <div class="s2-head">
     <div class="kicker">Family stocking set</div>
     <h2>Any 3 stockings, <em>your choice.</em></h2>
-    <p class="s2-lede">Velvet, beaded or classic. Mix them however you like.</p>
   </div>
+  <div class="trio">
+    <img src="img/stocking-1.png" alt="Cream stocking with a beaded tree and gifts">
+    <img src="img/stocking-2.png" alt="Red velvet stocking with a gold tree">
+    <img src="img/stocking-3.png" alt="Red quilted stocking with a beaded diamond pattern">
+  </div>
+  <p class="s2-lede">Velvet, beaded or classic. Mix them however you like.</p>
   <div class="foot"><span>02 / 04</span><span>Swipe →</span></div>
 </section>
 
