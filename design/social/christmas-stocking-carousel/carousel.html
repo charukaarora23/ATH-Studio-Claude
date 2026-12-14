@@ -67,11 +67,18 @@
   #s1 .foot { z-index:2; }
   /* slide 2: three transparent stockings on burgundy */
   .meta2 { position:absolute; left:80px; top:80px; font-size:20px; color:var(--cream); }
-  .s2-head { position:absolute; left:80px; right:80px; top:200px; text-align:center; }
-  .s2-head h2 { font-size:112px; margin-top:24px; }
-  .trio { position:absolute; left:80px; right:80px; top:610px; height:400px; display:flex; justify-content:space-between; align-items:flex-end; }
-  .trio img { height:400px; width:auto; display:block; }
-  .s2-lede { position:absolute; left:80px; right:80px; top:700px; text-align:center; font-size:28px; color:var(--muted); }
+  .s2-head { position:absolute; left:80px; right:80px; top:200px; }
+  .s2-head h2 { font-size:104px; margin-top:24px; }
+  .s2-sub { margin-top:28px; font-size:28px; color:var(--muted); line-height:1.4; }
+  .s2-list { position:absolute; left:80px; right:80px; top:600px; list-style:none; }
+  .s2-list li { display:grid; grid-template-columns:90px 1fr; padding:26px 0; border-top:1px solid rgba(249,238,229,.25); font-size:30px; line-height:1.4; color:var(--cream); }
+  .s2-list li:last-child { border-bottom:1px solid rgba(249,238,229,.25); }
+  .s2-list li span { font-family:'Instrument Serif',serif; font-style:italic; font-size:44px; color:var(--peony); line-height:1; }
+  .s2-list li b { font-weight:600; }
+  .s2-price { position:absolute; left:80px; right:80px; top:1010px; display:flex; align-items:baseline; gap:28px; }
+  .s2-price .was { font-family:'Instrument Serif',serif; font-size:44px; color:var(--muted); text-decoration:line-through; }
+  .s2-price .now { font-family:'Instrument Serif',serif; font-size:96px; line-height:1; color:var(--cream); }
+  .s2-price .lbl { font-size:22px; letter-spacing:.14em; text-transform:uppercase; color:var(--peony); }
   #s2 .foot { z-index:2; }
   /* slide 3: full-bleed stocking photo, brand words only */
   .s3-bg { position:absolute; inset:0; background:url(img/slide2-photo.jpg) center 40%/cover no-repeat; z-index:0; }
@@ -98,8 +105,14 @@
   <div class="s2-head">
     <div class="kicker">Family stocking set</div>
     <h2>Any 3 stockings, <em>your choice.</em></h2>
+    <p class="s2-sub">Velvet, beaded or classic. Mix them for the whole family.</p>
   </div>
-  <p class="s2-lede">Velvet, beaded or classic. Mix them however you like.</p>
+  <ul class="s2-list">
+    <li><span>01</span><div><b>Pick any 3 stockings</b> from the collection, in any mix of styles.</div></li>
+    <li><span>02</span><div><b>Add them to your bag</b> and check out as usual.</div></li>
+    <li><span>03</span><div><b>The lowest-priced one comes off</b> at checkout, so the third is on us.</div></li>
+  </ul>
+  <div class="s2-price"><span class="was">$187</span><span class="now">$138</span><span class="lbl">Example set of three</span></div>
   <div class="foot"><span>02 / 04</span><span>Swipe →</span></div>
 </section>
 
@@ -114,7 +127,6 @@
   <div class="center">
     <div class="kicker">Buy 3, the 3rd is free</div>
     <h2 style="margin-top:28px">Build your <em>set.</em></h2>
-    <p class="lede">One for everyone by the fire.</p>
     <div class="btn">Build your set</div>
     <div class="handle">@artstoheartsproject</div>
   </div>
