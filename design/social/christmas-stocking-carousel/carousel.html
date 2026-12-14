@@ -56,7 +56,7 @@
   .ref-card { position:absolute; left:50%; top:500px; transform:translateX(-50%); width:340px; height:440px; border-radius:12px; overflow:hidden; background:var(--paper); box-shadow:0 18px 40px rgba(40,0,10,.35); z-index:1; }
   .ref-card img { width:100%; height:100%; object-fit:cover; display:block; }
   /* cover: fireplace photo, no logo */
-  .fp-bg { position:absolute; inset:0; background:url(img/cover-fireplace.jpg) center 46%/cover no-repeat; z-index:0; }
+  .fp-bg { position:absolute; inset:0; background:url(img/cover-fireplace.jpg) center 62%/cover no-repeat; z-index:0; }
   .fp-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(82,5,26,.55) 0%, rgba(82,5,26,0) 18%, rgba(82,5,26,0) 52%, rgba(82,5,26,.9) 64%, rgba(82,5,26,.97) 72%, #52051A 80%); }
   .fp-meta { position:absolute; left:80px; top:80px; font-size:20px; color:var(--cream); z-index:2; }
   .fp-arc { position:absolute; left:0; top:150px; width:1080px; height:300px; z-index:2; }
@@ -73,6 +73,11 @@
   .trio img { height:400px; width:auto; display:block; }
   .s2-lede { position:absolute; left:80px; right:80px; top:1080px; text-align:center; font-size:28px; color:var(--muted); }
   #s2 .foot { z-index:2; }
+  /* slide 3: full-bleed stocking photo, brand words only */
+  .s3-bg { position:absolute; inset:0; background:url(img/slide2-photo.jpg) center 40%/cover no-repeat; z-index:0; }
+  .s3-text { position:absolute; left:80px; right:80px; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; font-family:'Instrument Serif',serif; font-size:96px; line-height:1.04; color:var(--cream); z-index:2; text-shadow:0 2px 18px rgba(40,0,10,.55); }
+  .s3-text em { font-style:italic; color:var(--peony); }
+  #s3 .foot { z-index:2; color:var(--cream); text-shadow:0 1px 8px rgba(40,0,10,.5); }
 </style>
 </head>
 <body>
@@ -103,26 +108,13 @@
 </section>
 
 <section class="s" id="s3">
-  <div class="meta"><span>Arts to Hearts Project X Modern Maharani</span><img src="img/logo.svg" alt="ATH Project"></div>
-  <div class="head">
-    <div class="kicker">How the set works</div>
-    <h2>The lowest-priced one <em>comes off.</em></h2>
-  </div>
-  <ol>
-    <li><span>1</span><div>Add any 3 stockings to your bag.</div></li>
-    <li><span>2</span><div>Check out as usual.</div></li>
-    <li><span>3</span><div>The lowest-priced of the three is taken off at checkout.</div></li>
-  </ol>
-  <div class="price">
-    <div class="was">$187</div>
-    <div class="now">$138</div>
-    <div class="note">Example set of three.</div>
-  </div>
+  <div class="s3-bg"></div>
+  <div class="s3-text">Arts to Hearts<br><em>Modern Maharani</em></div>
   <div class="foot"><span>03 / 04</span><span>Swipe →</span></div>
 </section>
 
 <section class="s" id="s4">
-  <div class="meta"><span>Arts to Hearts Project X Modern Maharani</span><img src="img/logo.svg" alt="ATH Project"></div>
+  <div class="meta"><span>Arts to Hearts Project X Modern Maharani</span></div>
   <div class="center">
     <div class="kicker">Buy 3, the 3rd is free</div>
     <h2 style="margin-top:28px">Build your <em>set.</em></h2>
