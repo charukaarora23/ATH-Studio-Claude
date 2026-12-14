@@ -1531,6 +1531,16 @@ function ivBundleRender(b){
   for(const d of ['editorial','bold']){iv.design=d;const t=interviewCarousel(iv,iv.picks);out.designs[d]=t.slides.map(s=>s.html);out.verify=t.verify;}
   return out;
 }
+/* used by the portfolio tool (sync/render_portfolio.js): one artist profile to the approved portfolio slides */
+function pfBundleRender(b){
+  const rec=newPortfolioRecord();
+  const put=d=>{const id=uid();IMG[id]=d;return id;};
+  rec.name=b.name;rec.sub=b.sub;rec.handle=b.handle;rec.bio=b.bio;rec.quote=b.quote;
+  rec.coverId=b.cover?put(b.cover):'';
+  rec.bioId=b.bioPhoto?put(b.bioPhoto):'';
+  rec.artworks=(b.artworks||[]).map(a=>({id:uid(),imgId:a.image?put(a.image):'',title:a.title||'',caption:a.caption||''}));
+  return {slides:portfolioRecordSlides(rec)};
+}
 /* dummy sample, for showing the template: dummy name, text and photos */
 const IV_SAMPLE_HEAD=['Sample Artist','Title: Colour as a way of listening','Location: Sample City','Instagram: @sampleartist','Website: https://www.womeninartsnetwork.com'].join('\n');
 const IV_SAMPLE_QA=[
@@ -1694,7 +1704,7 @@ function portfolioRecordSlides(p){
     <div class="side">${pic(bioId,'Bio photo','')}</div>${H}${ARR}</section>`));
   const a0=at(0);
   slides.push(wrap(`<section class="slide art-full">${fullOf(a0)}${WIAN}
-    <div class="cap"><b>${esc(a0?(a0.title||'Artwork title'):'Artwork title')}</b><span>${esc(a0?(a0.caption||'Medium and size'):'Medium and size')}</span></div>${H}${ARR}</section>`));
+    <div class="cap"><b>${esc(a0?(a0.title||''):'Artwork title')}</b><span>${esc(a0?(a0.caption||''):'Medium and size')}</span></div>${H}${ARR}</section>`));
   const a1=at(1),a2=at(2);
   const cell=(a,side)=>`<div class="tile ${side}">${a?pic(a.imgId,a.title||'Artwork',''):ph('Add artwork')}</div>`;
   slides.push(wrap(`<section class="slide pair">${WIAN}<p class="hd">Selected works</p>
@@ -1723,47 +1733,17 @@ function portfolioRecordProject(p){
 function pfRec(id){return (S.portfolios||[]).find(x=>x.id===id);}
 function portfolioPage(){
   const artists=[['diane-gosselin','Diane Gosselin'],['olena-kravtsova','Olena Kravtsova']];
-  const made=(S.portfolios||[]).map(p=>`<div class="idea"><span class="g">Artist portfolio</span><h3>${esc(p.name||'Untitled artist')}</h3>
-      <div class="acts"><button class="sm" data-act="pfEdit" data-id="${p.id}">Edit</button>${p.projectId&&projectOf(p.projectId)?`<a href="#editor/${p.projectId}"><button class="sm pink">Open carousel</button></a>`:''}</div></div>`).join('');
+  const made=(S.portfolios||[]).map(p=>`<div class="idea"><span class="g">Artist portfolio</span><h3>${esc(p.name||'Artist from link')}</h3>
+      <small class="muted">${esc(p.link)}</small><p class="muted" style="margin-top:6px">${esc(p.status||'Waiting for the template')}</p></div>`).join('');
   const ready=artists.map(([slug,name])=>`<div class="idea"><span class="g">Artist portfolio</span><h3>${esc(name)}</h3>
       <div class="acts"><button class="sm pink" data-act="pfArtist" data-slug="${slug}" data-name="${esc(name)}">Open carousel</button></div></div>`).join('');
-  return header('05 · Portfolio promotion','Artist portfolios',`<button class="pink" data-act="pfNew">+ New portfolio</button>`,
-    'One carousel per artist: meet our member, bio, full-bleed artwork, selected works, a quote and a call to see the full portfolio.')+
-  `<div class="ideas" style="margin-top:14px">${made}${ready}</div>`+((S.portfolios||[]).length||1?'':'<div class="empty">No artist portfolios yet.</div>');
-}
-function portfolioEditPage(id){
-  const p=pfRec(id);
-  if(!p)return '<div class="empty">Portfolio not found. <a href="#portfolio">Back</a></div>';
-  const arts=p.artworks.map((a,i)=>`<div class="pick on" style="grid-template-columns:110px 1fr">
-      <div class="tile">${IMG[a.imgId]?`<img src="${IMG[a.imgId]}" alt="">`:''}<button class="sm xb" data-act="pfArtRemove" data-id="${p.id}" data-i="${i}">✕</button></div>
-      <div><label>Title<input data-m="portfolio:${p.id}:artworks.${i}.title" value="${esc(a.title)}"></label>
-      <label>Medium and size<input data-m="portfolio:${p.id}:artworks.${i}.caption" value="${esc(a.caption)}"></label></div></div>`).join('');
-  return header('05 · Artist portfolio',esc(p.name||'Untitled artist'),`<a href="#portfolio"><button>Back to portfolios</button></a>`,
-    'Fill in the artist, add the photos, then build the carousel. The first artwork is the full-bleed slide; the next two are the selected works; the fourth is the closing full-bleed slide.')+
-  `<div class="split"><div>
-    <div class="card"><h3>Artist</h3>
-      <div class="grid2"><label>Name<input data-m="portfolio:${p.id}:name" value="${esc(p.name)}"></label>
-      <label>Instagram handle<input data-m="portfolio:${p.id}:handle" value="${esc(p.handle)}" placeholder="@handle"></label></div>
-      <label>Line under the name (for example: Painter · City)<input data-m="portfolio:${p.id}:sub" value="${esc(p.sub)}"></label>
-      <label>Bio<textarea data-m="portfolio:${p.id}:bio" style="min-height:120px">${esc(p.bio)}</textarea></label>
-      <label>Quote about the work<input data-m="portfolio:${p.id}:quote" value="${esc(p.quote)}"></label>
-    </div>
-    <div class="card" style="margin-top:14px"><h3>Artworks</h3><p class="muted">Add the artist's artworks, in the order you want them shown.</p>
-      <div class="row" style="margin:10px 0"><button data-act="pfArtAdd" data-id="${p.id}">Add artworks</button></div>
-      ${arts||'<p class="muted">No artworks yet.</p>'}
-    </div>
-  </div><div>
-    <div class="card"><h3>Photos</h3>
-      <label>Cover photo (full-bleed on the cover; the artwork is used if empty)</label>
-      <div class="row" style="margin-bottom:14px">${p.coverId?`<div class="tile"><img src="${IMG[p.coverId]||''}" alt=""></div>`:'<small class="muted">Not added.</small>'}<button class="sm" data-act="pfCover" data-id="${p.id}">${p.coverId?'Replace':'Upload'}</button></div>
-      <label>Bio photo (small, on the bio slide; the first artwork is used if empty)</label>
-      <div class="row">${p.bioId?`<div class="tile"><img src="${IMG[p.bioId]||''}" alt=""></div>`:'<small class="muted">Not added.</small>'}<button class="sm" data-act="pfBio" data-id="${p.id}">${p.bioId?'Replace':'Upload'}</button></div>
-    </div>
-    <div class="card" style="margin-top:14px"><h3>Carousel</h3>
-      <button class="pink" data-act="pfBuild" data-id="${p.id}">Build carousel</button>
-      ${p.projectId&&projectOf(p.projectId)?`<p style="margin-top:10px"><a href="#editor/${p.projectId}">Open the carousel</a></p>`:''}
-    </div>
-  </div></div>`;
+  return header('05 · Portfolio promotion','Artist portfolios',``,
+    'Paste an artist\'s profile link from the website. The template for that artist is created from the link.')+
+  `<div class="card"><h3>New portfolio</h3>
+     <p class="muted">Paste the artist's profile link. You don't need to type the name, details or photos.</p>
+     <div class="row" style="margin-top:10px"><input id="pfLink" type="url" placeholder="https://womeninartsnetwork.com/profile/artist/…" style="flex:1"><button class="pink" data-act="pfNew">Add portfolio</button></div>
+   </div>
+   <div class="ideas" style="margin-top:14px">${ready}${made}</div>`;
 }
 /* 06 website promotion: the idea library, the ready-made carousels and the calls to action */
 function websitePage(){
@@ -2408,13 +2388,7 @@ const ACT={
   pfCarousel(d){const pf=PF_LIST.find(x=>x.id===d.id);if(!pf)return;let p;if(pf.title.startsWith('Create Your Portfolio in 3')){const t=tutorialCarousel();p=newProject({name:pf.title,category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});}else{p=portfolioProject(pf.title,PF_POINTS[pf.title]||null,'');}gotoProject(p);},
   pfTemplate(){gotoProject(portfolioTemplateProject());},
   pfArtist(d){gotoProject(portfolioArtistProject(d.slug,d.name));},
-  pfNew(){const p=newPortfolioRecord();S.portfolios=S.portfolios||[];S.portfolios.push(p);save();location.hash='#portfolioedit/'+p.id;},
-  pfEdit(d){location.hash='#portfolioedit/'+d.id;},
-  pfCover(d){uploadImage().then(id=>{const p=pfRec(d.id);if(!id||!p)return;p.coverId=id;save();render();});},
-  pfBio(d){uploadImage().then(id=>{const p=pfRec(d.id);if(!id||!p)return;p.bioId=id;save();render();});},
-  pfArtAdd(d){uploadImages().then(ids=>{const p=pfRec(d.id);if(!p||!ids.length)return;ids.forEach(id=>p.artworks.push({id:uid(),imgId:id,title:'',caption:''}));save();render();});},
-  pfArtRemove(d){const p=pfRec(d.id);if(!p)return;p.artworks.splice(Number(d.i),1);save();render();},
-  pfBuild(d){const p=pfRec(d.id);if(!p)return;const pr=portfolioRecordProject(p);gotoProject(pr);},
+  pfNew(){const link=(document.getElementById('pfLink')||{}).value||'';if(!/^https?:\/\//.test(link.trim())){toast('Paste the artist\'s profile link first.',true);return;}S.portfolios=S.portfolios||[];S.portfolios.push({id:uid(),link:link.trim(),name:'',status:'Waiting for the template: it is created from this link'});save();render();toast('Link added. The template is created from it.');},
   tutorialMake(){const t=tutorialCarousel();const p=newProject({name:'Create your portfolio in 3 simple steps',category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});gotoProject(p);},
   whyMake(){gotoProject(portfolioProject('Why You Need a Professional Artist Portfolio',PF_POINTS['Why You Need a Professional Artist Portfolio'],''));},
 
