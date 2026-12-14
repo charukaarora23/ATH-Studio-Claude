@@ -2525,7 +2525,17 @@ const ACT={
   interviewSlots(){const n=addInterviewSlots();render();toast(n?`${n} interview slot(s) added for Tuesday, Thursday and Saturday.`:'The interview slots are already there.');},
   openCallsDaily(){const n=addDailyOpenCalls();render();toast(n?`${n} open call post(s) added for the next 7 days.`:'The open call posts for the next 7 days are already there.');},
   webSetup(){const n=websiteCalendarSetup();render();toast(n?`${n} item(s) added to the website carousels and calendar.`:'The twelve carousels and the calendar are already set up.');},
-  pfNew(){const link=(document.getElementById('pfLink')||{}).value||'';if(!/^https?:\/\//.test(link.trim())){toast('Paste the artist\'s profile link first.',true);return;}S.portfolios=S.portfolios||[];S.portfolios.push({id:uid(),link:link.trim(),name:'',status:'Waiting for the template: it is created from this link'});save();render();toast('Link added. The template is created from it.');},
+  pfNew(){const link=((document.getElementById('pfLink')||{}).value||'').trim();if(!/^https?:\/\//.test(link)){toast('Paste the artist\'s profile link first.',true);return;}
+    const slugPart=link.replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop()||'';
+    const name=decodeURIComponent(slugPart).replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'New artist';
+    S.portfolios=S.portfolios||[];
+    let rec=S.portfolios.find(p=>p.link===link);
+    if(!rec){rec=Object.assign(newPortfolioRecord(),{name,link});S.portfolios.push(rec);}
+    rec.name=rec.name||name;rec.status='Template ready: add the photos and details in the carousel';
+    const proj=portfolioRecordProject(rec);
+    rec.projectId=proj.id;save();
+    toast('Portfolio template created for '+name+'.');
+    gotoProject(proj);},
   tutorialMake(){const t=tutorialCarousel();const p=newProject({name:'Create your portfolio in 3 simple steps',category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});gotoProject(p);},
   whyMake(){gotoProject(portfolioProject('Why You Need a Professional Artist Portfolio',PF_POINTS['Why You Need a Professional Artist Portfolio'],''));},
 
