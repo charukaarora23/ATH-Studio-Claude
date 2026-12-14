@@ -10,15 +10,15 @@
   body { background:#222; display:flex; flex-direction:column; gap:40px; padding:40px; align-items:center; }
   /* background matches the photos' own vignette so no edges show */
   .s { position:relative; width:1080px; height:1350px; overflow:hidden; color:var(--cream); font-family:'Inter',sans-serif;
-       background:linear-gradient(180deg, rgb(83,27,33) 0%, rgb(68,20,26) 50%, rgb(54,14,19) 100%); }
+       background:linear-gradient(180deg, rgb(138,16,32) 0%, rgb(116,11,27) 50%, rgb(98,8,23) 100%); }
   .meta { position:absolute; left:80px; top:80px; font-size:20px; color:var(--cream); }
   .foot { position:absolute; left:80px; right:80px; bottom:64px; display:flex; justify-content:space-between; font-size:18px; color:var(--muted); letter-spacing:.06em; }
   .kicker { font-size:18px; letter-spacing:.2em; text-transform:uppercase; color:var(--peony); font-weight:500; }
   h1,h2 { font-family:'Instrument Serif',serif; font-weight:400; line-height:1.02; color:var(--cream); }
   h1 em,h2 em { font-style:italic; color:var(--peony); }
   .photo { position:absolute; left:50%; transform:translateX(-50%); height:820px; width:auto; top:110px;
-           -webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%, #000 70%, transparent 100%);
-                   mask-image:radial-gradient(ellipse 62% 60% at 50% 50%, #000 70%, transparent 100%); }
+           -webkit-mask-image:radial-gradient(ellipse 50% 48% at 50% 46%, #000 62%, transparent 100%);
+                   mask-image:radial-gradient(ellipse 50% 48% at 50% 46%, #000 62%, transparent 100%); }
   .name { position:absolute; left:80px; right:80px; top:928px; text-align:center; font-size:30px; letter-spacing:.04em; color:var(--peony); font-weight:500; }
   .line { position:absolute; left:80px; right:80px; top:982px; text-align:center; font-family:'Instrument Serif',serif; font-size:76px; line-height:1.02; color:var(--cream); }
   .line em { font-style:italic; color:var(--peony); }
@@ -31,10 +31,12 @@
   /* closing */
   .end-h { position:absolute; left:80px; right:80px; top:420px; text-align:center; font-size:132px; }
   .end-sub { position:absolute; left:80px; right:80px; top:700px; text-align:center; font-size:30px; color:var(--muted); line-height:1.45; }
-  .btn { position:absolute; left:50%; transform:translateX(-50%); top:880px; background:#F9EEE5; color:#6A0620; border-radius:12px; padding:26px 56px; font-size:30px; font-weight:600; white-space:nowrap; }
+  .offer { position:absolute; left:80px; right:80px; top:810px; text-align:center; font-family:'Instrument Serif',serif; font-size:64px; color:var(--cream); }
+  .offer em { font-style:italic; color:var(--peony); }
+  .btn { position:absolute; left:50%; transform:translateX(-50%); top:920px; background:#F9EEE5; color:#6A0620; border-radius:12px; padding:26px 56px; font-size:30px; font-weight:600; white-space:nowrap; }
   .cv-bg { position:absolute; inset:0; background:url(img/cover-mantel.jpg) center 30%/cover no-repeat; z-index:0; }
-  .cv-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(82,5,26,.5) 0%, rgba(82,5,26,0) 16%, rgba(82,5,26,0) 48%, rgba(82,5,26,.9) 70%, #52051A 84%); }
-  .cv-text { position:absolute; left:80px; right:80px; top:860px; text-align:center; z-index:2; }
+  .cv-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(82,5,26,.5) 0%, rgba(82,5,26,0) 14%, rgba(82,5,26,.55) 40%, rgba(82,5,26,.7) 52%, rgba(82,5,26,.55) 64%, rgba(82,5,26,0) 80%); }
+  .cv-text { position:absolute; left:80px; right:80px; top:560px; text-align:center; z-index:2; }
   .cv-text .cover-h { position:static; font-size:118px; }
   .cv-text .cover-sub { position:static; margin-top:24px; font-size:30px; color:var(--cream); }
 </style>
@@ -87,7 +89,8 @@
 <section class="s" id="c5">
   <div class="meta">Arts to Hearts Project X Modern Maharani</div>
   <h2 class="end-h">Which one <em>is you?</em></h2>
-  <p class="end-sub">Comment your number below.<br>Buy 3, the 3rd is free.</p>
+  <p class="end-sub">Comment your number below.</p>
+  <p class="offer">Buy 3 stockings, <em>the 3rd is free</em></p>
   <div class="btn">Find the link in bio to shop</div>
   <div class="foot"><span>06 / 06</span><span></span></div>
 </section>
