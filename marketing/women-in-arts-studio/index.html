@@ -1779,7 +1779,8 @@ function pfRec(id){return (S.portfolios||[]).find(x=>x.id===id);}
 function portfolioPage(){
   const artists=[['diane-gosselin','Diane Gosselin'],['olena-kravtsova','Olena Kravtsova']];
   const made=(S.portfolios||[]).map(p=>`<div class="idea"><span class="g">Artist portfolio</span><h3>${esc(p.name||'Artist from link')}</h3>
-      <small class="muted">${esc(p.link)}</small><p class="muted" style="margin-top:6px">${esc(p.status||'Waiting for the template')}</p></div>`).join('');
+      <small class="muted">${esc(p.link)}</small><p class="muted" style="margin-top:6px">${esc(p.status||'Template ready')}</p>
+      <div class="acts"><button class="sm pink" data-act="pfOpenRec" data-id="${p.id}">${p.projectId&&projectOf(p.projectId)?'Open template':'Create template'}</button></div></div>`).join('');
   const ready=artists.map(([slug,name])=>`<div class="idea"><span class="g">Artist portfolio</span><h3>${esc(name)}</h3>
       <div class="acts"><button class="sm pink" data-act="pfArtist" data-slug="${slug}" data-name="${esc(name)}">Open carousel</button></div></div>`).join('');
   return header('05 · Portfolio promotion','Artist portfolios',``,
@@ -2525,6 +2526,7 @@ const ACT={
   interviewSlots(){const n=addInterviewSlots();render();toast(n?`${n} interview slot(s) added for Tuesday, Thursday and Saturday.`:'The interview slots are already there.');},
   openCallsDaily(){const n=addDailyOpenCalls();render();toast(n?`${n} open call post(s) added for the next 7 days.`:'The open call posts for the next 7 days are already there.');},
   webSetup(){const n=websiteCalendarSetup();render();toast(n?`${n} item(s) added to the website carousels and calendar.`:'The twelve carousels and the calendar are already set up.');},
+  pfOpenRec(d){const r=pfRec(d.id);if(!r)return;let proj=r.projectId&&projectOf(r.projectId);if(!proj){proj=portfolioRecordProject(r);r.projectId=proj.id;save();}gotoProject(proj);},
   pfNew(){const link=((document.getElementById('pfLink')||{}).value||'').trim();if(!/^https?:\/\//.test(link)){toast('Paste the artist\'s profile link first.',true);return;}
     const slugPart=link.replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop()||'';
     const name=decodeURIComponent(slugPart).replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())||'New artist';
