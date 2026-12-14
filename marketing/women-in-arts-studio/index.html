@@ -1098,6 +1098,19 @@ function igOverviewCard(){
     <h3 style="margin-top:16px">Last week's posts</h3><table class="tb"><thead><tr><th>Date</th><th>Format</th><th>Post</th><th>Likes</th><th>Comments</th><th></th></tr></thead><tbody>${postRows}</tbody></table>
   </div>`;
 }
+/* the daily open call for the virtual exhibition, one post a day for the next seven days (added once) */
+function addDailyOpenCalls(){
+  const dates=[0,1,2,3,4,5,6].map(i=>addDays(todayISO(),i));
+  let made=0;
+  dates.forEach(d=>{
+    const key='opencall-'+d;
+    if(S.posts.some(p=>p.wkey===key))return;
+    const p=addPost('exhibition',{title:'Open call: The Way She Sees (virtual exhibition)'},d);
+    p.wkey=key;p.notes='Caption: Apply for virtual exhibition: The Way She Sees. Up to 3 artworks, $15 entry, closes 5 January 2027. Link in bio. Dm NATURE or find the link in bio. Hashtags: #openCallForArtists #womeninartsnetwork #theWaySheSees #virtualexhibition #femaleartists nonbinaryartists submitYourArt';
+    made++;
+  });
+  save();return made;
+}
 function overviewPage(){
   const today=todayISO();const ym=todayISO().slice(0,7);
   const monthPosts=S.posts.filter(p=>p.date&&p.date.startsWith(ym));
@@ -1112,7 +1125,7 @@ function overviewPage(){
   return header('Overview','Marketing and creative studio',
     `<a href="#calendar"><button class="pink">Open calendar</button></a><a href="#design"><button>Design studio</button></a>`,
     `Instagram content for Women in Arts Network, in one place. Figures below come from what is saved in this browser.`)+
-  `${igOverviewCard()}<div class="grid4" style="margin-bottom:18px">
+  `${igOverviewCard()}<div class="card" style="margin-bottom:18px"><h3>Next 7 days</h3><p class="muted">The virtual exhibition open call goes out every day.</p><div class="row" style="margin-top:10px"><button class="pink" data-act="openCallsDaily">Add the daily open call for the next 7 days</button></div></div><div class="grid4" style="margin-bottom:18px">
     <div class="stat hot"><span>Planned this month</span><b>${monthPosts.length}</b></div>
     <div class="stat"><span>Designs awaiting approval</span><b>${awaiting.length}</b></div>
     <div class="stat"><span>Completed designs</span><b>${completed.length}</b></div>
@@ -2497,6 +2510,7 @@ const ACT={
   pfCarousel(d){const pf=PF_LIST.find(x=>x.id===d.id);if(!pf)return;let p;if(pf.title.startsWith('Create Your Portfolio in 3')){const t=tutorialCarousel();p=newProject({name:pf.title,category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});}else{p=portfolioProject(pf.title,PF_POINTS[pf.title]||null,'');}gotoProject(p);},
   pfTemplate(){gotoProject(portfolioTemplateProject());},
   pfArtist(d){gotoProject(portfolioArtistProject(d.slug,d.name));},
+  openCallsDaily(){const n=addDailyOpenCalls();render();toast(n?`${n} open call post(s) added for the next 7 days.`:'The open call posts for the next 7 days are already there.');},
   webSetup(){const n=websiteCalendarSetup();render();toast(n?`${n} item(s) added to the website carousels and calendar.`:'The twelve carousels and the calendar are already set up.');},
   pfNew(){const link=(document.getElementById('pfLink')||{}).value||'';if(!/^https?:\/\//.test(link.trim())){toast('Paste the artist\'s profile link first.',true);return;}S.portfolios=S.portfolios||[];S.portfolios.push({id:uid(),link:link.trim(),name:'',status:'Waiting for the template: it is created from this link'});save();render();toast('Link added. The template is created from it.');},
   tutorialMake(){const t=tutorialCarousel();const p=newProject({name:'Create your portfolio in 3 simple steps',category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});gotoProject(p);},
