@@ -16,11 +16,11 @@
   .kicker { font-size:18px; letter-spacing:.2em; text-transform:uppercase; color:var(--peony); font-weight:500; }
   h1,h2 { font-family:'Instrument Serif',serif; font-weight:400; line-height:1.02; color:var(--cream); }
   h1 em,h2 em { font-style:italic; color:var(--peony); }
-  .photo { position:absolute; left:50%; transform:translateX(-50%); height:940px; width:auto; top:150px;
+  .photo { position:absolute; left:50%; transform:translateX(-50%); height:820px; width:auto; top:110px;
            -webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%, #000 70%, transparent 100%);
                    mask-image:radial-gradient(ellipse 62% 60% at 50% 50%, #000 70%, transparent 100%); }
-  .name { position:absolute; left:80px; right:80px; top:1100px; text-align:center; font-size:30px; letter-spacing:.04em; color:var(--peony); font-weight:500; }
-  .line { position:absolute; left:80px; right:80px; top:1150px; text-align:center; font-family:'Instrument Serif',serif; font-size:76px; line-height:1.02; color:var(--cream); }
+  .name { position:absolute; left:80px; right:80px; top:928px; text-align:center; font-size:30px; letter-spacing:.04em; color:var(--peony); font-weight:500; }
+  .line { position:absolute; left:80px; right:80px; top:982px; text-align:center; font-family:'Instrument Serif',serif; font-size:76px; line-height:1.02; color:var(--cream); }
   .line em { font-style:italic; color:var(--peony); }
   /* cover */
   .cover-h { position:absolute; left:80px; right:80px; top:170px; text-align:center; font-size:124px; }
@@ -32,21 +32,24 @@
   .end-h { position:absolute; left:80px; right:80px; top:420px; text-align:center; font-size:132px; }
   .end-sub { position:absolute; left:80px; right:80px; top:700px; text-align:center; font-size:30px; color:var(--muted); line-height:1.45; }
   .btn { position:absolute; left:50%; transform:translateX(-50%); top:880px; background:#F9EEE5; color:#6A0620; border-radius:12px; padding:26px 56px; font-size:30px; font-weight:600; white-space:nowrap; }
+  .cv-bg { position:absolute; inset:0; background:url(img/cover-mantel.jpg) center 30%/cover no-repeat; z-index:0; }
+  .cv-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(82,5,26,.5) 0%, rgba(82,5,26,0) 16%, rgba(82,5,26,0) 48%, rgba(82,5,26,.9) 70%, #52051A 84%); }
+  .cv-text { position:absolute; left:80px; right:80px; top:860px; text-align:center; z-index:2; }
+  .cv-text .cover-h { position:static; font-size:118px; }
+  .cv-text .cover-sub { position:static; margin-top:24px; font-size:30px; color:var(--cream); }
 </style>
 </head>
 <body>
 
 <section class="s" id="c0">
-  <div class="meta">Arts to Hearts Project X Modern Maharani</div>
-  <h1 class="cover-h">Which stocking <em>is you?</em></h1>
-  <p class="cover-sub">Swipe to find your personality</p>
-  <div class="tiles">
-    <img src="img/pers-lattice-new.jpg" alt="">
-    <img src="img/pers-green-new.jpg" alt="">
-    <img src="img/pers-redtree-new.jpg" alt="">
-    <img src="img/pers-cream-new.jpg" alt="">
+  <div class="cv-bg"></div>
+  <div class="cv-shade"></div>
+  <div class="meta" style="z-index:2">Arts to Hearts Project X Modern Maharani</div>
+  <div class="cv-text">
+    <h1 class="cover-h">Which stocking <em>is you?</em></h1>
+    <p class="cover-sub">Swipe to find your personality</p>
   </div>
-  <div class="foot"><span>01 / 06</span><span>Swipe →</span></div>
+  <div class="foot" style="z-index:2"><span>01 / 06</span><span>Swipe →</span></div>
 </section>
 
 <section class="s" id="c1">
