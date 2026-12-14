@@ -6,6 +6,8 @@
    with a new cover layout (headline stacked bottom-left) and artworks shown whole on Issue 16's cobalt inside. */
 @font-face{font-family:AN;src:url(../../fonts/Anton-Regular.ttf)}
 @font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
 @font-face{font-family:NR;font-style:italic;src:url(../../fonts/ath/Newsreader-Italic.woff2);font-weight:200 800}
 body{margin:0;background:#777;display:flex;flex-wrap:wrap}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden}
@@ -21,7 +23,7 @@ p{margin:0}
 const C = '#1E4FA3', D = '#14090C', W = '#FFFFFF';
 const KW = 'ISSUE16', TAG = 'Only 13 Days Left!';
 const A = k => `../../art/issue16/${k}.jpg`;
-const CR = {'x-keuteklian':['Unspoken','Nayirie Keuteklian'], 'x-bineider':['Clémence','Katharina Bineider'], 'x-frey':['Burgundy Bouquet','Megan Frey'],
+const CR = {'x-you':['Pressure Beneath the Skin','Zhiyu You'], 'x-keuteklian':['Unspoken','Nayirie Keuteklian'], 'x-bineider':['Clémence','Katharina Bineider'], 'x-frey':['Burgundy Bouquet','Megan Frey'],
   'x-moreno':['Share your dreams','Tatyana Moreno'], 'x-johncox':['Ecclectic Symphony','Alison Johncox'], issue14:['Arts to Hearts Magazine, Issue 14','cover artist John Sloane']};
 const S = (bg, inner) => `<div class="s" style="background:${bg}">${inner}</div>`;
 const TOP = t => `<p class="a" style="left:80px;top:110px;font:400 36px/1 GR,sans-serif;color:${W};text-shadow:0 1px 4px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.45)">${t}</p><img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:92px;height:58px">`;
@@ -68,6 +70,44 @@ const SLIDES = [
     <p class="a" style="left:80px;right:220px;top:900px;font:500 38px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 14px rgba(0,0,0,.6)">Arts to Hearts Magazine, Issue 16. Submissions close 27 December.</p>
     ${BOX(1180)}${cr('x-bineider', 'right:80px;top:1196px')}`),
 ];
-document.body.innerHTML = SLIDES.join('');
+// ===== v=2 (owner Dec 14): smaller type, Issue 16's magazine look (Instrument Serif + Hanken), copy that says what each benefit means =====
+const V = +(new URLSearchParams(location.search).get('v') || 1);
+const K = '#FAD2E1';
+const lab = (t, pos, col = W) => `<p class="a" style="${pos};font:600 22px/1 GR,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:${col};opacity:.9">${t}</p>`;
+const ser = (t, size, pos, col = W, extra = '') => `<p class="a" style="${pos};font-family:IS,serif;font-size:${size}px;line-height:1.02;letter-spacing:-.01em;color:${col};${extra}">${t}</p>`;
+const body = (t, pos, size = 34, col = W) => `<p class="a" style="${pos};font:400 ${size}px/1.42 GR,sans-serif;color:${col}">${t}</p>`;
+const frame = (k, x, y, w, h) => `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${W};box-shadow:0 18px 44px rgba(0,0,0,.25)"><div style="position:absolute;inset:18px;background:url(${A(k)}) center/contain no-repeat"></div></div>
+  <p class="a cr" style="left:${x}px;width:${w}px;top:${y + h + 16}px;text-align:center;color:${W}"><i>${CR[k][0]}</i> · ${CR[k][1]}</p>`;
+const pill = t => `<span style="display:inline-block;background:${K};color:${D};font:600 26px/1 GR,sans-serif;padding:14px 24px;border-radius:999px">${t}</span>`;
+// value slide: label + serif headline + a real sentence on the left, the artwork whole in a white mat on the right
+const VAL = (label, head, text, k) => S(C, `${TOP(TAG)}
+  ${lab(label, 'left:80px;top:250px')}
+  ${ser(head, 84, 'left:80px;right:80px;top:300px')}
+  ${body(text, `left:80px;right:${k ? 560 : 120}px;top:${k ? 600 : 560}px`, k ? 32 : 40)}
+  ${k ? frame(k, 560, 590, 440, 520) : ''}`);
+const V2 = [
+  // cover: full-bleed painting, text set low-left like a magazine cover line
+  S(D, `<div class="a" style="inset:0;background:url(${A('x-keuteklian')}) center 30%/cover"></div><div class="a" style="inset:0;background:rgba(10,16,40,.3)"></div>
+    ${TOP(TAG)}
+    <div class="a" style="left:80px;top:690px">${pill('Publishing opportunity for artists')}</div>
+    ${ser('Get published in<br><i>Arts to Hearts Magazine</i>', 92, 'left:80px;right:60px;top:780px', W, 'text-shadow:0 2px 22px rgba(0,0,0,.45)')}
+    ${body('Issue 16. One artist wins a $500 cash award.', 'left:80px;right:220px;top:1000px', 36)}
+    ${BOX(1150)}${cr('x-keuteklian', 'right:80px;top:1166px')}`),
+  VAL('The award', 'One artist wins<br><i>$500 in cash</i>', 'Chosen by the jury from the artists in Issue 16, and celebrated across the whole Issue 16 campaign.', 'x-johncox'),
+  VAL('If you are selected', 'A magazine<br>you can <i>hold</i>', 'Your artwork across two printed pages, with your interview and biography. Something real to show galleries, collectors and family.', 'x-frey'),
+  VAL('If you are selected', 'Your name on<br><i>Amazon and Barnes &amp; Noble</i>', 'Issue 16 is sold worldwide, so anyone, anywhere can find the issue your work is in.', 'issue14'),
+  S(C, `${TOP(TAG)}${lab('If you are selected', 'left:80px;top:250px')}${ser('Seen by more than<br><i>100,000 art lovers</i>', 84, 'left:80px;right:80px;top:300px')}
+    ${body('Issue 16 is shared with our subscribers through announcements, features and emails.', 'left:80px;right:120px;top:520px', 34)}
+    ${['issue12','issue13','issue14'].map((k, i) => `<div class="a" style="left:${80 + i * 315}px;top:700px;width:290px;height:386px;background:url(${A(k)}) center/cover;box-shadow:0 16px 36px rgba(0,0,0,.3)"></div>`).join('')}
+    <p class="a cr" style="left:80px;right:80px;top:1106px;text-align:center;color:${W}">Arts to Hearts Magazine, Issues 12, 13 and 14</p>`),
+  VAL('If you are selected', 'A credit for<br><i>your CV</i>', 'An official certificate, and a published magazine feature you can list on your CV and your website.', 'x-moreno'),
+  VAL('Who can apply', 'No gallery<br><i>needed</i>', 'Emerging and established artists, anywhere in the world. The theme is The Art of Starting Again, and work you already made is welcome.', 'x-you'),
+  S(D, `<div class="a" style="inset:0;background:url(${A('x-bineider')}) center 30%/cover"></div><div class="a" style="inset:0;background:rgba(10,16,40,.32)"></div>
+    ${TOP('Last chance!')}
+    ${ser('Apply <i>now</i>', 120, 'left:80px;right:60px;top:800px', W, 'text-shadow:0 2px 22px rgba(0,0,0,.45)')}
+    ${body('Arts to Hearts Magazine, Issue 16. Submissions close 27 December.', 'left:80px;right:220px;top:960px', 36)}
+    ${BOX(1150)}${cr('x-bineider', 'right:80px;top:1166px')}`),
+];
+document.body.innerHTML = (V === 2 ? V2 : SLIDES).join('');
 </script>
 </body></html>
