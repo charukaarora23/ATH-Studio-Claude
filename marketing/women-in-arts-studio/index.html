@@ -1098,6 +1098,18 @@ function igOverviewCard(){
     <h3 style="margin-top:16px">Last week's posts</h3><table class="tb"><thead><tr><th>Date</th><th>Format</th><th>Post</th><th>Likes</th><th>Comments</th><th></th></tr></thead><tbody>${postRows}</tbody></table>
   </div>`;
 }
+/* three artist interview slots for the coming week, left blank for the artist details (added once) */
+function addInterviewSlots(){
+  const slots=[['slot-1','2026-12-15'],['slot-2','2026-12-17'],['slot-3','2026-12-19']];
+  let made=0;
+  slots.forEach(([k,d],i)=>{
+    if(S.posts.some(p=>p.wkey==='interview-'+k))return;
+    const p=addPost('interview',{title:'Artist interview '+(i+1)+': to be confirmed'},d);
+    p.wkey='interview-'+k;p.notes='Artist details to be added. Post on '+d+'.';
+    made++;
+  });
+  save();return made;
+}
 /* the daily open call for the virtual exhibition, one post a day for the next seven days (added once) */
 function addDailyOpenCalls(){
   const dates=[0,1,2,3,4,5,6].map(i=>addDays(todayISO(),i));
@@ -1125,7 +1137,7 @@ function overviewPage(){
   return header('Overview','Marketing and creative studio',
     `<a href="#calendar"><button class="pink">Open calendar</button></a><a href="#design"><button>Design studio</button></a>`,
     `Instagram content for Women in Arts Network, in one place. Figures below come from what is saved in this browser.`)+
-  `${igOverviewCard()}<div class="card" style="margin-bottom:18px"><h3>Next 7 days</h3><p class="muted">The virtual exhibition open call goes out every day.</p><div class="row" style="margin-top:10px"><button class="pink" data-act="openCallsDaily">Add the daily open call for the next 7 days</button></div></div><div class="grid4" style="margin-bottom:18px">
+  `${igOverviewCard()}<div class="card" style="margin-bottom:18px"><h3>Next 7 days</h3><p class="muted">The virtual exhibition open call goes out every day.</p><div class="row" style="margin-top:10px"><button class="pink" data-act="openCallsDaily">Add the daily open call for the next 7 days</button> <button data-act="interviewSlots">Add the three interview slots (Tue, Thu, Sat)</button></div></div><div class="grid4" style="margin-bottom:18px">
     <div class="stat hot"><span>Planned this month</span><b>${monthPosts.length}</b></div>
     <div class="stat"><span>Designs awaiting approval</span><b>${awaiting.length}</b></div>
     <div class="stat"><span>Completed designs</span><b>${completed.length}</b></div>
@@ -2510,6 +2522,7 @@ const ACT={
   pfCarousel(d){const pf=PF_LIST.find(x=>x.id===d.id);if(!pf)return;let p;if(pf.title.startsWith('Create Your Portfolio in 3')){const t=tutorialCarousel();p=newProject({name:pf.title,category:'tutorial',slides:t.slides,verify:t.verify,style:'pink'});}else{p=portfolioProject(pf.title,PF_POINTS[pf.title]||null,'');}gotoProject(p);},
   pfTemplate(){gotoProject(portfolioTemplateProject());},
   pfArtist(d){gotoProject(portfolioArtistProject(d.slug,d.name));},
+  interviewSlots(){const n=addInterviewSlots();render();toast(n?`${n} interview slot(s) added for Tuesday, Thursday and Saturday.`:'The interview slots are already there.');},
   openCallsDaily(){const n=addDailyOpenCalls();render();toast(n?`${n} open call post(s) added for the next 7 days.`:'The open call posts for the next 7 days are already there.');},
   webSetup(){const n=websiteCalendarSetup();render();toast(n?`${n} item(s) added to the website carousels and calendar.`:'The twelve carousels and the calendar are already set up.');},
   pfNew(){const link=(document.getElementById('pfLink')||{}).value||'';if(!/^https?:\/\//.test(link.trim())){toast('Paste the artist\'s profile link first.',true);return;}S.portfolios=S.portfolios||[];S.portfolios.push({id:uid(),link:link.trim(),name:'',status:'Waiting for the template: it is created from this link'});save();render();toast('Link added. The template is created from it.');},
