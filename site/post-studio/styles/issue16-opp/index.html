@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Issue 16 · publishing opportunity</title>
+<style>
+/* Dec 14 2026: built on the Garden carousel that drew 300+ comments (tag top-left, ATH top-right, condensed caps, plain white keyword box),
+   with a new cover layout (headline stacked bottom-left) and artworks shown whole on Issue 16's cobalt inside. */
+@font-face{font-family:AN;src:url(../../fonts/Anton-Regular.ttf)}
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+@font-face{font-family:NR;font-style:italic;src:url(../../fonts/ath/Newsreader-Italic.woff2);font-weight:200 800}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden}
+.a{position:absolute;margin:0}
+p{margin:0}
+.cr{font:400 21px/1.3 GR,sans-serif}.cr i{font-family:NR,serif;font-size:24px}
+</style></head>
+<body>
+<script>
+// Facts: Issue 16 call in the studio (deadline 27 December 2026, keyword ISSUE16, 100 artists, two-page feature with interview and biography,
+// official certificate, Amazon + Barnes & Noble, promotion to 100,000+ subscribers, one $500 award, theme The Art of Starting Again,
+// no publication or gallery history needed, previously created work welcome). No fee anywhere.
+const C = '#1E4FA3', D = '#14090C', W = '#FFFFFF';
+const KW = 'ISSUE16', TAG = 'Only 13 Days Left!';
+const A = k => `../../art/issue16/${k}.jpg`;
+const CR = {'x-keuteklian':['Unspoken','Nayirie Keuteklian'], 'x-bineider':['Clémence','Katharina Bineider'], 'x-frey':['Burgundy Bouquet','Megan Frey'],
+  'x-moreno':['Share your dreams','Tatyana Moreno'], 'x-johncox':['Ecclectic Symphony','Alison Johncox'], issue14:['Arts to Hearts Magazine, Issue 14','cover artist John Sloane']};
+const S = (bg, inner) => `<div class="s" style="background:${bg}">${inner}</div>`;
+const TOP = t => `<p class="a" style="left:80px;top:110px;font:400 36px/1 GR,sans-serif;color:${W};text-shadow:0 1px 4px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.45)">${t}</p><img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:92px;height:58px">`;
+const BOX = (top, left = 80) => `<div class="a" style="left:${left}px;top:${top}px"><span style="display:inline-block;background:${W};color:${D};font:400 34px/1 GR,sans-serif;padding:8px 14px 10px">DM us ‘<b style="font-weight:700">${KW}</b>’</span><p style="margin:12px 0 0 2px;font:400 24px/1 GR,sans-serif;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.4)">Or find the link in bio</p></div>`;
+const cr = (k, pos) => `<p class="a cr" style="${pos};color:${W};text-shadow:0 1px 8px rgba(0,0,0,.6)"><i>${CR[k][0]}</i> · ${CR[k][1]}</p>`;
+const AN = (txt, size, pos, extra = '') => `<p class="a" style="${pos};font-family:AN,sans-serif;font-size:${size}px;line-height:1;color:${W};${extra}">${txt}</p>`;
+const LINE = (txt, pos, size = 38) => `<p class="a" style="${pos};font:400 ${size}px/1.32 GR,sans-serif;color:${W}">${txt}</p>`;
+
+// cover: full-bleed painting, headline stacked bottom-left (new layout), the award as one short line
+const cover = (k, pos = 'center 30%') => S(D, `<div class="a" style="inset:0;background:url(${A(k)}) ${pos}/cover"></div>
+  <div class="a" style="inset:0;background:rgba(10,16,40,.3)"></div>
+  ${TOP(TAG)}
+  ${AN('Publishing<br>opportunity<br>for artists', 150, 'left:76px;right:60px;top:560px', 'text-transform:uppercase;text-shadow:0 2px 26px rgba(0,0,0,.4)')}
+  <p class="a" style="left:80px;right:220px;top:1050px;font:500 38px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 14px rgba(0,0,0,.6)">Arts to Hearts Magazine, Issue 16. One artist wins a $500 cash award.</p>
+  ${BOX(1180)}${cr(k, 'right:80px;top:1196px')}`);
+
+// inside: cobalt, headline top-left in caps, the artwork whole below it, one line
+const art = (k, head, line, n = 2) => S(C, `${TOP(TAG)}
+  ${AN(head, 104, 'left:80px;right:80px;top:190px', 'text-transform:uppercase')}
+  <div class="a" style="left:80px;right:80px;top:${190 + n * 104 + 40}px;bottom:280px;background:url(${A(k)}) center/contain no-repeat"></div>
+  ${cr(k, `left:0;right:0;bottom:236px;text-align:center`)}
+  ${LINE(line, 'left:80px;right:80px;top:1130px;text-align:center')}`);
+
+const SLIDES = [
+  cover('x-keuteklian'),
+  // the cash award, as big as it can be
+  S(C, `${TOP(TAG)}
+    ${AN('$500', 470, 'left:0;right:0;top:230px;text-align:center')}
+    ${AN('Cash award', 120, 'left:0;right:0;top:720px;text-align:center', 'text-transform:uppercase')}
+    ${LINE('One artist in Issue 16 wins $500 in cash, chosen by the jury and celebrated in the Issue 16 announcement and campaign.', 'left:110px;right:110px;top:910px;text-align:center', 40)}`),
+  art('x-frey', 'Two pages<br>in print', 'Your artwork, your interview and your biography, in Issue 16.'),
+  art('issue14', 'Sold<br>worldwide', 'On Amazon and Barnes &amp; Noble, and promoted to more than 100,000 subscribers.'),
+  art('x-moreno', 'An official<br>certificate', 'Proof of your selection, for your CV and your next application.'),
+  S(C, `${TOP(TAG)}
+    ${AN('No gallery<br>needed', 150, 'left:80px;right:80px;top:250px', 'text-transform:uppercase')}
+    ${LINE('No publication or gallery history needed. Emerging and established artists, anywhere in the world.', 'left:80px;right:140px;top:620px', 44)}
+    <div class="a" style="left:80px;right:80px;top:870px;border-top:2px solid rgba(255,255,255,.35)"></div>
+    <p class="a" style="left:80px;top:910px;font:600 24px/1 GR,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:${W};opacity:.85">The theme</p>
+    ${LINE('The Art of Starting Again: a new chapter, a place, a memory, a change in perspective. Work you already made is welcome.', 'left:80px;right:140px;top:960px', 38)}`),
+  S(D, `<div class="a" style="inset:0;background:url(${A('x-bineider')}) center 30%/cover"></div>
+    <div class="a" style="inset:0;background:rgba(10,16,40,.32)"></div>
+    ${TOP('Last chance!')}
+    ${AN('Apply now', 170, 'left:76px;right:60px;top:700px', 'text-transform:uppercase;text-shadow:0 2px 26px rgba(0,0,0,.4)')}
+    <p class="a" style="left:80px;right:220px;top:900px;font:500 38px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 14px rgba(0,0,0,.6)">Arts to Hearts Magazine, Issue 16. Submissions close 27 December.</p>
+    ${BOX(1180)}${cr('x-bineider', 'right:80px;top:1196px')}`),
+];
+document.body.innerHTML = SLIDES.join('');
+</script>
+</body></html>
