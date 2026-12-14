@@ -96,9 +96,17 @@ def main(url):
     else:
         tagline = ''
     handle = ''
-    m = re.search(r'instagram\.com/([A-Za-z0-9._]+)', raw)
+    m = re.search(r'instagram\.com/([A-Za-z0-9._]+)', raw) or re.search(r'href="https?://@([A-Za-z0-9._]+)"', raw)
     if m:
-        handle = '@' + m.group(1)
+        handle = '@' + m.group(1).strip('.')
+    website = ''
+    for w in re.findall(r'href="(https?://[^"]+)"[^>]*>\s*Website', raw):
+        website = w
+    if not website:
+        for w in re.findall(r'href="(https?://[^"]+)"', raw):
+            if '@' not in w and not re.search(r'womeninartsnetwork|share|facebook|instagram|twitter|x\.com|pinterest|linkedin|tumblr|reddit|whatsapp|telegram|vk\.com|mailto|google|wp-json|fb\.|cdn', w, re.I):
+                website = w
+                break
     bio_lines = between(lines, 'Artist Bio', 'Artist Statement')
     bio = ' '.join(bio_lines[:2]) if bio_lines else ''
     words = bio.split()
@@ -131,12 +139,15 @@ def main(url):
             check.append(f'no photo found for "{w["title"]}"')
         artworks.append({'title': w['title'], 'caption': w['caption'], 'image': f})
     if not works:
-        check.append('no portfolio works found on the profile: add the artworks by hand')
+        check.append('no Portfolio section on the profile: the artworks are the gallery photos, titles need adding')
+        for k, u in enumerate(images[:4]):
+            f = save(u, f'work-{k+1}.jpg')
+            artworks.append({'title': 'Artwork title', 'caption': 'Medium and size', 'image': f})
     cover_u = images[0] if images else None
     bundle = {'slug': slug, 'link': url, 'name': name, 'sub': ('Artist · ' + country) if country else 'Artist',
               'handle': handle, 'bio': bio, 'quote': tagline,
               'cover': save(cover_u, 'cover.jpg') if cover_u else None,
-              'bioPhoto': None, 'artworks': artworks}
+              'bioPhoto': None, 'website': website, 'artworks': artworks}
     if not handle:
         check.append('no Instagram handle on the profile: the handle line shows the profile link')
         bundle['handle'] = url.split('://', 1)[1]
