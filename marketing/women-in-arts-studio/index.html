@@ -1517,6 +1517,20 @@ async function loadLaurieInterview(){
   }
   const p=buildInterview(iv);p.name='Interview: Laurie Repetto';save();gotoProject(p);
 }
+/* used by the morning sync (sync/render_templates.js): one fetched interview to the slides of both designs */
+function ivBundleRender(b){
+  const iv=newInterviewRecord();
+  const seq=b.parts.map(p=>{if(p.t==='img'){const id=uid();IMG[id]=p.data;return {t:'img',id};}return {t:'text',v:p.v};});
+  ingestInterview(iv,seq);
+  if(b.name)iv.artistName=b.name;
+  if(b.handle)iv.handle=b.handle;
+  if(b.location&&!hasVal(iv.location))iv.location=b.location;
+  iv.websiteUrl=b.link;
+  if(b.title)iv.title=b.title;
+  const out={designs:{},verify:[],caption:iv.captionQuote||''};
+  for(const d of ['editorial','bold']){iv.design=d;const t=interviewCarousel(iv,iv.picks);out.designs[d]=t.slides.map(s=>s.html);out.verify=t.verify;}
+  return out;
+}
 /* dummy sample, for showing the template: dummy name, text and photos */
 const IV_SAMPLE_HEAD=['Sample Artist','Title: Colour as a way of listening','Location: Sample City','Instagram: @sampleartist','Website: https://www.womeninartsnetwork.com'].join('\n');
 const IV_SAMPLE_QA=[
