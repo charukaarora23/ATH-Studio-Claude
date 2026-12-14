@@ -1545,6 +1545,18 @@ async function loadSampleInterview(){
   const p=buildInterview(iv);p.name='SAMPLE · Artist interview template';save();gotoProject(p);
 }
 /* one-time clean-up: interview records and carousels made with the older layouts are removed (new records carry v:2) */
+/* carousels saved with an older layout are rebuilt from their interview when the studio opens */
+function refreshInterviewCarousels(){
+  let changed=false;
+  S.projects.forEach(p=>{
+    if(p.category!=='interview'||p.templateVersion===IV_TEMPLATE)return;
+    const iv=S.interviews.find(x=>x.id===p.interviewId);
+    if(!iv||!iv.analysis)return;
+    const t=interviewCarousel(iv,iv.picks&&iv.picks.length?iv.picks:iv.analysis.items.slice(0,5).map(i=>i.id));
+    p.slides=t.slides;p.verify=t.verify.map(x=>({t:x,done:false}));p.templateVersion=IV_TEMPLATE;p.updated=Date.now();changed=true;
+  });
+  if(changed)save();
+}
 function purgeOldInterviews(){
   const keep=S.interviews.filter(iv=>iv.v===2);
   const oldProjects=S.projects.filter(p=>p.category==='interview'&&!keep.some(iv=>iv.projectId===p.id));
@@ -2335,6 +2347,7 @@ function bindModel(t,commit){
   await idbLoadAll();
   if(!location.hash)location.hash='#overview';
 purgeOldInterviews();
+refreshInterviewCarousels();
 window.addEventListener('hashchange',()=>setTimeout(ivNotice,0));
   render();
   save();
