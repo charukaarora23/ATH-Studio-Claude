@@ -3,51 +3,48 @@
 <title>Garden Edition · last 24 hours · GARDEN</title>
 <style>
 @font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
-@font-face{font-family:AN;src:url(../../fonts/Anton-Regular.ttf)}
 body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
-.s{position:relative;width:1080px;height:1350px;overflow:hidden}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0E6B4A}
 .a{position:absolute;margin:0}
 p{margin:0}
 .cr{font:400 19px/1.3 GR,sans-serif}
 </style></head>
 <body>
 <script>
-// Garden Edition, last 24 hours. Closes Wednesday 16 December. Keyword GARDEN, both Comment and DM.
-// Cover: Arrowleaf at Twilight (g31) on top, the text on a solid Garden-green panel (readable, no text on the painting).
-// Slide 2: full Garden green, details and both CTAs. White text only.
+// Garden Edition, last 24 hours. Closes Wednesday 16 December. Keyword GARDEN.
+// Both slides: full-bleed artwork, one flat green layer for readability, lighter type (no heavy display face).
+// One trigger line on each slide: "Comment or DM us GARDEN".
 const G = '#0E6B4A', W = '#FFFFFF';
 const KW = 'GARDEN';
 const A = k => `../../art/garden48/${k}.jpg`;
-const CR = {g31: ['Arrowleaf at Twilight', 'Alana Evans']};
+const CR = {g31: ['Arrowleaf at Twilight', 'Alana Evans'], g32: ['California Poppy Fields', 'Angelina Iley']};
 
-const mono = c => `<img class="a" src="../../brand/monogram-${c}.svg" style="right:80px;top:90px;height:58px">`;
-const tag = (t, col) => `<p class="a" style="left:80px;top:100px;font:600 26px/1 GR,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${col}">${t}</p>`;
-const cta = (y) => `
-  <div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${G};font:500 34px/1 GR,sans-serif;padding:20px 26px">Comment <b style="font-weight:800">${KW}</b> below</span></div>
-  <div class="a" style="left:520px;top:${y}px"><span style="display:inline-block;background:${W};color:${G};font:500 34px/1 GR,sans-serif;padding:20px 26px">DM us <b style="font-weight:800">${KW}</b></span></div>`;
+const bg = k => `<div class="a" style="inset:0;background:url(${A(k)}) center/cover"></div><div class="a" style="inset:0;background:${G};opacity:.38"></div>`;
+const mono = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:90px;height:58px">`;
+const tag = `<p class="a" style="left:80px;top:100px;font:500 26px/1 GR,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.4)">Last 24 Hours!</p>`;
+const trigger = y => `<div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${G};font:500 34px/1 GR,sans-serif;padding:22px 30px">Comment or DM us <b style="font-weight:800">${KW}</b></span></div>`;
+const credit = (k, y) => `<p class="a cr" style="right:80px;top:${y}px;text-align:right;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.6)"><i>${CR[k][0]}</i> · ${CR[k][1]}</p>`;
+const head = (t, y) => `<p class="a" style="left:80px;right:200px;top:${y}px;font:500 66px/1.12 GR,sans-serif;letter-spacing:-.01em;color:${W};text-shadow:0 2px 18px rgba(0,0,0,.35)">${t}</p>`;
+const line = (t, y) => `<p class="a" style="left:80px;right:200px;top:${y}px;font:400 30px/1.4 GR,sans-serif;color:${W};text-shadow:0 1px 10px rgba(0,0,0,.45)">${t}</p>`;
+const row = (h, d) => `<div style="border-top:2px solid rgba(255,255,255,.45);padding:22px 0 24px"><p style="font:500 34px/1.2 GR,sans-serif;color:${W}">${h}</p>${d ? `<p style="margin-top:8px;font:400 25px/1.4 GR,sans-serif;color:${W};opacity:.92">${d}</p>` : ''}</div>`;
 
-// cover: painting top, green panel with the text below
-const cover = `<div class="s" style="background:${G}">
-  <div class="a" style="left:0;top:0;width:1080px;height:860px;background:url(${A('g31')}) center 40%/cover"></div>
-  ${tag('Last 24 Hours!', W)}${mono('white')}
-  <p class="a cr" style="left:80px;top:884px;color:${W}"><i>${CR.g31[0]}</i> · ${CR.g31[1]} · 101 Art Book: Landscape Edition</p>
-  <p class="a" style="left:80px;right:80px;top:940px;font-family:AN,sans-serif;font-size:84px;line-height:1.02;color:${W};text-transform:uppercase">We need your art<br>in our next book</p>
-  <p class="a" style="left:80px;right:80px;top:1142px;font:400 30px/1.35 GR,sans-serif;color:${W}">The Garden Edition · a juried hardcover book of 101 artists.</p>
-  ${cta(1236)}
+const cover = `<div class="s">
+  ${bg('g31')}
+  ${tag}${mono}
+  ${head('We need your art in our next book', 860)}
+  ${line('The Garden Edition · a juried hardcover book of 101 artists.', 1040)}
+  ${trigger(1180)}
+  ${credit('g31', 1296)}
 </div>`;
 
-const row = (h, d) => `<div style="border-top:2px solid rgba(255,255,255,.4);padding:24px 0 26px"><p style="font:500 38px/1.2 GR,sans-serif;color:${W}">${h}</p>${d ? `<p style="margin-top:8px;font:400 27px/1.4 GR,sans-serif;color:${W};opacity:.92">${d}</p>` : ''}</div>`;
-
-const closing = `<div class="s" style="background:${G}">
-  ${tag('Last 24 Hours!', W)}${mono('white')}
-  <p class="a" style="left:80px;right:80px;top:250px;font-family:AN,sans-serif;font-size:110px;line-height:1.02;color:${W};text-transform:uppercase">Closes Wednesday<br>16 December</p>
-  <div class="a" style="left:80px;right:80px;top:560px">
-    ${row('101 Art Book: Garden Edition', 'Sold on Amazon, Barnes &amp; Noble and the ATH Shop.')}
-    ${row('$500 for one artist', 'Plus a 4-page feature, a trophy and an Artsy listing.')}
-    ${row('Any medium', 'Flowers, plants and landscapes. No degree or gallery needed.')}
-  </div>
-  ${cta(1130)}
-  <p class="a" style="left:80px;top:1220px;font:400 28px/1 GR,sans-serif;color:${W}">Or find the link in bio</p>
+const closing = `<div class="s">
+  ${bg('g32')}
+  ${tag}${mono}
+  ${head('Closes Wednesday<br>16 December', 860)}
+  ${line('Garden Edition · $500 for one artist · 4-page feature', 1040)}
+  ${trigger(1180)}
+  <p class="a" style="left:80px;top:1262px;font:400 26px/1 GR,sans-serif;color:${W}">Or find the link in bio</p>
+  ${credit('g32', 1296)}
 </div>`;
 
 document.body.innerHTML = [cover, closing].join('');
