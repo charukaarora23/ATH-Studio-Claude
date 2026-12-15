@@ -14,7 +14,7 @@ p{margin:0}
 // Every slide: full-bleed painting, one light dark layer, white text on top (same system as the earlier carousel).
 // Type: Hanken Grotesk 600 headlines at 92px, 500 body at 36px, with a soft shadow for readability.
 const W = '#FFFFFF', G = '#0E6B4A';
-const KW = 'OPENCALL';
+const KW = 'OPEN CALL FOR ARTISTS';
 const A = k => `../../art/garden48/${k}.jpg`;
 const CR = {g31: ['Arrowleaf at Twilight', 'Alana Evans'], g32: ['California Poppy Fields', 'Angelina Iley'], g12: ['Breath of Pink Blossoms', 'Reyhan Osmanova'], g37: ['Tulips in Harmony', 'Rachel J Haungs']};
 const SH = 'text-shadow:0 2px 14px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4)';
@@ -25,7 +25,7 @@ const label = (t, y = 96) => `<p class="a" style="left:80px;top:${y}px;font:600 
 const head = (t, y) => `<p class="a" style="left:80px;right:110px;top:${y}px;font:600 92px/1.06 GR,sans-serif;letter-spacing:-.015em;color:${W};${SH}">${t}</p>`;
 const body = (t, y) => `<p class="a" style="left:80px;right:200px;top:${y}px;font:500 36px/1.4 GR,sans-serif;color:${W};${SH}">${t}</p>`;
 const credit = (k, y = 1290) => `<p class="a" style="right:80px;top:${y}px;font:400 20px/1.3 GR,sans-serif;color:${W};${SH}"><i>${CR[k][0]}</i> · ${CR[k][1]}</p>`;
-const trigger = (y) => `<div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${G};font:600 46px/1 GR,sans-serif;padding:26px 34px">Comment or DM us <b style="font-weight:800">${KW}</b></span></div>`;
+const trigger = (y) => `<div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${G};font:600 40px/1 GR,sans-serif;padding:24px 30px">Comment or DM us <b style="font-weight:800">${KW}</b></span></div>`;
 
 // 1 · cover: open call for artists on top, the book's point in the headline
 const s1 = `<div class="s">
