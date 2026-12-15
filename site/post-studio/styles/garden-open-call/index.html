@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Open call for artists · Garden Edition · last 24 hours · GARDEN</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0E6B4A}
+.a{position:absolute;margin:0}
+p{margin:0}
+</style></head>
+<body>
+<script>
+// 101 Art Book: Garden Edition · Open call for artists · last 24 hours · closes Wednesday 16 December 2026.
+// Slides: 1 cover (painting + green panel), 2 whole artwork, 3 green with content, 4 green CTA on painting.
+// Type: Hanken Grotesk 600 for headlines, 500 for body (readable, not heavy display). Colours: green + white only.
+const G = '#0E6B4A', W = '#FFFFFF';
+const KW = 'GARDEN';
+const A = k => `../../art/garden48/${k}.jpg`;
+const CR = {g31: ['Arrowleaf at Twilight', 'Alana Evans'], g32: ['California Poppy Fields', 'Angelina Iley'], g12: ['Breath of Pink Blossoms', 'Reyhan Osmanova']};
+
+const mono = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:80px;height:64px">`;
+const pill = (t, y, x = 80) => `<div class="a" style="left:${x}px;top:${y}px"><span style="display:inline-block;background:${G};color:${W};font:600 30px/1 GR,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:18px 24px">${t}</span></div>`;
+const credit = (k, y) => `<div class="a" style="right:80px;top:${y}px"><span style="display:inline-block;background:${G};color:${W};font:500 22px/1.2 GR,sans-serif;padding:12px 16px"><i>${CR[k][0]}</i> · ${CR[k][1]}</span></div>`;
+const panel = (y, h, inner) => `<div class="a" style="left:60px;right:60px;top:${y}px;height:${h}px;background:${G};padding:56px 56px 0;box-sizing:border-box">${inner}</div>`;
+const h1 = t => `<p style="font:600 86px/1.08 GR,sans-serif;letter-spacing:-.015em;color:${W}">${t}</p>`;
+const body = (t, mt = 26) => `<p style="margin-top:${mt}px;font:500 36px/1.4 GR,sans-serif;color:${W}">${t}</p>`;
+const trigger = (y) => `<div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${G};font:600 46px/1 GR,sans-serif;padding:26px 34px">Comment or DM us <b style="font-weight:800">${KW}</b></span></div>`;
+
+// 1 · cover: open call for artists on top, the painting full bleed, the headline on a solid panel
+const s1 = `<div class="s">
+  <div class="a" style="inset:0;background:url(${A('g31')}) center/cover"></div>
+  ${pill('Open call for artists', 80)}
+  ${mono}
+  ${panel(790, 470, h1('Your painting on a real bookshelf') + body('Sold on Amazon, Barnes &amp; Noble and the ATH Shop.', 28))}
+  ${credit('g31', 1290)}
+</div>`;
+
+// 2 · the artwork, whole, full bleed (the painting only, one credit)
+const s2 = `<div class="s">
+  <div class="a" style="inset:0;background:url(${A('g32')}) center/cover"></div>
+  ${credit('g32', 1290)}
+</div>`;
+
+// 3 · green with the content: why apply
+const item = t => `<div style="border-top:2px solid rgba(255,255,255,.5);padding:24px 0 26px;font:500 36px/1.35 GR,sans-serif;color:${W}">${t}</div>`;
+const s3 = `<div class="s">
+  ${pill('Why apply', 80)}
+  ${mono}
+  <p class="a" style="left:80px;right:80px;top:250px;font:600 96px/1.04 GR,sans-serif;letter-spacing:-.015em;color:${W}">Seen by 190,000+ art lovers.</p>
+  <div class="a" style="left:80px;right:80px;top:640px">
+    ${item('Your painting sold on Amazon, Barnes &amp; Noble and the ATH Shop.')}
+    ${item('A certificate for your CV and a feature about your work.')}
+    ${item('$500 for one artist, plus a 4-page feature, a trophy and an Artsy listing.')}
+    ${item('Individual artists, 18+, anywhere in the world. Any medium.')}
+  </div>
+</div>`;
+
+// 4 · last slide: the painting, a solid green panel, the clear CTA and the close
+const s4 = `<div class="s">
+  <div class="a" style="inset:0;background:url(${A('g12')}) center/cover"></div>
+  ${pill('Last 24 hours', 80)}
+  ${mono}
+  ${panel(730, 560, `<p style="font:600 86px/1.08 GR,sans-serif;color:${W}">Closes Wednesday 16 December</p>${body('Or find the link in bio.', 26)}`)}
+  <div class="a" style="left:116px;top:1100px"><span style="display:inline-block;background:${W};color:${G};font:600 50px/1 GR,sans-serif;padding:30px 40px">Comment or DM us <b style="font-weight:800">${KW}</b></span></div>
+  ${credit('g12', 1290)}
+</div>`;
+
+document.body.innerHTML = [s1, s2, s3, s4].join('');
+</script>
+</body></html>
