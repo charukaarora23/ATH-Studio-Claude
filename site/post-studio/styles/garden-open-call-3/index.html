@@ -20,12 +20,14 @@ const label = (t, y = 100) => `<p class="a" style="left:80px;top:${y}px;font:600
 
 // 1 · cover: full bleed painting, the keyword as the headline
 const cover = `<div class="s" style="background:#000">
-  <div class="a" style="inset:0;background:url(${A('g28')}) center/cover"></div>
+  <div class="a" style="inset:0;background:url(${A('g20')}) center/cover"></div>
   <div class="a" style="inset:0;background:rgba(0,0,0,.3)"></div>
-  ${label('Last 24 Hours')}${mono}
+  ${label('Final 24 hours')}${mono}
   <p class="a" style="left:80px;right:110px;top:700px;font:600 104px/1.04 GR,sans-serif;letter-spacing:-.02em;color:${W};text-shadow:0 2px 16px rgba(0,0,0,.5)">Open call<br>for artists</p>
   <p class="a" style="left:80px;top:1010px;font:500 56px/1.1 GR,sans-serif;color:${W};text-shadow:0 2px 14px rgba(0,0,0,.5)">The Garden Edition</p>
-  <p class="a" style="right:80px;top:1290px;font:400 20px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.7)"><i>Flowerbell</i> · Nisha Boehm</p>
+  <p class="a" style="left:80px;top:1098px;font:400 36px/1.35 GR,sans-serif;color:${W};text-shadow:0 1px 10px rgba(0,0,0,.5)">A juried hardcover book. Closes Wednesday 16 December.</p>
+  <div class="a" style="right:80px;top:180px"><span style="display:inline-block;background:${W};color:${G};font:600 26px/1 GR,sans-serif;padding:14px 20px">DM us GARDEN</span></div>
+  <p class="a" style="right:80px;top:1290px;font:400 20px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.7)"><i>The Garden</i> · Celia Luck-Leonard</p>
 </div>`;
 
 // 2 · inside, green: what the artist gets, and the close date
@@ -38,13 +40,13 @@ const inside = `<div class="s" style="background:${G}">
     ${row('Sold worldwide', 'In the book on Amazon, Barnes &amp; Noble and the ATH Shop.')}
     ${row('Any medium, anywhere', 'Individual artists, 18+. Flowers, plants and landscapes.')}
   </div>
-  <p class="a" style="left:80px;top:1190px;font:500 36px/1.2 GR,sans-serif;color:${W}">Closes Wednesday 16 December</p>
+  <p class="a" style="left:80px;top:1190px;font:500 36px/1.2 GR,sans-serif;color:${W}">Final 24 hours · Closes Wednesday 16 December</p>
 </div>`;
 
 // 3 · last slide, green: the short CTA
 const last = `<div class="s" style="background:${G}">
-  ${label('Last 24 Hours')}${mono}
-  <p class="a" style="left:80px;right:80px;top:380px;font:600 104px/1.04 GR,sans-serif;letter-spacing:-.02em;color:${W}">Apply by<br>Wednesday</p>
+  ${label('Final 24 hours')}${mono}
+  <p class="a" style="left:80px;right:80px;top:380px;font:600 104px/1.04 GR,sans-serif;letter-spacing:-.02em;color:${W}">Apply before<br>the deadline</p>
   <p class="a" style="left:80px;right:80px;top:700px;font:400 40px/1.4 GR,sans-serif;color:${W}">Open call for artists, The Garden Edition.</p>
   <div class="a" style="left:80px;top:900px"><span style="display:inline-block;background:${W};color:${G};font:600 34px/1 GR,sans-serif;padding:18px 24px">DM us OPEN CALL FOR ARTISTS</span></div>
   <p class="a" style="left:80px;top:1010px;font:400 28px/1 GR,sans-serif;color:${W}">or find the link in bio</p>
