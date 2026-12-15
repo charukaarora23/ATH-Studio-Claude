@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Open call for artists · Garden Edition · last 24 hours · GARDEN</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#000}
+.a{position:absolute;margin:0}
+p{margin:0}
+</style></head>
+<body>
+<script>
+// 101 Art Book: Garden Edition · open call for artists · last 24 hours · closes Wednesday 16 December 2026. Keyword GARDEN.
+// Every slide: full-bleed painting, one light dark layer, white text on top (same system as the earlier carousel).
+// Type: Hanken Grotesk 600 headlines at 92px, 500 body at 36px, with a soft shadow for readability.
+const W = '#FFFFFF', G = '#0E6B4A';
+const KW = 'GARDEN';
+const A = k => `../../art/garden48/${k}.jpg`;
+const CR = {g31: ['Arrowleaf at Twilight', 'Alana Evans'], g32: ['California Poppy Fields', 'Angelina Iley'], g12: ['Breath of Pink Blossoms', 'Reyhan Osmanova'], g37: ['Tulips in Harmony', 'Rachel J Haungs']};
+const SH = 'text-shadow:0 2px 14px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4)';
+
+const bg = k => `<div class="a" style="inset:0;background:url(${A(k)}) center/cover"></div><div class="a" style="inset:0;background:rgba(0,0,0,.3)"></div>`;
+const mono = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:84px;height:64px">`;
+const label = (t, y = 96) => `<p class="a" style="left:80px;top:${y}px;font:600 30px/1 GR,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${W};${SH}">${t}</p>`;
+const head = (t, y) => `<p class="a" style="left:80px;right:110px;top:${y}px;font:600 92px/1.06 GR,sans-serif;letter-spacing:-.015em;color:${W};${SH}">${t}</p>`;
+const body = (t, y) => `<p class="a" style="left:80px;right:200px;top:${y}px;font:500 36px/1.4 GR,sans-serif;color:${W};${SH}">${t}</p>`;
+const credit = (k, y = 1290) => `<p class="a" style="right:80px;top:${y}px;font:400 20px/1.3 GR,sans-serif;color:${W};${SH}"><i>${CR[k][0]}</i> · ${CR[k][1]}</p>`;
+const trigger = (y) => `<div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${G};font:600 46px/1 GR,sans-serif;padding:26px 34px">Comment or DM us <b style="font-weight:800">${KW}</b></span></div>`;
+
+// 1 · cover: open call for artists on top, the book's point in the headline
+const s1 = `<div class="s">
+  ${bg('g31')}
+  ${label('Open call for artists')}${mono}
+  ${head('Your painting on a real bookshelf', 760)}
+  ${body('Sold on Amazon, Barnes &amp; Noble and the ATH Shop.', 1010)}
+  ${credit('g31')}
+</div>`;
+
+// 2 · why apply
+const s2 = `<div class="s">
+  ${bg('g32')}
+  ${label('Why apply')}${mono}
+  ${head('Seen by 190,000+ art lovers', 760)}
+  ${body('A certificate for your CV, and a feature about your work in the book.', 1010)}
+  ${credit('g32')}
+</div>`;
+
+// 3 · the prize
+const s3 = `<div class="s">
+  ${bg('g12')}
+  ${label('The award')}${mono}
+  ${head('One artist takes $500 home', 760)}
+  ${body('Plus a 4-page feature, a trophy and an Artsy listing. Runners-up get a 2-page feature and a trophy.', 1010)}
+  ${credit('g12')}
+</div>`;
+
+// 4 · the close: the clear CTA
+const s4 = `<div class="s">
+  ${bg('g37')}
+  ${label('Last 24 hours')}${mono}
+  ${head('Closes Wednesday 16 December', 700)}
+  ${body('Individual artists, 18+, anywhere in the world. Any medium.', 930)}
+  ${trigger(1100)}
+  <p class="a" style="left:80px;top:1220px;font:500 34px/1 GR,sans-serif;color:${W};${SH}">Or find the link in bio</p>
+  ${credit('g37')}
+</div>`;
+
+document.body.innerHTML = [s1, s2, s3, s4].join('');
+</script>
+</body></html>
