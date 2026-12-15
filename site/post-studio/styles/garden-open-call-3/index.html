@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Open call for artists · The Garden Edition · last 24 hours</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0E6B4A}
+.a{position:absolute;margin:0}
+p{margin:0}
+</style></head>
+<body>
+<script>
+// Open call for artists · The Garden Edition · last 24 hours · closes Wednesday 16 December 2026.
+// Main keyword on the graphics: OPEN CALL FOR ARTISTS. Cover full bleed (Flowerbell). Inside and last slides in Garden green.
+// Short CTA on the last slide.
+const G = '#0E6B4A', W = '#FFFFFF';
+const A = k => `../../art/garden48/${k}.jpg`;
+const mono = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:84px;height:64px">`;
+const label = (t, y = 100) => `<p class="a" style="left:80px;top:${y}px;font:600 30px/1 GR,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${W}">${t}</p>`;
+
+// 1 · cover: full bleed painting, the keyword as the headline
+const cover = `<div class="s" style="background:#000">
+  <div class="a" style="inset:0;background:url(${A('g28')}) center/cover"></div>
+  <div class="a" style="inset:0;background:rgba(0,0,0,.3)"></div>
+  ${label('Last 24 Hours')}${mono}
+  <p class="a" style="left:80px;right:110px;top:700px;font:600 104px/1.04 GR,sans-serif;letter-spacing:-.02em;color:${W};text-shadow:0 2px 16px rgba(0,0,0,.5)">Open call<br>for artists</p>
+  <p class="a" style="left:80px;top:1010px;font:500 56px/1.1 GR,sans-serif;color:${W};text-shadow:0 2px 14px rgba(0,0,0,.5)">The Garden Edition</p>
+  <p class="a" style="right:80px;top:1290px;font:400 20px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.7)"><i>Flowerbell</i> · Nisha Boehm</p>
+</div>`;
+
+// 2 · inside, green: what the artist gets, and the close date
+const row = (h, d) => `<div style="border-top:2px solid rgba(255,255,255,.45);padding:26px 0 28px"><p style="font:600 40px/1.2 GR,sans-serif;color:${W}">${h}</p><p style="margin-top:8px;font:400 28px/1.4 GR,sans-serif;color:${W};opacity:.92">${d}</p></div>`;
+const inside = `<div class="s" style="background:${G}">
+  ${label('Open call for artists')}${mono}
+  <p class="a" style="left:80px;right:80px;top:260px;font:600 96px/1.04 GR,sans-serif;letter-spacing:-.02em;color:${W}">Get published in print</p>
+  <div class="a" style="left:80px;right:80px;top:600px">
+    ${row('$500 for one artist', 'Plus a 4-page feature, a trophy and an Artsy listing.')}
+    ${row('Sold worldwide', 'In the book on Amazon, Barnes &amp; Noble and the ATH Shop.')}
+    ${row('Any medium, anywhere', 'Individual artists, 18+. Flowers, plants and landscapes.')}
+  </div>
+  <p class="a" style="left:80px;top:1190px;font:500 36px/1.2 GR,sans-serif;color:${W}">Closes Wednesday 16 December</p>
+</div>`;
+
+// 3 · last slide, green: the short CTA
+const last = `<div class="s" style="background:${G}">
+  ${label('Last 24 Hours')}${mono}
+  <p class="a" style="left:80px;right:80px;top:380px;font:600 104px/1.04 GR,sans-serif;letter-spacing:-.02em;color:${W}">Apply by<br>Wednesday</p>
+  <p class="a" style="left:80px;right:80px;top:700px;font:400 40px/1.4 GR,sans-serif;color:${W}">Open call for artists, The Garden Edition.</p>
+  <div class="a" style="left:80px;top:900px"><span style="display:inline-block;background:${W};color:${G};font:600 34px/1 GR,sans-serif;padding:18px 24px">DM us OPEN CALL FOR ARTISTS</span></div>
+  <p class="a" style="left:80px;top:1010px;font:400 28px/1 GR,sans-serif;color:${W}">or find the link in bio</p>
+</div>`;
+
+document.body.innerHTML = [cover, inside, last].join('');
+</script>
+</body></html>
