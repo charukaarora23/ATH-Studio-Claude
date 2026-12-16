@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · calling all artists · 4 slides</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1E4FA3}
+.a{position:absolute;margin:0}
+p{margin:0}
+</style></head>
+<body>
+<script>
+// Arts to Hearts Magazine, Issue 16 · calling all artists · 4 slides. Submissions close Sunday 27 December 2026 (11 days from 16 December). Keyword ISSUE16.
+// Cover: full bleed, Bass Strait Blue (Mark Cairns, Magazine 12), centred headline, call name bottom-left, short DM box.
+// Inside slides: Issue 16 cobalt #1E4FA3 with white text, centred headlines in the approved call-graphic layout.
+const C = '#1E4FA3', W = '#FFFFFF', K = '#FAD2E1';
+const KW = 'ISSUE16';
+const mono = c => `<img class="a" src="../../brand/monogram-${c}.svg" style="right:80px;top:84px;height:64px">`;
+const tag = (t, col = W) => `<p class="a" style="left:80px;top:100px;font:600 30px/1 GR,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${col}">${t}</p>`;
+const head = (t, y, col = W) => `<p class="a" style="left:60px;right:60px;top:${y}px;text-align:center;font:600 120px/1.05 GR,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:${col}">${t}</p>`;
+const line = (t, y, col = W, size = 40) => `<p class="a" style="left:120px;right:120px;top:${y}px;text-align:center;font:400 ${size}px/1.4 GR,sans-serif;color:${col}">${t}</p>`;
+const dm = (y, x = 80) => `<div class="a" style="left:${x}px;top:${y}px"><span style="display:inline-block;background:${W};color:${C};font:600 32px/1 GR,sans-serif;padding:18px 24px">DM us ${KW}</span></div>`;
+
+// 1 · cover, full bleed
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(../../art/issue16/mg-cairns.jpg) center/cover"></div>
+  <div class="a" style="inset:0;background:rgba(14,40,100,.3)"></div>
+  ${tag('Only 11 Days Left!')}${mono('white')}
+  ${head('Calling all<br>artists', 470)}
+  <p class="a" style="left:80px;top:1000px;font:600 64px/1.1 GR,sans-serif;color:${W};text-shadow:0 2px 14px rgba(0,0,0,.45)">Arts to Hearts Magazine</p>
+  <p class="a" style="left:80px;top:1080px;font:500 44px/1.1 GR,sans-serif;color:${W};text-shadow:0 2px 14px rgba(0,0,0,.45)">Issue 16 · submissions close Sunday 27 December</p>
+  ${dm(1190)}
+  <p class="a" style="right:80px;top:1296px;font:400 20px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.6)"><i>Bass Strait Blue</i> · Mark Cairns</p>
+</div>`;
+
+// 2 · inside, cobalt
+const two = `<div class="s">
+  ${tag('Issue 16', K)}${mono('white')}
+  ${head('Two pages<br>in print', 430)}
+  ${line('Your artwork, your interview and your biography, in a magazine people keep.', 760, W, 42)}
+</div>`;
+
+// 3 · inside, cobalt
+const award = `<div class="s">
+  ${tag('The award', K)}${mono('white')}
+  ${head('One artist<br>wins $500', 430)}
+  ${line('Chosen by the jury from the artists in Issue 16. Every selected artist receives an official certificate.', 760, W, 42)}
+</div>`;
+
+// 4 · inside, cobalt, the last slide with the short DM CTA
+const last = `<div class="s">
+  ${tag('Issue 16', K)}${mono('white')}
+  ${head('Sold<br>worldwide', 380)}
+  ${line('On Amazon and Barnes &amp; Noble, and shared with 100,000+ subscribers.', 720, W, 42)}
+  <p class="a" style="left:0;right:0;top:960px;text-align:center;font:600 44px/1.1 GR,sans-serif;color:${W}">Submissions close Sunday 27 December</p>
+  <div class="a" style="left:0;right:0;top:1060px;text-align:center"><span style="display:inline-block;background:${W};color:${C};font:600 32px/1 GR,sans-serif;padding:18px 24px">DM us ${KW}</span></div>
+  <p class="a" style="left:0;right:0;top:1140px;text-align:center;font:400 28px/1 GR,sans-serif;color:${W}">or find the link in bio</p>
+</div>`;
+
+document.body.innerHTML = [cover, two, award, last].join('');
+</script>
+</body></html>
