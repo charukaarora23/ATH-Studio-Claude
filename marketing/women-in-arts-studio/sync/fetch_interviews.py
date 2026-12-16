@@ -95,7 +95,13 @@ def walk_article(soup):
     # images directly under the article (not in a block) are picked up by the figure rule above
     return parts
 
-def guess_name(text, title):
+def guess_name(text, title, slug=''):
+    # the article slug starts with the artist's name ("emma-schreifels-..."): use it when the article names the same person
+    toks = [t for t in slug.split('-') if t.isalpha()]
+    if len(toks) >= 2:
+        m = re.search(r'\b' + re.escape(toks[0]) + r'\s+' + re.escape(toks[1]) + r'\b', text + ' ' + title, re.I)
+        if m:
+            return ' '.join(w.capitalize() for w in m.group(0).split())
     counts = Counter()
     for m in re.finditer(r"\b([A-Z][a-z]+(?:-[A-Z][a-z]+)?) ([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b", title + ' ' + text):
         pair = m.group(1) + ' ' + m.group(2)
@@ -129,7 +135,7 @@ def build_bundle(post, state_media):
     m = re.search(r"based in ([A-Z][^.,;\n]{2,40})", text_all)
     if m:
         loc = m.group(1).strip()
-    name = guess_name(text_all, title)
+    name = guess_name(text_all, title, slug)
     dest = os.path.join(OUT, slug)
     os.makedirs(os.path.join(dest, 'img'), exist_ok=True)
     out_parts = []

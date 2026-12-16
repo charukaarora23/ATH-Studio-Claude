@@ -10,7 +10,8 @@ const state=JSON.parse(fs.readFileSync(STATE,'utf8'));
 state.rendered=state.rendered||[];
 const exe=fs.existsSync('/opt/pw-browsers/chromium')?'/opt/pw-browsers/chromium':undefined;
 (async()=>{
-  const todo=fs.readdirSync(OUT).filter(s=>fs.existsSync(path.join(OUT,s,'bundle.json'))&&!state.rendered.includes(s));
+  const hasParts=s=>{try{return Array.isArray(JSON.parse(fs.readFileSync(path.join(OUT,s,'bundle.json'),'utf8')).parts);}catch(e){return false;}};
+  const todo=fs.readdirSync(OUT).filter(s=>fs.existsSync(path.join(OUT,s,'bundle.json'))&&hasParts(s)&&!state.rendered.includes(s));
   if(!todo.length){console.log('nothing new to render');return;}
   const browser=await chromium.launch({executablePath:exe,args:['--no-sandbox']});
   for(const slug of todo){
