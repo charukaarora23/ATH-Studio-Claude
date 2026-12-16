@@ -787,7 +787,7 @@ const IV_TPL_CSS_EXTRA=`
 .ivt-b .quote-only .rule{display:none}
 .ivt-b .quote-only .answer{position:absolute;left:90px;right:90px;top:360px;font:800 56px/1.08 Inter,Arial,sans-serif;text-transform:uppercase;color:#fff}
 `;
-(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:contain!important;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art{inset:auto;top:0;left:0;right:0;height:auto}\n.ivt .cover .art img{position:relative;width:100%;height:auto;object-fit:contain}';document.head.append(st);})();
+(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:contain!important;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art img{object-fit:contain}';document.head.append(st);})();
 function ivtStage(sl,s){return `<div style="position:relative;width:${SLIDE_W*s}px;height:${SLIDE_H*s}px;overflow:hidden"><div style="transform:scale(${s});transform-origin:0 0;width:${SLIDE_W}px;height:${SLIDE_H}px">${sl.html}</div></div>`;}
 /* exports draw a template slide with html2canvas (loaded with the page) */
 async function ivtExport(html){
@@ -817,11 +817,17 @@ async function ivtExport(html){
       /* contain: the photo keeps its shape and is sized to the fitted area, so no black or white bars are drawn */
       const c=document.createElement('canvas');
       if(fit==='contain'){
-        c.width=Math.round(dw*S);c.height=Math.round(dh*S);
-        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        /* full bleed: the photo keeps its shape at the centre; the space around it is the same photo, enlarged and blurred. Nothing is cut or stretched. */
+        c.width=Math.round(bw*S);c.height=Math.round(bh*S);
+        const g=c.getContext('2d');
+        const cs2=Math.max(bw/nw,bh/nh),ew=nw*cs2,eh=nh*cs2;
+        try{g.filter='blur(36px)';}catch(e){}
+        g.drawImage(im,(bw-ew)/2*S,(bh-eh)/2*S,ew*S,eh*S);
+        g.filter='none';
+        g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(0,0,c.width,c.height);
+        g.drawImage(im,dx*S,dy*S,dw*S,dh*S);
         const loaded=new Promise(r=>{im.onload=im.onerror=r;});
-        const pr=im.parentElement.getBoundingClientRect();
-        im.style.cssText+=`;position:absolute;left:${r.left-pr.left+dx}px;top:${r.top-pr.top+dy}px;width:${dw}px;height:${dh}px;object-fit:fill;margin:0`;
+        im.style.cssText+=';position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;margin:0';
         im.src=c.toDataURL('image/jpeg',0.93);await loaded;
         continue;
       }
