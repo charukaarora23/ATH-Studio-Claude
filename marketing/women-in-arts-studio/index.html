@@ -787,7 +787,7 @@ const IV_TPL_CSS_EXTRA=`
 .ivt-b .quote-only .rule{display:none}
 .ivt-b .quote-only .answer{position:absolute;left:90px;right:90px;top:360px;font:800 56px/1.08 Inter,Arial,sans-serif;text-transform:uppercase;color:#fff}
 `;
-(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:contain!important;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art{background:#000}\n.ivt .cover .art img{object-fit:contain}';document.head.append(st);})();
+(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:contain!important;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art img{object-fit:contain}';document.head.append(st);})();
 function ivtStage(sl,s){return `<div style="position:relative;width:${SLIDE_W*s}px;height:${SLIDE_H*s}px;overflow:hidden"><div style="transform:scale(${s});transform-origin:0 0;width:${SLIDE_W}px;height:${SLIDE_H}px">${sl.html}</div></div>`;}
 /* exports draw a template slide with html2canvas (loaded with the page) */
 async function ivtExport(html){
@@ -814,7 +814,18 @@ async function ivtExport(html){
       const px=pf(parts[0]),py=pf(parts[1]);
       const s=fit==='cover'?Math.max(bw/nw,bh/nh):Math.min(bw/nw,bh/nh);
       const dw=nw*s,dh=nh*s,dx=(bw-dw)*px,dy=(bh-dh)*py;
-      const c=document.createElement('canvas');c.width=Math.round(bw*S);c.height=Math.round(bh*S);
+      /* contain: the photo keeps its shape and is sized to the fitted area, so no black or white bars are drawn */
+      const c=document.createElement('canvas');
+      if(fit==='contain'){
+        c.width=Math.round(dw*S);c.height=Math.round(dh*S);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        const loaded=new Promise(r=>{im.onload=im.onerror=r;});
+        const pr=im.parentElement.getBoundingClientRect();
+        im.style.cssText+=`;position:absolute;left:${r.left-pr.left+dx}px;top:${r.top-pr.top+dy}px;width:${dw}px;height:${dh}px;object-fit:fill;margin:0`;
+        im.src=c.toDataURL('image/jpeg',0.93);await loaded;
+        continue;
+      }
+      c.width=Math.round(bw*S);c.height=Math.round(bh*S);
       const g=c.getContext('2d');const pbg=getComputedStyle(im.parentElement).backgroundColor;
       g.fillStyle=(pbg&&pbg!=='rgba(0, 0, 0, 0)'&&pbg!=='transparent')?pbg:'#ffffff';g.fillRect(0,0,c.width,c.height);
       g.drawImage(im,dx*S,dy*S,dw*S,dh*S);
