@@ -794,6 +794,8 @@ async function ivtExport(html){
   if(!window.html2canvas)throw new Error('The export library did not load. Check the connection and try again.');
   const w=document.createElement('div');w.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px;overflow:hidden';w.innerHTML=html;document.body.append(w);
   try{
+    /* the on-screen slide shadow (a dark blur around the card) was being captured into the export as a grey frame */
+    w.querySelectorAll('.slide').forEach(s=>{s.style.boxShadow='none';});
     /* embed every photo as a data URL first, so the export never depends on loading it again (missing photos rendered dark) */
     const toData=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b);});
     await Promise.all([...w.querySelectorAll('img')].map(async im=>{
