@@ -787,7 +787,7 @@ const IV_TPL_CSS_EXTRA=`
 .ivt-b .quote-only .rule{display:none}
 .ivt-b .quote-only .answer{position:absolute;left:90px;right:90px;top:360px;font:800 56px/1.08 Inter,Arial,sans-serif;text-transform:uppercase;color:#fff}
 `;
-(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:cover;display:block}';document.head.append(st);})();
+(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:cover;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art{background:#000}\n.ivt .cover .art img{object-fit:contain}';document.head.append(st);})();
 function ivtStage(sl,s){return `<div style="position:relative;width:${SLIDE_W*s}px;height:${SLIDE_H*s}px;overflow:hidden"><div style="transform:scale(${s});transform-origin:0 0;width:${SLIDE_W}px;height:${SLIDE_H}px">${sl.html}</div></div>`;}
 /* exports draw a template slide with html2canvas (loaded with the page) */
 async function ivtExport(html){
@@ -805,6 +805,7 @@ async function ivtExport(html){
     await Promise.all([...w.querySelectorAll('img')].map(im=>im.complete?null:new Promise(r=>{im.onload=im.onerror=r;})));
     /* html2canvas ignores object-fit and stretches photos to their box. Crop each photo the same way the browser does first. */
     for(const im of w.querySelectorAll('img')){
+      if(!im.complete)await new Promise(r=>{im.onload=im.onerror=r;});
       const cs=getComputedStyle(im),fit=cs.objectFit;
       if((fit!=='cover'&&fit!=='contain')||!im.naturalWidth||!im.naturalHeight)continue;
       const r=im.getBoundingClientRect(),bw=r.width,bh=r.height;if(!bw||!bh)continue;
@@ -814,9 +815,12 @@ async function ivtExport(html){
       const s=fit==='cover'?Math.max(bw/nw,bh/nh):Math.min(bw/nw,bh/nh);
       const dw=nw*s,dh=nh*s,dx=(bw-dw)*px,dy=(bh-dh)*py;
       const c=document.createElement('canvas');c.width=Math.round(bw*S);c.height=Math.round(bh*S);
-      const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);
+      const g=c.getContext('2d');const pbg=getComputedStyle(im.parentElement).backgroundColor;
+      g.fillStyle=(pbg&&pbg!=='rgba(0, 0, 0, 0)'&&pbg!=='transparent')?pbg:'#ffffff';g.fillRect(0,0,c.width,c.height);
       g.drawImage(im,dx*S,dy*S,dw*S,dh*S);
-      im.src=c.toDataURL('image/jpeg',0.93);im.style.objectFit='fill';im.style.objectPosition='50% 50%';
+      const loaded=new Promise(r=>{im.onload=im.onerror=r;});
+      im.style.objectFit='fill';im.style.objectPosition='50% 50%';
+      im.src=c.toDataURL('image/jpeg',0.93);await loaded;
     }
     return await window.html2canvas(w.firstElementChild,{width:1080,height:1350,scale:1,backgroundColor:'#ffffff',useCORS:true,logging:false});
   }finally{w.remove();}
