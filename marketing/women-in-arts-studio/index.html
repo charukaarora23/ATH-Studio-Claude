@@ -787,7 +787,7 @@ const IV_TPL_CSS_EXTRA=`
 .ivt-b .quote-only .rule{display:none}
 .ivt-b .quote-only .answer{position:absolute;left:90px;right:90px;top:360px;font:800 56px/1.08 Inter,Arial,sans-serif;text-transform:uppercase;color:#fff}
 `;
-(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:contain!important;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art img{object-fit:contain}';document.head.append(st);})();
+(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:contain!important;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art{inset:auto;top:0;left:0;right:0;height:auto}\n.ivt .cover .art img{position:relative;width:100%;height:auto;object-fit:contain}';document.head.append(st);})();
 function ivtStage(sl,s){return `<div style="position:relative;width:${SLIDE_W*s}px;height:${SLIDE_H*s}px;overflow:hidden"><div style="transform:scale(${s});transform-origin:0 0;width:${SLIDE_W}px;height:${SLIDE_H}px">${sl.html}</div></div>`;}
 /* exports draw a template slide with html2canvas (loaded with the page) */
 async function ivtExport(html){
