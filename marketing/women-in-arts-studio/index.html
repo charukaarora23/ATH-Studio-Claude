@@ -481,7 +481,11 @@ async function renderSlide(slide){
   for(const el of slide.els)await drawEl(ctx,el);
   return c;
 }
-function canvasBlob(c,fmt){return new Promise(res=>c.toBlob(res,fmt==='jpeg'?'image/jpeg':'image/png',0.95));}
+function canvasBlob(c,fmt){
+  /* JPEG has no transparency: transparent pixels turned black, so paint a white base first */
+  let src=c;
+  if(fmt==='jpeg'){src=document.createElement('canvas');src.width=c.width;src.height=c.height;const g=src.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,src.width,src.height);g.drawImage(c,0,0);}
+  return new Promise(res=>src.toBlob(res,fmt==='jpeg'?'image/jpeg':'image/png',0.95));}
 async function slideBlob(slide,fmt){return canvasBlob(await renderSlide(slide),fmt);}
 
 /* ZIP (stored, no compression) so a whole carousel downloads as one file */
@@ -791,7 +795,7 @@ async function ivtExport(html){
   const w=document.createElement('div');w.style.cssText='position:fixed;left:-20000px;top:0;width:1080px;height:1350px;overflow:hidden';w.innerHTML=html;document.body.append(w);
   try{
     await Promise.all([...w.querySelectorAll('img')].map(im=>im.complete?null:new Promise(r=>{im.onload=im.onerror=r;})));
-    return await window.html2canvas(w.firstElementChild,{width:1080,height:1350,scale:1,backgroundColor:null,useCORS:true,logging:false});
+    return await window.html2canvas(w.firstElementChild,{width:1080,height:1350,scale:1,backgroundColor:'#ffffff',useCORS:true,logging:false});
   }finally{w.remove();}
 }
 function interviewCarousel(iv,picks){
