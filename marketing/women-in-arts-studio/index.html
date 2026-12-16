@@ -803,6 +803,21 @@ async function ivtExport(html){
       try{const b=await (await fetch(im.src)).blob();if(/^image\//.test(b.type))im.src=await toData(b);}catch(e){}
     }));
     await Promise.all([...w.querySelectorAll('img')].map(im=>im.complete?null:new Promise(r=>{im.onload=im.onerror=r;})));
+    /* html2canvas ignores object-fit and stretches photos to their box. Crop each photo the same way the browser does first. */
+    for(const im of w.querySelectorAll('img')){
+      const cs=getComputedStyle(im),fit=cs.objectFit;
+      if((fit!=='cover'&&fit!=='contain')||!im.naturalWidth||!im.naturalHeight)continue;
+      const r=im.getBoundingClientRect(),bw=r.width,bh=r.height;if(!bw||!bh)continue;
+      const nw=im.naturalWidth,nh=im.naturalHeight,S=2;
+      const parts=cs.objectPosition.split(' ');const pf=v=>v&&v.endsWith('%')?parseFloat(v)/100:0.5;
+      const px=pf(parts[0]),py=pf(parts[1]);
+      const s=fit==='cover'?Math.max(bw/nw,bh/nh):Math.min(bw/nw,bh/nh);
+      const dw=nw*s,dh=nh*s,dx=(bw-dw)*px,dy=(bh-dh)*py;
+      const c=document.createElement('canvas');c.width=Math.round(bw*S);c.height=Math.round(bh*S);
+      const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);
+      g.drawImage(im,dx*S,dy*S,dw*S,dh*S);
+      im.src=c.toDataURL('image/jpeg',0.93);im.style.objectFit='fill';im.style.objectPosition='50% 50%';
+    }
     return await window.html2canvas(w.firstElementChild,{width:1080,height:1350,scale:1,backgroundColor:'#ffffff',useCORS:true,logging:false});
   }finally{w.remove();}
 }
