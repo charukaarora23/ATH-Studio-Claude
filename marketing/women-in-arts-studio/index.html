@@ -482,9 +482,9 @@ async function renderSlide(slide){
   return c;
 }
 function canvasBlob(c,fmt){
-  /* JPEG has no transparency: transparent pixels turned black, so paint a white base first */
-  let src=c;
-  if(fmt==='jpeg'){src=document.createElement('canvas');src.width=c.width;src.height=c.height;const g=src.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,src.width,src.height);g.drawImage(c,0,0);}
+  /* transparent pixels show as black in JPEG and in many image viewers (PNG too), so every export gets a white base */
+  const src=document.createElement('canvas');src.width=c.width;src.height=c.height;
+  const g=src.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,src.width,src.height);g.drawImage(c,0,0);
   return new Promise(res=>src.toBlob(res,fmt==='jpeg'?'image/jpeg':'image/png',0.95));}
 async function slideBlob(slide,fmt){return canvasBlob(await renderSlide(slide),fmt);}
 
