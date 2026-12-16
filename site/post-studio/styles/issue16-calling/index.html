@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · calling all artists</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1E4FA3}
+.a{position:absolute;margin:0}
+p{margin:0}
+</style></head>
+<body>
+<script>
+// Arts to Hearts Magazine, Issue 16. Submissions close Saturday 27 December 2026 (11 days from 16 December). Keyword ISSUE16.
+// Cover: full-bleed artwork (Unspoken, Nayirie Keuteklian) with a light layer and "Calling all artists".
+// Inside slides: the Issue 16 cobalt #1E4FA3, white text, pink accents. Facts from the Issue 16 call in the studio only. No fee.
+const C = '#1E4FA3', W = '#FFFFFF', K = '#FAD2E1';
+const KW = 'ISSUE16';
+const A = k => `../../art/issue16/${k}.jpg`;
+const mono = c => `<img class="a" src="../../brand/monogram-${c}.svg" style="right:80px;top:84px;height:64px">`;
+const label = (t, col = W, y = 100) => `<p class="a" style="left:80px;top:${y}px;font:600 28px/1 GR,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${col}">${t}</p>`;
+const head = (t, y, size = 100, col = W) => `<p class="a" style="left:80px;right:80px;top:${y}px;font:600 ${size}px/1.04 GR,sans-serif;letter-spacing:-.02em;color:${col}">${t}</p>`;
+const row = (h, d) => `<div style="border-top:2px solid rgba(255,255,255,.45);padding:26px 0 28px"><p style="font:600 38px/1.2 GR,sans-serif;color:${W}">${h}</p><p style="margin-top:8px;font:400 28px/1.4 GR,sans-serif;color:${K}">${d}</p></div>`;
+const cta = (y) => `<div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${C};font:600 34px/1 GR,sans-serif;padding:18px 24px">DM us ${KW}</span></div>`;
+
+// 1 · cover, full bleed
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(${A('x-keuteklian')}) center/cover"></div>
+  <div class="a" style="inset:0;background:rgba(10,30,80,.28)"></div>
+  ${label('Arts to Hearts Magazine · Issue 16')}${mono('white')}
+  ${head('Calling all artists', 700, 124)}
+  <p class="a" style="left:80px;right:200px;top:900px;font:400 36px/1.35 GR,sans-serif;color:${W};text-shadow:0 1px 12px rgba(0,0,0,.45)">Get published in print. Submissions close Saturday 27 December.</p>
+  <p class="a" style="right:80px;top:1290px;font:400 20px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.6)"><i>Unspoken</i> · Nayirie Keuteklian</p>
+</div>`;
+
+// 2 · inside, cobalt: the real value
+const value = `<div class="s">
+  ${label('What you receive', K)}${mono('white')}
+  ${head('Your work, in print', 240, 96)}
+  <div class="a" style="left:80px;right:80px;top:500px">
+    ${row('Two pages in print', 'Your artwork, your interview and your biography in the magazine.')}
+    ${row('Sold worldwide', 'Issue 16 is sold on Amazon and Barnes &amp; Noble.')}
+    ${row('Promoted to 100,000+ subscribers', 'Seen by art lovers across our announcements and emails.')}
+    ${row('An official certificate', 'Proof of your selection, for your CV and your next application.')}
+    ${row('$500 cash award', 'One artist is chosen by the jury and celebrated across the campaign.')}
+  </div>
+</div>`;
+
+// 3 · inside, cobalt: who can apply, and the short CTA
+const apply = `<div class="s">
+  ${label('Who can apply', K)}${mono('white')}
+  ${head('No gallery needed.<br>Just your work.', 240, 96)}
+  <p class="a" style="left:80px;right:140px;top:560px;font:400 36px/1.45 GR,sans-serif;color:${W}">No publication or gallery history needed. Emerging and established artists, anywhere in the world.</p>
+  <p class="a" style="left:80px;right:140px;top:790px;font:400 36px/1.45 GR,sans-serif;color:${W}">The theme is <b style="font-weight:600">The Art of Starting Again</b>. Work you already made is welcome.</p>
+  <p class="a" style="left:80px;top:1050px;font:600 44px/1.1 GR,sans-serif;color:${W}">Submissions close 27 December</p>
+  ${cta(1140)}
+  <p class="a" style="left:80px;top:1230px;font:400 28px/1 GR,sans-serif;color:${W}">or find the link in bio</p>
+</div>`;
+
+document.body.innerHTML = [cover, value, apply].join('');
+</script>
+</body></html>
