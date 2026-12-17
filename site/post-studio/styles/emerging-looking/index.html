@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Looking for 100 Emerging Artists · carousel</title>
+<style>
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:IT,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#2A1530}
+.a{position:absolute;margin:0}
+p{margin:0}
+.is{font-family:IS,serif;font-weight:400;letter-spacing:-.01em}
+.cr{font:400 20px/1.3 IT,sans-serif;color:#FFFFFF}
+.cr i{font-family:IS,serif;font-size:23px}
+</style></head>
+<body>
+<script>
+// Looking for 100 Emerging Artists of 2027. Colours and fonts of the approved 100 Emerging system:
+// plum #2A1530, mauve #8E6B94, light pink #FAD2E1, white. Instrument Serif (titles) and Inter Tight (text).
+// Artworks: the strongest credited pieces from the emerging pool. Deadline 25 January 2027. No fee shown.
+const P = '#2A1530', M = '#8E6B94', K = '#FAD2E1', W = '#FFFFFF';
+const KW = '100';   // see the note in the reply: the owner asked for "issue 16" in the CTA
+const E = n => `../../art/emerging/e${n}.jpg`;
+const CR = {'008': ['Fragile Power', 'Alyona Siergieieva'], '005': ['Chien à la touche rouge', 'Alessandra Nunziante'], '024': ['Moth Girl | Reflection', 'Christine Deschenes'], '012': ['Guided', 'Annalena Ouwens']};
+const credit = (n, pos, col = W) => `<p class="a cr" style="${pos};color:${col}"><i>${CR[n][0]}</i> · ${CR[n][1]}</p>`;
+const mono = c => `<img class="a" src="../../brand/monogram-${c}.svg" style="left:72px;top:72px;height:64px">`;
+const tagR = (c = W) => `<p class="a" style="right:72px;top:96px;font:500 22px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${c}">Open call for artists</p>`;
+const label = (t, y = 250) => `<p class="a" style="left:72px;top:${y}px;font:500 22px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${K}">${t}</p>`;
+const pill = (t, bg, fg, x, y, size = 32) => `<div class="a" style="left:${x}px;top:${y}px"><span style="display:inline-block;background:${bg};color:${fg};font:500 ${size}px/1 IT,sans-serif;padding:${Math.round(size*.7)}px ${Math.round(size*1.1)}px;border-radius:999px">${t}</span></div>`;
+const art = (n, x, y, w, h) => `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:url(${E(n)}) center/contain no-repeat"></div>`;
+
+// 1 · cover: full-bleed artwork, plum layer, headline
+const s1 = `<div class="s">
+  <div class="a" style="inset:0;background:url(${E('008')}) center 35%/cover"></div>
+  <div class="a" style="inset:0;background:${P};opacity:.5"></div>
+  ${mono('white')}${tagR()}
+  <p class="a is" style="left:0;right:0;top:330px;text-align:center;font-size:66px;font-style:italic;color:${K}">Looking for</p>
+  <p class="a is" style="left:0;right:0;top:405px;text-align:center;font-size:132px;line-height:.98;color:${W}">100 Emerging<br>Artists</p>
+  <p class="a is" style="left:0;right:0;top:700px;text-align:center;font-size:66px;font-style:italic;color:${K}">of 2027</p>
+  <div class="a" style="left:0;right:0;top:1090px;text-align:center"><span style="display:inline-block;background:${K};color:${P};font:500 34px/1 IT,sans-serif;padding:22px 36px;border-radius:999px">Comment ${KW} to apply</span></div>
+  ${credit('008', 'right:72px;top:1290px;text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.6)')}
+</div>`;
+
+// 2 · inside: what we are looking for, the work whole
+const s2 = `<div class="s">
+  ${mono('white')}${tagR()}
+  ${label('Who we are looking for')}
+  <p class="a is" style="left:72px;right:72px;top:300px;font-size:104px;line-height:1;color:${W}">Your own <i style="color:${K}">voice</i>.</p>
+  <p class="a" style="left:72px;right:260px;top:470px;font:400 32px/1.45 IT,sans-serif;color:${W}">Show us the work you are most proud of, in any medium: painting, sculpture, photography, installation, digital and more.</p>
+  ${art('024', 230, 620, 620, 640)}
+  ${credit('024', 'left:0;right:0;top:1282px;text-align:center')}
+</div>`;
+
+// 3 · inside: the prize, and the artist benefits
+const row = t => `<div style="border-top:1px solid rgba(250,210,225,.45);padding:20px 0 22px;font:400 30px/1.4 IT,sans-serif;color:${W}">${t}</div>`;
+const s3 = `<div class="s">
+  ${mono('white')}${tagR()}
+  ${label('What you can win')}
+  <p class="a is" style="left:72px;right:72px;top:300px;font-size:104px;line-height:1;color:${W}">First prize<br><i style="color:${K}">USD 500</i></p>
+  <div class="a" style="left:72px;right:430px;top:560px">
+    ${row('A glass trophy')}${row('A 4-page feature in print')}${row('A website interview')}${row('An Artsy listing')}${row('Promotion to more than 200,000 followers')}
+  </div>
+  <div class="a" style="left:72px;right:430px;top:1000px;font:400 30px/1.45 IT,sans-serif;color:${W}">Every selected artist receives <b style="font-weight:600;color:${K}">a two-page feature in the book</b> and a Certificate of Selection.</div>
+  ${art('012', 640, 560, 360, 470)}
+  ${credit('012', 'left:640px;width:360px;top:1046px;text-align:center')}
+</div>`;
+
+// 4 · last: deadline, eligibility, clear CTA
+const s4 = `<div class="s">
+  ${mono('white')}${tagR()}
+  <p class="a is" style="left:72px;right:72px;top:250px;font-size:112px;line-height:.98;color:${W}">Apply by<br><i style="color:${K}">25 January 2027</i></p>
+  <p class="a" style="left:72px;width:480px;top:560px;font:400 30px/1.5 IT,sans-serif;color:${W}">Every medium. Every country. Open theme. Original work only, 18 and over. No degree or gallery needed.</p>
+  ${art('005', 600, 560, 420, 500)}
+  ${credit('005', 'left:600px;width:420px;top:1072px;text-align:center')}
+  <div class="a" style="left:72px;top:1140px"><span style="display:inline-block;background:${K};color:${P};font:500 36px/1 IT,sans-serif;padding:24px 40px;border-radius:999px">Comment ${KW} to apply</span></div>
+  <p class="a" style="left:72px;top:1230px;font:400 28px/1 IT,sans-serif;color:${W};opacity:.9">or find the link in bio</p>
+</div>`;
+
+document.body.innerHTML = [s1, s2, s3, s4].join('');
+</script>
+</body></html>
