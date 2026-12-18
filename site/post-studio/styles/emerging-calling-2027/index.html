@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Calling all emerging artists of 2027 · 4 slides</title>
+<style>
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:IT,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#2A1530;color:#FFFFFF}
+.a{position:absolute;margin:0}
+p{margin:0}
+.is{font-family:IS,serif;font-weight:400;letter-spacing:-.01em}
+em{font-family:IS,serif;font-style:italic;font-weight:400}
+</style></head>
+<body>
+<script>
+// 100 Emerging Artists of 2027 · open call · 4 slides. Plum #2A1530, mauve #8E6B94, pink #FAD2E1, white.
+// Instrument Serif for titles, Inter Tight for text. Deadline 25 January 2027. Keyword 100.
+const P = '#2A1530', M = '#8E6B94', K = '#FAD2E1', W = '#FFFFFF';
+const KW = '100';
+const E = n => `../../art/emerging/e${n}.jpg`;
+const mono = `<img class="a" src="../../brand/monogram-white.svg" style="left:72px;top:72px;height:60px">`;
+const tagR = `<p class="a" style="right:72px;top:96px;font:500 22px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${W}">Open call</p>`;
+const cta = (y) => `<div class="a" style="left:72px;top:${y}px"><span style="display:inline-block;background:${K};color:${P};font:500 34px/1 IT,sans-serif;padding:22px 36px;border-radius:999px">Comment or DM us ${KW}</span></div>`;
+const credit = (t, pos) => `<p class="a" style="${pos};font:400 20px/1.3 IT,sans-serif;color:${W}"><em style="font-size:23px">${t}</em></p>`;
+
+// 1 · cover: full-bleed artwork, the title as you liked it
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(${E('020')}) center 30%/cover"></div>
+  <div class="a" style="inset:0;background:${P};opacity:.4"></div>
+  ${mono}${tagR}
+  <p class="a is" style="left:0;right:0;top:330px;text-align:center;font-size:70px;font-style:italic;color:${K}">Calling all</p>
+  <p class="a is" style="left:0;right:0;top:405px;text-align:center;font-size:140px;line-height:.98;color:${W}">emerging artists<br>of 2027</p>
+  <p class="a" style="left:0;right:0;top:880px;text-align:center;font:400 34px/1.35 IT,sans-serif;color:${W}">Selected artists in print. Apply by 25 January 2027.</p>
+  <div class="a" style="left:0;right:0;top:1090px;text-align:center"><span style="display:inline-block;background:${K};color:${P};font:500 34px/1 IT,sans-serif;padding:22px 36px;border-radius:999px">Comment or DM us ${KW}</span></div>
+  ${credit('Voyage in Gold · Catarina Diaz', 'right:72px;top:1290px;text-align:right')}
+</div>`;
+
+// 2 · the feature every selected artist gets, the artwork whole
+const s2 = `<div class="s">
+  ${mono}${tagR}
+  <p class="a" style="left:72px;top:250px;font:500 22px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${K}">Every selected artist</p>
+  <p class="a is" style="left:72px;right:72px;top:290px;font-size:104px;line-height:1;color:${W}">A two-page feature<br><em style="color:${K}">in the book</em></p>
+  <p class="a" style="left:72px;right:200px;top:560px;font:400 32px/1.45 IT,sans-serif;color:${W}">Your work and your story, printed in the book, plus a Certificate of Selection. Every applicant also receives a participation certificate.</p>
+  <div class="a" style="left:240px;top:760px;width:600px;height:400px;background:url(${E('008')}) center/contain no-repeat"></div>
+  ${credit('Fragile Power · Alyona Siergieieva', 'left:0;right:0;top:1176px;text-align:center')}
+  ${cta(1240)}
+</div>`;
+
+// 3 · the prize: what the winners get
+const row = t => `<div style="border-top:1px solid rgba(250,210,225,.45);padding:18px 0 20px;font:400 30px/1.35 IT,sans-serif;color:${W}">${t}</div>`;
+const s3 = `<div class="s">
+  ${mono}${tagR}
+  <p class="a" style="left:72px;top:250px;font:500 22px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${K}">The prize</p>
+  <p class="a is" style="left:72px;right:72px;top:290px;font-size:104px;line-height:1;color:${W}">First prize<br><em style="color:${K}">USD 500</em></p>
+  <div class="a" style="left:72px;right:72px;top:560px">
+    ${row('A glass trophy')}${row('A 4-page feature in print')}${row('A website interview and website feature')}${row('An Artsy listing')}${row('A newsletter feature')}${row('Promotion to more than 200,000 followers')}
+  </div>
+  ${cta(1240)}
+</div>`;
+
+// 4 · apply: the deadline, who can apply, the artwork whole
+const s4 = `<div class="s">
+  ${mono}${tagR}
+  <p class="a is" style="left:72px;right:72px;top:250px;font-size:104px;line-height:1;color:${W}">Apply by<br><em style="color:${K}">25 January 2027</em></p>
+  <p class="a" style="left:72px;right:300px;top:520px;font:400 30px/1.45 IT,sans-serif;color:${W}">Open theme. Any medium, from anywhere in the world, 18 and over. No degree or exhibition history needed. Original work, no AI.</p>
+  <div class="a" style="left:560px;top:620px;width:448px;height:560px;background:url(${E('024')}) center/contain no-repeat"></div>
+  ${credit('Moth Girl | Reflection · Christine Deschenes', 'left:560px;width:448px;top:1196px;text-align:center')}
+  ${cta(1240)}
+</div>`;
+
+document.body.innerHTML = [cover, s2, s3, s4].join('');
+</script>
+</body></html>
