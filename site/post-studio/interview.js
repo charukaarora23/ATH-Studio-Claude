@@ -89,7 +89,7 @@ const ivCorners = (o, fg = B.ink, acc = B.burg) => `${o.mono ? ivMono(fg === B.i
 const ivCredit = (name, c) => { const [t, y, sz, m] = (c || []).map(x => String(x || '').trim()); return t ? `${esc(name)}, <i style="${BASK};font-style:italic">${esc(t)}</i>${y ? ', ' + esc(y) : ''}${[m, sz].filter(Boolean).length ? ' · ' + [m, sz].filter(Boolean).map(x => esc(x.toLowerCase())).join(' · ') : ''}` : ''; };
 const IV = {
   // Cover A, full image: the work fills the slide, evenly darkened a little so white type reads. Cover B, framed: the work whole, on white.
-  cover(o){ const h = o.head, sz = h.length > 56 ? 76 : h.length > 40 ? 88 : 100;
+  cover(o){ const h = o.head, sz = o.full ? (h.length > 120 ? 52 : h.length > 80 ? 60 : 68) : (h.length > 56 ? 76 : h.length > 40 ? 88 : 100);
     if (o.full) return {bg:B.ink, html:`${ivArt(o.img, 'inset:0', o.slot, 'cover')}<div class="a" style="inset:0;background:rgba(20,9,12,.3)"></div>${ivCorners(o, '#FFFFFF', B.burg)}
       <div class="a" style="left:72px;right:72px;bottom:140px;display:flex;flex-direction:column;gap:22px">
         <p class="cn" style="color:#FFFFFF">Artist Interview</p>
