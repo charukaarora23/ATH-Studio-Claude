@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · open call · 4 slides</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1E4FA3;color:#FFFFFF}
+.a{position:absolute;margin:0}
+p{margin:0}
+em{font-family:IS,serif;font-style:italic;font-weight:400;letter-spacing:0}
+</style></head>
+<body>
+<script>
+// Arts to Hearts Magazine, Issue 16 · the magazine's approved look (CLAUDE.md, Issue 16 launch v4):
+// call colour cobalt #1E4FA3 with White, Pink #FAD2E1, Rose #FFA1C2 and Burgundy #6A0620;
+// Hanken Grotesk for headlines and text, Instrument Serif italic for one phrase; ATH PROJECT monogram top-right.
+// Cover: m07 (the painting on the approved Issue 16 cover). Closes Sunday 27 December 2026. Keyword ISSUE16.
+const C = '#1E4FA3', W = '#FFFFFF', PK = '#FAD2E1', RS = '#FFA1C2', BU = '#6A0620';
+const KW = 'ISSUE16';
+const A = k => `../../art/issue16/${k}.jpg`;
+const mark = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:84px;height:64px">`;
+const label = (t, col = PK) => `<p class="a" style="left:80px;top:100px;font:500 24px/1 GR,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${col}">${t}</p>`;
+const h = (html, y, size = 92) => `<p class="a" style="left:80px;right:80px;top:${y}px;font:500 ${size}px/1.06 GR,sans-serif;letter-spacing:-.02em;color:${W}">${html}</p>`;
+const body = (t, y, size = 36) => `<p class="a" style="left:80px;right:200px;top:${y}px;font:400 ${size}px/1.45 GR,sans-serif;color:${W}">${t}</p>`;
+const box = (y) => `<div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${C};font:500 34px/1 GR,sans-serif;padding:22px 30px">DM and comment ${KW}</span></div>`;
+const credit = (t, pos = 'right:80px;top:1292px;text-align:right') => `<p class="a" style="${pos};font:400 20px/1.3 GR,sans-serif;color:${W}"><em style="font-size:23px">${t}</em></p>`;
+const full = (k, pos = 'center') => `<div class="a" style="inset:0;background:url(${A(k)}) ${pos}/cover"></div><div class="a" style="inset:0;background:${C};opacity:.22"></div>`;
+
+// 1 · cover: the approved Issue 16 cover painting, full bleed, the open call in the magazine's type
+const cover = `<div class="s">
+  ${full('m07', 'center 30%')}
+  ${label('Arts to Hearts Magazine · Issue 16')}${mark}
+  ${h('Calling all <em style="color:' + PK + '">artists</em>', 300, 116)}
+  ${body('Get published in our magazine. One artist wins $500.', 800, 40)}
+  ${box(1130)}
+  <p class="a" style="left:80px;top:1236px;font:400 26px/1 GR,sans-serif;color:${PK}">Open call for artists · closes Sunday 27 December</p>
+  ${credit('The Price of Being Seen · Volha Naruta-Johnson')}
+</div>`;
+
+// 2 · inside, cobalt: two pages, the artwork whole
+const page = `<div class="s">
+  ${label('What you receive')}${mark}
+  ${h('Two pages <em style="color:' + PK + '">in print</em>', 260, 96)}
+  ${body('Your artwork, your interview and your biography, in a magazine people keep.', 520, 36)}
+  <div class="a" style="left:80px;top:700px;width:920px;height:480px;background:url(${A('x-frey')}) center/contain no-repeat"></div>
+  ${credit('Burgundy Bouquet · Megan Frey', 'left:80px;top:1196px;width:920px;text-align:center')}
+  ${box(1260)}
+</div>`;
+
+// 3 · inside, burgundy: the prize in the serif
+const prize = `<div class="s" style="background:${BU}">
+  ${label('The award', RS)}${mark}
+  <p class="a" style="left:80px;top:250px;font:400 300px/1 IS,serif;color:${PK}">$500</p>
+  ${h('One artist, <em style="color:' + PK + '">chosen by the jury</em>', 620, 80)}
+  ${body('Chosen from the artists in this issue, and celebrated across the whole campaign.', 830, 36)}
+  ${box(1200)}
+</div>`;
+
+// 4 · inside, cobalt: no gallery needed, the theme, the close
+const close = `<div class="s">
+  ${label('Who can apply')}${mark}
+  ${h('No gallery needed. <em style="color:' + PK + '">Just your work.</em>', 260, 92)}
+  ${body('The theme is The Art of Starting Again. Work you already made is welcome. Submissions close Sunday 27 December.', 560, 36)}
+  <div class="a" style="left:80px;top:760px;width:920px;height:380px;background:url(${A('x-bineider')}) center/contain no-repeat"></div>
+  ${credit('Clémence · Katharina Bineider', 'left:80px;top:1152px;width:920px;text-align:center')}
+  ${box(1240)}
+</div>`;
+
+document.body.innerHTML = [cover, page, prize, close].join('');
+</script>
+</body></html>
