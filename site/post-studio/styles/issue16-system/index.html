@@ -34,14 +34,19 @@ const roundArt = (k, x, y, w, h, credit, col = INK) => `<div class="a" style="le
   <p class="a" style="left:${x}px;width:${w}px;top:${y + h + 14}px;font:400 20px/1.3 IT,sans-serif;color:${col}"><em style="font-size:23px">${credit}</em></p>`;
 const orangePill = (t, y) => `<div class="a" style="left:72px;top:${y}px"><span style="display:inline-block;background:${ORANGE};color:#FFFFFF;border-radius:999px;font:500 32px/1 IT,sans-serif;padding:24px 36px">${t}</span></div>`;
 
-// 1 · cover: the system cover (label, hook, rounded art, the offer, orange pill, deadline)
-const cover = `<div class="s">
-  ${frame('OPEN CALL', 'Issue 16')}
-  ${hook('Calling all ', 'artists', '', 170, 100)}
-  ${roundArt('mg-saparas', 72, 330, 936, 540, 'The Moon\u2019s light · Mahnoor Saparas')}
-  ${body('Get published in print. One artist wins $500.', 960)}
-  ${orangePill('Comment ' + KW, 1090)}
-  <p class="a" style="left:72px;top:1196px;font:400 26px/1.3 IT,sans-serif;color:${INK};opacity:.8">Submissions close Sunday 27 December</p>
+// 1 · cover: full-bleed artwork, the system's content on top (paper type, a light ink layer for readability)
+const cover = `<div class="s" style="color:${PAPER}">
+  <div class="a" style="inset:0;background:url(${A('mg-saparas')}) center/cover"></div>
+  <div class="a" style="inset:0;background:${INK};opacity:.28"></div>
+  <p class="a" style="left:72px;top:72px;font:500 22px/1 IT,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${PAPER}">[OPEN CALL]</p>
+  <p class="a" style="right:72px;top:72px;font:500 22px/1 IT,sans-serif;color:${PAPER};opacity:.85">Issue 16</p>
+  <p class="a" style="left:72px;right:72px;top:250px;font:500 118px/1.02 IT,sans-serif;letter-spacing:-.035em;color:${PAPER};text-shadow:0 2px 24px rgba(0,0,0,.25)">Calling all <em>artists</em></p>
+  <p class="a" style="left:72px;right:200px;top:1000px;font:500 46px/1.25 IT,sans-serif;letter-spacing:-.015em;color:${PAPER};text-shadow:0 1px 14px rgba(0,0,0,.35)">Get published in print.<br>One artist wins $500.</p>
+  <div class="a" style="left:72px;top:1120px"><span style="display:inline-block;background:${ORANGE};color:#FFFFFF;border-radius:999px;font:500 32px/1 IT,sans-serif;padding:24px 36px">Comment ${KW}</span></div>
+  <p class="a" style="left:72px;top:1196px;font:400 26px/1.3 IT,sans-serif;color:${PAPER}">Submissions close Sunday 27 December</p>
+  <img class="a" src="../../brand/logo-white.svg" style="left:72px;bottom:60px;height:46px">
+  <div class="a" style="right:72px;bottom:56px"><span style="display:inline-block;border:2px solid ${PAPER};color:${PAPER};border-radius:999px;font:500 22px/1 IT,sans-serif;letter-spacing:.12em;padding:18px 26px">LINK IN BIO →</span></div>
+  <p class="a" style="right:72px;top:1296px;font:400 20px/1.3 IT,sans-serif;color:${PAPER}"><em style="font-size:23px">The Moon’s light</em> · Mahnoor Saparas</p>
 </div>`;
 
 // 2 · steps device, peony
