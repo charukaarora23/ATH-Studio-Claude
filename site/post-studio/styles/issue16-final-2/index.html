@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · calling all artists · 4 slides</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1E4FA3}
+.a{position:absolute;margin:0}
+p{margin:0}
+</style></head>
+<body>
+<script>
+// Arts to Hearts Magazine, Issue 16 · 4 slides · submissions close Sunday 27 December 2026 (9 days from 18 December).
+// Call colour cobalt #1E4FA3, white, pink #FAD2E1. Hanken Grotesk, the Issue 16 call font.
+// Cover: full-bleed painting (A memory of tenderness, Romain Pierre Bouchet, Magazine 14) on top, text on a solid cobalt band below.
+// Logo: ATH PROJECT mark top-right. Keyword on every slide: DM and comment ISSUE16.
+const C = '#1E4FA3', W = '#FFFFFF', K = '#FAD2E1';
+const KW = 'ISSUE16';
+const A = k => `../../art/issue16/${k}.jpg`;
+const mono = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:84px;height:64px">`;
+const tag = (t, col = W) => `<p class="a" style="left:80px;top:100px;font:600 28px/1 GR,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${col}">${t}</p>`;
+const kwBox = (y, x = 80) => `<div class="a" style="left:${x}px;top:${y}px"><span style="display:inline-block;background:${W};color:${C};font:600 34px/1 GR,sans-serif;padding:20px 30px">DM and comment ${KW}</span></div>`;
+
+// 1 · cover: painting above, cobalt band below with the title, date and CTA
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(${A('mg-bouchet')}) center 40%/cover"></div>
+  ${tag('Only 9 Days Left!')}${mono}
+  <div class="a" style="left:0;right:0;top:880px;bottom:0;background:${C}"></div>
+  <p class="a" style="left:80px;right:80px;top:930px;font:600 38px/1 GR,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${K}">Calling all artists</p>
+  <p class="a" style="left:80px;right:80px;top:990px;font:600 84px/1.04 GR,sans-serif;letter-spacing:-.02em;color:${W}">Arts to Hearts<br>Magazine, Issue 16</p>
+  <p class="a" style="left:80px;right:80px;top:1196px;font:500 32px/1.2 GR,sans-serif;color:${W}">Submissions close Sunday 27 December</p>
+  ${kwBox(1256)}
+  <p class="a" style="right:80px;top:1262px;font:400 20px/1.3 GR,sans-serif;color:${W}"><i>A memory of tenderness</i> · Romain Pierre Bouchet</p>
+</div>`;
+
+// 2 · reach
+const reach = `<div class="s">
+  ${tag('Reach', K)}${mono}
+  <p class="a" style="left:80px;right:120px;top:300px;font:600 104px/1.02 GR,sans-serif;letter-spacing:-.02em;color:${W}">Seen by<br>100,000+<br><span style="color:${K}">art lovers.</span></p>
+  <p class="a" style="left:80px;right:200px;top:750px;font:400 36px/1.45 GR,sans-serif;color:${W}">Issue 16 is shared with our subscribers and sold on Amazon and Barnes &amp; Noble. Your work travels well beyond this post.</p>
+  ${kwBox(1180)}
+</div>`;
+
+// 3 · recognition
+const recog = `<div class="s">
+  ${tag('Recognition', K)}${mono}
+  <p class="a" style="left:80px;right:120px;top:300px;font:600 104px/1.02 GR,sans-serif;letter-spacing:-.02em;color:${W}">$500 for<br>one artist.</p>
+  <p class="a" style="left:80px;right:200px;top:650px;font:400 36px/1.45 GR,sans-serif;color:${W}">The jury chooses one winner. Every selected artist gets an official certificate to show galleries, collectors and clients.</p>
+  ${kwBox(1180)}
+</div>`;
+
+// 4 · the next step
+const next = `<div class="s">
+  ${tag('Your next step', K)}${mono}
+  <p class="a" style="left:80px;right:60px;top:300px;font:600 96px/1.02 GR,sans-serif;letter-spacing:-.02em;color:${W}">Send the work<br><span style="color:${K}">you are proudest of.</span></p>
+  <p class="a" style="left:80px;right:200px;top:650px;font:400 36px/1.45 GR,sans-serif;color:${W}">The theme is The Art of Starting Again. Work you already made is welcome.</p>
+  <p class="a" style="left:80px;top:880px;font:600 44px/1.1 GR,sans-serif;color:${K}">Closes Sunday 27 December</p>
+  ${kwBox(1010)}
+  <p class="a" style="left:80px;top:1100px;font:400 28px/1 GR,sans-serif;color:${W}">or find the link in bio</p>
+</div>`;
+
+document.body.innerHTML = [cover, reach, recog, next].join('');
+</script>
+</body></html>
