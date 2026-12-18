@@ -51,9 +51,9 @@ const inside = (k, pos, label, head, body, credit) => `<div class="s" style="bac
   <p class="a" style="left:110px;top:1236px;font:500 30px/1 IT,sans-serif;color:${W}">DM and comment ${KW} &rarr;</p>
 </div>`;
 
-const reach = inside('x-you', 'center', 'Who sees your work', 'Seen by 100,000+ art lovers', 'Issue 16 is shared with our subscribers, and sold on Amazon and Barnes &amp; Noble.', 'Pressure Beneath the Skin · Zhiyu You');
-const page = inside('x-interrante', 'center', 'Your page', 'Your work, your words', 'Two pages for your artwork, your interview and your biography, in a magazine people keep.', 'Underwater Swimmer 1 · Claudia Interrante');
-const close = inside('x-johncox', 'center', 'Who can apply', 'No gallery needed', 'Emerging and established artists, anywhere in the world. The theme is The Art of Starting Again.', 'Ecclectic Symphony · Alison Johncox');
+const reach = inside('', '', 'Your page', 'Two pages, in print.', 'Your artwork, your interview and your biography, printed across two pages of a magazine people keep. Send it to galleries, collectors and the next call.', '');
+const page = inside('', '', 'Who sees your work', '100,000+ art lovers.', 'Issue 16 goes to our subscribers and sells on Amazon and Barnes &amp; Noble, so your work is seen well beyond this account.', '');
+const close = inside('', '', 'The prize', '$500 for one artist.', 'Chosen by the jury. Every selected artist also gets an official certificate for their CV and future applications. Closes Sunday 27 December.', '');
 
 document.body.innerHTML = [cover, reach, page, close].join('');
 </script>
