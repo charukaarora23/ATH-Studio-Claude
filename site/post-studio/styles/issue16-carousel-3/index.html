@@ -41,35 +41,22 @@ const cover = `<div class="s">
   <p class="a" style="right:80px;top:1250px;font:500 24px/1 IT,sans-serif;color:${W}">Closes 27 December</p>
 </div>`;
 
-// 2 · reach
-const reach = `<div class="s">
-  ${label('Who sees your work')}${mark}
-  ${head('Seen by 100,000+ art lovers', 260, 92)}
-  ${text('Issue 16 is shared with our subscribers, and sold on Amazon and Barnes &amp; Noble.', 500, 36)}
-  ${whole('x-you')}
-  ${credit('Pressure Beneath the Skin · Zhiyu You', 'left:80px;top:1176px;width:920px;text-align:center')}
-  ${box(1260)}
+// 2–4 · same design as the cover: full-bleed artwork, copy low-left with a rule, DM line, credit bottom-right
+const inside = (k, pos, label, head, body, credit) => `<div class="s">
+  <div class="a" style="inset:0;background:url(${A(k)}) ${pos}/cover"></div>
+  <div class="a" style="inset:0;background:${C};opacity:.3"></div>
+  <p class="a" style="left:80px;top:90px;font:500 24px/1 IT,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${W}">${label}</p>
+  ${mark}
+  <p class="a" style="left:80px;right:80px;top:740px;font:500 104px/1.02 IT,sans-serif;letter-spacing:-.035em;color:${W}">${head}</p>
+  <div class="a" style="left:80px;top:1010px;width:4px;height:190px;background:${W}"></div>
+  <p class="a" style="left:110px;top:1010px;width:820px;font:400 36px/1.4 LB,Georgia,serif;color:${W}">${body}</p>
+  <p class="a" style="left:110px;top:1236px;font:500 30px/1 IT,sans-serif;color:${W}">DM and comment ${KW} &rarr;</p>
+  <p class="a" style="right:80px;top:1292px;font:400 22px/1.3 LB,Georgia,serif;font-style:italic;color:${W}">${credit}</p>
 </div>`;
 
-// 3 · the magazine page
-const page = `<div class="s">
-  ${label('Your page')}${mark}
-  ${head('Your work, your words', 260, 92)}
-  ${text('Two pages for your artwork, your interview and your biography, in a magazine people keep.', 500, 36)}
-  ${whole('x-interrante')}
-  ${credit('Underwater Swimmer 1 · Claudia Interrante', 'left:80px;top:1176px;width:920px;text-align:center')}
-  ${box(1260)}
-</div>`;
-
-// 4 · who can apply
-const close = `<div class="s">
-  ${label('Who can apply')}${mark}
-  ${head('No gallery needed', 260, 92)}
-  ${text('Emerging and established artists, anywhere in the world. The theme is The Art of Starting Again, and work you already made is welcome.', 500, 36)}
-  ${whole('x-johncox')}
-  ${credit('Ecclectic Symphony · Alison Johncox', 'left:80px;top:1176px;width:920px;text-align:center')}
-  ${box(1260)}
-</div>`;
+const reach = inside('x-you', 'center', 'Who sees your work', 'Seen by 100,000+ art lovers', 'Issue 16 is shared with our subscribers, and sold on Amazon and Barnes &amp; Noble.', 'Pressure Beneath the Skin · Zhiyu You');
+const page = inside('x-interrante', 'center', 'Your page', 'Your work, your words', 'Two pages for your artwork, your interview and your biography, in a magazine people keep.', 'Underwater Swimmer 1 · Claudia Interrante');
+const close = inside('x-johncox', 'center', 'Who can apply', 'No gallery needed', 'Emerging and established artists, anywhere in the world. The theme is The Art of Starting Again.', 'Ecclectic Symphony · Alison Johncox');
 
 document.body.innerHTML = [cover, reach, page, close].join('');
 </script>
