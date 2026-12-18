@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · we need your art · 4 slides</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+@font-face{font-family:AN;src:url(../../fonts/Anton-Regular.ttf)}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1E4FA3}
+.a{position:absolute;margin:0}
+p{margin:0}
+</style></head>
+<body>
+<script>
+// Arts to Hearts Magazine, Issue 16 · "we need your art" structure (the winning post layout): one centred condensed headline,
+// tag top-left, ATH mark top-right, call name bottom-left, one value line, a white DM box.
+// Flat Issue 16 cobalt #1E4FA3 with white; paintings only as full bleed with a cobalt layer. Keyword: DM and comment ISSUE16.
+const C = '#1E4FA3', W = '#FFFFFF', K = '#FAD2E1';
+const KW = 'ISSUE16';
+const A = k => `../../art/issue16/${k}.jpg`;
+const mono = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:84px;height:64px">`;
+const tag = (t) => `<p class="a" style="left:80px;top:100px;font:600 26px/1 GR,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.35)">${t}</p>`;
+const headline = (t, y, size = 170) => `<p class="a" style="left:40px;right:40px;top:${y}px;text-align:center;font-family:AN,sans-serif;font-size:${size}px;line-height:.98;color:${W};text-transform:uppercase;text-shadow:0 2px 22px rgba(0,0,0,.3)">${t}</p>`;
+const value = (t, y) => `<p class="a" style="left:0;right:0;top:${y}px;text-align:center;font:500 40px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 12px rgba(0,0,0,.35)">${t}</p>`;
+const name = (t, y) => `<p class="a" style="left:80px;top:${y}px;font:300 64px/1.1 GR,sans-serif;color:${W};text-shadow:0 1px 12px rgba(0,0,0,.35)">${t}</p>`;
+const box = (y) => `<div class="a" style="left:80px;top:${y}px"><span style="display:inline-block;background:${W};color:${C};font:600 34px/1 GR,sans-serif;padding:20px 30px">DM and comment ${KW}</span></div>`;
+const painting = (k) => `<div class="a" style="inset:0;background:url(${A(k)}) center/cover"></div><div class="a" style="inset:0;background:${C};opacity:.3"></div>`;
+const credit = (t) => `<p class="a" style="right:80px;top:1296px;font:400 20px/1.3 GR,sans-serif;color:${W};text-shadow:0 1px 8px rgba(0,0,0,.6)"><i>${t}</i></p>`;
+
+// 1 · cover: flat cobalt, the centred headline (the winning layout)
+const cover = `<div class="s">
+  ${tag('Only 9 Days Left!')}${mono}
+  ${headline('We need<br>your art', 330)}
+  ${value('in our next magazine', 790)}
+  ${name('Arts to Hearts Magazine<br>Issue 16', 1000)}
+  ${box(1170)}
+</div>`;
+
+// 2 · painting full bleed: the award
+const award = `<div class="s">
+  ${painting('mg-sher')}
+  ${tag('The award')}${mono}
+  ${headline('$500 for<br>one artist', 330)}
+  ${value('Chosen by the jury from the artists in this issue.', 790)}
+  ${name('Submissions close<br>Sunday 27 December', 1000)}
+  ${box(1200)}
+  ${credit('It\u2019s a disease! · Danielle Sher')}
+</div>`;
+
+// 3 · flat cobalt: what you receive
+const receive = `<div class="s">
+  ${tag('What you receive')}${mono}
+  ${headline('Two pages<br>in print', 330)}
+  ${value('Your artwork, your interview and your biography, in a magazine people keep.', 790)}
+  ${name('Every selected artist<br>gets an official certificate', 1000)}
+  ${box(1200)}
+</div>`;
+
+// 4 · painting full bleed: the close
+const close = `<div class="s">
+  ${painting('mg-alam')}
+  ${tag('Who can apply')}${mono}
+  ${headline('No gallery<br>needed', 330)}
+  ${value('Work you already made is welcome.', 790)}
+  ${name('Submissions close<br>Sunday 27 December', 1000)}
+  ${box(1200)}
+  ${credit('Buried · Aliyah Alam')}
+</div>`;
+
+document.body.innerHTML = [cover, award, receive, close].join('');
+</script>
+</body></html>
