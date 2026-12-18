@@ -27,16 +27,18 @@ const credit = (t, pos) => `<p class="a" style="${pos};font:400 22px/1.3 LB,Geor
 const full = (k, pos = 'center') => `<div class="a" style="inset:0;background:url(${A(k)}) ${pos}/cover"></div><div class="a" style="inset:0;background:${C};opacity:.25"></div>`;
 const whole = (k) => `<div class="a" style="left:80px;top:720px;width:920px;height:440px;background:url(${A(k)}) center/contain no-repeat"></div>`;
 
-// 1 · cover: full bleed, the open call
+// 1 · cover: new layout. Full-bleed painting; the copy sits low-left in one column, with a thin rule and the date set apart.
 const cover = `<div class="s">
-  ${full('x-moreno', 'center 30%')}
-  <div class="a" style="inset:0;background:#1E4FA3;opacity:.2"></div>
-  ${label('Arts to Hearts Magazine · Issue 16')}${mark}
-  ${head('Open call for artists', 300, 116)}
-  ${text('Get published in a magazine. One artist wins $500 USD.', 820, 40)}
-  ${box(1130)}
-  <p class="a" style="left:80px;top:1236px;font:400 26px/1 IT,sans-serif;color:${W}">Closes Sunday 27 December</p>
-  ${credit('Share your dreams · Tatyana Moreno', 'right:80px;top:1292px;text-align:right')}
+  <div class="a" style="inset:0;background:url(${A('x-moreno')}) center 25%/cover"></div>
+  <div class="a" style="inset:0;background:${C};opacity:.3"></div>
+  <p class="a" style="left:80px;top:90px;font:500 24px/1 IT,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${W}">Issue 16 · Open call</p>
+  ${mark}
+  <p class="a" style="left:80px;top:820px;font:500 128px/1 IT,sans-serif;letter-spacing:-.04em;color:${W}">Open call<br>for artists</p>
+  <div class="a" style="left:80px;top:1080px;width:4px;height:160px;background:${W}"></div>
+  <p class="a" style="left:110px;top:1080px;width:820px;font:400 36px/1.4 LB,Georgia,serif;color:${W}">Get published in a magazine.<br>One artist wins $500 USD.</p>
+  <p class="a" style="left:110px;top:1190px;font:500 30px/1 IT,sans-serif;color:${W}">DM and comment ${KW} &rarr;</p>
+  <p class="a" style="right:80px;top:1292px;font:400 22px/1.3 LB,Georgia,serif;font-style:italic;color:${W}">Share your dreams · Tatyana Moreno</p>
+  <p class="a" style="right:80px;top:1250px;font:500 24px/1 IT,sans-serif;color:${W}">Closes 27 December</p>
 </div>`;
 
 // 2 · reach
