@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · open call system · 4 slides</title>
+<style>
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:IT,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#FBF7F2;color:#1C1310}
+.a{position:absolute;margin:0}
+p{margin:0}
+em{font-family:IS,serif;font-style:italic;font-weight:400;letter-spacing:0}
+</style></head>
+<body>
+<script>
+// Arts to Hearts Magazine, Issue 16, built from the approved open-call system (design/campaigns/open-calls/ATH-open-call-system.html):
+// paper / ink / orange / peony / cream, Inter Display Medium headlines with one Instrument Serif italic phrase, the same frame on every slide
+// (bracket label top-left, series top-right, logo bottom-left, outlined arrow pill bottom-right), artwork in a rounded, credited frame.
+// Keyword: ISSUE16 (one word per call). Closes Sunday 27 December 2026.
+const PAPER = '#FBF7F2', INK = '#1C1310', ORANGE = '#DD4E28', PEONY = '#FAD2E1', CREAM = '#F9EEE5';
+const A = k => `../../art/issue16/${k}.jpg`;
+const KW = 'ISSUE16';
+
+const frame = (label, series, ink = INK, bottomRight = 'LINK IN BIO') => `
+  <p class="a" style="left:72px;top:72px;font:500 22px/1 IT,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${ink}">[${label}]</p>
+  <p class="a" style="right:72px;top:72px;font:500 22px/1 IT,sans-serif;letter-spacing:.04em;color:${ink};opacity:.75">${series}</p>
+  <img class="a" src="../../brand/${ink===INK ? 'opencalls-logo.svg' : 'logo-white.svg'}" style="left:72px;bottom:64px;height:46px">
+  <div class="a" style="right:72px;bottom:60px"><span style="display:inline-block;border:2px solid ${ink};color:${ink};border-radius:999px;font:500 22px/1 IT,sans-serif;letter-spacing:.12em;padding:18px 26px">${bottomRight} →</span></div>`;
+
+const hook = (before, phrase, after, y, size = 104, col = INK) => `<p class="a" style="left:72px;right:72px;top:${y}px;font:500 ${size}px/1.02 IT,sans-serif;letter-spacing:-.035em;color:${col}">${before}<em>${phrase}</em>${after}</p>`;
+const body = (t, y, col = INK) => `<p class="a" style="left:72px;right:200px;top:${y}px;font:400 34px/1.42 IT,sans-serif;color:${col}">${t}</p>`;
+const roundArt = (k, x, y, w, h, credit, col = INK) => `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:28px;overflow:hidden;background:url(${A(k)}) center/cover no-repeat"></div>
+  <p class="a" style="left:${x}px;width:${w}px;top:${y + h + 14}px;font:400 20px/1.3 IT,sans-serif;color:${col}"><em style="font-size:23px">${credit}</em></p>`;
+const orangePill = (t, y) => `<div class="a" style="left:72px;top:${y}px"><span style="display:inline-block;background:${ORANGE};color:#FFFFFF;border-radius:999px;font:500 32px/1 IT,sans-serif;padding:24px 36px">${t}</span></div>`;
+
+// 1 · cover: the system cover (label, hook, rounded art, the offer, orange pill, deadline)
+const cover = `<div class="s">
+  ${frame('OPEN CALL', 'Issue 16')}
+  ${hook('Calling all ', 'artists', '', 170, 100)}
+  ${roundArt('mg-saparas', 72, 330, 936, 540, 'The Moon\u2019s light · Mahnoor Saparas')}
+  ${body('Get published in print. One artist wins $500.', 960)}
+  ${orangePill('Comment ' + KW, 1090)}
+  <p class="a" style="left:72px;top:1196px;font:400 26px/1.3 IT,sans-serif;color:${INK};opacity:.8">Submissions close Sunday 27 December</p>
+</div>`;
+
+// 2 · steps device, peony
+const steps = [['1', 'Two pages in print', 'Your artwork, interview and biography.'], ['2', 'Sold worldwide', 'On Amazon and Barnes &amp; Noble.'], ['3', 'An official certificate', 'For your CV and your next application.']];
+const s2 = `<div class="s" style="background:${PEONY}">
+  ${frame('WHAT YOU GET', 'Issue 16', INK)}
+  ${hook('Your work, ', 'in print', '.', 200, 104)}
+  <div class="a" style="left:72px;right:72px;top:500px">
+    ${steps.map(([n, h, d]) => `<div style="display:flex;gap:28px;border-top:2px solid ${INK};padding:34px 0 36px">
+      <p style="font:500 30px/1 IT,sans-serif;color:${ORANGE};min-width:40px">${n}</p>
+      <div><p style="font:500 44px/1.1 IT,sans-serif;letter-spacing:-.02em">${h}</p><p style="margin-top:10px;font:400 30px/1.4 IT,sans-serif">${d}</p></div></div>`).join('')}
+  </div>
+</div>`;
+
+// 3 · prize device, ink
+const s3 = `<div class="s" style="background:${INK};color:${CREAM}">
+  ${frame('THE AWARD', 'Issue 16', CREAM)}
+  <p class="a" style="left:72px;top:230px;font:500 210px/1 IT,sans-serif;letter-spacing:-.04em;color:${CREAM}">$500</p>
+  <p class="a" style="left:72px;right:72px;top:470px;font:500 64px/1.1 IT,sans-serif;letter-spacing:-.02em;color:${CREAM}">cash, for <em style="color:${PEONY}">one artist</em></p>
+  <p class="a" style="left:72px;right:200px;top:590px;font:400 32px/1.42 IT,sans-serif;color:${CREAM}">Chosen by the jury from the artists in this issue.</p>
+  ${roundArt('mg-donson', 72, 620, 520, 520, 'Reclaimed Rest · Delmaine Donson', CREAM)}
+</div>`;
+
+// 4 · close, cream
+const s4 = `<div class="s" style="background:${CREAM}">
+  ${frame('WHO CAN APPLY', 'Issue 16')}
+  ${hook('No gallery, ', 'just your work', '.', 200, 96)}
+  ${body('The theme is The Art of Starting Again. Work you already made is welcome.', 470)}
+  ${roundArt('mg-goino', 72, 640, 936, 380, 'POLYMER \u2013 Residual Blue · Masaya Goino')}
+  ${orangePill('Comment ' + KW + ' · DM us', 1120)}
+  <p class="a" style="left:72px;top:1210px;font:400 26px/1.3 IT,sans-serif;color:${INK};opacity:.8">Closes Sunday 27 December</p>
+</div>`;
+
+document.body.innerHTML = [cover, s2, s3, s4].join('');
+</script>
+</body></html>
