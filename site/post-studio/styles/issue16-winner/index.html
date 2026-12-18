@@ -28,46 +28,47 @@ const credit = (t) => `<p class="a" style="right:80px;top:1296px;font:400 20px/1
 
 // 1 · cover: flat cobalt, the centred headline (the winning layout)
 const cover = `<div class="s">
-  ${painting('mg-bouchet')}
+  ${painting('mg-saparas')}
   ${tag('Only 9 Days Left!')}${mono}
   ${headline('We need<br>your art', 330)}
   ${value('in our next magazine', 790)}
   ${name('Arts to Hearts Magazine<br>Issue 16', 1000)}
   ${box(1170)}
-  ${credit('A memory of tenderness · Romain Pierre Bouchet')}
+  ${credit('The Moon\u2019s light · Mahnoor Saparas')}
 </div>`;
 
 // 2 · painting full bleed: the award
 const award = `<div class="s">
-  ${painting('mg-sher')}
+  ${painting('mg-donson')}
   ${tag('The award')}${mono}
   ${headline('$500 for<br>one artist', 330)}
   ${value('Chosen by the jury from the artists in this issue.', 790)}
   ${name('Submissions close<br>Sunday 27 December', 1000)}
   ${box(1200)}
-  ${credit('It\u2019s a disease! · Danielle Sher')}
+  ${credit('Reclaimed Rest · Delmaine Donson')}
 </div>`;
 
 // 3 · flat cobalt: what you receive
 const receive = `<div class="s">
-  ${painting('mg-holm')}
+  ${painting('mg-kaczmarczyk')}
   ${tag('What you receive')}${mono}
   ${headline('Two pages<br>in print', 330)}
   ${value('Your artwork, your interview and your biography, in a magazine people keep.', 790)}
   ${name('Every selected artist<br>gets an official certificate', 1000)}
   ${box(1200)}
-  ${credit('Fm · Kristin Holm-Dybvig')}
+  ${credit('ELECTRIC DUSK · Magdalena Kaczmarczyk')}
 </div>`;
 
 // 4 · painting full bleed: the close
 const close = `<div class="s">
-  ${painting('mg-alam')}
+  ${painting('mg-goino')}
+  <div class="a" style="inset:0;background:${C};opacity:.3"></div>
   ${tag('Who can apply')}${mono}
   ${headline('No gallery<br>needed', 330)}
   ${value('Work you already made is welcome.', 790)}
   ${name('Submissions close<br>Sunday 27 December', 1000)}
   ${box(1200)}
-  ${credit('Buried · Aliyah Alam')}
+  ${credit('POLYMER \u2013 Residual Blue · Masaya Goino')}
 </div>`;
 
 document.body.innerHTML = [cover, award, receive, close].join('');
