@@ -26,23 +26,23 @@ const credit = (t) => `<p class="a" style="right:80px;top:1292px;font:400 22px/1
 
 // 1 · cover
 const cover = `<div class="s">
-  ${full('mg-cairns', 'center')}
+  ${full('m07', 'center 30%')}
   ${label('Arts to Hearts Magazine · Issue 16')}${mark}
-  <p class="a" style="left:80px;right:80px;top:760px;font:500 112px/1.02 IT,sans-serif;letter-spacing:-.035em;color:${W};${shadow}">Open call<br>for artists</p>
-  <p class="a" style="left:80px;right:200px;top:1000px;font:400 36px/1.45 LB,Georgia,serif;color:${W};${shadow}">Get published in a magazine. One artist wins $500 USD.</p>
+  <p class="a" style="left:80px;right:80px;top:760px;font:500 112px/1.02 IT,sans-serif;letter-spacing:-.035em;color:${W};${shadow}">Get published<br>in our magazine</p>
+  <p class="a" style="left:80px;right:200px;top:1050px;font:400 36px/1.45 LB,Georgia,serif;color:${W};${shadow}">One artist wins $500 USD. Open call for artists.</p>
   <p class="a" style="left:80px;top:1170px;font:500 30px/1 IT,sans-serif;color:${W};${shadow}">DM and comment ${KW} &rarr;</p>
   <p class="a" style="left:80px;top:1220px;font:500 26px/1 IT,sans-serif;color:${W};${shadow}">8 days left · closes Sunday 27 December</p>
-  ${credit('Bass Strait Blue · Mark Cairns')}
+  ${credit('The Price of Being Seen · Volha Naruta-Johnson')}
 </div>`;
 
 // 2 · what the artist gets
 const page = `<div class="s">
-  ${full('x-bineider', 'center')}
+  ${full('mg-bouchet', 'center')}
   ${label('What you receive')}${mark}
-  <p class="a" style="left:80px;right:80px;top:700px;font:500 104px/1.02 IT,sans-serif;letter-spacing:-.035em;color:${W};${shadow}">Your work,<br>in print.</p>
-  <p class="a" style="left:80px;right:200px;top:930px;font:400 34px/1.45 LB,Georgia,serif;color:${W};${shadow}">Two pages with your artwork, your interview and your biography. Every selected artist gets an official certificate. No gallery history needed.</p>
+  <p class="a" style="left:80px;right:80px;top:700px;font:500 104px/1.02 IT,sans-serif;letter-spacing:-.035em;color:${W};${shadow}">Two pages.<br>Your name.</p>
+  <p class="a" style="left:80px;right:200px;top:930px;font:400 34px/1.45 LB,Georgia,serif;color:${W};${shadow}">Your artwork, your interview and your biography in print, plus an official certificate. No gallery history needed.</p>
   <p class="a" style="left:80px;top:1200px;font:500 30px/1 IT,sans-serif;color:${W};${shadow}">DM and comment ${KW} &rarr;</p>
-  ${credit('Clémence · Katharina Bineider')}
+  ${credit('A memory of tenderness · Romain Pierre Bouchet')}
 </div>`;
 
 document.body.innerHTML = [cover, page].join('');
