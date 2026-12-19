@@ -19,8 +19,8 @@ const W = '#FFFFFF';
 const KW = 'ISSUE16';
 const A = k => `../../art/issue16/${k}.jpg`;
 const mark = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:84px;height:64px">`;
-const shadow = 'text-shadow:0 2px 16px rgba(0,0,0,.6)';
-const full = (k, pos) => `<div class="a" style="inset:0;background:url(${A(k)}) ${pos}/cover"></div><div class="a" style="inset:0;background:#000;opacity:.25"></div>`;
+const shadow = 'text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)';
+const full = (k, pos) => `<div class="a" style="inset:0;background:url(${A(k)}) ${pos}/cover"></div><div class="a" style="inset:0;background:#000;opacity:.42"></div>`;
 const label = (t) => `<p class="a" style="left:80px;top:100px;font:500 24px/1 IT,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${W};${shadow}">${t}</p>`;
 const credit = (t) => `<p class="a" style="right:80px;top:1292px;font:400 22px/1.3 LB,Georgia,serif;font-style:italic;color:${W};${shadow}">${t}</p>`;
 
