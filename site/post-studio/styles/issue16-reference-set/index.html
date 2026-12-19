@@ -23,7 +23,7 @@ const mark = `<img class="a" src="../../brand/monogram-white.svg" style="right:8
 const shadow = 'text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)';
 const bgArt = (k, pos) => `<div class="a" style="inset:0;background:url(${A(k)}) ${pos}/cover"></div><div class="a" style="inset:0;background:#000;opacity:.42"></div>`;
 const label = (t) => `<p class="a" style="left:80px;top:100px;font:500 24px/1 IT,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${W};${shadow}">${t}</p>`;
-const hl = (t) => `<span style="background:${C};padding:0 14px;box-decoration-break:clone">${t}</span>`;
+const hl = (t) => `<em style="font-style:italic">${t}</em>`;
 const head = (html, y) => `<p class="a" style="left:80px;right:80px;top:${y}px;font:400 84px/1.08 LB,Georgia,serif;letter-spacing:-.02em;color:${W};${shadow}">${html}</p>`;
 const body = (t, y, w = 820) => `<p class="a" style="left:80px;width:${w}px;top:${y}px;font:400 34px/1.45 LB,Georgia,serif;color:${W};${shadow}">${t}</p>`;
 const cta = (y) => `<p class="a" style="left:80px;top:${y}px;font:500 30px/1 IT,sans-serif;color:${W};${shadow}">DM and comment ${KW} &rarr;</p>`;
@@ -45,7 +45,6 @@ const s2 = `<div class="s">
   ${label('What you receive')}${mark}
   ${head('Two pages<br>' + hl('in print.'), 700)}
   ${body('Your artwork, your interview and your biography, with an official certificate for every selected artist.', 960)}
-  ${cta(1190)}
   ${credit('Burgundy Bouquet · Megan Frey')}
 </div>`;
 
@@ -55,7 +54,6 @@ const s3 = `<div class="s">
   ${label('Who sees your work')}${mark}
   ${head('Seen by<br>' + hl('100,000+ art lovers.'), 700)}
   ${body('Issue 16 is shared with our subscribers and sold on Amazon and Barnes &amp; Noble.', 960)}
-  ${cta(1190)}
   ${credit('ELECTRIC DUSK · Magdalena Kaczmarczyk')}
 </div>`;
 
