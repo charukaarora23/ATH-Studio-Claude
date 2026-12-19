@@ -227,7 +227,7 @@ body[data-seg=growth] .app{display:none}body:not([data-seg=growth]) #growth{disp
       <div class="f"><label for="editionLabel">Edition label (cover tag)</label><input id="editionLabel"></div>
       <div class="f"><label for="seriesNoun">Count noun (“editions”, “books”)</label><input id="seriesNoun"></div>
     </div>
-    <div class="f"><label for="style">Visual style (so calls never look alike)</label><select id="style"><option value="gallery">Gallery: full-bleed artwork</option><option value="award">Award: gold certificate frame, medallion countdowns</option><option value="editorial">Editorial: magazine split layouts, plum and peony</option><option value="magazine">Magazine: artwork above a colour band, Arts to Hearts Magazine</option><option value="emerging">Emerging: plum, mauve and pink, full-bleed artwork covers (100 Emerging Artists)</option></select></div>
+    <div class="f"><label for="style">Visual style (so calls never look alike)</label><select id="style"><option value="gallery">Gallery: full-bleed artwork</option><option value="award">Award: gold certificate frame, medallion countdowns</option><option value="editorial">Editorial: magazine split layouts, plum and peony</option><option value="magazine">Magazine: artwork above a colour band, Arts to Hearts Magazine</option><option value="emerging">Emerging: plum, mauve and pink, full-bleed artwork covers (100 Emerging Artists)</option><option value="cats101">Cats Edition: cat paintings full bleed, light pink and dark brown (101 Art Book)</option></select></div>
     <div class="f"><label for="name">Edition name</label><input id="name"></div>
     <div class="row2">
       <div class="f"><label for="keyword">DM keyword</label><input id="keyword"></div>
@@ -457,6 +457,18 @@ const PRESETS = {
     prize:'USD 500', prizeExtra:'a custom glass trophy, a 4-page feature, a website interview, an Artsy listing and a newsletter feature', runners:'Second and third: all of the above, without the cash award.',
     hashtags:'#100EmergingArtists #CallForArtists #OpenCall #EmergingArtists #ArtBook #CallForArtists2027 #ArtsToHeartsProject',
     images:{imgCover:'art/emerging/e003.jpg'},
+  },
+  '101 Art Book: Cats Edition': {
+    style:'cats101', series:'101 Art Book', edition:'Cats Edition', editionLabel:'Seventeenth edition', name:'101 Art Book: Cats Edition', keyword:'CATS', deadline:'2027-01-18', opens:'2026-12-19', selected:'101',
+    headline:'Open call for artists', coverLine:'One theme, 101 artists, and 101 different ways of seeing the world.', colour:'#3B2219', noCredits:true,
+    editions:'16', seriesNoun:'editions', theme:'Cats', themeWork:'work', themeLine:'Show us what cats mean to you.',
+    submit:'Original work that explores the theme of Cats: observation, personal experience, history, mythology, cultural symbolism, memory, imagination. Traditional and digital welcome. No AI-generated artwork.',
+    who:'artists', levels:'Emerging, mid-career and established artists, anywhere in the world.', elig:'Open to artists aged 18 and above, worldwide. Professional, independent and self-taught artists welcome. Individual artists only. No AI-generated artwork.',
+    bookName:'101 Art Book: Cats Edition', jury:'', bookText:'Every selected artist will have their work published in 101 Art Book: Cats Edition, a premium hardcover.',
+    benefits:'Published | in 101 Art Book: Cats Edition, a premium hardcover\nOfficial Certificate of Recognition | for every selected artist\nMarketing & PR | to our 200,000+ social community and 100,000+ email subscribers\nSold | through the Arts to Hearts Project Shop, Amazon and Barnes & Noble',
+    prize:'USD 500', prizeExtra:'a 4-page feature, a glass trophy, a certificate of recognition, an Arts to Hearts promotional feature and an Artsy artist listing', runners:'First and second runner-up: a 2-page feature, glass trophy, certificate, promotional feature and Artsy listing.',
+    hashtags:'#101ArtBook #CatsEdition #CallForArtists #OpenCall #CatArt #ArtBook #CallForArtists2027 #ArtsToHeartsProject',
+    images:{imgCover:'art/cats101/art03.jpg'},
   },
   'New call (blank)': { series:'', edition:'', editionLabel:'', name:'', keyword:'', selected:'', coverLine:'', quote:'', submit:'', theme:'', themeWork:'work', themeLine:'', juryLooks:'', kinds:'', pastEds:'', jury:'', images:{} },
 };
@@ -1861,6 +1873,7 @@ $('ptype').onchange = () => { try { localStorage.setItem('athLastPtype', $('ptyp
 <script src="campaign.js"></script>
 <script src="proven.js"></script>
 <script src="emerging.js"></script>
+<script src="cats101.js"></script>
 <script src="daily.js"></script>
 <script src="books.js"></script>
 <script src="fund.js"></script>
