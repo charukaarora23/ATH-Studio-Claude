@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>100 Emerging Artists of 2027 · open call · 4 slides</title>
+<style>
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:300 400}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:IT,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#2A1530;color:#FFFFFF}
+.a{position:absolute;margin:0}
+p{margin:0}
+em{font-family:IS,serif;font-style:italic;font-weight:400}
+</style></head>
+<body>
+<script>
+// 100 Emerging Artists of 2027 · open call · 4 slides. Colours: plum #2A1530, mauve #8E6B94, pink #FAD2E1, white.
+// Fonts: Instrument Serif (titles, one italic phrase) and Inter Tight (text). Deadline 25 January 2027. Keyword 100.
+// Facts from the 2027 details: first prize USD 500 + glass trophy, 4-page feature, website interview and feature, Artsy listing,
+// newsletter feature, promotion to 200,000+ followers. All selected: two-page feature and Certificate of Selection. Applicants: participation certificate.
+// Open theme. Any medium, worldwide, 18+, no degree or exhibition history, no AI.
+const P = '#2A1530', M = '#8E6B94', K = '#FAD2E1', W = '#FFFFFF';
+const KW = '100';
+const E = n => `../../art/emerging/e${n}.jpg`;
+const mono = (c = 'white') => `<img class="a" src="../../brand/monogram-${c}.svg" style="left:72px;top:72px;height:60px">`;
+const label = (t, y = 260) => `<p class="a" style="left:72px;top:${y}px;font:500 22px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${K}">${t}</p>`;
+const tagR = `<p class="a" style="right:72px;top:96px;font:500 22px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${W}">Deadline 25 Jan 2027</p>`;
+const cta = (y) => `<div class="a" style="left:72px;top:${y}px"><span style="display:inline-block;background:${K};color:${P};font:500 34px/1 IT,sans-serif;padding:22px 36px;border-radius:999px">Comment or DM us ${KW}</span></div>`;
+const row = t => `<div style="border-top:1px solid rgba(250,210,225,.45);padding:22px 0 24px;font:400 34px/1.35 IT,sans-serif;color:${W}">${t}</div>`;
+
+// 1 · cover: full-bleed painting, stacked headline set low, the side label running up the right edge
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(${E('009')}) center 40%/cover"></div>
+  <div class="a" style="inset:0;background:#000;opacity:.3"></div>
+  <p class="a" style="left:72px;top:72px;font:500 22px/1 IT,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:${W}">Open call</p>
+  <img class="a" src="../../brand/monogram-white.svg" style="right:72px;top:72px;height:60px">
+  <p class="a" style="left:72px;right:72px;top:640px;font:400 150px/.92 IS,serif;letter-spacing:-.02em;color:${W};text-shadow:0 2px 20px rgba(0,0,0,.6)">Calling<br>all <em style="color:${K}">top 100</em><br>emerging artists</p>
+  <p class="a" style="left:72px;right:200px;top:1140px;font:400 34px/1.4 IT,sans-serif;color:${W};text-shadow:0 1px 12px rgba(0,0,0,.6)">Be in the book. Apply by 25 January 2027.</p>
+  <p class="a" style="right:72px;top:1292px;font:400 22px/1 IS,serif;font-style:italic;color:${W}">Weightless Trust · Anastasiia Gladkova</p>
+</div>`;
+
+// 2 · value: the book and the certificate
+const s2 = `<div class="s">
+  ${mono()}${tagR}
+  ${label('What every selected artist gets')}
+  <p class="a" style="left:72px;right:72px;top:320px;font:400 124px/.98 IS,serif;letter-spacing:-.02em;color:${W}">A two-page<br><em style="color:${K}">feature in print.</em></p>
+  <div class="a" style="left:72px;right:72px;top:700px">
+    ${row('Your artwork and your story, printed in the book')}
+    ${row('A Certificate of Selection for your CV and your website')}
+    ${row('Every applicant also receives a participation certificate')}
+  </div>
+  ${cta(1190)}
+</div>`;
+
+// 3 · value: the prize and the reach
+const s3 = `<div class="s">
+  ${mono()}${tagR}
+  ${label('First prize')}
+  <p class="a" style="left:72px;right:72px;top:320px;font:400 124px/.98 IS,serif;letter-spacing:-.02em;color:${W}">USD 500 and<br><em style="color:${K}">a glass trophy.</em></p>
+  <div class="a" style="left:72px;right:72px;top:700px">
+    ${row('A 4-page feature in print, a website interview and a website feature')}
+    ${row('An Artsy listing and a newsletter feature')}
+    ${row('Promotion to more than 200,000 followers')}
+  </div>
+  ${cta(1190)}
+</div>`;
+
+// 4 · who can apply and the deadline
+const s4 = `<div class="s">
+  ${mono()}${tagR}
+  ${label('Who can apply')}
+  <p class="a" style="left:72px;right:72px;top:320px;font:400 124px/.98 IS,serif;letter-spacing:-.02em;color:${W}">No degree.<br><em style="color:${K}">No gallery.</em></p>
+  <p class="a" style="left:72px;right:200px;top:640px;font:400 34px/1.45 IT,sans-serif;color:${W}">Open theme. Any medium, from anywhere in the world, 18 and over. Original work only, no AI.</p>
+  <p class="a" style="left:72px;right:72px;top:860px;font:400 70px/1.05 IS,serif;color:${K}">Apply by <em style="color:${W}">25 January 2027</em></p>
+  ${cta(1190)}
+</div>`;
+
+document.body.innerHTML = [cover, s2, s3, s4].join('');
+</script>
+</body></html>
