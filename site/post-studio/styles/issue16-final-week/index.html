@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · final week · 2 slides</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1E4FA3;color:#FFFFFF}
+.a{position:absolute;margin:0}
+p{margin:0}
+em{font-family:IS,serif;font-style:italic;font-weight:400;color:#FAD2E1}
+</style></head>
+<body>
+<script>
+// Arts to Hearts Magazine, Issue 16 · final week · 2 slides. Closes Sunday 27 December 2026. Keyword ISSUE16.
+// Magazine look: Hanken Grotesk, Instrument Serif italic accent, cobalt #1E4FA3 with white and pink #FAD2E1.
+// Slide 1: full-bleed artwork (The Price of Being Seen). Slide 2: flat cobalt, every detail in one place, CTA small in the corner.
+const W = '#FFFFFF';
+const mark = `<img class="a" src="../../brand/monogram-white.svg" style="right:80px;top:84px;height:64px">`;
+const shadow = 'text-shadow:0 2px 14px rgba(0,0,0,.7)';
+
+// 1 · cover
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(../../art/issue16/m07.jpg) center 30%/cover"></div>
+  <div class="a" style="inset:0;background:#000;opacity:.36"></div>
+  <p class="a" style="left:80px;top:100px;font:500 24px/1 GR,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${W};${shadow}">Final week · Issue 16</p>
+  ${mark}
+  <p class="a" style="left:80px;right:80px;top:700px;font:500 116px/1.02 GR,sans-serif;letter-spacing:-.03em;color:${W};${shadow}">Open call<br><em>for artists.</em></p>
+  <p class="a" style="left:80px;right:200px;top:1000px;font:400 36px/1.4 GR,sans-serif;color:${W};${shadow}">Submissions close Sunday 27 December.</p>
+  <p class="a" style="left:80px;top:1292px;font:400 22px/1 IS,serif;font-style:italic;color:${W};${shadow}">The Price of Being Seen · Volha Naruta-Johnson</p>
+</div>`;
+
+// 2 · everything in one slide
+const rows = [
+  ['Two pages in print', 'Your artwork, your interview and your biography'],
+  ['$500 USD for one artist', 'Chosen by the jury from this issue'],
+  ['An official certificate', 'For every selected artist, for your CV'],
+  ['Sold on Amazon and Barnes & Noble', 'Available to buyers around the world'],
+  ['Shared with our subscribers', 'Seen by 100,000+ art lovers'],
+  ['No gallery history needed', 'Work you already made is welcome'],
+  ['Theme: The Art of Starting Again', 'Open to emerging and established artists'],
+  ['Closes Sunday 27 December', 'Apply through the link in bio or DM ISSUE16'],
+];
+const row = ([h, d]) => `<div style="border-top:1.5px solid rgba(255,255,255,.4);padding:14px 0 16px"><p style="font:500 32px/1.2 GR,sans-serif;color:${W}">${h}</p><p style="margin-top:6px;font:400 24px/1.35 GR,sans-serif;color:${W};opacity:.9">${d}</p></div>`;
+const detail = `<div class="s">
+  <p class="a" style="left:80px;top:100px;font:500 24px/1 GR,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FAD2E1">Everything in Issue 16</p>
+  <p class="a" style="right:80px;top:84px;font:400 40px/1 IS,serif;color:${W}">Arts to Hearts <em>Magazine</em></p>
+  <p class="a" style="left:80px;right:80px;top:200px;font:500 88px/1.04 GR,sans-serif;letter-spacing:-.025em;color:${W}">What you get <em>in print</em></p>
+  <div class="a" style="left:80px;right:80px;top:420px">${rows.map(row).join('')}</div>
+  <p class="a" style="right:80px;top:1288px;font:500 24px/1 GR,sans-serif;color:${W}">DM ISSUE16 &rarr;</p>
+</div>`;
+
+document.body.innerHTML = [cover, detail].join('');
+</script>
+</body></html>
