@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · final week · 2 slides</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1E4FA3;color:#FFFFFF}
+.a{position:absolute;margin:0}
+p{margin:0}
+em{font-family:IS,serif;font-style:italic;font-weight:400;color:#FAD2E1}
+</style></head>
+<body>
+<script>
+// Arts to Hearts Magazine, Issue 16 · final week · 2 slides. Closes Sunday 27 December 2026. Keyword ISSUE16 (DM in the corner).
+// Margins: 80px on every side. Tight line spacing (1.1–1.25). Cover: full-bleed Clémence (Katharina Bineider).
+const W = '#FFFFFF', K = '#FAD2E1';
+const M = 80;
+const mark = `<img class="a" src="../../brand/monogram-white.svg" style="right:${M}px;top:84px;height:60px">`;
+const shadow = 'text-shadow:0 2px 14px rgba(0,0,0,.7)';
+
+// 1 · cover
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(../../art/issue16/x-bineider.jpg) center/cover"></div>
+  <div class="a" style="inset:0;background:#000;opacity:.34"></div>
+  <p class="a" style="left:${M}px;top:96px;font:500 24px/1.25 GR,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${W};${shadow}">Arts to Hearts Magazine<br>Issue 16</p>
+  ${mark}
+  <p class="a" style="left:${M}px;right:${M}px;top:740px;font:500 108px/1.02 GR,sans-serif;letter-spacing:-.03em;color:${W};${shadow}">Get published<br><em>in Issue 16.</em></p>
+  <p class="a" style="left:${M}px;right:${M}px;top:1000px;font:400 36px/1.25 GR,sans-serif;color:${W};${shadow}">Call for submissions. One artist wins $500 USD.</p>
+  <p class="a" style="left:${M}px;right:${M}px;top:1060px;font:400 36px/1.25 GR,sans-serif;color:${W};${shadow}">Closes Sunday 27 December.</p>
+  <p class="a" style="right:${M}px;top:1290px;font:500 24px/1 GR,sans-serif;color:${W};${shadow}">DM ISSUE16 &rarr;</p>
+</div>`;
+
+// detail cell: fixed size, tight spacing
+const cell = (x, y, big, small) => `<div class="a" style="left:${x}px;top:${y}px;width:440px;border-top:2px solid ${K};padding-top:16px">
+  <p style="font:400 84px/1 IS,serif;color:${W}">${big}</p>
+  <p style="margin-top:10px;font:400 26px/1.25 GR,sans-serif;color:${W}">${small}</p></div>`;
+
+// 2 · detail slide, one grid on the same margins
+const detail = `<div class="s">
+  <p class="a" style="left:${M}px;top:96px;font:500 24px/1.25 GR,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${K}">Arts to Hearts Magazine · Issue 16</p>
+  ${mark}
+  <p class="a" style="left:${M}px;right:${M}px;top:180px;font:500 80px/1.05 GR,sans-serif;letter-spacing:-.025em;color:${W}">What you get <em>in print</em></p>
+  <div class="a" style="left:${M}px;right:${M}px;top:400px;border-top:2px solid ${K};padding-top:16px">
+    <p style="font:400 200px/.9 IS,serif;color:${W}">$500<span style="font-size:80px;color:${K}"> USD</span></p>
+    <p style="margin-top:8px;font:400 28px/1.25 GR,sans-serif;color:${W}">For one artist, chosen by the jury from this issue.</p>
+  </div>
+  ${cell(M, 740, '2 pages', 'in print: your artwork, interview and biography')}
+  ${cell(M + 480, 740, 'Certificate', 'an official certificate for every selected artist')}
+  ${cell(M, 980, '100,000+', 'art lovers reached through our subscribers')}
+  ${cell(M + 480, 980, 'Amazon', 'and Barnes &amp; Noble, sold worldwide')}
+  <p class="a" style="left:${M}px;top:1190px;font:400 26px/1.25 GR,sans-serif;color:${W}">No gallery history needed · Theme: The Art of Starting Again</p>
+  <p class="a" style="right:${M}px;top:1290px;font:500 24px/1 GR,sans-serif;color:${W}">DM ISSUE16 &rarr;</p>
+</div>`;
+
+document.body.innerHTML = [cover, detail].join('');
+</script>
+</body></html>
