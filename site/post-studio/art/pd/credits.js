@@ -154,6 +154,138 @@ window.PD = {
 "title": "The Child's Bath",
 "w": 923
 },
+"art/pd/cats/delacroix-bengal-tiger-41095.jpg": {
+"artist": "Eugène Delacroix",
+"date": "1829",
+"h": 637,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/41095",
+"medium": "Lithograph in black on light gray China paper laid down on ivory wove paper (chine collé)",
+"museum": "The Art Institute of Chicago",
+"title": "Bengal Tiger",
+"w": 843
+},
+"art/pd/cats/delacroix-lion-of-the-atlas-mountains-41098.jpg": {
+"artist": "Eugène Delacroix",
+"date": "1829",
+"h": 628,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/41098",
+"medium": "Lithograph in black on light-gray China paper laid down on ivory wove paper (chine collé)",
+"museum": "The Art Institute of Chicago",
+"title": "Lion of the Atlas Mountains",
+"w": 843
+},
+"art/pd/cats/dohan-courtesan-playing-with-a-cat-158921.jpg": {
+"artist": "Kaigetsudo Dohan",
+"date": "c. 1715",
+"h": 1400,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/158921",
+"medium": "Hand-colored woodblock print; tan-e, vertical o-oban",
+"museum": "The Art Institute of Chicago",
+"title": "Courtesan Playing with a Cat",
+"w": 751
+},
+"art/pd/cats/egyptian-cat-coffin-5522.jpg": {
+"artist": "Ancient Egyptian",
+"date": "Late Period-Ptolemaic Period (664–32 BCE)",
+"h": 1265,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/5522",
+"medium": "Wood and plaster",
+"museum": "The Art Institute of Chicago",
+"title": "Cat Coffin",
+"w": 843
+},
+"art/pd/cats/german-baroque-pearl-mounted-as-a-cat-holding-a-mouse-119335.jpg": {
+"artist": "Spanish or south German",
+"date": "17th century",
+"h": 652,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/119335",
+"medium": "Gold, enamel, and baroque pearl",
+"museum": "The Art Institute of Chicago",
+"title": "Baroque Pearl Mounted as a Cat Holding a Mouse",
+"w": 843
+},
+"art/pd/cats/manet-the-cats-rendezvous-68825.jpg": {
+"artist": "Édouard Manet",
+"date": "1868",
+"h": 1073,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/68825",
+"medium": "Lithograph in black on ivory wove paper, laid down on ivory cloth",
+"museum": "The Art Institute of Chicago",
+"title": "The Cats' Rendezvous",
+"w": 843
+},
+"art/pd/cats/steinlen-cat-arching-its-back-49629.jpg": {
+"artist": "Théophile-Alexandre Pierre Steinlen",
+"date": "1898",
+"h": 859,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/49629",
+"medium": "Drypoint from a zinc plate on ivory laid paper",
+"museum": "The Art Institute of Chicago",
+"title": "Cat Arching Its Back",
+"w": 1400
+},
+"art/pd/cats/steinlen-la-bodini-re-16858.jpg": {
+"artist": "Théophile-Alexandre Pierre Steinlen",
+"date": "1894",
+"h": 1034,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/16858",
+"medium": "Lithograph in black, olive, orange and blue on tan wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "À la Bodiniére",
+"w": 1400
+},
+"art/pd/cats/steinlen-summer-cat-on-a-balustrade-12518.jpg": {
+"artist": "Théophile-Alexandre Pierre Steinlen",
+"date": "1909",
+"h": 675,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/12518",
+"medium": "Lithograph (crayon, brush and spatter with scraper) in green, yellow-orange, brown and black on cream wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "Summer: Cat on a Balustrade",
+"w": 843
+},
+"art/pd/cats/steinlen-summer-cat-on-a-balustrade-51724.jpg": {
+"artist": "Théophile-Alexandre Pierre Steinlen",
+"date": "1909",
+"h": 1128,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/51724",
+"medium": "Lithograph (brush, crayon and spatter with scraper) in pink/mauve, violet black and brown on cream wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "Summer: Cat on a Balustrade",
+"w": 1400
+},
+"art/pd/cats/steinlen-winter-cat-on-a-cushion-51719.jpg": {
+"artist": "Théophile-Alexandre Pierre Steinlen",
+"date": "1909",
+"h": 1076,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/51719",
+"medium": "Lithograph in 6 colors (red, ochre, yellow, black, gray-brown, brown) from two stones, with scraping on stone, on ivory wove paper",
+"museum": "The Art Institute of Chicago",
+"title": "Winter: Cat on a Cushion",
+"w": 1400
+},
+"art/pd/cats/visscher-the-large-cat-9372.jpg": {
+"artist": "Cornelis Visscher",
+"date": "1657",
+"h": 1075,
+"license": "Public domain",
+"link": "https://www.artic.edu/artworks/9372",
+"medium": "Engraving on ivory paper",
+"museum": "The Art Institute of Chicago",
+"title": "The Large Cat",
+"w": 1400
+},
 "art/pd/cezanne/cezanne-man-wearing-a-straw-hat-101509.jpg": {
 "artist": "Paul Cezanne",
 "date": "1905/06",
