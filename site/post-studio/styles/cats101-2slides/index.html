@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>101 Art Book: Cats Edition · open call · 2 slides</title>
+<style>
+@font-face{font-family:"CK News";font-style:normal;font-weight:200 800;src:url(../../fonts/cats101/Newsreader-normal-var.woff2) format("woff2")}
+@font-face{font-family:"CK News";font-style:italic;font-weight:200 800;src:url(../../fonts/cats101/Newsreader-italic-var.woff2) format("woff2")}
+@font-face{font-family:"CK Grot";src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#3B2219;color:#FCE8EE}
+.a{position:absolute;margin:0}
+p{margin:0}
+.h{font-family:"CK News",serif;font-weight:400;font-variation-settings:"opsz" 72;letter-spacing:-.035em}
+.it{font:italic 300 92px/1.05 "CK News",serif;font-variation-settings:"opsz" 72;letter-spacing:-.02em;color:#F4BCD1}
+.g{font-family:"CK Grot",sans-serif}
+mark{background:#F4BCD1;color:#3B2219;padding:0 .12em .04em;white-space:nowrap}
+mark.d{background:#3B2219;color:#FCE8EE}
+</style></head>
+<body>
+<script>
+// 101 Art Book: Cats Edition · open call · 2 slides. Look = the approved Cats launch (cats101.js):
+// Newsreader (titles) + Hanken Grotesk (text), light pink #FCE8EE, accent pink #F4BCD1, dark brown #3B2219.
+// Copy from the call's own facts (cats101 preset). Keyword CATS. Deadline 18 January 2027.
+const M = 72;
+const frame = (c, logo) => `
+  <p class="a g" style="left:${M}px;top:80px;z-index:9;font-weight:500;font-size:26px;line-height:1;color:${c}">101 Art Book · Cats Edition</p>
+  <img class="a" src="../../art/cats101/${logo}" style="right:${M}px;top:58px;height:60px;z-index:9" alt="ATH Project">`;
+
+// 1 · cover: cat painting full bleed, flat dark-brown layer, title and deadline
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(../../art/cats101/art03.jpg) 30% 40%/cover"></div>
+  <div class="a" style="inset:0;background:#1A0D08;opacity:.5"></div>
+  <div class="a" style="left:${M}px;right:${M}px;top:230px;z-index:3">
+    <p class="it" style="margin-bottom:64px">Open call for artists</p>
+    <p class="h" style="font-size:330px;line-height:.82;color:#FCE8EE">Cats</p>
+  </div>
+  <p class="a g" style="left:${M}px;right:${M}px;bottom:150px;z-index:3;font-size:38px;line-height:1.42;color:#FCE8EE">101 Art Book: Cats Edition<br>Deadline 18 January 2027</p>
+  ${frame('#FCE8EE', 'logo-light.png')}
+</div>`;
+
+// 2 · what you get and how to apply: plain type slide on dark brown
+const apply = `<div class="s">
+  <div class="a" style="left:80px;right:80px;top:50%;transform:translateY(-50%);text-align:center;color:#FCE8EE">
+    <p class="h" style="font-size:104px;line-height:1.02">Every selected artist will be <mark>published.</mark></p>
+    <p class="g" style="margin:56px auto 0;max-width:860px;font-size:38px;line-height:1.4">In a premium hardcover, with an Official Certificate of Recognition. The winner receives USD 500.</p>
+    <p class="g" style="margin:40px auto 0;max-width:860px;font-size:38px;line-height:1.4">Open to artists aged 18 and above, worldwide. No AI-generated artwork.</p>
+  </div>
+  <p class="a g" style="left:${M}px;right:${M}px;bottom:110px;z-index:3;font-size:36px;line-height:1.42;color:#FCE8EE">Link in bio · DM us · Comment <b style="font-weight:700">CATS</b></p>
+  ${frame('#FCE8EE', 'logo-light.png')}
+</div>`;
+
+document.body.innerHTML = [cover, apply].join('');
+</script>
+</body></html>
