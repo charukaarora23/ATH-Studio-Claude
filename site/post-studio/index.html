@@ -1694,7 +1694,7 @@ function render(){
       VERB = verbFor(99); });
   }
   mergePostEdits(groups);
-  groups.forEach(g => { const p = (g.pid && DPOSTS[g.pid]) || (g.pid === 'demo' ? ivCurrent() : null); if (p && CREDIT_OF[p.cat]) g.credits = CREDIT_OF[p.cat](p); else if (!g.pid && !g.book) g.credits = callCredits(); });
+  groups.forEach(g => { const p = (g.pid && DPOSTS[g.pid]) || (g.pid === 'demo' ? ivCurrent() : null); if (p && p.cat === 'heartlist') g.credits = {};   /* no automatic labels on Heart List pictures: the name sits under the work */ else if (p && CREDIT_OF[p.cat]) g.credits = CREDIT_OF[p.cat](p); else if (!g.pid && !g.book) g.credits = callCredits(); });
   groups.forEach(g => { const t = gid(g); g.slides = g.slides.map((s, j0) => { const j = s.kj ?? j0; const o = state.images['ov|' + t + '|' + j];
     const s2 = o && s.html ? {...s, html: s.html.replace(/background-image:url\([^)]*\)/, 'background-image:url(' + o + ')')} : s;
     const bgv = (state.bgs || {})['bg|' + t + '|' + j];
@@ -1759,11 +1759,11 @@ function render(){
   $('out').querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { const [t, k] = b.dataset.ver.split('|'); state.ver = state.ver || {}; state.ver[t] = +k; render(); status('Wording ' + 'ABC'[+k] + ' for ' + t + '.'); });
   storePostEdits(groups);
   $('out').querySelectorAll('[data-credit]').forEach(b => b.onclick = () => { const [gi, j] = b.dataset.credit.split('|').map(Number); const g = groups[gi]; const s = g.slides[j];
-    const urls = [...new Set([...(s.html || '').matchAll(/background-image:\s*url\(["']?([^"')]*)["']?\)/g)].map(m => m[1]).filter(u => isArtImg(document.body, u)))];
-    if (!urls.length) { status('No image on this slide yet.'); return; }
+    const urls = [...new Set([...(s.html || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').matchAll(/background-image:\s*url\(["']?([^"')]*)["']?\)/g)].map(m => m[1]).filter(u => isArtImg(document.body, u)))];
+    if (!urls.length) { status('No image on this slide yet.'); return; } let last = '';
     for (const [n, u] of urls.entries()) { const cur = creditFor(u, g); if (cur && g.credits && g.credits[u] && !g.ekey) { status('This image is credited from the article: ' + cur.text); continue; }
-      const v = prompt(`Credit for image ${n + 1} of ${urls.length} on this slide.\nFor example: Title by Artist Name @handle${g.ekey ? '\nType - to hide the credit label.' : ''}`, cur ? cur.text : ''); if (v === null) return; setCredit(u, g, v.trim()); }
-    render(); status('Credit saved. It shows on every slide that uses this image.'); });
+      const v = prompt(`Credit for image ${n + 1} of ${urls.length} on this slide.\nFor example: Title by Artist Name @handle${g.ekey ? '\nType - to hide the credit label.' : ''}`, cur ? cur.text : ''); if (v === null) return; setCredit(u, g, v.trim()); last = v.trim(); }
+    render(); status(last && last !== '-' ? 'Credit saved. It shows on every slide that uses this image.' : 'Credit removed.'); });
   $('out').querySelectorAll('[data-reset]').forEach(b => b.onclick = () => { const [gi, j0] = b.dataset.reset.split('|').map(Number); const t = gid(groups[gi]); const j = (groups[gi].slides[j0] || {}).kj ?? j0;
     const tp = 'tx|' + t + '|' + j + '|', mp = 'mv|' + t + '|' + j + '|', pp = t + '|' + j + '|';
     Object.keys(TXT()).forEach(k => { if (k.startsWith(tp)) delete TXT()[k]; }); Object.keys(MOVES()).forEach(k => { if (k.startsWith(mp)) delete MOVES()[k]; });
