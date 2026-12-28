@@ -19,7 +19,7 @@ function osmStrip(w, slot, top, h, z, x, y){
   return `<div class="a img" data-slot="${slot}" data-nolabel style="left:0;top:${top}px;width:1080px;height:${h}px;background-image:url(${u});background-size:${Math.round(zz * 1000) / 10}% auto;background-position:${x}% ${y}%"></div>`;
 }
 // the label + credit under a strip
-const osmLabel = (w, top, g) => `<p class="a" style="left:72px;top:${top}px;width:936px;${T_REG};font-size:20px;line-height:1.3;color:${g.c2};white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="${T_MED};color:${g.c1};letter-spacing:.06em;text-transform:uppercase;font-size:18px">Detail</span>&nbsp;&nbsp;·&nbsp;&nbsp;${fmIt(esc(w.title))}${w.date ? ', ' + esc(w.date) : ''}&nbsp;&nbsp;·&nbsp;&nbsp;${esc(w.museum || '')}</p>`;
+const osmLabel = (w, top, g) => `<p class="a" style="${CR_HIDE}left:72px;top:${top}px;width:936px;${T_REG};font-size:20px;line-height:1.3;color:${g.c2};white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="${T_MED};color:${g.c1};letter-spacing:.06em;text-transform:uppercase;font-size:18px">Detail</span>&nbsp;&nbsp;·&nbsp;&nbsp;${fmIt(esc(w.title))}${w.date ? ', ' + esc(w.date) : ''}&nbsp;&nbsp;·&nbsp;&nbsp;${esc(w.museum || '')}</p>`;
 const OSM_G = {black: {bg: FC.black, head: FC.white, it: FC.rose, c1: 'rgba(255,255,255,.92)', c2: 'rgba(255,255,255,.58)', mono: 'white', brand: FC.white, end: 'black'},
   night: {bg: FC.night, head: FC.rose, it: FC.pink, c1: FC.pink, c2: 'rgba(250,210,225,.66)', mono: 'peony', brand: FC.pink, end: 'night'}};
 const osmTag = (t, g) => `<p class="a" style="right:72px;top:46px;${T_MED};font-size:24px;line-height:1.2;color:${g.c2};text-align:right">${t}</p>`;

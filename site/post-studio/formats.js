@@ -42,7 +42,7 @@ function fmCredit(w, dark, o = {}){
   const c1 = dark ? 'rgba(255,255,255,.92)' : FC.ink, c2 = dark ? 'rgba(250,210,225,.78)' : 'rgba(28,19,16,.56)', s = o.size || 20;
   const title = w.title ? `${fmIt(esc(w.title))}${w.date ? ', ' + esc(w.date) : ''}` : '';
   const who = `${esc(w.artist || '')}${w.handle ? ' ' + esc(w.handle) : ''}`;
-  return `<div style="display:flex;flex-direction:column;gap:3px;${o.align === 'c' ? 'align-items:center;text-align:center' : ''}">
+  return `<div style="${CR_HIDE}display:flex;flex-direction:column;gap:3px;${o.align === 'c' ? 'align-items:center;text-align:center' : ''}">
     <p style="${T_MED};font-size:${s + 2}px;line-height:1.25;color:${c1}">${who}</p>
     ${title || w.museum ? `<p style="${T_REG};font-size:${s}px;line-height:1.3;color:${c2}">${title}${title && w.museum ? ' · ' : ''}${w.museum ? esc(w.museum) : ''}</p>` : ''}</div>`;
 }
@@ -91,7 +91,7 @@ function fmReelBeat(o){
     html: `${w ? `<div class="a img" data-slot="${key}" data-fit="contain" data-box="${x},${y},${bw},${bh}" style="left:${Math.round(x + (bw - iw) / 2)}px;top:${Math.round(y + (bh - ih) / 2)}px;width:${iw}px;height:${ih}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>` : ''}${o.html || ''}`};
 }
 // the small, quiet credit carried on every image (bottom of the frame or under the work)
-const fmMicro = (w, dark, style = '') => { w = fmWork(w); return `<p class="a" style="${style};${T_REG};font-size:17px;line-height:1.3;letter-spacing:.01em;color:${dark ? 'rgba(255,255,255,.62)' : 'rgba(28,19,16,.5)'}">${esc(w.artist || '')}${w.title ? ', ' + fmIt(esc(w.title)) : ''}${w.date ? ', ' + esc(w.date) : ''}${w.museum ? ' · ' + esc(w.museum) : ''}</p>`; };
+const fmMicro = (w, dark, style = '') => { w = fmWork(w); return `<p class="a" style="${CR_HIDE}${style};${T_REG};font-size:17px;line-height:1.3;letter-spacing:.01em;color:${dark ? 'rgba(255,255,255,.62)' : 'rgba(28,19,16,.5)'}">${esc(w.artist || '')}${w.title ? ', ' + fmIt(esc(w.title)) : ''}${w.date ? ', ' + esc(w.date) : ''}${w.museum ? ' · ' + esc(w.museum) : ''}</p>`; };
 
 // ---------- the left drawer ----------
 let FMTLIB = null;

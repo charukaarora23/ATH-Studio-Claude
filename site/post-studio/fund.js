@@ -65,7 +65,7 @@ const fdEm = (t, c) => esc(bkKeep(t)).replace(/\*\*(.+?)\*\*/g, `<span style="co
 function fdPol(x, o){ const u = x && bkPic(o.slot, x.art); const n = fdNat(u); const b = bkFitBox(n, o.w, o.h); const W = n ? b.w : o.w, H = n ? b.h : Math.round(o.w * 1.2); const FW = Math.max(W, o.minW || 0);
   return `<div class="a" style="left:${o.x - FW / 2 - 14}px;top:${o.y - H / 2 - 14}px;padding:14px 14px 0;background:#FFFFFF;box-shadow:0 18px 40px rgba(28,19,16,.22);transform:rotate(${o.r || 0}deg);width:${FW + 28}px;box-sizing:border-box">
     ${u ? `<div class="img" data-slot="${o.slot}" style="width:${W}px;height:${H}px;margin:0 auto;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>` : `<div class="ph" data-slot="${o.slot}" style="width:${W}px;height:${H}px;background:${HL.pink};color:${HL.burg};font-size:18px">Artwork</div>`}
-    <p style="${T_REG};font-size:${o.fs || 15}px;line-height:1.2;color:${HL.ink};opacity:.7;padding:10px 2px 14px;white-space:normal;overflow-wrap:anywhere">${esc(fdCred(x))}</p></div>`; }
+    <p style="${CR_HIDE}${T_REG};font-size:${o.fs || 15}px;line-height:1.2;color:${HL.ink};opacity:.7;padding:10px 2px 14px;white-space:normal;overflow-wrap:anywhere">${esc(fdCred(x))}</p></div>`; }
 /* polaroids hung straight in one row: same picture height, whole works, centred, never past the page */
 function fdRow(works, o){ const W0 = 960, gap = 30, pad = 14; const it = works.filter(Boolean).map((x, i) => { const slot = o.slot + i; const n = fdNat(bkPic(slot, x.art)); return {x, slot, r: n && n.w && n.h ? n.w / n.h : .8}; });
   if (!it.length) return ''; let h = o.h; const tot = hh => it.reduce((a, b) => a + b.r * hh + pad * 2, 0) + gap * (it.length - 1); if (tot(h) > W0) h = (W0 - gap * (it.length - 1) - pad * 2 * it.length) / it.reduce((a, b) => a + b.r, 0);
@@ -93,7 +93,7 @@ const FDT = {
         <div style="margin-top:auto;border-top:1px solid rgba(250,210,225,.3);padding-top:26px">
           <p style="${T_MED};font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:${HL.rose}">${esc(o.kicker)}</p>
           <p style="${T_MED};font-size:76px;line-height:1;letter-spacing:-.04em;color:${HL.white};margin-top:14px">${esc(o.name)}</p></div></div>
-      <p class="a" style="left:80px;bottom:280px;${T_REG};font-size:20px;color:${HL.white};opacity:.9">Artwork: ${esc(o.credit || '')}</p>
+      <p class="a" style="${CR_HIDE}left:80px;bottom:280px;${T_REG};font-size:20px;color:${HL.white};opacity:.9">Artwork: ${esc(o.credit || '')}</p>
       ${fdFoot(HL.white, HL.white, HL.burg)}`}; },
   /* the announcement cover: the work full bleed (a cover may crop), the name set large, one line of who they are */
   hero(o){ const u = bkPic(o.slot, o.img); const nm = String(o.name || ''); const sp = nm.lastIndexOf(' '); const L = sp > 0 ? [nm.slice(0, sp), nm.slice(sp + 1)] : [nm]; const fs = Math.min(170, Math.floor(960 / (Math.max(...L.map(l => l.length)) * .52)));
@@ -116,7 +116,7 @@ const FDT = {
     return {h: 1920, bg: mine ? HL.burg : HL.pink, html: `<p class="a cn" style="left:60px;top:120px;color:${mine ? HL.white : HL.burg}">Arts to Hearts Project</p>
       <div class="a" style="left:${540 - W / 2 - 24}px;top:240px;width:${W + 48}px;height:${H + 110}px;background:${HL.white};box-shadow:0 30px 60px rgba(20,9,12,.3)"></div>
       ${u ? `<div class="a img" data-slot="${o.slot}" style="left:${540 - W / 2}px;top:264px;width:${W}px;height:${H}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center"></div>` : ''}
-      <p class="a" style="left:${540 - W / 2}px;width:${W}px;top:${264 + H + 22}px;${T_REG};font-size:22px;color:rgba(28,19,16,.7)">${esc(fdCred(x))}</p>
+      <p class="a" style="${CR_HIDE}left:${540 - W / 2}px;width:${W}px;top:${264 + H + 22}px;${T_REG};font-size:22px;color:rgba(28,19,16,.7)">${esc(fdCred(x))}</p>
       <div class="a" style="left:70px;right:70px;top:${240 + H + 160}px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
         <p style="${BASK};font-style:italic;font-size:48px;color:${mine ? HL.rose : HL.burg}">${esc(o.kicker)}</p>
         <p style="${T_MED};font-size:76px;line-height:.98;letter-spacing:-.035em;color:${mine ? HL.white : HL.ink}">${esc(o.head)}</p>
@@ -129,7 +129,7 @@ const FDT = {
       <div class="a" style="left:60px;right:60px;bottom:${o.credit ? 120 : 90}px;display:flex;flex-direction:column;gap:14px">
         ${o.pill ? `<div>${fdPill(40)}</div>` : o.label ? `<p style="${T_MED};font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:${HL.burg}">${esc(o.label)}</p>` : ''}
         ${o.sub ? `<p style="${BASK};font-size:44px;line-height:1.25;color:${HL.ink}">${fdEm(o.sub, HL.burg)}</p>` : ''}</div>
-      ${o.credit ? `<p class="a" style="left:60px;bottom:60px;${T_REG};font-size:20px;color:${HL.ink};opacity:.6">Artwork: ${esc(o.credit)}</p>` : ''}`}; },
+      ${o.credit ? `<p class="a" style="${CR_HIDE}left:60px;bottom:60px;${T_REG};font-size:20px;color:${HL.ink};opacity:.6">Artwork: ${esc(o.credit)}</p>` : ''}`}; },
   /* the folder: tabs on top (the chapters), one idea inside */
   folder(o){ const tabs = o.tabs || [], on = o.tab; const tw = Math.min(300, (920 - (tabs.length - 1) * 14) / Math.max(1, tabs.length)); const u = o.photo ? bkPic(o.slot, o.photo) : '';
     const top = o.photo ? 330 : 250, bot = o.photo ? 300 : 170;
@@ -142,7 +142,7 @@ const FDT = {
         ${o.body ? `<p style="${BASK};font-size:${o.body.length > 300 ? 36 : o.body.length > 180 ? 42 : 48}px;line-height:1.36;color:${HL.white}">${fdEm(o.body, HL.rose)}</p>` : ''}
         ${o.rows ? `<div style="width:100%;display:flex;flex-direction:column">${o.rows.map(rw => `<div style="display:flex;align-items:baseline;gap:30px;padding:${o.rows.length > 4 ? 20 : 28}px 0;border-top:1px solid rgba(250,210,225,.28)"><p style="${T_MED};font-size:${o.rowSz || 30}px;line-height:1.1;color:${HL.rose};min-width:${o.rowW || 240}px;flex:none">${esc(rw[0])}</p><p style="${BASK};font-size:${o.rowTx || 32}px;line-height:1.35;color:${HL.white}">${fdEm(rw[1], HL.rose)}</p></div>`).join('')}</div>` : ''}
         ${o.foot ? `<p style="${T_REG};font-size:26px;line-height:1.45;color:${HL.pink};opacity:.9">${fdEm(o.foot, HL.white)}</p>` : ''}</div>
-      ${o.credit ? `<p class="a" style="left:80px;bottom:${bot - 52}px;${T_REG};font-size:20px;color:${HL.white};opacity:.85">Artwork: ${esc(o.credit)}</p>` : ''}
+      ${o.credit ? `<p class="a" style="${CR_HIDE}left:80px;bottom:${bot - 52}px;${T_REG};font-size:20px;color:${HL.white};opacity:.85">Artwork: ${esc(o.credit)}</p>` : ''}
       ${fdFoot(u ? HL.white : HL.burg, u ? HL.white : HL.burg, u ? HL.burg : HL.white)}`}; },
   /* a wall of words, the work framed over it */
   wall(o){ const n = o.words.length; const fs = o.fs || (n > 90 ? 78 : n > 60 ? 90 : 104); const dk = o.ground === 'burg'; const ink = dk ? HL.white : HL.ink, em = dk ? HL.rose : HL.burg;
@@ -192,7 +192,7 @@ const FDT = {
     const total = boxes.reduce((a, b) => a + b.W, 0) + gap * Math.max(0, boxes.length - 1); let cx = one ? (o.right ? 1080 - 70 - boxes[0].W : 540 - boxes[0].W / 2) : 540 - total / 2;
     const hung = boxes.map(b => { const left = cx; cx += b.W + gap; const top = zoneTop + (zoneH - b.H);
       return `${b.u ? `<div class="a img" data-slot="${(o.slot || 'fdst') + b.i}" style="left:${left}px;top:${top}px;width:${b.W}px;height:${b.H}px;background-image:url(${b.u});background-size:contain;background-repeat:no-repeat;background-position:center;box-shadow:0 14px 34px rgba(28,19,16,${dk ? .45 : .16})"></div>` : `<div class="a ph" data-slot="${(o.slot || 'fdst') + b.i}" style="left:${left}px;top:${top}px;width:${b.W}px;height:${b.H}px;background:${dk ? '#8A2740' : HL.pink};color:${dk ? HL.pink : HL.burg};font-size:18px">Artwork</div>`}
-        <p class="a" style="left:${left}px;width:${Math.max(b.W, 200)}px;top:${zoneTop + zoneH + 16}px;${T_REG};font-size:17px;line-height:1.3;color:${soft}">${esc(fdCred(b.x))}</p>`; }).join('');
+        <p class="a" style="${CR_HIDE}left:${left}px;width:${Math.max(b.W, 200)}px;top:${zoneTop + zoneH + 16}px;${T_REG};font-size:17px;line-height:1.3;color:${soft}">${esc(fdCred(b.x))}</p>`; }).join('');
     const facts = (o.facts || []).map(f => `<div style="flex:1;padding-top:22px;border-top:1.5px solid ${rule}"><p style="${T_MED};font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:${em}">${esc(f[0])}</p><p style="${T_MED};font-size:36px;line-height:1.1;letter-spacing:-.02em;color:${ink};margin-top:10px">${esc(bkKeep(f[1]))}</p></div>`).join('');
     return {bg: dk ? HL.burg : o.ground === 'pink' ? HL.pink : HL.white, html: `${fdBrand(dk ? HL.white : HL.burg)}${ivMono(dk ? 'white' : 'burgundy', 'right:52px;top:36px;width:112px;height:63px')}
       <div class="a" style="left:60px;top:150px">${dk ? fdPill(30, HL.pink, HL.burg) : fdPill(30)}</div>

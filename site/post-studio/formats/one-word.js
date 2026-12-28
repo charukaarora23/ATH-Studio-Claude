@@ -16,7 +16,7 @@ function ow2Fs(word, maxW, maxFs){
   return Math.max(90, Math.min(maxFs, Math.floor(100 * maxW / w)));
 }
 const ow2Word = (word, top, fs) => `<p class="a" style="left:58px;top:${top}px;width:980px;${T_MED};font-size:${fs}px;line-height:.86;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;color:${FC.ink}">${esc(word)}</p>`;
-const ow2Cred = (w, x, y, wd) => `<p class="a" style="left:${x}px;top:${y}px;width:${wd}px;${T_REG};font-size:19px;line-height:1.3;color:rgba(28,19,16,.55)">${esc(w.artist || '')}${w.title ? ', ' + fmIt(esc(w.title)) : ''}${w.date ? ', ' + esc(w.date) : ''}</p>`;
+const ow2Cred = (w, x, y, wd) => `<p class="a" style="${CR_HIDE}left:${x}px;top:${y}px;width:${wd}px;${T_REG};font-size:19px;line-height:1.3;color:rgba(28,19,16,.55)">${esc(w.artist || '')}${w.title ? ', ' + fmIt(esc(w.title)) : ''}${w.date ? ', ' + esc(w.date) : ''}</p>`;
 // the painting whole, centred in a fixed window (the window never moves, only the painting changes on the cut)
 function ow2Art(w, slot, box){
   const u = bkPic(slot, w.path), n = w.w ? bkFitBox({w: w.w, h: w.h}, box.w, box.h) : fmFit(u, box.w, box.h);
@@ -28,7 +28,7 @@ function ow2Art(w, slot, box){
 const OW2_SH = 'text-shadow:0 2px 4px rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.45)';
 const ow2Big = (word, top, fs) => `<p class="a" style="left:0;right:0;top:${top}px;text-align:center;${T_MED};font-size:${fs}px;line-height:.9;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;color:#FFFFFF;${OW2_SH}">${esc(word)}</p>`;
 const ow2T = t => String(t || '').replace(/,? from the series.*$/i, '').replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();   // short title on screen (full title stays in the caption)
-const ow2CredW = (w, y) => `<p class="a" style="left:60px;right:60px;top:${y}px;text-align:center;${T_REG};font-size:24px;line-height:1.3;color:rgba(255,255,255,.88);${OW2_SH}">${esc(w.artist || '')}${w.title ? ', ' + fmIt(esc(ow2T(w.title))) : ''}${w.date ? ', ' + esc(w.date) : ''}</p>`;
+const ow2CredW = (w, y) => `<p class="a" style="${CR_HIDE}left:60px;right:60px;top:${y}px;text-align:center;${T_REG};font-size:24px;line-height:1.3;color:rgba(255,255,255,.88);${OW2_SH}">${esc(w.artist || '')}${w.title ? ', ' + fmIt(esc(ow2T(w.title))) : ''}${w.date ? ', ' + esc(w.date) : ''}</p>`;
 const ow2Bleed = (w, slot) => `<div class="a img" data-slot="${slot}" data-nolabel style="inset:0;background-image:url(${bkPic(slot, w.path)});background-size:cover;background-position:center"></div>`;
 const ow2Shade = (a = .18) => `<div class="a" style="inset:0;background:rgba(20,9,12,${a})"></div>`;
 // the artwork whole, centred, over a soft blur of itself (the reel engine animates it: full frame -> zoom out to the whole work -> hold)

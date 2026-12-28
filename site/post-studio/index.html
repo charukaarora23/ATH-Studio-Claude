@@ -5,6 +5,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<script>/* Owner, Dec 28 2026: no artwork credits on any slide. Built-in credit lines stay in the slide but invisible, so saved text edits (stored by text position) keep their place. */
+const CR_HIDE = 'visibility:hidden;';</script>
 <script src="vendor/html2canvas.min.js"></script>
 <script src="vendor/html-to-image.js"></script>
 <script src="vendor/jszip.min.js"></script>
@@ -310,9 +312,9 @@ body[data-seg=growth] .app{display:none}body:not([data-seg=growth]) #growth{disp
     <div class="pool" id="poolGrid"></div>
     <p class="hint" style="margin-top:14px">Launch carousel and page photos:</p>
     <div class="f"><label for="imgCover">Cover artwork</label><div class="img-in"><span class="th" id="th-imgCover"></span><input id="imgCover" type="file" accept="image/*"></div></div>
-    <div class="f"><label for="credit">Cover credit (printed on the cover image)</label><input id="credit" placeholder="Title by Artist Name @handle"></div>
+    <div class="f" style="display:none"><label for="credit">Cover credit (printed on the cover image)</label><input id="credit" placeholder="Title by Artist Name @handle"></div>
     <div class="f"><label for="imgTheme">Theme artwork</label><div class="img-in"><span class="th" id="th-imgTheme"></span><input id="imgTheme" type="file" accept="image/*"></div></div>
-    <div class="f"><label for="themeCredit">Theme artwork credit (optional): Title by Artist @handle</label><input id="themeCredit" placeholder="Bloom, Anyway by Debbee Lotito @debbeelotito"></div>
+    <div class="f" style="display:none"><label for="themeCredit">Theme artwork credit (optional): Title by Artist @handle</label><input id="themeCredit" placeholder="Bloom, Anyway by Debbee Lotito @debbeelotito"></div>
     <div class="f"><label for="imgBooks">Photo: the books together</label><div class="img-in"><span class="th" id="th-imgBooks"></span><input id="imgBooks" type="file" accept="image/*"></div></div>
     <div class="f"><label for="imgSpread">Photo: an open spread</label><div class="img-in"><span class="th" id="th-imgSpread"></span><input id="imgSpread" type="file" accept="image/*"></div></div>
     <p class="hint" style="margin-top:14px"><b>Published artists</b>: the launch shows six, the month carousel the next twelve. No artist appears twice.</p>
@@ -704,7 +706,7 @@ function setCredit(u, g, text){ const k = credKey(u); if (g && g.ekey && EDITS) 
   else { state.credits = state.credits || {}; if (text) state.credits[k] = text; else delete state.credits[k]; } }
 // placeholders (the studio's own "Artwork 23 · add it" cards) and brand marks are not artworks
 const isArtImg = (el, u) => u && !el.hasAttribute('data-nolabel') && !/^\s*$/.test(u) && !/^data:image\/svg/.test(u) && !/brand\/|monogram|logo/.test(u) && !el.closest('svg');
-function withCredits(s, g){ if (!s.html) return s; if (state.noCredits && g && !g.daily && !g.ekey && gid(g) === 'Launch' && (document.body.dataset.seg || 'calls') === 'calls') return s; const t = document.createElement('template'); t.innerHTML = s.html; const slideTxt = plainTxt(s.html).toLowerCase(); let changed = false;
+function withCredits(s, g){ if (!s.html || CR_HIDE) return s; if (state.noCredits && g && !g.daily && !g.ekey && gid(g) === 'Launch' && (document.body.dataset.seg || 'calls') === 'calls') return s; const t = document.createElement('template'); t.innerHTML = s.html; const slideTxt = plainTxt(s.html).toLowerCase(); let changed = false;
   t.content.querySelectorAll('[style*="background-image"]').forEach(el => { const m = (el.getAttribute('style') || '').match(/background-image:\s*url\(["']?([^"')]*)["']?\)/); const u = m && m[1]; if (!isArtImg(el, u)) return;
     const c = creditFor(u, g); changed = true;
     // full-bleed pictures keep their credit clear of the corner labels; z-index lifts it above any darkening layer on the photo
@@ -1131,7 +1133,7 @@ function wireDaily(root = $('out'), pp){
 const SECTIONS = {
   interview: {title: 'Artist interviews', sub: 'Give it the article as a PDF or a link: the carousel, quote cards, stories and captions are written from it, in the Arts to Hearts look.', pick: 'Interview', demo: 'Example · PQHAÜS', ex: () => IV_EXAMPLE, nameOf: x => x.f.name, selKey: 'athIvSel'},
   editorial: {title: 'ATH Editorial', sub: 'Art business guides from the website. Upload the article PDF: the steps become a savable carousel with a comment keyword that sends readers the guide, which puts them on the list.', pick: 'Guide', demo: 'Example · pricing guide', ex: () => ED_EXAMPLE, nameOf: x => x.f.headline, selKey: 'athEdSel'},
-  heartlist: {title: 'The Heart List', sub: 'The artists we discovered this week. Paste the article: every work gets its own slide, uncropped and credited, then a question for the comments and an invitation for artists to be on next week’s list.', pick: 'List', demo: 'Example · this week’s list', ex: () => HL_EXAMPLE, nameOf: x => (dLines(x.f.works)[0] || [])[1] ? 'With ' + dLines(x.f.works)[0][1] : x.f.sub, selKey: 'athHlSel'},
+  heartlist: {title: 'The Heart List', sub: 'The artists we discovered this week. Paste the article: every work gets its own slide, uncropped, then a question for the comments and an invitation for artists to be on next week’s list.', pick: 'List', demo: 'Example · this week’s list', ex: () => HL_EXAMPLE, nameOf: x => (dLines(x.f.works)[0] || [])[1] ? 'With ' + dLines(x.f.works)[0][1] : x.f.sub, selKey: 'athHlSel'},
 };
 let IVK = 'interview';
 const selOf = k => { try { return localStorage.getItem(SECTIONS[k].selKey) || 'demo'; } catch { return 'demo'; } };
@@ -1718,7 +1720,7 @@ function render(){
       const reelCtl = g.reel ? `<div class="rlctl">${voLine != null ? `<label class="voline" title="What the ATH voice says over this beat. The beat lasts as long as the line.">Voice <textarea rows="2" data-vo="${esc(s.photoKey)}">${esc(voLine)}</textarea></label>` : ''}<label>Length <input type="number" min="0.5" max="30" step="0.5" value="${s.dur}" data-dur="${esc(dkey)}"> s</label>${vmeta ? `<label>Start at <input type="number" min="0" step="0.5" value="${vmeta.start || 0}" data-vstart="${esc(s.photoKey)}"> s</label><label>Speed <select data-vspeed="${esc(s.photoKey)}">${[0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3].map(x => `<option value="${x}" ${(vmeta.speed || 1) == x ? 'selected' : ''}>${x}×</option>`).join('')}</select></label><button type="button" class="trimbtn" data-trim="${esc(s.photoKey)}">Trim clip</button><span class="vtag">Video ${(vmeta.len || 0).toFixed(1)} s${(vmeta.speed || 1) !== 1 ? ` · ${vmeta.speed}×` : ''}</span><button type="button" data-vdel="${esc(s.photoKey)}">Remove clip</button>` : ''}${/^rx/.test(s.photoKey || '') ? `<button type="button" data-delclip="${esc(g.reel)}">Remove last added clip</button>` : ''}</div>` : '';
       const tpre = 'tx|' + gid(g) + '|' + kj + '|'; const hasRm = Object.entries(TXT()).some(([k, v]) => k.startsWith(tpre) && v === '\u200b');
       const nCr = (s.html || '').split('data-nocredit').length - 1; const hasImg = /background-image:\s*url\(["']?[^"')\s]/.test(s.html || '') && /data-nocredit|class="crd"|background-image/.test(s.html || '');
-      const credBtn = nCr || hasImg || /class="crd"/.test(s.html || '') ? `<button type="button" data-credit="${gi}|${j}" title="Add or change the artwork credit (optional)">Credit</button>` : '';
+      const credBtn = CR_HIDE ? '' : nCr || hasImg || /class="crd"/.test(s.html || '') ? `<button type="button" data-credit="${gi}|${j}" title="Add or change the artwork credit (optional)">Credit</button>` : '';
       const mpre = 'mv|' + gid(g) + '|' + kj + '|'; const hasMv = Object.keys(MOVES()).some(k => k.startsWith(mpre));
       const ppre = gid(g) + '|' + kj + '|'; const edited = Object.keys(TXT()).some(k => k.startsWith(tpre)) || hasMv || has || Object.keys(POS()).some(k => k.startsWith(ppre));
       const photoBtns = credBtn + `<button type="button" data-reset="${gi}|${j}"${edited ? '' : ' disabled'} title="Put this slide back as it was: words, positions and picture">Reset</button>`;

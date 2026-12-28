@@ -52,7 +52,7 @@ const EDT = {
         <p style="${T_MED};font-size:${sz}px;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;color:${EP.pink}">${esc(a)}</p>
         <p style="${T_REG};font-size:36px;line-height:1.4;color:${EP.pink};max-width:640px">${esc(o.how || '')}</p>
         <p style="${T_MED};font-size:${sz}px;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;color:${EP.pink}">${esc(b)}</p></div>
-      ${o.credit ? `<p class="a" style="left:130px;right:130px;bottom:120px;${T_REG};font-size:22px;color:#FFFFFF;text-shadow:0 1px 6px rgba(0,0,0,.6)">${edLabelCredit(o.credit)}</p>` : ''}`}; },
+      ${o.credit ? `<p class="a" style="${CR_HIDE}left:130px;right:130px;bottom:120px;${T_REG};font-size:22px;color:#FFFFFF;text-shadow:0 1px 6px rgba(0,0,0,.6)">${edLabelCredit(o.credit)}</p>` : ''}`}; },
   // The habit to drop: highlight boxes on Chilli, the habit struck through
   instead(o){ const box = t => `<span style="background:${EP.pink};-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:2px 12px">${t}</span>`;
     return {bg: EP.white, html: `${edCorner(EP.burg)}
