@@ -18,7 +18,7 @@ const EMART = n => `art/emerging/e${n}.jpg`, EMHEAD = n => `art/emerging/h${n}.j
 const EMCR = {'002':['January, ruminations, pullas and torttis','Ajita Roy'], '003':['La Espera','Alejandra Caicedo'], '005':['Chien à la touche rouge','Alessandra Nunziante'],
   '006':['Sea Muse','Alessandra Russo'], '008':['Fragile Power','Alyona Siergieieva'], '009':['Weightless Trust','Anastasiia Gladkova'], '012':['Guided','Annalena Ouwens'],
   '013':['Will and Desire','Augustina Droze'], '020':['Voyage in Gold','Catarina Diaz'], '024':['Moth Girl | Reflection','Christine Deschenes']};
-const emCredit = (n, col, pos) => `<p class="a em-cr" style="${pos};color:${col}"><i>${EMCR[n][0]}</i> · ${EMCR[n][1]}</p>`;
+const emCredit = (n, col, pos) => `<p class="a em-cr" style="${CR_HIDE}${pos};color:${col}"><i>${EMCR[n][0]}</i> · ${EMCR[n][1]}</p>`;
 const emT = g => g === EM.K ? {fg:EM.P, logo:'plum', pb:EM.P, pf:EM.K, line:'rgba(42,21,48,.2)'}
   : g === EM.M ? {fg:EM.W, logo:'white', pb:EM.P, pf:EM.K, line:'rgba(255,255,255,.35)'}
   : {fg:EM.K, logo:'pink', pb:EM.K, pf:EM.P, line:'rgba(250,210,225,.25)'};
@@ -71,7 +71,7 @@ const EMS = {
     <p class="a" style="left:72px;right:72px;top:270px;font:400 28px/1.4 'ATH Tight',sans-serif;color:${t.fg};opacity:.85">Every selected artist receives a two-page feature: their artwork, their name and their story, in print.</p>
     <div class="a" data-nolabel style="left:72px;top:380px;width:455px;height:690px;border-radius:14px;background:url(${EMSH('shoot26_65859')}) center/cover"></div>
     <div class="a" data-nolabel style="left:553px;top:380px;width:455px;height:690px;border-radius:14px;background:url(${EMSH('shoot26_65860')}) center/cover"></div>
-    <p class="a em-cr" style="left:72px;top:1090px;color:${t.fg}">Eleonora Cianfermi and Jo Crane in <i>100 Emerging Artists of 2026</i></p>`); },
+    <p class="a em-cr" style="${CR_HIDE}left:72px;top:1090px;color:${t.fg}">Eleonora Cianfermi and Jo Crane in <i>100 Emerging Artists of 2026</i></p>`); },
   why: g => { const t = emT(g); return emSlide(g, `
     <p class="a em-lab" style="left:0;right:0;top:300px;text-align:center;color:${t.fg};opacity:.85">Why a book</p>
     <p class="a em-is" style="left:70px;right:70px;top:360px;text-align:center;font-size:104px;line-height:1;color:${t.fg}">A post lasts a day.<br><i>A book stays.</i></p>
@@ -90,7 +90,7 @@ const EMS = {
     <p class="a em-lab" style="left:72px;top:170px;color:${t.fg};opacity:.85">2025 · Award winner</p>
     <p class="a em-is" style="left:72px;right:72px;top:210px;font-size:96px;line-height:1;color:${t.fg}">Shaina Kasztelan</p>
     <div class="a em-art" data-nolabel style="left:72px;right:72px;top:360px;height:640px;background-image:url(art/emerging/w25a.jpg)"></div>
-    <p class="a em-cr" style="left:72px;top:1018px;color:${t.fg}"><i>This Is My Happy Place</i> · Shaina Kasztelan · mixed media assemblage, 2024</p>
+    <p class="a em-cr" style="${CR_HIDE}left:72px;top:1018px;color:${t.fg}"><i>This Is My Happy Place</i> · Shaina Kasztelan · mixed media assemblage, 2024</p>
     <div class="a" data-nolabel style="left:72px;top:1080px;width:100px;height:100px;border-radius:50%;background:url(art/emerging/hw25.jpg) center/cover"></div>
     <p class="a" style="left:196px;right:72px;top:1098px;font:400 24px/1.35 'ATH Tight',sans-serif;color:${t.fg}">From her interview in the 2025 book:<br><i style="font-family:IS;font-size:30px">“My work is intended to provoke a visceral response.”</i></p>`); },
   artists: g => { const t = emT(g), f = [['002','Ajita Roy'],['003','Alejandra Caicedo'],['004','Aleksandra Dziadzio'],['006','Alessandra Russo'],['009','Anastasiia Gladkova'],['011','Anna Sobkowiak'],['014','Ava Reynolds'],['017','Bijal Ghelani'],['022','Cheyenne Davis'],['023','Christina Bruce'],['027','D.J. Horton'],['028','Dan McGarrah']];

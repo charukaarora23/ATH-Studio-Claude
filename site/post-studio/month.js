@@ -521,8 +521,8 @@ function magLaunch(){
   S.push({bg:W, html:`${rh(IK, 'burgundy')}
     <p class="a" style="left:72px;right:72px;top:146px;font-size:72px;${hd};color:${IK}">${esc(qm[1])} <span style="white-space:nowrap">${it(esc(qm[2]), C)}</span></p>
     ${pic('imgTheme', state.images.imgTheme, 'left:72px;top:350px;width:630px;height:840px', 'contain', 'left top')}
-    <p class="a" style="left:736px;right:72px;top:350px;font-family:'IS',serif;font-style:italic;font-size:40px;line-height:1.1;color:${IK}">${esc(tc0 || '')}</p>
-    <p class="a" style="left:736px;right:72px;top:404px;font-size:24px;color:${G}">${esc((tc1 || '').replace(/\s*@\S+/g, ''))}</p>
+    <p class="a" style="${CR_HIDE}left:736px;right:72px;top:350px;font-family:'IS',serif;font-style:italic;font-size:40px;line-height:1.1;color:${IK}">${esc(tc0 || '')}</p>
+    <p class="a" style="${CR_HIDE}left:736px;right:72px;top:404px;font-size:24px;color:${G}">${esc((tc1 || '').replace(/\s*@\S+/g, ''))}</p>
     <div class="a" style="left:736px;right:72px;bottom:160px;font-size:26px;line-height:1.35;color:${G}">
       <p style="padding:16px 0;border-top:1px solid rgba(28,19,16,.14)">Any medium</p>
       <p style="padding:16px 0;border-top:1px solid rgba(28,19,16,.14)">Original work, including work you already made</p>
@@ -568,7 +568,7 @@ function magLaunch(){
       <p style="font-size:18px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:${BU}">Two runners-up</p>
       <p style="font-size:34px;font-weight:500;line-height:1.28;letter-spacing:-.015em;margin-top:16px">${esc(state.runners)}</p></div>
     ${pic('mgAward', state.images.mgAward, 'right:72px;top:620px;width:450px;height:526px', 'contain', 'right bottom')}
-    <p class="a" style="right:72px;top:1162px;text-align:right;font-size:20px;line-height:1.35;color:#857C7A">${awT ? `<i style="font-family:'IS';font-size:24px;color:${IK}">${esc(awT)}</i> · ${esc(awA || '')}` : ''}</p>
+    <p class="a" style="${CR_HIDE}right:72px;top:1162px;text-align:right;font-size:20px;line-height:1.35;color:#857C7A">${awT ? `<i style="font-family:'IS';font-size:24px;color:${IK}">${esc(awT)}</i> · ${esc(awA || '')}` : ''}</p>
     ${ft(IK)}`});
 
   // 10 who can apply
@@ -586,7 +586,7 @@ function magLaunch(){
   S.push({bg:C, html:`
     <img class="a" src="brand/monogram-white.svg" alt="" style="left:500px;top:52px;width:80px;height:45px">
     ${pic('mgEnd', state.images.mgEnd, 'left:72px;top:150px;width:936px;height:697px', 'contain', 'center')}
-    <p class="a" style="left:72px;top:862px;font-size:20px;line-height:1.35;color:rgba(255,255,255,.7)">${enT ? `<i style="font-family:'IS';font-size:24px;color:${W}">${esc(enT)}</i> · ${esc(enA || '')}` : ''}</p>
+    <p class="a" style="${CR_HIDE}left:72px;top:862px;font-size:20px;line-height:1.35;color:rgba(255,255,255,.7)">${enT ? `<i style="font-family:'IS';font-size:24px;color:${W}">${esc(enT)}</i> · ${esc(enA || '')}` : ''}</p>
     <p class="a" style="left:72px;right:72px;top:944px;text-align:center;font-size:36px;font-weight:500;letter-spacing:-.02em;color:${W}">${CMODE() ? 'Comment' : esc(VERB === 'COMMENT' ? 'Comment' : 'DM')}</p>
     <p class="a" style="left:40px;right:40px;top:996px;text-align:center;font-size:160px;font-weight:700;letter-spacing:-.045em;line-height:1;color:${PK}">${kw}</p>
     <p class="a" style="left:72px;right:72px;top:1170px;text-align:center;font-size:30px;line-height:1.4;color:${W}">and we’ll send you the link. Or apply via link in bio.</p>

@@ -21,7 +21,7 @@ function stH(html, w){
 const stNW = t => esc(String(t || '')).replace(/ (\S+)\s*$/, '&nbsp;$1');
 // **phrase** -> Baskerville italic in the accent colour (lower case even inside a caps line: Baskerville is never set in capitals)
 const stEm = (t, c) => stNW(String(t || '')).replace(/\*\*(.+?)\*\*/g, (m, x) => `<span style="${BASK};font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.02em;font-size:1.06em;color:${c}">${x}</span>`);
-const stCred = (im, c, style) => im ? `<p class="a" style="${style};${T_REG};font-size:17px;line-height:1.3;color:${c}">${esc(im.artist || '')}${im.title ? ', ' + fmIt(esc(im.title)) : ''}${im.date ? ', ' + esc(im.date) : ''}</p>` : '';
+const stCred = (im, c, style) => im ? `<p class="a" style="${CR_HIDE}${style};${T_REG};font-size:17px;line-height:1.3;color:${c}">${esc(im.artist || '')}${im.title ? ', ' + fmIt(esc(im.title)) : ''}${im.date ? ', ' + esc(im.date) : ''}</p>` : '';
 function stFit(im, slot, box){
   const u = bkPic(slot, im.path), b = im.w ? bkFitBox({w: im.w, h: im.h}, box.w, box.h) : fmFit(u, box.w, box.h);
   const x = Math.round(box.x + (box.w - b.w) / 2), y = Math.round(box.y + (box.h - b.h) * (box.ay ?? .5));

@@ -51,7 +51,7 @@ const pbNat = u => fmNat(u) || {w: 1000, h: 1250};
 const pbLabelHtml = w => `<p style="${T_MED};font-size:20px;line-height:1.3;color:rgba(28,19,16,.78)">${esc(w.artist)}</p>
   <p style="${BASK};font-style:italic;font-size:19px;line-height:1.35;color:rgba(28,19,16,.66);margin-top:4px">${esc(w.title)}</p>
   <p style="${T_REG};font-size:17px;line-height:1.35;color:rgba(28,19,16,.5);margin-top:4px">${esc(w.date)}${w.museum ? '<br>' + esc(w.museum) : ''}</p>`;
-function pbWallLabel(w, x, bottom, width){ const h = pbLabelHtml(w), hh = peoH(`<div>${h}</div>`, width); return `<div class="a" style="left:${x}px;width:${width}px;top:${bottom - hh}px">${h}</div>`; }
+function pbWallLabel(w, x, bottom, width){ const h = pbLabelHtml(w), hh = peoH(`<div>${h}</div>`, width); return `<div class="a" style="${CR_HIDE}left:${x}px;width:${width}px;top:${bottom - hh}px">${h}</div>`; }
 
 /* ================= carousel ================= */
 

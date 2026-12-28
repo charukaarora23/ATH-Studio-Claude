@@ -104,7 +104,7 @@ const IV = {
   work(o){ const q = o.line || ''; const top = o.flip;
     return {bg:B.ground, html:`${ivCorners(o)}${q ? `<p class="a" style="left:72px;right:72px;${top ? 'top:130px' : 'top:812px'};${BASK};font-size:${q.length > 120 ? 40 : 46}px;line-height:1.22;color:${B.ink}">&ldquo;${esc(q)}&rdquo;</p>` : ''}
     ${ivArt(o.img, `left:72px;right:72px;top:${top && q ? 400 : 130}px;height:${q ? 640 : 960}px`, o.slot)}
-    <p class="a" style="left:72px;right:72px;${top || !q ? 'top:1120px' : 'top:1150px'};${T_REG};font-size:24px;line-height:1.35;color:${B.soft}">${ivCredit(o.name, o.cap)}</p>`}; },
+    <p class="a" style="${CR_HIDE}left:72px;right:72px;${top || !q ? 'top:1120px' : 'top:1150px'};${T_REG};font-size:24px;line-height:1.35;color:${B.soft}">${ivCredit(o.name, o.cap)}</p>`}; },
   tease(o){ return {bg:B.ground, html:`${ivCorners(o)}
     <p class="a" style="left:72px;right:72px;top:170px;${T_MED};font-size:26px;letter-spacing:.12em;text-transform:uppercase;line-height:1.4;color:${B.burg}">${esc(o.kick)}</p>
     <p class="a" style="left:72px;right:72px;top:${170 + Math.ceil(o.kick.length / 44) * 37 + 34}px;${BASK};font-size:${o.text.length > 210 ? 52 : 58}px;line-height:1.24;color:${B.ink}">&ldquo;${esc(o.text)}&rdquo;</p>
@@ -116,7 +116,7 @@ const IV = {
     <p class="a" style="left:72px;right:72px;top:1030px;${T_REG};font-size:34px;line-height:1.35;color:${B.ink}">Read the answers: comment <span style="${T_MED};color:${B.burg}">${esc(o.key)}</span> and we&rsquo;ll send you the link, or tap the link in bio.</p>`}; },
   // Optional: one artwork given the whole slide, with its credit. Only shown when there are artworks to spare.
   plate(o){ return {bg:B.ground, html:`${ivCorners(o)}${ivArt(o.img, 'left:72px;right:72px;top:130px;height:960px', o.slot)}
-    <p class="a" style="left:72px;right:72px;top:1130px;${T_REG};font-size:26px;line-height:1.35;color:${B.ink}">${ivCredit(o.name, o.cap)}</p>`}; },
+    <p class="a" style="${CR_HIDE}left:72px;right:72px;top:1130px;${T_REG};font-size:26px;line-height:1.35;color:${B.ink}">${ivCredit(o.name, o.cap)}</p>`}; },
   // End card: the one Burgundy moment of the carousel, so the feed remembers who made it.
   end(o){ return {bg:B.burg, html:`${ivMono('peony', 'left:390px;width:300px;top:250px;height:170px')}${o.mark ? `<div class="a" data-mark style="left:470px;width:140px;top:300px;height:140px;background:url(${ATH_MARK}) center/contain no-repeat"></div>` : ''}
     <p class="a c" style="left:110px;right:110px;top:520px;${BASK};font-size:44px;line-height:1.3;color:#F9EEE5">${esc(o.line)}</p>

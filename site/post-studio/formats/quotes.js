@@ -28,7 +28,7 @@ function qtWordsTheme(s, w, fsQ){
 // the tag at the top of every slide: 'On creativity' (theme) or the artist's name (artist), over the hairline + circles
 // the credit every picture carries (owner's rule): photo = photographer + year; art = title, artist, date
 const qtCredText = im => { if (!im) return ''; const t = String(im.title || '').replace(/\s*\(.*$/, ''); return im.kind === 'photo' ? `Photo: ${im.artist && !/unknown/i.test(im.artist) ? im.artist : 'photographer unknown'}${im.date ? ', ' + im.date : ''}` : `${t}${im.artist ? ', ' + im.artist : ''}${im.date ? ', ' + im.date : ''}`; };
-const qtCred = (im, top) => `<p class="a" style="left:72px;right:72px;top:${top}px;${T_REG};font-size:19px;line-height:1.25;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${QT_SH}">${esc(qtCredText(im))}</p>`;
+const qtCred = (im, top) => `<p class="a" style="${CR_HIDE}left:72px;right:72px;top:${top}px;${T_REG};font-size:19px;line-height:1.25;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${QT_SH}">${esc(qtCredText(im))}</p>`;
 // a big word measured to fit the width (never runs off the slide)
 const qtFit = (word, maxW, maxFs) => typeof ow2Fs === 'function' ? Math.min(maxFs, ow2Fs(word, maxW, maxFs)) : maxFs;
 const qtTag = (t, top) => `<p class="a" style="left:72px;top:${top}px;${T_MED};font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;${QT_SH}">${esc(t)}</p>`;

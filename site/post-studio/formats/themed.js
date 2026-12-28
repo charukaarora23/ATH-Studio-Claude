@@ -13,7 +13,7 @@ function th3Frame(im, slot, box, reveal){
   return {x, y, w: n.w, h: n.h, html: `<div class="a img" data-slot="${slot}"${reveal ? ' data-reveal="1"' : ''} data-nolabel style="left:${x}px;top:${y}px;width:${n.w}px;height:${n.h}px;background-image:url(${u});background-size:contain;background-repeat:no-repeat;background-position:center;outline:6px solid #FFFFFF;outline-offset:0"></div>`};
 }
 const th3Cred = (im, top) => { if (!im) return ''; const t = String(im.title || '').replace(/\s*\(.*$/, ''); const c = im.kind === 'photo' ? `Photo: ${im.artist && !/unknown/i.test(im.artist) ? im.artist : 'photographer unknown'}${im.date ? ', ' + im.date : ''}` : `${t}${im.artist ? ', ' + im.artist : ''}${im.date ? ', ' + im.date : ''}`;
-  return `<p class="a" style="left:72px;right:72px;top:${top}px;${T_REG};font-size:19px;line-height:1.25;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${TH3_SH}">${esc(c)}</p>`; };
+  return `<p class="a" style="${CR_HIDE}left:72px;right:72px;top:${top}px;${T_REG};font-size:19px;line-height:1.25;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${TH3_SH}">${esc(c)}</p>`; };
 const th3Top = (T, last) => `<p class="a cn" style="left:72px;top:64px;color:#FFFFFF;${TH3_SH}">Arts to Hearts Project</p>${last ? '' : `<p class="a" style="right:72px;top:44px;${T_REG};font-size:54px;line-height:1;color:#FFFFFF">&rarr;</p>`}`;
 
 function th3Slides(T){
