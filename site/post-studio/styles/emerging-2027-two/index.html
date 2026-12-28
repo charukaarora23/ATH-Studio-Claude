@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>100 Emerging Artists of 2027 · 2 graphics</title>
+<style>
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Regular.woff2);font-weight:400}
+@font-face{font-family:IT;src:url(../../fonts/ath/InterTight-Medium.woff2);font-weight:500 700}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:IT,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#2A1530;color:#FFFFFF}
+.a{position:absolute;margin:0}
+p{margin:0}
+em{font-family:IS,serif;font-style:italic;font-weight:400;color:#FAD2E1}
+</style></head>
+<body>
+<script>
+// 100 Emerging Artists of 2027 · 2 graphics. Palette: plum #2A1530, mauve #8E6B94, pink #FAD2E1, white.
+// Instrument Serif (titles) + Inter Tight (text). Margins 80px. Keyword 100. Deadline Monday 25 January 2027.
+// No artwork credits on slides (owner rule). Flat plum layers only, no gradients.
+const M = 80, W = '#FFFFFF', P = '#2A1530', MV = '#8E6B94', PK = '#FAD2E1';
+const shadow = 'text-shadow:0 2px 16px rgba(20,8,24,.6)';
+const topBar = (c, mono) => `<p class="a" style="left:${M}px;top:84px;font:500 24px/1 IT,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${c};${shadow}">Open call for artists</p>
+  <img class="a" src="../../brand/monogram-${mono}.svg" alt="" style="right:${M}px;top:72px;height:64px">`;
+
+// 1 · cover: sunrise runner, full bleed, plum layer, headline in the open sky
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(../../art/emerging/e038.jpg) center 60%/cover"></div>
+  <div class="a" style="inset:0;background:${P};opacity:.58"></div>
+  ${topBar(W, 'white')}
+  <p class="a" style="left:${M}px;right:${M}px;top:220px;font:500 50px/1.15 IT,sans-serif;letter-spacing:-.01em;color:${W};${shadow}">Want to be amongst<br>our next</p>
+  <p class="a" style="left:${M}px;right:${M}px;top:330px;white-space:nowrap;font:400 176px/.92 IS,serif;letter-spacing:-.02em;color:${W};${shadow}">100 Emerging</p>
+  <p class="a" style="left:${M}px;right:${M}px;top:560px;white-space:nowrap;font:400 150px/.92 IS,serif;letter-spacing:-.02em;color:${PK};${shadow}"><em>artists</em> of 2027?</p>
+  <div class="a" style="left:${M}px;top:1170px;background:${W};color:${P};font:500 34px/1 IT,sans-serif;padding:26px 42px;border-radius:999px">Comment 100 to apply</div>
+</div>`;
+
+// 2 · details and deadline: pastel flowers full bleed under a deeper plum layer
+const row = (t, b, y) => `<div class="a" style="left:${M}px;right:${M}px;top:${y}px;border-top:1px solid ${PK};padding-top:20px">
+  <p style="font:400 50px/1.05 IS,serif;color:${W};${shadow}">${t}</p>
+  <p style="margin-top:8px;font:400 30px/1.35 IT,sans-serif;color:${PK};${shadow}">${b}</p></div>`;
+const details = `<div class="s">
+  <div class="a" style="inset:0;background:url(../../art/emerging/e031.jpg) center/cover"></div>
+  <div class="a" style="inset:0;background:${P};opacity:.62"></div>
+  ${topBar(W, 'white')}
+  <p class="a" style="left:${M}px;right:${M}px;top:210px;font:400 128px/.98 IS,serif;color:${W};${shadow}">Open to <em>you.</em></p>
+  ${row('All mediums, worldwide', '18 and over. No degree needed. Original work, no AI.', 560)}
+  ${row('The prize', 'USD 500 for the first prize, a glass trophy and a 4-page feature.', 740)}
+  ${row('Every selected artist', 'A 2-page feature in the book and a Certificate of Selection.', 920)}
+  ${row('Submissions close', 'Monday 25 January 2027. Comment 100 to apply.', 1100)}
+</div>`;
+
+document.body.innerHTML = [cover, details].join('');
+</script>
+</body></html>
