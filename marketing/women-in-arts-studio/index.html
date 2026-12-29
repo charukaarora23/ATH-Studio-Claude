@@ -787,7 +787,7 @@ const IV_TPL_CSS_EXTRA=`
 .ivt-b .quote-only .rule{display:none}
 .ivt-b .quote-only .answer{position:absolute;left:90px;right:90px;top:360px;font:800 56px/1.08 Inter,Arial,sans-serif;text-transform:uppercase;color:#fff}
 `;
-(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:contain!important;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art img{object-fit:contain}';document.head.append(st);})();
+(function(){const st=document.createElement('style');st.id='ivt-css';st.textContent=IV_TPL_CSS+IV_TPL_CSS_EXTRA+'\n/* every pasted photo fills its box by cropping, never by stretching (the specific frame and split rules still contain) */\n.ivt img,.pft img{width:100%;height:100%;object-fit:contain!important;display:block}\n/* interview cover: the whole photo is shown, never zoomed or stretched (black bars where the photo is narrower) */\n.ivt .cover .art img{object-fit:contain}\n/* interview photos are whole: full-page photos sit right on black, framed photos line up with the left margin */\n.ivt .art.full img{object-position:100% 50%!important}\n.ivt .portrait img,.ivt .frame img,.ivt .split-img img{object-position:0% 0%!important}\n.ivt .slide.qa-full{background:#000}\n.ivt .qa-split .split-img{background:none}\n/* readable text on pale photos, and the text-only-below layouts for wide photos */\n.ivt .cover .shade{background:linear-gradient(to bottom,rgba(0,0,0,.62) 0,rgba(0,0,0,0) 200px),linear-gradient(to top,rgba(0,0,0,.95) 0,rgba(0,0,0,.72) 36%,rgba(0,0,0,.3) 52%,rgba(0,0,0,0) 66%)}\n.ivt .cover.wide .cv-text{bottom:126px}\n.ivt .cv-title{text-wrap:balance}\n.ivt .qa-full .shade.top{background:linear-gradient(to bottom,rgba(0,0,0,.65) 0,rgba(0,0,0,0) 200px)}\n/* About slide: a short bio, no name and no repeated handle */\n.ivt .about-bio{position:absolute;left:90px;top:985px;width:900px;font:400 32px/1.45 "Libre Baskerville",Georgia,serif}\n.ivt .about-bio.long{font-size:27px;line-height:1.42}\n.ivt-b .about-bio{top:940px;font-family:Inter,Arial,sans-serif}';document.head.append(st);})();
 function ivtStage(sl,s){return `<div style="position:relative;width:${SLIDE_W*s}px;height:${SLIDE_H*s}px;overflow:hidden"><div style="transform:scale(${s});transform-origin:0 0;width:${SLIDE_W}px;height:${SLIDE_H}px">${sl.html}</div></div>`;}
 /* exports draw a template slide with html2canvas (loaded with the page) */
 async function ivtExport(html){
@@ -820,15 +820,19 @@ async function ivtExport(html){
         /* full bleed: the photo keeps its shape at the centre; the space around it is the same photo, enlarged and blurred. Nothing is cut or stretched. */
         c.width=Math.round(bw*S);c.height=Math.round(bh*S);
         const g=c.getContext('2d');
+        /* interview slides: the photo exactly as it is, no crop and no blurred copy behind it */
+        const plain=!!im.closest('.ivt');
         const cs2=Math.max(bw/nw,bh/nh),ew=nw*cs2,eh=nh*cs2;
+        if(!plain){
         try{g.filter='blur(36px)';}catch(e){}
         g.drawImage(im,(bw-ew)/2*S,(bh-eh)/2*S,ew*S,eh*S);
         g.filter='none';
         g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(0,0,c.width,c.height);
+        }
         g.drawImage(im,dx*S,dy*S,dw*S,dh*S);
         const loaded=new Promise(r=>{im.onload=im.onerror=r;});
         im.style.cssText+=';position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;margin:0';
-        im.src=c.toDataURL('image/jpeg',0.93);await loaded;
+        im.src=plain?c.toDataURL('image/png'):c.toDataURL('image/jpeg',0.93);await loaded;
         continue;
       }
       c.width=Math.round(bw*S);c.height=Math.round(bh*S);
@@ -841,6 +845,57 @@ async function ivtExport(html){
     }
     return await window.html2canvas(w.firstElementChild,{width:1080,height:1350,scale:1,backgroundColor:'#ffffff',useCORS:true,logging:false});
   }finally{w.remove();}
+}
+/* width and height of a stored photo, read from the file header, so the layout can follow the photo's own shape */
+const ivDimCache=new Map();
+function ivDims(id){
+  const src=id&&IMG[id];if(!src||!/^data:image\//.test(src))return null;
+  if(ivDimCache.has(id)&&ivDimCache.get(id).src===src)return ivDimCache.get(id).d;
+  let d=null;
+  try{
+    const at=src.indexOf(',')+1;const b=k=>{const t=atob(src.slice(at,at+k));return i=>t.charCodeAt(i);};
+    if(/^data:image\/png/.test(src)){const c=b(64),u=i=>((c(i)<<24)|(c(i+1)<<16)|(c(i+2)<<8)|c(i+3))>>>0;d={w:u(16),h:u(20)};}
+    else{
+      const n=Math.min(src.length-at,1<<20)&~3,c=b(n),end=n/4*3-10;let i=2;
+      while(i<end){
+        if(c(i)!==255){i++;continue;}
+        const m=c(i+1);if(m===255){i++;continue;}
+        if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC){d={h:c(i+5)*256+c(i+6),w:c(i+7)*256+c(i+8)};break;}
+        if(m===1||(m>=0xD0&&m<=0xD8)){i+=2;continue;}
+        i+=2+c(i+2)*256+c(i+3);
+      }
+    }
+  }catch(e){d=null;}
+  if(d&&!(d.w>0&&d.h>0))d=null;
+  ivDimCache.set(id,{src,d});return d;
+}
+/* About slide: a short bio without the artist's name. Typed by you, or whole sentences from the pasted introduction */
+const IV_BIO=320;
+function ivBioDraft(iv){
+  const name=ivNorm(iv.artistName);if(!name)return '';
+  const lines=String(iv.text||'').split('\n').map(ivNorm);
+  const q1=((iv.analysis&&iv.analysis.items)||[]).map(it=>ivNorm(it.q)).find(Boolean);
+  const q=q1?lines.indexOf(q1):lines.findIndex(l=>/\?$/.test(l)&&l.length<260);if(q<1)return '';
+  const rx=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const parts=name.split(' ').filter(w=>w.length>2);
+  const has=new RegExp('(^|[^A-Za-zÀ-ÿ])('+[name,...parts].map(rx).join('|')+')(?![A-Za-zÀ-ÿ])','i');
+  /* "One of them is Name, a New York photographer who…" and "Name is a painter…" both open the bio */
+  const isA=new RegExp('^(?:.*\\bis )?'+rx(name)+'(?: is|,) ((?:an?|the) .+)$','i');
+  const all=[];
+  lines.slice(0,q).forEach(l=>{
+    if(l.length<40||!/[.!…]$/.test(l)||IV_META.test(l)||IV_URL.test(l))return;
+    (l.match(/[^.!?…]+[.!?…]+(?=\s|$)/g)||[]).forEach(t=>all.push(t.trim()));
+  });
+  const bad=t=>has.test(t)||/\b(interview|we|us|our|I|my|me|women in arts)\b/i.test(t)||/\?$/.test(t);
+  let k=-1,first='';
+  all.some((t,i)=>{const m=t.match(isA);if(m&&!bad(m[1])&&m[1].length<=IV_BIO){k=i;first=m[1][0].toUpperCase()+m[1].slice(1);return true;}return false;});
+  const out=first?[first]:[];let len=first.length;
+  /* then whole sentences about the artist, as published, while they fit */
+  for(const t of all.slice(k+1)){
+    if(bad(t)||!/^(she|he|they)\b/i.test(t)||len+t.length+1>IV_BIO)continue;
+    out.push(t);len+=t.length+1;if(out.length===3)break;
+  }
+  return out.join(' ');
 }
 function interviewCarousel(iv,picks){
   const th=ivDesign(iv)==='bold'?'b':'a';
@@ -859,10 +914,18 @@ function interviewCarousel(iv,picks){
   const add=(cls,inner,color)=>{const sl=blankSlide(color);sl.html=`<div class="ivt ivt-${th}"><section class="slide ${cls}">${inner}</section></div>`;slides.push(sl);};
   if(!title)verify.push('Add the interview title in the "Interview title" field.');
   if(!coverQuote)verify.push('Add the cover quote: an exact sentence from the interview, in the "Cover quote" field.');
+  /* the whole photo always shows: a wide photo sits at the top with the text on black below it, a tall one sits at the right on black */
+  const imgAt=(id,label,pos)=>img(id,label).replace('<img ',`<img style="object-position:${pos}!important" `);
+  const cd=ivDims(iv.portraitId),cWide=!!cd&&cd.w>=cd.h;
   /* cover */
-  add('cover',`<div class="art full">${img(iv.portraitId,'Cover photo')}</div><div class="shade"></div>${WIAN}<div class="cv-text"><p class="kicker">Artist interview</p><h1 class="cv-name">${esc(name)}</h1>${title?`<p class="cv-title">${esc(title)}</p>`:''}</div>${ARROW}`,B.black);
+  add('cover'+(cWide?' wide':''),`<div class="art full">${cWide?imgAt(iv.portraitId,'Cover photo','50% 0%'):img(iv.portraitId,'Cover photo')}</div><div class="shade"></div>${WIAN}<div class="cv-text"><p class="kicker">Artist interview</p><h1 class="cv-name">${esc(name)}</h1>${title?`<p class="cv-title">${esc(title)}</p>`:''}</div>${ARROW}`,B.black);
   /* about the artist */
-  add('about',`${WIAN}<div class="portrait">${img(iv.portraitId,'Artist portrait')}</div><p class="kicker">About the artist</p><h2 class="about-name">${esc(name)}</h2><p class="about-line">${esc(name)} is an artist${loc?' based in '+esc(loc):''}.</p>${(loc||handle)?`<p class="meta">${esc([loc,handle].filter(Boolean).join(' · '))}</p>`:''}${H}${ARROW}`,bg);
+  const aboutId=iv.aboutId&&IMG[iv.aboutId]?iv.aboutId:iv.portraitId,ad=ivDims(aboutId);
+  let bio=ivNorm(iv.about)||ivBioDraft(iv);
+  if(!hasVal(iv.about))verify.push(bio?'The About text was taken from the pasted introduction. Read it, or write your own in the "About the artist" box.':'Write two or three sentences about the artist in the "About the artist" box.');
+  if(!bio)bio=loc?`An artist based in ${loc}.`:'An artist interviewed by Women in Arts Network.';
+  if(bio.length>IV_BIO){bio=(bio.slice(0,IV_BIO).match(/^[\s\S]*[.!?…](?=\s|$)/)||[bio.slice(0,IV_BIO).replace(/\s+\S*$/,'')+'…'])[0];verify.push(`The About text is longer than ${IV_BIO} characters and was shortened on the slide.`);}
+  add('about',`${WIAN}<div class="portrait"${ad&&ad.w>ad.h?' style="width:900px"':''}>${img(aboutId,'Artist portrait')}</div><p class="kicker">About the artist</p><p class="about-bio${bio.length>250?' long':''}">${esc(bio)}</p>${H}${ARROW}`,bg);
   /* answers, in the order picked (up to five) */
   picks.slice(0,5).forEach((id,i)=>{
     const it=items.find(x=>x.id===id);if(!it)return;
@@ -878,9 +941,18 @@ function interviewCarousel(iv,picks){
     const ans=`“${esc(ex.text)}”`;
     /* layouts rotate, so the answers do not look alike: photo on top, full-bleed photo, photo and text side by side, text only, quote only */
     const L=artId?['qa','qa-full','qa-split'][i%3]:['qa text','quote-only'][i%2];
-    const pic=artId?`<img src="${IMG[artId]}" alt="Artwork">`:'';
+    const pic=artId?`<img src="${IMG[artId]}" alt="Artwork">`:'';const fullD=ivDims(artId);
     let inner;
     if(L==='qa')inner=`${WIAN}<div class="frame small">${pic}</div>${qHtml}<p class="answer">${ans}</p>${H}${ARROW}`;
+    else if(L==='qa-full'&&fullD&&fullD.h/fullD.w<1.2){
+      /* wide or square artwork: nothing is written over it. The answer goes underneath and the photo is sized to leave room for it */
+      const lines=(t,n)=>Math.ceil(t.length/n);
+      const T=lines(ans,44)*49,qT=ivExcerpt(it.q||'',IV_LIMITS.heading).text;
+      const Q=!showQ?0:th==='b'?lines(qT,28)*49+22:lines(qT,42)*32+20;
+      const ph=Math.min(Math.round(1080*fullD.h/fullD.w),1209-32-T-Q);
+      const top=1209-(ph+32+T+Q)>=200?170:0;
+      inner=`${WIAN}<div class="art full" style="bottom:auto;top:${top}px;height:${ph}px">${imgAt(artId,'Artwork','50% 0%')}</div>${top?'':'<div class="shade top"></div>'}${showQ?qHtml.replace('class="question"',`class="question" style="top:${top+ph+32}px"`):''}<p class="answer" style="top:${top+ph+32+Q}px">${ans}</p>${H}${ARROW}`;
+    }
     else if(L==='qa-full')inner=`${WIAN}<div class="art full">${pic}</div><div class="shade"></div>${qHtml}<p class="answer">${ans}</p>${H}${ARROW}`;
     else if(L==='qa-split')inner=`${WIAN}<div class="split-img">${pic}</div><div class="split-txt">${qHtml}<p class="answer">${ans}</p></div>${H}${ARROW}`;
     else if(L==='quote-only')inner=`${WIAN}<div class="rule"></div><p class="answer big">${ans}</p>${H}${ARROW}`;
@@ -1386,6 +1458,7 @@ function interviewPage(id){
       <div class="grid2"><label>Location<input data-m="interview:${iv.id}:location" value="${esc(iv.location)}"></label>
       <label>Website interview link<input type="url" data-m="interview:${iv.id}:websiteUrl" value="${esc(iv.websiteUrl)}" placeholder="https://"></label></div>
       <label>Interview title<input data-m="interview:${iv.id}:title" value="${esc(iv.title)}"></label>
+      <label>About the artist (slide 2: two or three sentences, up to ${IV_BIO} characters, without the name)<textarea data-m="interview:${iv.id}:about" style="min-height:96px" placeholder="${esc(ivBioDraft(iv)||'For example: A photographer who makes still lifes from flowers, food and everyday objects. She studied in London and now has her own studio in New York City.')}">${esc(iv.about||'')}</textarea></label>
       <label>Cover quote (an exact sentence from the answers)<input data-m="interview:${iv.id}:captionQuote" value="${esc(iv.captionQuote)}"></label>
       <label>Design<select data-m="interview:${iv.id}:design">${IV_DESIGNS.map(([v,l])=>`<option value="${v}" ${ivDesign(iv)===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
       <small class="muted">Choose the design, then press Build carousel to apply it.</small>
@@ -1401,8 +1474,10 @@ function interviewPage(id){
   </div><div>
     <div class="card"><h3>Photos</h3>
       <div class="row" style="margin-bottom:10px"><button class="pink" data-act="ivBulkPhotos" data-id="${iv.id}">Add photos in order</button><small class="muted">Select all the photos at once. The first becomes the portrait, then one photo for each answer, in order.</small></div>
-      <label>Artist portrait (the photo before the first question)</label>
+      <label>Cover photo (the first photo before the first question)</label>
       <div class="row" style="margin-bottom:14px">${iv.portraitId?`<div class="tile"><img src="${IMG[iv.portraitId]||''}" alt=""></div>`:'<small class="muted">No portrait yet.</small>'}<button class="sm" data-act="ivPortrait" data-id="${iv.id}">${iv.portraitId?'Replace':'Upload'}</button></div>
+      <label>About the artist photo (slide 2, optional: the cover photo is used when this is empty)</label>
+      <div class="row" style="margin-bottom:14px">${iv.aboutId?`<div class="tile"><img src="${IMG[iv.aboutId]||''}" alt=""></div>`:'<small class="muted">Same as the cover.</small>'}<button class="sm" data-act="ivAbout" data-id="${iv.id}">${iv.aboutId?'Replace':'Upload'}</button>${iv.aboutId?` <button class="sm danger" data-act="ivAboutRemove" data-id="${iv.id}">Remove</button>`:''}</div>
       <label>Artwork for each answer (the photo placed under its question in the paste)</label>
       ${photoRows}
       ${(iv.spareIds||[]).length?`<p class="muted" style="margin-top:10px">${iv.spareIds.length} extra photo(s) from the paste are not placed on a slide. Upload them to an answer above if needed.</p>`:''}
@@ -1476,7 +1551,7 @@ function ivAutoQuote(items){
   for(const it of items){for(const s of splitSentences(it.a)){const w=ivWordsCount(s);if(w>=6&&w<=IV_LIMITS.cover)return s.replace(/^["“]|["”]$/g,'');}}
   return items[0]?ivExcerpt(items[0].a,IV_LIMITS.cover).text:'';
 }
-function newInterviewRecord(){return {id:uid(),v:2,design:'editorial',artistName:'',handle:'',location:'',websiteUrl:'',title:'',text:'',portraitId:'',artByQ:{},spareIds:[],analysis:null,picks:[],highlights:{},pullQuotes:{},showQ:{},projectId:'',captionQuote:'',autoQuote:''};}
+function newInterviewRecord(){return {id:uid(),v:2,design:'editorial',artistName:'',handle:'',location:'',websiteUrl:'',title:'',text:'',about:'',aboutId:'',portraitId:'',artByQ:{},spareIds:[],analysis:null,picks:[],highlights:{},pullQuotes:{},showQ:{},projectId:'',captionQuote:'',autoQuote:''};}
 /* fills one interview record from a list of pasted parts: {t:'text',v} | {t:'img',id} | {t:'missing'} */
 function ingestInterview(iv,seq){
   const flat=[];let missing=0;
@@ -1491,10 +1566,10 @@ function ingestInterview(iv,seq){
   flat.forEach(x=>{if(x.img){body.push(x);return;}const keep=!drop.has(ti++);if(keep)body.push(x);});
   const analysis=analyseInterview(body.filter(x=>x.v!==undefined).map(x=>x.v).join('\n'));
   /* photos: before the first question is the portrait; after a question it belongs to that answer */
-  const artByQ={};const spare=[];let portrait='';let lastQ='';let qSeen=false;
+  const artByQ={};const spare=[];let portrait='';let about='';let lastQ='';let qSeen=false;
   body.forEach(x=>{
     if(x.v!==undefined){if(/\?$/.test(x.v)&&x.v.length<260){lastQ=x.v;qSeen=true;}return;}
-    if(!qSeen){if(!portrait)portrait=x.img;else spare.push(x.img);return;}
+    if(!qSeen){if(!portrait)portrait=x.img;else if(!about)about=x.img;else spare.push(x.img);return;}
     if(!artByQ[lastQ])artByQ[lastQ]=x.img;else spare.push(x.img);
   });
   iv.v=2;
@@ -1508,8 +1583,8 @@ function ingestInterview(iv,seq){
   if(m.quote)iv.captionQuote=m.quote;
   else if(!hasVal(iv.captionQuote)||iv.captionQuote===iv.autoQuote)iv.captionQuote=auto;
   iv.autoQuote=m.quote?'':auto;
-  if(portrait)iv.portraitId=portrait;
-  iv.artByQ=artByQ;iv.spareIds=spare;
+  if(portrait){iv.portraitId=portrait;iv.aboutId=about;}
+    iv.artByQ=artByQ;iv.spareIds=spare;
   iv.analysis=analysis;iv.picks=analysis.items.slice(0,5).map(i=>i.id);
   return {answers:analysis.items.length,photos:(portrait?1:0)+Object.keys(artByQ).length,missing};
 }
@@ -1624,6 +1699,7 @@ function ivBundleRender(b){
   if(b.location&&!hasVal(iv.location))iv.location=b.location;
   iv.websiteUrl=b.link;
   if(b.title)iv.title=b.title;
+  if(b.about)iv.about=b.about;
   const out={designs:{},verify:[],caption:iv.captionQuote||''};
   for(const d of ['editorial','bold']){iv.design=d;const t=interviewCarousel(iv,iv.picks);out.designs[d]=t.slides.map(s=>s.html);out.verify=t.verify;}
   return out;
@@ -2445,7 +2521,7 @@ function portfolioProject(title,points,postId,_){
   return newProject({name:title,category:'portfolio',slides:t.slides,verify:t.verify,postId:postId||'',style:'pink'});
 }
 /* version of the interview layout; carousels built with an older version get a rebuild notice */
-const IV_TEMPLATE=7;
+const IV_TEMPLATE=8;
 /* word limits taken from the approved template: short excerpts, short pull quotes, short headings */
 const IV_LIMITS={answer:35,pull:20,heading:10,cover:12};
 function ivWords(t){return String(t||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).length;}
@@ -2544,6 +2620,8 @@ const ACT={
   analyseInterview(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;if(!hasVal(iv.text)){toast('Paste the interview text first.',true);return;}iv.analysis=analyseInterview(iv.text);iv.picks=iv.analysis.items.slice(0,5).map(i=>i.id);save();render();toast(`Found ${iv.analysis.items.length} question and answer pairs.`);},
   togglePick(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.picks=iv.picks||[];const i=iv.picks.indexOf(d.item);if(i>=0)iv.picks.splice(i,1);else{if(iv.picks.length>=5){toast('Five answers fit on the carousel. Untick one first.',true);render();return;}iv.picks.push(d.item);}save();render();},
   useQuote(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.captionQuote=d.q;save();toast('Quote set for the caption.');},
+  ivAbout(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;iv.aboutId=id;save();render();});},
+  ivAboutRemove(d){const iv=S.interviews.find(x=>x.id===d.id);iv.aboutId='';save();render();},
   ivPortrait(d){const iv=S.interviews.find(x=>x.id===d.id);uploadImage().then(id=>{if(!id)return;iv.portraitId=id;save();render();});},
   ivArtItem(d){uploadImage().then(id=>{if(!id)return;const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;iv.artByQ=iv.artByQ||{};iv.artByQ[d.k]=id;save();render();});},
   ivBulkPhotos(d){const iv=S.interviews.find(x=>x.id===d.id);if(!iv)return;pickFiles('image/*',true).then(async fs=>{if(!fs||!fs.length)return;const items=(iv.analysis&&iv.analysis.items)||[];let k=0;iv.artByQ=iv.artByQ||{};iv.spareIds=iv.spareIds||[];
