@@ -27,18 +27,20 @@ em{font-style:italic;color:#B8437A}
 // open to artists aged 18+ worldwide, no AI-generated artwork. Keyword CATS.
 const head = (c, logo) => `<div class="top"><p class="kicker">101 Art Book · Cats Edition</p><img class="logo" src="../../art/cats101/${logo}" alt="ATH Project"></div>`;
 
-// 1 · cover: full-bleed black cats (call artwork, art07). Headline in the upper-left position of the approved paint layout,
-// "Theme" small above the big "Cats" at the bottom, call name below it.
+// 1 · cover: same layout as the approved paint slide (reference screenshot), with the call's own kittens artwork (art06).
+// Italic line = Calling all artists, headline = Cats, and the lower text gives the call details ("About the call").
 const cover = `<div class="s" style="padding:72px">
-  <img src="../../art/cats101/art07.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center">
-  <div style="position:absolute;inset:0;background:#1A0D08;opacity:.36"></div>
+  <img src="../../art/cats101/art06.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center">
+  <div style="position:absolute;inset:0;background:#1A0D08;opacity:.34"></div>
   <p class="kicker" style="position:absolute;left:72px;top:80px;color:#FCE8EE">101 Art Book · Cats Edition</p>
   <img class="logo" src="../../art/cats101/logo-light.png" alt="ATH Project" style="position:absolute;right:72px;top:58px">
-  <p class="h" style="position:absolute;left:72px;right:72px;top:230px;font-size:128px;line-height:1.02;color:#FCE8EE;margin:0">Calling all<br>artists</p>
+  <div style="position:absolute;left:72px;right:72px;top:190px">
+    <p style="font-family:'CK News',serif;font-style:italic;font-weight:300;font-size:92px;line-height:1.05;color:#F4BCD1;margin:0">Calling all artists</p>
+    <p class="h" style="font-size:300px;line-height:.9;color:#FCE8EE;margin:8px 0 0 -8px">Cats</p>
+  </div>
   <div style="position:relative;margin-top:auto">
-    <p class="body" style="color:#F4BCD1;font-size:34px;margin:0 0 8px"><em style="color:#F4BCD1">Theme</em></p>
-    <p class="h" style="font-size:300px;line-height:.8;color:#F4BCD1;margin:0 0 0 -10px"><em style="color:#F4BCD1">Cats</em></p>
-    <p class="body" style="color:#FCE8EE;margin:36px 0 0">101 Art Book · Cats Edition</p>
+    <p class="h" style="font-size:44px;line-height:1.1;color:#F4BCD1;margin:0 0 22px"><em style="color:#F4BCD1">About the call</em></p>
+    <p class="body" style="color:#FCE8EE;font-size:34px;line-height:1.4;margin:0">101 Art Book: Cats Edition, a premium hardcover. One theme, 101 artists. The winner receives USD 500. Open to artists aged 18 and above, worldwide. Deadline 18 January 2027.</p>
   </div>
 </div>`;
 
