@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arts to Hearts Magazine · Issue 16 · final week · 3 slides (v2 copy)</title>
+<style>
+@font-face{font-family:GR;src:url(../../fonts/ath/HankenGrotesk.woff2);font-weight:100 900}
+@font-face{font-family:IS;src:url(../../fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:IS;font-style:italic;src:url(../../fonts/InstrumentSerif-Italic.ttf)}
+body{margin:0;background:#777;display:flex;flex-wrap:wrap;gap:24px;padding:24px;font-family:GR,sans-serif}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#1E4FA3;color:#FFFFFF}
+.a{position:absolute;margin:0}
+p{margin:0}
+em{font-family:IS,serif;font-style:italic;font-weight:400;color:#FAD2E1}
+</style></head>
+<body>
+<script>
+// Issue 16 · final week · v2 copy (artwork: Pressure Beneath the Skin, Zhiyu You). Closes Thursday 7 January 2027 2026. Keyword ISSUE16.
+// Margins 80px. Slides 2-3 flat cobalt, no artwork.
+const M = 80, W = '#FFFFFF', K = '#FAD2E1', INK = '#1C1310';
+const shadow = 'text-shadow:0 2px 14px rgba(0,0,0,.55)';
+const mark = `<img class="a" src="../../brand/monogram-white.svg" alt="" style="right:${M}px;top:84px;height:60px">`;
+const eyebrow = (c, t) => `<p class="a" style="left:${M}px;top:96px;font:500 24px/1.25 GR,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${c}${c===W?';'+shadow:''}">${t}</p>`;
+
+// 1 · cover
+const cover = `<div class="s">
+  <div class="a" style="inset:0;background:url(../../art/issue16/mg-holm.jpg) center/cover"></div>
+  <div class="a" style="inset:0;background:#000;opacity:.3"></div>
+  ${eyebrow(W, 'Final week')}
+  ${mark}
+  <p class="a" style="left:${M}px;right:${M}px;top:300px;text-align:center;font:600 128px/1.02 GR,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:${W};${shadow}">Final week<br>to apply</p>
+  <p class="a" style="left:${M}px;right:${M}px;top:1000px;font:500 60px/1.1 GR,sans-serif;letter-spacing:-.01em;color:${W};${shadow}">Arts to Hearts Magazine</p>
+  <p class="a" style="left:${M}px;right:${M}px;top:1080px;font:400 40px/1.25 GR,sans-serif;color:${W};${shadow}">Closes Thursday 7 January 2027</p>
+  <div class="a" style="left:${M}px;top:1200px;background:${W};color:${INK};font:500 30px/1 GR,sans-serif;padding:22px 34px;border-radius:4px">Comment ISSUE16 or DM us</div>
+  <p class="a" style="right:${M}px;top:1290px;font:400 22px/1 IS,serif;font-style:italic;color:${W};${shadow}">Fm · Kristin Holm-Dybvig</p>
+</div>`;
+
+// 2 · what you get
+const row = (t, y) => `<div class="a" style="left:${M}px;right:${M}px;top:${y}px;border-top:2px solid ${K};padding-top:22px">
+  <p style="font:400 64px/1.05 IS,serif;color:${W}">${t}</p></div>`;
+const what = `<div class="s">
+  ${eyebrow(K, 'Arts to Hearts Magazine · Issue 16')}
+  ${mark}
+  <p class="a" style="left:${M}px;right:${M}px;top:220px;font:500 92px/1.02 GR,sans-serif;letter-spacing:-.025em;color:${W}">Your work, <em>in print.</em></p>
+  ${row('Two printed pages in the magazine', 600)}
+  ${row('$500 USD for one artist', 780)}
+  ${row('Sold on Amazon and Barnes &amp; Noble', 960)}
+  <p class="a" style="left:${M}px;right:${M}px;top:1120px;font:400 34px/1.3 GR,sans-serif;color:${W}">No gallery history needed.</p>
+  <p class="a" style="right:${M}px;top:1290px;font:500 24px/1 GR,sans-serif;color:${W}">Comment ISSUE16 or DM us &rarr;</p>
+</div>`;
+
+// 3 · close
+const close = `<div class="s">
+  ${eyebrow(K, 'Arts to Hearts Magazine · Issue 16')}
+  ${mark}
+  <p class="a" style="left:${M}px;right:${M}px;top:420px;font:500 92px/1.02 GR,sans-serif;letter-spacing:-.025em;color:${W}">Six days left.<br><em>Closes Thursday 7 January.</em></p>
+  <p class="a" style="left:${M}px;right:${M}px;top:700px;font:400 34px/1.3 GR,sans-serif;color:${W}">Thursday 7 January 2027</p>
+  <p class="a" style="left:${M}px;right:${M}px;top:760px;font:400 34px/1.3 GR,sans-serif;color:${W}">Theme: The Art of Starting Again</p>
+  <p class="a" style="left:${M}px;top:1290px;font:400 22px/1 IS,serif;font-style:italic;color:${W}">Apply by sending us your work</p>
+  <p class="a" style="right:${M}px;top:1290px;font:500 24px/1 GR,sans-serif;color:${W}">Comment ISSUE16 or DM us &rarr;</p>
+</div>`;
+
+document.body.innerHTML = [cover, what, close].join('');
+</script>
+</body></html>
